@@ -4,10 +4,15 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+*.egg-info/
 
 # Index/cache — regenerable, never evidence
 .codegraph/
-*.egg-info/
+
+# Project memory cartridge. Rebuild with:
+#   sqac init . -o .sqac
+# then re-teach from handoff.md section 6. Binary, and not diffable.
+.sqac/
 
 # Gate working files. Regenerable from gates.py; results.json is the ledger.
 clay_t*.bin
