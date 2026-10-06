@@ -9,6 +9,12 @@ venv/
 # Index/cache — regenerable, never evidence
 .codegraph/
 
+# Regenerable working files: gate clay binaries and the per-(seed, load) z
+# caches that let a new threshold be evaluated offline in ~14 s instead of
+# re-running ~2 h of BLAS. Rebuilt by any gate run; never evidence.
+# results.json IS committed -- it is the ledger, not a cache.
+.artifacts/
+
 # Project memory cartridge. Rebuild with:
 #   sqac init . -o .sqac
 # then re-teach from handoff.md section 6. Binary, and not diffable.
