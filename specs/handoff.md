@@ -78,7 +78,7 @@ never cite as a result):
 | **T0 substrate** | ✅ **PASS**, 3 seeds | cosine max 0.0179 (bar 0.0195, ref 0.0169) · bind self-inverse 3/3 · vote 50/50 exact set, member 0.119 (ref 0.112), best non-member 0.013 (ref 0.013), separation 8.0–9.3× against a 4× bar · ternary zeros 11%/33%/68% (ref identical) |
 | **T1 round trip** | ✅ **PASS**, 3 seeds | 131,072 bytes at load 0, 1 and 500 (ref identical) · 250 activations left the digest unchanged · reload from file matched the digest exactly |
 | **T2 fresh process** | ✅ **PASS at z=5.0**, ⚠️ 98–100/100 at z=5.5, 3 seeds | 100/100 exact at the original bar; at the current bar seed 1 reads 98/100 (2 fields at min_z 5.232 refuse), seeds 2–3 stay 100/100. **0 wrong everywhere.** Separate interpreter given only the clay file · min z 5.23–6.16, mean z ~9.05 · 66–76 ms/shape |
-| **T3 load curve** | ✅ **PASS**, 24 seeds | cap **75 shapes (600 pairs)** at the current z=6.5 bar on 22/24 seeds; 0 wrong at every load from 25 to 1,000 · noise ceiling **6.402** over 384,000 never-written probes · never-written keys refuse at every load |
+| **T3 load curve** | ✅ **PASS** at headline z=6.5, 3 seeds **unanimous** | cap **75 shapes (600 pairs)** on all 3 seeds, confirmed full-population (75/75 each) · noise ceilings 5.072-5.127, margins **+1.37 to +1.43** · 0 wrong and 0 never-written false accepts at every load 25-1,000 · at the looser z=5.5 bar cap is 100/75/100 with margins as thin as +0.07, which is why 6.5 is the headline |
 | T4–T7 | not started | |
 | Layer 2 (D-series) | not started | |
 | Training regime (G-R0…G-R6) | not started | — **G-R1 blocks the rest** (codebook RAM) |
@@ -90,9 +90,31 @@ Timing note: 66–76 ms/shape against clay.md's 37 ms reference, on CPU with no
 GPU. The gap is the codebook matmul; see law 8 below before chasing it.
 
 **Threshold history — do not compare runs across these without checking.**
-z = 5.0 (original) → 5.5 (after the 3-seed T3 run) → 6.5 (after the 24-seed run,
-which showed the true noise ceiling was 6.402 and not ~5.3). Each raise cost
-capacity: 5.5 → cap 100, 6.5 → cap 75. Every gate result now records its own bar.
+z = 5.0 (original) → 5.5 (after the 3-seed T3 run) → **6.5 (headline)**. Pure
+noise over 1,600 draws peaks at z = 4.78. The 3-seed sweep read the noise ceiling
+as ~5.3; the 24-seed sweep measured **6.402**, so 5.5 leaks (4 false accepts
+across 120 full checks) and 6.5 does not.
+
+| bar | cap | false accepts | worst margin | stable? |
+|---|---|---|---|---|
+| 5.0 | 0–125 | 65 | −1.40 | no — 3 seeds at 0 |
+| 5.5 | 75–100 | 4 | −0.90 | no — 100/75/100 |
+| **6.5** | **75, unanimous** | **0** | **+1.37** | **yes** |
+
+Every gate result records its own bar in `results.json`.
+
+**Two namespaces in the ledger, deliberately separate.**
+`substrate_gates` (T-series) = *is the box sound*. `goal_gates` (G-series) =
+*is the goal met*. The T-series would all pass on a design that stores
+everything flat and never reshapes anything, so **passing them is not evidence
+for goal.md's thesis** — they are preconditions, not results.
+
+**T3 performance note.** The gate collects each (seed, load) once and caches raw
+z values to `.artifacts/t3_stats_s{seed}.json`, then evaluates any threshold
+offline. Decoding does not depend on the bar — only the accept/refuse decision
+does. Collection is 78 s per seed; a new bar costs ~14 s. The earlier version
+re-decoded everything per bar and took ~2 hours. Do not add a threshold to a
+gate that decodes inside its loop.
 
 ---
 

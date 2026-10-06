@@ -159,7 +159,7 @@ Inherited from layer 1 and tightened by the 24-seed run:
 
 - **Exact-or-refuse at layer 1; goal.md's own bars at layer 2.** Both
   published. Never silently substitute one for the other.
-- **z alone, bar 6.5, no absolute score floor.** Score is `dot/D` and
+- **z alone, bar 6.5 (the headline), no absolute score floor.** Score is `dot/D` and
   unbounded — over 1,600 pure-noise draws it exceeds 0.5 *every time*.
 - **8+ seeds for any max-of-noise statistic**, and report the distribution.
 - **A sampled check never closes a gate.**

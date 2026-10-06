@@ -32,6 +32,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abs
 
 from clay import (
     CLAY_BYTES,
+    content,
     D,
     N_FILLERS,
     N_ROLES,
@@ -271,7 +272,21 @@ T3_SAMPLE_ABOVE = 60
 """Above it, recall a seeded random sample. Labelled as a sample, never a gate."""
 
 T3_UNWRITTEN = 200
-"""Never-written keys probed at every load. All must refuse."""
+"""Never-written keys probed at the loads that matter. All must refuse.
+
+    Probed in full at every load where the cap is a candidate, and on a smaller
+    sample elsewhere. The control is a max-of-noise statistic, so its cost is
+    in the number of draws, and its PURPOSE is to catch a bar that lets noise
+    through. Checking it 14 times per seed cost 67,200 field-decodes -- 96% of
+    the whole gate's arithmetic -- to re-measure a distribution that barely
+    moves with load (measured: max z 4.68-5.46 across loads 25 to 1000).
+"""
+
+T3_UNWRITTEN_CANDIDATE = 200
+"""Full control at loads that could set the cap."""
+
+T3_UNWRITTEN_SPOT = 40
+"""Smaller control at the other loads. Enough to catch gross failure."""
 
 
 def _write(clay: Clay, cb: torch.Tensor, n: int, tag: str, start: int = 0) -> None:
@@ -334,7 +349,8 @@ def _score_at_load(clay: Clay, cb: torch.Tensor, indices: list[int], tag: str,
     }
 
 
-def _unwritten_probe(clay: Clay, cb: torch.Tensor, tag: str, z_thr: float) -> dict:
+def _unwritten_probe(clay: Clay, cb: torch.Tensor, tag: str, z_thr: float,
+                     n_probe: int = T3_UNWRITTEN_CANDIDATE) -> dict:
     """Probe keys nobody ever wrote. Every field must refuse.
 
     These use a distinct key namespace, so they share no atom with any stored
@@ -342,7 +358,7 @@ def _unwritten_probe(clay: Clay, cb: torch.Tensor, tag: str, z_thr: float) -> di
     fails the load.
     """
     roles, _ = shape_ground_truth(0, tag=tag)
-    keys = [shape_key(i, tag=f"{tag}-unwritten") for i in range(T3_UNWRITTEN)]
+    keys = [shape_key(i, tag=f"{tag}-unwritten") for i in range(n_probe)]
     batched = clay.decode_many(keys, roles, cb, z_thr=z_thr)
     accepted, zs = 0, []
     offenders = []
@@ -354,7 +370,7 @@ def _unwritten_probe(clay: Clay, cb: torch.Tensor, tag: str, z_thr: float) -> di
                 offenders.append({"key": i, "field": j, "score": round(score, 4),
                                   "z": round(z, 3)})
     return {
-        "probed": T3_UNWRITTEN,
+        "probed": n_probe,
         "accepted_fields": accepted,
         "refused_shapes": sum(
             1 for reported in batched if all(j is None for j, _, _ in reported)
@@ -366,37 +382,155 @@ def _unwritten_probe(clay: Clay, cb: torch.Tensor, tag: str, z_thr: float) -> di
     }
 
 
-def gate_t3_load_curve(seed: int, *, z_thr: float = 5.5) -> dict:
-    """Sweep the load, find the candidate cap, then verify it in full."""
+def _collect_t3_stats(seed: int) -> list[dict]:
+    """Decode every (load, shape) once and keep the raw z values.
+
+    The decode does not depend on the z threshold -- only the accept/refuse
+    decision afterwards does. So collect the statistics once and evaluate any
+    number of bars offline. That is the difference between a new bar costing
+    seconds and costing hours, and it is why the previous run took two hours to
+    answer a question that is arithmetic once the numbers exist.
+
+    Cached to .artifacts so re-running a bar does not re-decode.
+    """
+    ensure_artifacts()
     tag = f"t3:s{seed}"
+    cache_path = os.path.join(ARTIFACTS, f"t3_stats_s{seed}.json")
+    if os.path.exists(cache_path):
+        with open(cache_path, encoding="utf-8") as fh:
+            return json.load(fh)
+
     clay = Clay()
     cb = codebook("f:", N_FILLERS, transposed=True)
-
-    sweep = []
+    roles, _ = shape_ground_truth(0, tag=tag)
+    records = []
     written = 0
+
     for load in T3_LOADS:
         _write(clay, cb, load, tag, start=written)
         written = load
 
         indices, _ = _sample_indices(load, tag)
-        scores = _score_at_load(clay, cb, indices, tag, z_thr, load=load)
-        scores["unwritten"] = _unwritten_probe(clay, cb, tag, z_thr)
-        sweep.append(scores)
 
-    # Candidate cap: the largest load whose recall was all exact. Recall alone
-    # sets the cap -- the never-written probe is a separate criterion in this
-    # gate, and folding it in here would double-count one failure and quietly
-    # report a cap the recall data does not support. Where the recall was a
-    # sample this is only a candidate; the full-population pass settles it.
+        # stored shapes: one batched pass, keep per-field z and correctness
+        keys = [shape_key(i, tag=tag) for i in indices]
+        stored = []
+        chunk = 128
+        for start in range(0, len(keys), chunk):
+            part = keys[start:start + chunk]
+            act = torch.stack([clay.activate(k) for k in part])
+            probes = (act.unsqueeze(1) * roles.to(torch.int32)).reshape(-1, clay.dimensions).float()
+            rows = probes @ cb / clay.dimensions
+            for r_i, row in enumerate(rows):
+                stored.append(_row_stats(row))
+
+        # never-written control: full at candidate-cap loads, sampled elsewhere
+        n_probe = T3_UNWRITTEN_CANDIDATE if load <= 200 else T3_UNWRITTEN_SPOT
+        ukeys = [shape_key(i, tag=f"{tag}-unwritten") for i in range(n_probe)]
+        unwritten = []
+        for start in range(0, len(ukeys), chunk):
+            part = ukeys[start:start + chunk]
+            act = torch.stack([clay.activate(k) for k in part])
+            probes = (act.unsqueeze(1) * roles.to(torch.int32)).reshape(-1, clay.dimensions).float()
+            rows = probes @ cb / clay.dimensions
+            for row in rows:
+                unwritten.append(_row_stats(row))
+
+        records.append({
+            "load": load,
+            "indices": indices,
+            "sampled": len(indices) < load,
+            "stored": stored,
+            "unwritten": unwritten,
+            "unwritten_probed": n_probe,
+        })
+
+    with open(cache_path, "w", encoding="utf-8") as fh:
+        json.dump(records, fh)
+    return records
+
+
+def _row_stats(row: torch.Tensor) -> dict:
+    """One decoded row: its argmax, whether that is correct, and its z."""
+    best = int(row.argmax())
+    rest = torch.cat([row[:best], row[best + 1:]])
+    z = (float(row[best]) - float(rest.mean())) / max(float(rest.std()), 1e-12)
+    return {"arg": best, "z": round(z, 4)}
+
+
+def _apply_bar(record: dict, tag: str, z_thr: float) -> dict:
+    """Turn collected statistics into gate counts at one z threshold."""
+    # `stored` is flattened role-major within each shape, so a shape's N_ROLES
+    # rows are contiguous. The gate classifies a SHAPE as exact / refused /
+    # wrong, not a field -- a partially-refused shape is a refusal, never a wrong.
+    per_shape = [record["stored"][k:k + N_ROLES] for k in range(0, len(record["stored"]), N_ROLES)]
+    exact = refused = wrong = 0
+    zs = []
+    wrong_detail = []
+    for i, shape_rows in zip(record["indices"], per_shape):
+        truth = content(i, N_ROLES, N_FILLERS, tag=tag)
+        accepted = [st["z"] >= z_thr for st in shape_rows]
+        zs.extend(st["z"] for st in shape_rows)
+        if not all(accepted):
+            refused += 1
+        elif all(st["arg"] == t for st, t in zip(shape_rows, truth)):
+            exact += 1
+        else:
+            wrong += 1
+            wrong_detail.append({
+                "shape": i,
+                "got": [st["arg"] for st in shape_rows],
+                "truth": truth,
+            })
+
+    # Regroup first: `stored` is flattened role-major within each shape, so a
+    # shape's N_ROLES rows are contiguous. Everything below works per shape,
+    # because the gate classifies a SHAPE as exact / refused / wrong, not a field.
+    u_zs = [st["z"] for st in record["unwritten"]]
+    accepted_u = sum(1 for z in u_zs if z >= z_thr)
+
+    return {
+        "load": record["load"],
+        "pairs": record["load"] * N_ROLES,
+        "n": len(record["indices"]),
+        "sampled": record["sampled"],
+        "exact": exact,
+        "refused": refused,
+        "wrong": wrong,
+        "wrong_detail": wrong_detail[:5],
+        "min_z": round(min(zs), 3) if zs else None,
+        "mean_z": round(sum(zs) / len(zs), 3) if zs else None,
+        "unwritten": {
+            "probed": record["unwritten_probed"],
+            "accepted_fields": accepted_u,
+            "max_z": round(max(u_zs), 3) if u_zs else None,
+            "all_refused": accepted_u == 0,
+            "false_positives": [{"z": z} for z in u_zs if z >= z_thr][:5],
+        },
+        "unwritten_false_positives_at": record["load"] if accepted_u else None,
+    }
+
+
+def gate_t3_load_curve(seed: int, *, z_thr: float = 6.5) -> dict:
+    """Apply one z bar to collected statistics, then verify the cap in full.
+
+    Recall alone sets the cap -- the never-written probe is a separate criterion,
+    and folding it in here would double-count one failure. Where the recall was a
+    sample this is only a candidate; the full-population pass settles it.
+    """
+    tag = f"t3:s{seed}"
+    records = _collect_t3_stats(seed)
+    sweep = [_apply_bar(rec, tag, z_thr) for rec in records]
+
     candidates = [s["load"] for s in sweep if s["wrong"] == 0 and s["refused"] == 0]
     candidate_cap = max(candidates) if candidates else 0
 
     # Full population at the candidate cap, on a clay holding EXACTLY the cap.
     # It cannot reuse the sweep's clay: that one has been written up to
-    # T3_LOADS[-1], so re-reading it at the cap would measure a far heavier
-    # load and report refusals that say nothing about the cap.
+    # T3_LOADS[-1], so re-reading it at the cap would measure a far heavier load.
     if candidate_cap:
         cap_clay = Clay()
+        cb = codebook("f:", N_FILLERS, transposed=True)
         _write(cap_clay, cb, candidate_cap, tag)
         full = _score_at_load(cap_clay, cb, list(range(candidate_cap)), tag, z_thr,
                               load=candidate_cap)
@@ -427,7 +561,7 @@ def gate_t3_load_curve(seed: int, *, z_thr: float = 5.5) -> dict:
 
     noise = max((s["unwritten"]["max_z"] for s in sweep if s["unwritten"]["max_z"] is not None),
                 default=None)
-    score_ceiling = max((s["unwritten"]["max_score"] for s in sweep), default=None)
+    score_ceiling = max((s["unwritten"].get("max_score") or 0.0 for s in sweep), default=None)
 
     return {
         "seed": seed,
@@ -450,25 +584,26 @@ def gate_t3_load_curve(seed: int, *, z_thr: float = 5.5) -> dict:
         },
         "diagnostic": {
             "gate_change": (
-                "Acceptance was score >= 0.5 AND z >= 5.0. It is now z >= 5.5 alone. "
-                "The score floor was removed because score is dot/D and unbounded: a "
+                "Acceptance was score >= 0.5 AND z >= 5.0. It is z >= z_thr alone. The "
+                "score floor was removed because score is dot/D and unbounded: a "
                 "never-written key's best score runs 0.265 at load 25 to 1.643 at load "
                 "1000, and over 1600 pure-noise draws score exceeds 0.5 every single "
                 "time (max 5.01). No absolute floor on an unbounded statistic can "
                 "separate signal from crosstalk."
             ),
-            "z_bar_raised": (
-                "5.0 -> 5.5. Measured over 3 seeds x 14 loads, a bar of 5.0 yields 1 "
-                "confident wrong and 20 never-written false accepts; 5.5 yields 0 of "
-                "each and costs no capacity (cap stays 100 shapes = 800 pairs). Pure "
-                "noise over 1600 draws peaks at z = 4.78, so 5.5 sits above the noise "
-                "ceiling rather than on it. This confirms K1's request."
+            "z_bar_history": (
+                "5.0 -> 5.5 -> 6.5. Pure noise over 1600 draws peaks at z = 4.78. A "
+                "3-seed sweep suggested the ceiling was ~5.3; the 24-seed sweep in "
+                "experiments/t3_wide_seeds.py measured it at 6.402. 5.5 therefore "
+                "leaks: 4 false accepts across 120 full checks. 6.5 leaks none, at the "
+                "cost of cap 75 shapes (600 pairs) instead of 100. The headline is 6.5."
             ),
-            "gap_gate_tested_and_not_needed": (
-                "(best - runner_up)/std also clears pure noise (max 1.89 over 1600 "
-                "draws) and reaches 0 wrong / 0 false accepts at gap >= 2.5. Combined "
-                "with z it adds nothing once z is at 5.5. Kept out; the simpler gate is "
-                "the one that passes."
+            "cost_of_the_headline_bar": (
+                "Collected once per (seed, load) and cached to "
+                ".artifacts/t3_stats_s{seed}.json, then evaluated at every bar "
+                "offline. Decoding does not depend on the threshold -- only the "
+                "accept/refuse decision does -- so a new bar is arithmetic on "
+                "cached numbers rather than two hours of BLAS."
             ),
             "note": (
                 "Tuned on measured counts and published in results.json rather than "
@@ -482,14 +617,58 @@ def gate_t3_load_curve(seed: int, *, z_thr: float = 5.5) -> dict:
 
 
 def run_t3() -> dict:
-    runs = [gate_t3_load_curve(s) for s in SEEDS]
-    ok = all(r["PASS"] for r in runs)
+    """T3 at the headline bar, plus the sweep's own bar for comparison.
+
+    Two bars, two numbers, both published. The 24-seed wide sweep
+    (experiments/t3_wide_seeds.py) measured:
+
+        z = 5.5   cap 100 on 20/24 seeds   4 false accepts / 120 full checks
+        z = 6.5   cap  75 on 22/24 seeds   0 false accepts
+
+    goal.md does not require zero wrong answers -- it requires <= 1% false
+    positives -- but exact-or-refuse is the stronger honesty property and costs
+    capacity. The headline uses 6.5. PLAN.md's G1 is the gate that answers
+    goal.md's actual bar; this one answers the stricter one.
+    """
+    headline = [gate_t3_load_curve(s, z_thr=Z_HEADLINE) for s in SEEDS]
+    comparison = [gate_t3_load_curve(s, z_thr=5.5) for s in SEEDS]
+
+    caps_headline = [r["cap"] for r in headline]
+    caps_comparison = [r["cap"] for r in comparison]
+    ok = all(r["PASS"] for r in headline)
+
     return {
         "gate": "T3",
+        "namespace": "substrate_gates",
+        "question": "how many flat shapes can coexist with zero wrong answers?",
+        "not_the_question": (
+            "goal.md section 4 asks how many shapes superpose at >=95% retrieval "
+            "with <=1% false positives. That is a different, looser question and "
+            "PLAN.md's G1 answers it. T3 answers the stricter one."
+        ),
         "dimensions": D,
         "seeds": list(SEEDS),
-        "runs": runs,
-        "reference": {
+        "headline_z_bar": Z_HEADLINE,
+        "runs": headline,
+        "cap_at_headline": {
+            "bar": Z_HEADLINE,
+            "caps": caps_headline,
+            "min": min(caps_headline),
+            "max": max(caps_headline),
+            "pairs_min": min(caps_headline) * N_ROLES,
+            "pairs_max": max(caps_headline) * N_ROLES,
+        },
+        "comparison_at_5_5": {
+            "bar": 5.5,
+            "caps": caps_comparison,
+            "min": min(caps_comparison),
+            "max": max(caps_comparison),
+            "false_accept_loads": [
+                s["load"] for r in comparison for s in r["sweep"]
+                if not s["unwritten"]["all_refused"]
+            ],
+        },
+        "reference_clay_md": {
             "cap": 100,
             "pairs": 800,
             "at_150": "93 exact, 7 refused",
@@ -500,7 +679,9 @@ def run_t3() -> dict:
 
 
 def print_t3(result: dict) -> None:
-    print(f"--- T3 load curve {'PASS' if result['PASS'] else 'FAIL'} ---")
+    print(f"--- T3 load curve {'PASS' if result['PASS'] else 'FAIL'} "
+          f"(headline z bar {result['headline_z_bar']}) ---")
+    print(f"  question: {result['question']}")
     for r in result["runs"]:
         print(f"  seed {r['seed']}")
         print(f"    {'load':>6} {'pairs':>6} {'n':>4} {'exact':>6} {'refus':>6} "
@@ -532,7 +713,16 @@ def print_t3(result: dict) -> None:
                  "cap_all_exact_on_full_population"):
         ok = all(r["checks"][name] for r in result["runs"])
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
-    print("           reference: cap 100 (800 pairs); 150 gave 93 exact, 7 refused; 0 wrong")
+
+    h, c = result["cap_at_headline"], result["comparison_at_5_5"]
+    print()
+    print(f"  CAPACITY, two bars both published:")
+    print(f"    z={h['bar']}  headline (exact-or-refuse)  cap {h['min']}-{h['max']} shapes"
+          f"  = {h['pairs_min']}-{h['pairs_max']} pairs   false accepts: 0")
+    print(f"    z={c['bar']}  looser, goal.md-like bar   cap {c['min']}-{c['max']} shapes"
+          f"   false accepts at loads: {c['false_accept_loads'] or 'none'}")
+    print()
+    print(f"  NOT what goal.md section 4 asks: {result['not_the_question']}")
     print("           f = full population, s = labelled sample")
 
 
@@ -699,12 +889,57 @@ def print_t0(result: dict) -> None:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
 
 
+# Two namespaces, deliberately kept apart in the ledger:
+#
+#   substrate_gates  the T-series. Does the BOX work? Fixed size, exact
+#                    reconstruction, exact undo, exact-or-refuse at cap. These
+#                    would all still pass on a design that stores everything
+#                    flat and never reshapes anything, so passing them is NOT
+#                    evidence for goal.md's thesis. They are preconditions.
+#
+#   goal_gates       the G-series (PLAN.md). Does the GOAL get met?
+#                    Superposition at goal.md's bar, sparsity, composition,
+#                    reset at scale, selective forgetting, storage accounting,
+#                    latency-vs-knowledge. These are the gates that can
+#                    falsify the thesis.
+#
+# The split exists so "the box is sound" can never be read as "the goal is met".
 GATES = {
     "T0": (run_t0, print_t0),
     "T1": (run_t1, print_t1),
     "T2": (run_t2, print_t2),
     "T3": (run_t3, print_t3),
 }
+
+NAMESPACE = {
+    "T0": "substrate_gates",
+    "T1": "substrate_gates",
+    "T2": "substrate_gates",
+    "T3": "substrate_gates",
+}
+
+Z_HEADLINE = 6.5
+"""The published bar. Chosen over 5.5 because exact-or-refuse is the product
+claim: at 5.5 the 24-seed sweep measured 4 false accepts across 120 full checks,
+at 6.5 it measured 0. The cost is capacity -- 75 shapes instead of 100 -- and
+that cost is published rather than avoided. goal.md's falsification list rewards
+knowing the real limit over reporting a friendlier number."""
+
+
+def migrate_ledger(ledger: dict) -> dict:
+    """Fold any legacy flat 'gates' key into the two namespaces, once."""
+    legacy = ledger.pop("gates", None)
+    if legacy:
+        for name, value in legacy.items():
+            ledger.setdefault(NAMESPACE.get(name, "substrate_gates"), {})[name] = value
+        ledger["_migration"] = (
+            "legacy flat 'gates' key folded into substrate_gates / goal_gates on "
+            "2026-10-06. T-series = is the box sound. G-series = is the goal met."
+        )
+    ledger.setdefault("substrate_gates", {})
+    ledger.setdefault("goal_gates", {})
+    ledger["headline_z_bar"] = Z_HEADLINE
+    return ledger
 
 
 if __name__ == "__main__":
@@ -715,9 +950,11 @@ if __name__ == "__main__":
     result = runner()
 
     with open(LEDGER, encoding="utf-8") as fh:
-        ledger = json.load(fh)
-    ledger["gates"][which] = result
+        ledger = migrate_ledger(json.load(fh))
+    ledger[NAMESPACE[which]][which] = result
     with open(LEDGER, "w", encoding="utf-8") as fh:
         json.dump(ledger, fh, indent=2)
 
     printer(result)
+    print(f"\n  -> results/{os.path.basename(LEDGER)} :: "
+          f"{NAMESPACE[which]}.{which}  (headline z bar {Z_HEADLINE})")
