@@ -8,7 +8,7 @@ against goal.md's own success gate.*
 
 ## 0. What goal.md changes about the work
 
-Three things, all consequential.
+Four things, all consequential.
 
 **1. The superposition bar is lower than layer 1's, so capacity will be
 higher than T3 reported.** goal.md §4 asks for ≥95% constituent retrieval with
@@ -40,6 +40,20 @@ per query — hundreds of seconds. goal.md's own falsification §6 ("query laten
 grows so rapidly that recomputation eliminates the practical advantage") is
 almost certainly the binding constraint, and it should be tested early rather
 than at the end.
+
+**4. Capacity numbers are a concurrent working set, not a lifetime total —
+and the design direction is sequential reuse.** goal.md §4's N (and §10's
+scale-up) counts shapes coexisting in the clay *right now*, not shapes ever
+known. The durable memory is the generator (names + seeds); the clay is the
+temporary medium. The operating cycle is `generate -> write -> use ->
+erase-by-name -> regenerate`: erase is exact subtraction of one named shape
+(clay.py erase, the -1 arm of _accumulate), not FIFO eviction, and crosstalk
+sums only what is in the clay at query time. So a task may pass unlimited
+shapes through the clay in sequence and keep accuracy at the low-load figure,
+provided each rotation lands back at baseline — which is what T4 (full-
+manifest undo), K0 (5,000 write-and-forget cycles, M bit-identical) and G4
+(10,000 reset cycles) are owed to prove at scale. Rotation does not relax
+§6 composition: simultaneous interaction still costs the concurrent N.
 
 ---
 

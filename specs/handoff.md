@@ -172,6 +172,19 @@ These come from `clay.md` §3. They are not negotiable per-gate.
 These were established empirically in this build or in `clay.md` §5.3. Each
 cost real time once.
 
+- **Capacity is a concurrent working set, not a lifetime total — the design
+  direction is sequential reuse.** The ~100-shape cap (G1) / 75 (T3) counts
+  shapes coexisting in the clay *at one instant*. Durable memory is the
+  generator (names + seeds); the clay is the temporary medium (goal.md's own
+  framing). Operating cycle: `generate -> write -> use -> erase-by-name ->
+  regenerate` — erase is targeted exact subtraction (`clay.py erase`, the -1
+  arm of `_accumulate`), NOT FIFO eviction, and crosstalk sums only what is in
+  the clay now. So unlimited shapes may pass through in sequence at low-load
+  accuracy, conditional on rotation landing back at baseline — T4 (full-
+  manifest undo), K0 (5,000 churn cycles, M bit-identical) and G4 (10,000
+  reset cycles) are the owed proof, all unrun. Rotation does NOT relax §6
+  composition: simultaneous interaction still costs the concurrent N.
+  Noted in goal.md §4, PLAN.md §0 item 4, and sqac (2026-10-06).
 - **Decode scores are `dot(probe, codebook) / D`, never cosine.** clay.md §5.1
   specifies a dot product and "~1.0 means present" only holds for one. A write
   stores `key ⊗ role ⊗ filler`, so probing with `key ⊗ role` recovers that filler

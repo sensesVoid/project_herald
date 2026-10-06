@@ -123,6 +123,20 @@ Example result:
 
 This number is more meaningful than the theoretical `3^65536` state count.
 
+**Reading note (2026-10-06): `N` is a concurrent working set, not a lifetime total.**
+N counts the shapes coexisting in the clay *at one instant*. The durable
+memory is the generator (names + seeds, never expanded vectors); the clay is
+the temporary medium, as stated in the opening. The intended cycle is
+sequential: `generate -> write -> use -> erase-by-name -> regenerate`. Erase
+is exact subtraction of one named shape — not first-in-first-out eviction —
+and crosstalk sums only what is in the clay right now, so accuracy follows
+*current* load, not how many shapes have passed through in sequence. Rotation
+therefore keeps the live working set below `N` for unlimited sequential
+traffic. Two honest limits: the claim is only as good as exact undo under
+churn (sections 8–9; clay.md K0, not yet run), and rotation does not relieve
+section 6 composition, where shapes must interact *simultaneously* and the
+concurrent `N` is the binding number.
+
 ---
 
 ## 5. Sparsity Efficiency
