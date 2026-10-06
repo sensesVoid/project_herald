@@ -1408,6 +1408,981 @@
     }
   },
   "_migration": "legacy flat 'gates' key folded into substrate_gates / goal_gates on 2026-10-06. T-series = is the box sound. G-series = is the goal met.",
-  "goal_gates": {},
+  "goal_gates": {
+    "G1": {
+      "gate": "G1",
+      "namespace": "goal_gates",
+      "question": "largest N with >=95% constituent retrieval and <=1% false positives, never-written keys as the control",
+      "bars": {
+        "retrieval": 0.95,
+        "false_positive": 0.01,
+        "source": "goal.md section 4"
+      },
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "loads_are": "every load confirmed on the FULL population; a sample may screen a load but never sets a capacity",
+      "full_population_ceiling_from_cache": 500,
+      "loads_confirmed_in_full": [
+        750
+      ],
+      "sweep": {
+        "4.5": {
+          "threshold": 4.5,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00375,
+              "fp_fields": 48,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00375,
+              "fp_fields": 48,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00422,
+              "fp_fields": 54,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00398,
+              "fp_fields": 51,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.96953,
+              "fp_rate": 0.00359,
+              "fp_fields": 46,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.89006,
+              "fp_rate": 0.00313,
+              "fp_fields": 8,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.7674,
+              "fp_rate": 0.00195,
+              "fp_fields": 5,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.51629,
+              "fp_rate": 0.00313,
+              "fp_fields": 8,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.33125,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.12,
+              "fp_rate": 0.00352,
+              "fp_fields": 9,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 200,
+          "capacity_pairs": 1600
+        },
+        "5.0": {
+          "threshold": 5.0,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00031,
+              "fp_fields": 4,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00047,
+              "fp_fields": 6,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00055,
+              "fp_fields": 7,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.00023,
+              "fp_fields": 3,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.91766,
+              "fp_rate": 0.00039,
+              "fp_fields": 5,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.76525,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.59349,
+              "fp_rate": 0.00117,
+              "fp_fields": 3,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.32258,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.17125,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.04542,
+              "fp_rate": 0.00078,
+              "fp_fields": 2,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 100,
+          "capacity_pairs": 800
+        },
+        "5.5": {
+          "threshold": 5.5,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 0.99984,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.81727,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.59125,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.39917,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.16781,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.07075,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.01431,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 100,
+          "capacity_pairs": 800
+        },
+        "6.0": {
+          "threshold": 6.0,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 0.99922,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.65586,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.39269,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.22286,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.07062,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.024,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.00413,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 100,
+          "capacity_pairs": 800
+        },
+        "6.5": {
+          "threshold": 6.5,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 0.99641,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.46547,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.22362,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.10292,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.02422,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.00525,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.00073,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 100,
+          "capacity_pairs": 800
+        },
+        "7.0": {
+          "threshold": 7.0,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 0.99979,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 0.98062,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.27609,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.10306,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.03823,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.00797,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.001,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 4e-05,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 100,
+          "capacity_pairs": 800
+        },
+        "7.5": {
+          "threshold": 7.5,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 0.99854,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 0.94109,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.13758,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.03925,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.01229,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.00168,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 75,
+          "capacity_pairs": 600
+        },
+        "8.0": {
+          "threshold": 8.0,
+          "per_load": {
+            "25": {
+              "load": 25,
+              "pairs": 200,
+              "fields": 1600,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "50": {
+              "load": 50,
+              "pairs": 400,
+              "fields": 3200,
+              "seeds": 8,
+              "retrieval": 1.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "75": {
+              "load": 75,
+              "pairs": 600,
+              "fields": 4800,
+              "seeds": 8,
+              "retrieval": 0.99208,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": true
+            },
+            "100": {
+              "load": 100,
+              "pairs": 800,
+              "fields": 6400,
+              "seeds": 8,
+              "retrieval": 0.85031,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "200": {
+              "load": 200,
+              "pairs": 1600,
+              "fields": 12800,
+              "seeds": 8,
+              "retrieval": 0.05641,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 12800,
+              "meets_both": false
+            },
+            "250": {
+              "load": 250,
+              "pairs": 2000,
+              "fields": 16000,
+              "seeds": 8,
+              "retrieval": 0.01137,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "300": {
+              "load": 300,
+              "pairs": 2400,
+              "fields": 19200,
+              "seeds": 8,
+              "retrieval": 0.00333,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "400": {
+              "load": 400,
+              "pairs": 3200,
+              "fields": 25600,
+              "seeds": 8,
+              "retrieval": 0.00027,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            },
+            "500": {
+              "load": 500,
+              "pairs": 4000,
+              "fields": 4000,
+              "seeds": 1,
+              "retrieval": 0.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 320,
+              "meets_both": false
+            },
+            "750": {
+              "load": 750,
+              "pairs": 6000,
+              "fields": 48000,
+              "seeds": 8,
+              "retrieval": 0.0,
+              "fp_rate": 0.0,
+              "fp_fields": 0,
+              "fp_fields_total": 2560,
+              "meets_both": false
+            }
+          },
+          "capacity": 75,
+          "capacity_pairs": 600
+        }
+      },
+      "best": {
+        "threshold": 4.5,
+        "capacity_shapes": 200,
+        "capacity_pairs": 1600
+      },
+      "compare_t3": {
+        "question": "how many coexist with ZERO wrong answers",
+        "answer": "75 shapes = 600 pairs at z >= 6.5",
+        "note": "goal.md section 4 is looser than T3, so this gate's capacity should be >= T3's. If it is lower, the two are measuring different things and one of them is wrong."
+      },
+      "PASS": true
+    }
+  },
   "headline_z_bar": 6.5
 }
