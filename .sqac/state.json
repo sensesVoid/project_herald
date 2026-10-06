@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "_conventions#languages": "312238e037a3cc9b",
+    "clay.md#1-thesis": "b87e4f81ebe75ed8",
+    "clay.md#10-files": "2210f451c9a5bc35",
+    "clay.md#2-goals": "88710950a2a536cc",
+    "clay.md#3-ground-rules": "605c30481c7ec32d",
+    "clay.md#4-specification": "1675420439c0a6d3",
+    "clay.md#5-1-atoms-and-the-clay": "6974990a4e41d851",
+    "clay.md#5-1-atoms-and-the-clay-p1": "152204df7da637ca",
+    "clay.md#5-2-gate-by-gate-method-and-reference-resu": "4f4ffd6127937b65",
+    "clay.md#5-3-what-went-wrong-in-order": "5ec03a182eed15cc",
+    "clay.md#5-4-side-results-worth-re-checking": "f305c7c9bcc28d30",
+    "clay.md#5-how-i-built-it-phase-1-guide": "99ace6895a1acaec",
+    "clay.md#6-1-derivation-gates-the-main-hypothesis": "ae08ec91a3ed10f2",
+    "clay.md#6-2-rules-plus-exceptions-the-large-gain-h": "235c9795dd0af925",
+    "clay.md#6-3-context-matching": "8c72bd1cee08f910",
+    "clay.md#6-4-supporting-gates": "c026cf58ba8d0ef5",
+    "clay.md#6-5-dictionary-demonstration-final": "fe5e7d7631b771ec",
+    "clay.md#6-phase-2-plan": "a0b6d508507b4996",
+    "clay.md#7-order-of-work": "0dc19284fd7faed5",
+    "clay.md#8-open-decisions": "396551d80d522572",
+    "clay.md#9-risks": "97ccdb838aece8a6",
+    "clay.md#clay-a-fixed-size-ternary-memory-that-reme": "90b44f7ac0dd99cb",
+    "clay.py#docstring": "9975cace541f7210",
+    "diag_t0_vote.py#docstring": "79f8ce939bd84cbc",
+    "gates.py#docstring": "83d9d1720786f216"
+  },
+  "synced_at": "2026-10-06T17:15:41"
+}

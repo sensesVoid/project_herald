@@ -1,0 +1,347 @@
+# TRAINING REGIME — dictionary as ingredient, infinite regress of definition
+
+*Pre-registered 2026-10-06, before any runner exists. `goal.md` is the goal,
+`clay.md` the layer-1 substrate, `PLAN.md` the gate order. This file is the
+training regime.*
+
+*Copyright (c) 2026 Gerald B. Aton.*
+
+---
+
+## 0. What this regime is
+
+Training is **not** writing flat records. It is writing a **definition graph**
+and letting a query walk it.
+
+```
+cat ──defined-by──▶ { four-legged, mammal, feline, family }
+                        │          │        │        │
+                     defined-by   ...      ...      ...
+```
+
+Every word in a definition is itself a node with its own definition, so the
+graph has no leaves — an **infinite regress of definition**. The clay stores
+the *edges* (`word ─role→ word`), never the prose. A definition is *recomputed*
+at query time by walking edges and binding their meanings.
+
+This is the ingredient model `PLAN.md` §0.2 promised, with the semantics
+actually living in the relations rather than in the generators.
+
+## 1. Data source
+
+[`tdulcet/compact-dictionaries`](https://github.com/tdulcet/compact-dictionaries) —
+JSON Lines, one object per word, weekly-updated from Wiktionary via
+Wiktextract. CC BY-SA 3.0 (attribution required in any published result).
+
+Per-entry keys: `""` word · `"p"` parts of speech · `"d"` definitions ·
+`"f"` forms · `"s"` synonyms · `"n"` antonyms · `"i"` IPA · `"w"` wikipedia.
+
+Only `""`, `"p"`, `"d"` are used here. Synonyms are deliberately **excluded**
+from the edge set: `synonym` is a different relation from `defined-by`, and
+conflating them would let the graph shortcut its own regress.
+
+**Licensing is a hard gate.** CC BY-SA 3.0 is share-alike. Any published
+result carrying dictionary-derived content must attribute Wiktionary and
+Kaikki.org. Recorded in `results.json` per run, not left to memory.
+
+## 2. Representation — the one decision that matters
+
+A definition is an **order-free set** of words, bound to roles. The order of
+words in a Wiktionary definition is not semantic:
+
+> "a four legged mammal of feline family"
+> "a feline mammal having four legs"
+
+Same meaning, different order. So:
+
+```
+int32_sum(w) = Σ_i  role_i ⊗ atom(token_i)          raw, in the clay's counters
+core(w)      = ternarize(int32_sum(w), t = ⌈K/4⌉)   compiled to {-1,0,+1}
+```
+
+with `role_i` a *set-derived* atom — see §2.1. **Never** use position `i`
+directly. This is the BAG law, measured in this programme's archive: positional
+rotations made representations near-orthogonal (cos 0.15–0.36 against 0.80 for
+plain bundles).
+
+### 2.0 The ternary band, and why it is not optional
+
+The DCT harvests disagreement. Disagreement needs somewhere to *go*, and on a
+bare int16 accumulator there is nowhere: `ΔV` just adds mass to a counter that
+already holds signal, and a concept degrades by crosstalk rather than by
+becoming indifferent. The harvest has no target.
+
+So concept cores are **ternary** `{-1, 0, +1}`, compiled from the int32 bundle
+at `t = ⌈K/4⌉` for K edges. The zero band is the Indifferent mask: a dimension
+where the edges of a definition disagree carries no information *about that
+definition*, and saying so is different from asserting either sign. That
+distinction is what makes error harvesting possible — `ΔV` tilts only the
+misvoting dimensions and leaves the ones that are genuinely indifferent alone.
+
+This is HD_MOE's representation law, carried over unchanged. The clay remains
+int16 at layer 1; **compilation is the boundary between them.**
+
+> **A-9.1 boundary, non-negotiable.** Ternarize is a COMPILE step and nothing
+> else. Never apply it to a bind or unbind product. Ternary × bipolar is
+> ternary, so `snap(role ⊗ core, 1)` erases every dimension of a band-zeroed
+> corridor and returns uniform garbage — four measured sightings in the KGM
+> archive (R4, facts, math MD-2, code CL-2a). The rule reads a core; it never
+> rewrites a product.
+
+**Consequence for the gates.** Because the compiled core is ternary, the
+decode path differs from layer 1's int16 scoring: a ternary probe against a
+bipolar codebook is measured in `dot/D` over the *nonzero* dims only, and its
+scale is therefore **not** the layer-1 scale. The z bar of 6.5 was calibrated on
+int16 accumulated probes and does **not** transfer. **G-R1 must recalibrate the
+bar on ternary cores before any pass/fail is claimed.** Carrying 6.5 across
+without measuring would be a silent redefinition of the pass bar, which
+Handoff §5 rule 1 forbids.
+
+### 2.1 Role assignment, and why it is the crux
+
+Role assignment is where the semantics has to come from, because filler atoms
+are interchangeable. Three candidate schemes, in increasing ambition:
+
+| scheme | role for token *t* | semantics live in | cost |
+|---|---|---|---|
+| **R-POS** | `atom(pos(t))` — part of speech | the POS tag only | trivial; conflates all nouns |
+| **R-CTX** | `atom(context_head(t))` — the head noun of the definition clause | which clause the token sits in | needs a parser |
+| **R-DEF** | `atom(f"{w}:{t}")` — the defining word's own address | the pair (word, token) | one role per edge, no sharing |
+
+**R-DEF is the default** because it makes each definition a *distinct*
+superposition without a parser, and it degrades gracefully: two words sharing a
+token get different roles, so they do not collide. R-CTX is the interesting
+upgrade and is gated separately (**G-R3**) because it needs a head-noun
+extractor.
+
+### 2.2 Codebook: a union, and why
+
+Concepts must occupy codebook slots **alongside** primitives, or a correct
+concept answer can only refuse — measured directly, not assumed. Union layout:
+
+```
+f:0 .. f:1023        primitive atoms (relations, roles)
+c:1024 .. c:V+1024   concept slots, one per dictionary word
+```
+
+One codebook entry per word is what makes an edge's target *nameable*. Without
+it, "cat" can be written but never read back. Cost: the codebook is
+RAM-only and rebuilt from seeds, so a 50,000-word codebook is
+50,000 × 65,536 × 4 B = **12.8 GB** at float32. That does not fit. **G-R1 must
+resolve this before anything else runs** — see §4.
+
+## 3. The regress, and where it must stop
+
+An infinite regress cannot be followed at query time. It terminates on three
+conditions, all measured:
+
+| stop condition | test | consequence |
+|---|---|---|
+| **leaf word** | in a frozen stoplist of primitives (function words, numerals) | answer is the word itself |
+| **depth cap** | hop count reaches `MAX_DEPTH` | refuse, do not answer |
+| **z refusal** | any hop's z < 6.5 | refuse the whole chain |
+
+**A chain that exceeds any of these refuses. It never returns a
+partially-supported answer.** This is goal.md §7/§8's honesty requirement
+carried into derivation, and it is the difference between a workspace and a
+confabulator.
+
+`MAX_DEPTH` is not a free parameter. HD_MOE's CONTAINMENT-0 measured nesting
+clean to depth 6 with no cliff, extrapolating to ~20–25; this substrate's own
+T3 cap is 75–100 shapes. **The honest default is 4**, and G-R2 measures the
+depth curve before it is raised.
+
+## 4. Gates, pre-registered
+
+Each bar is set before its runner exists. A failure is a finding
+(goal.md §Falsification), reported as measured.
+
+### G-R0. Data integrity *(no clay involved)*
+Load the dictionary, build the word set, verify:
+- every word with a definition is reachable as an edge target
+- no duplicate headwords; POS and definition counts recorded
+- **CC BY-SA attribution recorded**
+- report corpus words, mean definition length, edge count
+
+**Pass:** ≥100,000 words with ≥1 definition, edge count published, attribution
+recorded. **This gate can fail on data alone** and that is fine.
+
+### G-R1. Codebook sizing — the blocking gate
+**Pass:** a codebook holding the top-K words reconstructs target identity at
+≥95% top-1 with ≤1% false positives, at a RAM size that actually fits.
+Report the K curve and the RAM cost per K.
+
+**Must answer:** how does the clay name a concept outside the union codebook?
+Three candidates, gated in order:
+- **hash-shard** the concept space across files (clay.md §5.3 item 11 measured
+  hash-sharding as lossless)
+- **hierarchical** codebook: coarse top-K plus a sub-codebook addressed by the
+  coarse slot
+- **refuse** out-of-codebook concepts, honestly
+
+**If none works, the regress is gated to a small vocabulary and goal.md §10's
+10⁶ target is unreachable on this architecture.** That is a real result and
+must be published, not engineered around.
+
+### G-R2. Depth curve *(unblocks §3)*
+Build a synthetic definition chain of depth 1, 2, 4, 8, 16 over concepts that
+are all in the codebook, plus unrelated background at the cap load.
+**Pass:** 100% exact at every depth ≤ MAX_DEPTH; crossing MAX_DEPTH refuses
+100% with 0 wrong; report exact/refused/wrong and ms per hop.
+**Record:** the depth at which accuracy first breaks. That number sets
+MAX_DEPTH for everything downstream.
+
+### G-R3. Head-role upgrade *(optional, R-CTX)*
+Swap R-DEF for R-CTX head-noun roles.
+**Pass:** ≥5 points top-1 over R-DEF at equal load, or the upgrade is dropped
+and the negative result recorded. Both outcomes are results.
+
+### G-R4. Real-word composition *(the goal.md §6 analogue)*
+Composed queries: "a four-legged mammal of feline family" → reconstruct
+`cat`'s definition from its edges and confirm every constituent word reads
+back correctly against the codebook.
+**Pass:** ≥90% of composed queries retrieve the correct relationship,
+significantly above an order-shuffled baseline.
+**Baseline is mandatory** — a shuffled-definition control proves the model
+uses the graph rather than memorizing a bag.
+
+### G-R5. DCT graduation *(HD_MOE's regime, adapted — and stating what changed)*
+
+**What DCT trains here, stated accurately.** HD_MOE concepts were
+`(ternary mask c, shift k)` computing `answer = c ⊙ Π^k(A)` — they encoded a
+**rule**, and DCT trained rule extraction from exemplars. A definition edge is a
+**relation**, not a rule: there is no shift and no computation, only a lookup.
+
+So **DCT here trains robustness to surface mutation, not rule extraction.** That
+is a real and useful thing to train; it is a *different* claim from HTEA-0's
+"rule extraction from 3 exemplars," and this gate does not support that claim.
+Stated up front so the result is not later read as more than it is.
+
+**The battery** — surface mutations of the definition set:
+
+| mutation | construction |
+|---|---|
+| `REORDER` | permute the token set (a no-op semantically, tests set-invariance) |
+| `DROP` | remove one token (tests graceful degradation) |
+| `SYNONYM` | substitute one token with a synonym from the `"s"` field |
+
+Synonyms are excluded from the **edge set** precisely so they are free to serve
+as a **mutation** — the graph must not shortcut its own regress, but the battery
+may perturb a token it already knows.
+
+**Honest caveat, from this programme's own archive:** synonym substitution was
+measured at **0/5** in the reading ladder (R5), i.e. it was itself the
+unresolved job rather than a solved one. Including it makes the battery
+strictly harder. That is deliberate — a battery of reorder-and-drop only would
+graduate concepts for a reason that has nothing to do with definition
+stability — but it means a low SYNONYM score is not evidence against the
+representation.
+
+**Graduation, restored to both of HD_MOE's criteria:**
+
+- **DCT** = fraction of the battery answered exactly. Bar **≥ 0.95**.
+- **GC** (Geometric Confusion) = normalized entropy of the answer distribution
+  over the battery. Bar **= 1.0 exactly** (all votes agree → entropy 0 → our
+  normalized score 1.0).
+- **Both are required.** DCT alone measures *coverage* and would pass a concept
+  that answers 95% of the battery confidently and wrongly on the rest. GC
+  measures *agreement* and would pass a concept that is consistently wrong.
+  Requiring both is what makes graduation mean something.
+
+**SEAL is not graduation.** After the 50-loop cap, a majority mask over the
+remaining noisy dims drives them to 0 and seals the core. A sealed concept is
+logged as **SEAL**, is counted separately, and **is never counted as
+graduated** — a seal is a structural artifact, not evidence the concept learned.
+Graduated and sealed counts are both published; the pass bar counts only
+graduated.
+
+**Error harvesting**, unchanged from HD_MOE:
+
+```
+ΔV = V_target ⊗ V_wrong            (bipolar, self-inverse)
+```
+
+scaled by `(1 − DCT)` and bundled into the failing concept's core, **tilting
+only the misvoting dimensions**. Graduated cores are never re-tilted. The
+ternary band of §2.0 is what makes this meaningful: `ΔV` writes into the
+disagreement dims and leaves the Indifferent band alone.
+
+**What is measured and published:** graduating concepts, sealed concepts (broken
+out), mean/median loops to graduation, DCT and GC distributions (not just
+means), and the residual profile of every non-graduating concept.
+
+**Pass — all four, together:**
+1. ≥90% of concepts reach **graduated** (DCT ≥ 0.95 **and** GC = 1.0) within
+   50 loops
+2. sealed concepts reported separately and **excluded** from the count above
+3. graduated cores are never re-tilted by a later harvest (verified by
+   comparing core bytes before and after any subsequent concept's training)
+4. purge leaves **only the edge set — no exemplar blobs**. That last clause is
+   goal.md §11's anti-displacement requirement enforced mechanically rather
+   than asserted.
+
+### G-R6. Regeneration and cost
+Report per query: shape reconstruction, bundling, binding, sparsification,
+resonance, reset, total. Plus **latency vs activated shapes** (flat) and
+**latency vs total vocabulary** (the one goal.md §12 predicts will break).
+**Pass:** activated-shape curve flat; publish where the vocabulary curve
+crosses the budget.
+
+## 5. Standing rules
+
+- **Pre-register before code.** Bars above are frozen; amendments logged with
+  findings, never silent.
+- **z alone, no absolute score floor** — score is `dot/D`, unbounded, and
+  exceeds 0.5 on *every one* of 1,600 pure-noise draws.
+- **The bar is per-representation and must be recalibrated, never inherited.**
+  Layer 1's 6.5 was measured on int16 accumulated probes. Concept cores are
+  ternary (§2.0), so their score scale differs and 6.5 does **not** transfer.
+  Each representation states its own measured bar, and G-R1 exists to find it.
+  Carrying a number across a representation change is a silent redefinition of
+  the pass bar and is forbidden.
+- **8+ seeds** for any max-of-noise statistic. Three seeds read a noise ceiling
+  of 5.3 when the truth was 6.4.
+- **Full population, never a sample, for any bar that closes a gate.**
+- **Each seed its own file.** Reused files hold the last seed's content.
+- **Refusal is a correct answer**, not a failure to hide.
+- **Record attribution** for every dictionary-derived result.
+- **A-9.1: ternarize is compile-only.** Never `snap` a bind/unbind product.
+  Ternary × bipolar is ternary, so band-zeroed corridors erase to uniform
+  garbage. The decoder reads a core; it never rewrites a product.
+
+## 6. Open decisions
+
+- [ ] **T-1.** Is a definition an unordered set (BAG law) or an ordered
+      sequence? Default: **set**. Ordering costs a parser and buys little, but
+      it is a real choice and it changes the representation's collision profile.
+- [ ] **T-2.** Circular definitions. Wiktionary has real cycles
+      (`dog → animal → living thing → thing`). Does the clay detect a cycle and
+      refuse, or follow it until MAX_DEPTH? Default: **detect and refuse**,
+      because a silently-truncated chain looks like an answer.
+- [ ] **T-3.** The K in G-R1. This is the single number that decides whether
+      the regress runs over a real vocabulary or a toy one, and it is bounded
+      by RAM, not by taste. **Blocks G-R2 through G-R6.**
+- [ ] **T-4.** Does a *definition reconstructed by walking the graph* count as
+      "remembered"? This is clay.md's **D1** and it still blocks the honesty
+      semantics: a derived answer was never written.
+- [ ] **T-5.** Which relation set beyond `defined-by`? Synonyms and antonyms are
+      excluded from edges on principle (§1) but their *absence* means `cat` and
+      `feline` are linked only through shared definition tokens. Whether
+      `has-synonym` deserves an edge type is a separate call, and adding one
+      re-opens the shortcut question §1 rejected.
+
+---
+
+## 7. Amendment log
+
+Bars are frozen at writing. Every change below is logged with its reason,
+before the affected runner exists.
+
+| date | change | reason |
+|---|---|---|
+| 2026-10-06 | §2.0 added: concept cores ternarize at `t = ⌈K/4⌉` | Without an Indifferent band, `ΔV` harvesting has no target and concepts degrade by crosstalk instead of by becoming indifferent. Representation change, **so the z bar must be recalibrated — 6.5 does not transfer.** |
+| 2026-10-06 | §2.0 A-9.1 boundary stated | Four measured sightings in the KGM archive of `snap(bind product)` erasing band-zeroed corridors. Compile-only, enforced. |
+| 2026-10-06 | G-R5: GC = 1.0 restored alongside DCT ≥ 0.95 | DCT alone measures coverage and passes a concept that is confidently wrong on the residual battery. |
+| 2026-10-06 | G-R5: SEAL broken out, never counted as graduated | A seal is a structural artifact after the 50-loop cap, not evidence of learning. |
+| 2026-10-06 | G-R5 scope narrowed to robustness, not rule extraction | A definition edge is a relation; HD_MOE's `(mask, shift)` is a rule. DCT here cannot support HTEA-0's claim. |
+| 2026-10-06 | §5: bar-per-representation rule added | A z threshold is meaningless across a change of scale. |

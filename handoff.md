@@ -1,0 +1,211 @@
+# HANDOFF — read this first in a new session (written 2026-10-06)
+
+Project: **Clay** — a fixed-size ternary memory that remembers how to become a
+shape. Clean-room rebuild from `clay.md`, which is the source of truth.
+
+---
+
+## 1. Retrieval procedure (do these in order)
+
+1. Read `clay.md`. It is the spec and the only source of truth. Every gate,
+   bar and reference number comes from it.
+2. Read this file top to bottom.
+3. Run the gates (each writes its own raw numbers into `results.json`):
+   ```
+   .\.venv\Scripts\python.exe gates.py T0
+   .\.venv\Scripts\python.exe gates.py T1
+   .\.venv\Scripts\python.exe gates.py T2
+   ```
+4. Query the project memory for prior findings:
+   ```
+   sqac search "<topic>" --db .sqac/project.sqac
+   ```
+5. Check `results.json` for recorded gate outcomes.
+
+---
+
+## 2. Where things are
+
+| Thing | Path |
+|---|---|
+| **THE SPEC (source of truth)** | `clay.md` |
+| Substrate: atoms, codebook, Clay, decode | `clay.py` |
+| Gates, one function each | `gates.py` |
+| Fresh-process verifier for T2 | `recall_fresh.py` |
+| T0 vote-definition investigation | `diag_t0_vote.py` |
+| T2 tau/scoring-basis investigation | `diag_t2_tau.py` |
+| T2 single-shape unpack investigation | `diag_t2_unpack.py` |
+| Recorded gate numbers | `results.json` |
+| Project memory cartridge | `.sqac/project.sqac` |
+| Interpreter | `.venv\Scripts\python.exe` |
+
+**Reference material, NOT source of truth** (read if a question comes up,
+never cite as a result):
+- `Grey_Alien\Project_SynthQuant\HD_MOE` — a related but *different* program.
+  Its SR-2..SR-7 tested "cue drives the clay" and mostly falsified it; its
+  "clay" is not necessarily the same machine as this one.
+- `Grey_Alien\_archive` — retired work (KGM, HRR/SDD literature notes).
+
+---
+
+## 3. State at handoff (2026-10-06)
+
+| Gate | Status | Result |
+|---|---|---|
+| **T0 substrate** | ✅ **PASS**, 3 seeds | cosine max 0.0179 (bar 0.0195, ref 0.0169) · bind self-inverse 3/3 · vote 50/50 exact set, member 0.119 (ref 0.112), best non-member 0.013 (ref 0.013), separation 8.0–9.3× against a 4× bar · ternary zeros 11%/33%/68% (ref identical) |
+| **T1 round trip** | ✅ **PASS**, 3 seeds | 131,072 bytes at load 0, 1 and 500 (ref identical) · 250 activations left the digest unchanged · reload from file matched the digest exactly |
+| **T2 fresh process** | ✅ **PASS**, 3 seeds | 100/100 exact, 0 refused, 0 wrong in a separate interpreter given only the clay file (ref 100/100) · min z 5.23–6.16, mean z ~9.05 · 62–67 ms/shape |
+| T3 load curve | not started | |
+| T4–T7 | not started | |
+| Phase 2 (R/M/C/S/B/D/K/W) | not started | |
+
+**T0, T1 and T2 are ticked in `clay.md` §5.2.** T3 (load curve, capacity cap) is next.
+
+Timing note: 62 ms/shape against clay.md's 37 ms reference, on CPU with no
+GPU. The gap is the codebook matmul; see law 8 below before chasing it.
+
+---
+
+## 4. Environment
+
+```
+.venv\Scripts\python.exe       Python 3.11.9
+numpy 2.4.6
+torch 2.14.1+cpu               CPU only, no CUDA on this box
+torch-hd 5.8.4
+```
+
+**No GPU.** D-scaling gates (D0) will be CPU-bound; budget accordingly.
+
+`sqac` is not on PATH. The real binary is:
+
+```
+C:\Users\geral\AppData\Roaming\Python\Python312\Scripts\sqac.exe
+```
+
+`C:\Users\geral\bin\sqac` is a POSIX-sh guard script that refuses
+`teach|search|stats|compact` without `--db` when a `.sqac/project.sqac` exists.
+It does not run under PowerShell. **Always pass `--db .sqac/project.sqac`
+explicitly** — the default is `./memory.sqac`, a stray cartridge that once
+swallowed 60 facts in another project.
+
+---
+
+## 5. The rules of engagement
+
+These come from `clay.md` §3. They are not negotiable per-gate.
+
+1. **Honest numbers only.** Every claim carries a measured count. A sampled
+   check is labelled a sample and never closes a gate on its own.
+2. **Exact-or-refuse is the pass bar.** One wrong answer at any load fails the
+   gate. Classify every recall as exact / refused / wrong. **Wrong must stay 0.**
+3. **A shape never written is never evoked.** Content, recipe or rule — D1
+   (clay.md §8) decides whether a rule counts.
+4. **Atoms, codebooks and operators are regenerated from seeds, never stored.**
+   Codebooks live in RAM only.
+5. **Counters never saturate.** A write that would overflow int16 is *refused*,
+   leaving the clay untouched. Non-saturating int16 only — saturating counters
+   break undo (clay.md §5.3 item 7).
+6. **3 seeds minimum** on any boundary result before quoting it.
+7. **Never tick a box on a sampled result.** Full-population check, then tick.
+8. **Landing order:** `results.json` → `clay.md` tick → sqac teach → commit.
+9. **A gate that has zero instances is not evidence.** If a gate would pass
+   vacuously, it is not a gate.
+
+---
+
+## 6. Laws that must carry forward (do not re-learn them)
+
+These were established empirically in this build or in `clay.md` §5.3. Each
+cost real time once.
+
+- **Decode scores are `dot(probe, codebook) / D`, never cosine.** clay.md §5.1
+  specifies a dot product and "~1.0 means present" only holds for one. A write
+  stores `key ⊗ role ⊗ filler`, so probing with `key ⊗ role` recovers that filler
+  at unit magnitude. Cosine divides by `|probe|`, which grows like `sqrt(load)`:
+  at load 100 the correct entry reads 0.035 and **τ=0.5 is unreachable** (0/800
+  above τ). Measured at load 1: dot 1.0066 vs cosine 0.356. On the correct basis
+  at load 100 the correct entry averages 1.0037 against 0.3591 for the best
+  wrong entry — a 2.8× gap with τ=0.5 sitting inside it. `diag_t2_tau.py`.
+- **Score against a contiguous `(D, n_entries)` codebook, not `cb.T`.** A
+  transposed view is stride-swapped and torch cannot hand it to BLAS without
+  materializing it. 8 × 1024 at D=65,536: **285.3 ms against `cb.T`, 45.6 ms
+  against a contiguous copy — 6.3×.** Use `codebook(..., transposed=True)` and
+  pass `transposed=True` to `decode`. This is most of the 37 ms → 62 ms gap.
+- **T0 vote scoring is `cos(atom, sign(sum))`.** Theory `sqrt(2/(pi·S))` =
+  0.112 at S=50. Scoring against the *raw int sum* gives `1/sqrt(50)` = 0.1414,
+  inflated by self-correlation. Both were measured; the ternary reading
+  reproduces the reference. `diag_t0_vote.py` holds the derivation.
+- **The clay is a raw torch int16 tensor, never a MAPTensor.** MAP is float32
+  and cannot hold int16 counters. torchHD supplies atoms, bind and scoring;
+  counter arithmetic stays torch-native int32 with explicit overflow refusal.
+- **`torchhd.bind` overrides `__eq__`.** `torch.equal(a, b)` is **False** for
+  identical MAP tensors. Every digest and identity check goes through numpy
+  bytes or `(a == b).all()`. This would silently break T1 and T4.
+- **`torchhd.random` takes a `torch.Generator`, not `seed=`.** Name-keyed
+  determinism therefore works via `manual_seed(seed_of(name))`.
+- **A gate file reused across seeds holds the LAST seed's content.** Reading it
+  with another seed's tag gives *inverted* scores — the correct entry scoring
+  below the wrong entries — which reads like a physics failure rather than a
+  tag mismatch. This is what made T2's first failure look like a decode bug.
+  Give each seed its own file, or always read with the last seed's tag.
+- **Ground truth is field *indices*, not vectors.** `shape_ground_truth()`
+  returns indices; `fields_to_vectors(cb, fields)` indexes the codebook for a
+  write. Keeping them apart is what lets ground truth be regenerated without
+  the codebook in RAM.
+- **Absolute thresholds fail; z-scores read from the same row adapt to load.**
+  (clay.md §5.3 item 1.) This is why decode computes z, not just score ≥ τ.
+- **Codebooks need ≥ 64 entries** or z has nothing to standardize against.
+  Pad, never shrink below it. (clay.md §5.3 item 8.)
+- **Every codebook scoring basis must be stated.** τ = 0.5 in clay.md §4 is
+  calibrated against a particular normalization; a different basis makes τ
+  meaningless.
+
+---
+
+## 7. Known traps ahead (from clay.md §5.3 and §9)
+
+- **Capacity estimate.** Predicted D/25 ≈ 2,600 pairs; measured 800 (D/81).
+  z itself fluctuates ±1, so the mean must sit near 9 for all 8 fields to pass.
+- **Timing.** Time only the decode calls. Dividing by a loop count misled once.
+- **Sampled write verification is unsafe** — checking 16 old keys per write let
+  a degrading write through. Verify the whole manifest or nothing.
+- **Resonator network on a shared clay failed** (31/40 with nothing else loaded,
+  3/40 with 100 background shapes). Decode composites through roles; keep the
+  resonator out of the gates.
+- **Sparsity did not help.** 50%, 25%, 6% all gave the same SNR and slightly
+  lower capacity. All-atoms-at-25% was clearly worse.
+- **Superposing clays adds nothing.** Summing two clays is bit-identical to one
+  written directly. Hash-sharding across files is lossless and is the way to go.
+- **Recipes are information.** An unrelated concept cannot be shortened. Expect
+  2–5× on dictionary-like data; larger gains depend on rules.
+
+---
+
+## 8. Open decisions still owed (clay.md §8)
+
+- [ ] **D1.** Does a shape generated by a written rule count as written? If no,
+      M1 must refuse every unwritten combination. If yes, label derived results
+      as derived. **Blocks M0–M2.**
+- [ ] **D2.** Target payload: dictionary, facts, or sentences? Picks the recipe
+      format, and shapes what T3's shape generator should produce.
+- [ ] **D3.** Accept a lower z threshold for capacity? It permits a rare wrong
+      answer, so exact-or-refuse would change.
+
+---
+
+## 9. Definition of done for Phase 1
+
+Rebuild T0–T7 matching clay.md's reference results within a few counts, then
+tick the boxes in `clay.md` §5.2 one gate at a time. Order per §7:
+
+1. Phase 1 T0 → T7. *(T0, T1, T2 done. T3 next.)*
+2. R0 and R1. If recipes cannot reach 300 concepts per file, the derivation
+   hypothesis is weaker than hoped and the rest changes.
+3. M0–M2. Where the large gain could appear.
+4. C0–C2, once derivation works.
+5. S0, B0, D0, K0–K2 as supporting work.
+6. W0 last.
+
+**The one sentence:** *fixed size, exact undo, exact-or-refuse — and never claim
+a number without its artifact.*

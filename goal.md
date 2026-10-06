@@ -1,0 +1,365 @@
+# Goal
+
+Develop and experimentally validate a **fixed-size 64K-dimensional ternary HDC/VSA cognitive substrate (“Clay”)** that can be repeatedly reshaped for different queries rather than permanently storing expanded information.
+
+The system should learn **reconstructable concept shapes** and use them as raw cognitive materials:
+
+**concept generator → shape → activate → superpose/bind → sparsify → resonate → reason → deactivate/reset**
+
+The primary objective is to determine whether the same 64K Clay can support **reliable query-time recomposition of many concepts** while keeping its active working-state size fixed.
+
+The experiment must measure:
+
+* how many concept shapes can be reliably superposed before crosstalk becomes unacceptable;
+* how sparse the Clay can become while retaining semantic recall;
+* whether multiple shapes can be composed into meaningful structured representations;
+* whether the same Clay can be reused across unlimited sequential queries without state leakage;
+* whether concepts can be selectively deactivated and reconstructed on demand;
+* whether compact shape generators can represent knowledge without simply moving the storage cost elsewhere;
+* the computational and memory cost of reconstruction, composition, sparsification, and resonance.
+
+The ultimate target is **not infinite memory**.
+
+The target is:
+
+> **A reusable cognitive workspace where knowledge is represented by compact, recomputable shapes and the 64K ternary Clay is only the temporary medium through which those shapes become active, interact, and produce cognition.**
+
+Success means demonstrating that **temporal reuse + sparse representation + symbolic composition + resonance** provides a practical advantage over conventional memory for selected AI workloads.
+
+========== 
+
+# Measurable Success Criteria
+
+## 1. Fixed Working-Memory Constraint
+
+**Goal:** The active Clay substrate remains fixed at 64K dimensions regardless of the total knowledge available.
+
+**Pass condition**
+
+* Clay dimension remains exactly **65,536**.
+* Active working-state memory does not grow linearly with the number of concepts in the knowledge base.
+* Adding 10× more available concepts does not require a 10× larger active Clay.
+
+**Measure**
+
+* `D = 65,536`
+* peak active bytes
+* peak active nonzero coordinates
+* memory growth versus knowledge-base size
+
+---
+
+## 2. Deterministic Shape Reconstruction
+
+**Goal:** A concept can be regenerated from its compact symbolic generator/address rather than storing its expanded vector.
+
+**Pass condition**
+
+* Same generator + same parameters → **100% identical shape** across repeated reconstruction.
+* Reconstruction produces no persistent expanded copy in the knowledge store.
+
+**Measure**
+
+* bitwise/coordinate equality
+* generator size in bytes
+* expanded shape size in bytes
+* reconstruction latency
+
+---
+
+## 3. Single-Concept Resonance
+
+**Goal:** The Clay can recognize an activated concept reliably.
+
+For each concept:
+
+1. Generate its shape.
+2. Place it into Clay.
+3. Generate the corresponding query.
+4. Measure resonance against the correct concept and distractors.
+
+**Pass condition**
+
+* Top-1 retrieval accuracy ≥ **99%** over a large held-out test set.
+* Correct concept has a statistically significant resonance margin over the nearest distractor.
+
+**Measure**
+
+`margin = similarity(correct) − similarity(best_distractor)`
+
+Track:
+
+* top-1 accuracy
+* top-5 accuracy
+* mean correct similarity
+* mean distractor similarity
+* resonance margin
+
+---
+
+## 4. Superposition Capacity
+
+**Goal:** Multiple concepts can coexist in the same Clay without unacceptable crosstalk.
+
+Test:
+
+`N = 2, 4, 8, 16, 32, 64, 128, 256...`
+
+For each `N`, randomly bundle N concept shapes and test retrieval of every constituent.
+
+**Pass condition**
+
+Define usable capacity as the largest `N` satisfying:
+
+* ≥ **95% constituent retrieval accuracy**
+* false-positive rate ≤ **1%**
+* mean resonance margin ≥ **3 standard deviations** above the distractor distribution
+
+Report capacity separately for each sparsity level.
+
+Example result:
+
+> “At K=1024 active coordinates, Clay reliably stores/retrieves 32 simultaneous shapes.”
+
+This number is more meaningful than the theoretical `3^65536` state count.
+
+---
+
+## 5. Sparsity Efficiency
+
+**Goal:** Determine how aggressively Clay can be sparsified while preserving useful information.
+
+Test:
+
+`K = 128, 256, 512, 1024, 2048, 4096`
+
+For each K measure retrieval accuracy and memory footprint.
+
+**Pass condition**
+
+* Identify the smallest K that maintains ≥ **95% retrieval accuracy** at the target superposition load.
+* Prefer configurations achieving ≥ **10× reduction** in active representation relative to dense storage.
+
+Report:
+
+`accuracy / active_coordinates`
+
+and
+
+`accuracy / bytes`.
+
+---
+
+## 6. Composition
+
+**Goal:** Clay should represent combinations of concepts, not merely isolated concepts.
+
+Test structured compositions such as:
+
+`A + B`
+
+`A binds-to B`
+
+`A has-property B`
+
+`A relates-to B`
+
+Use HDC/VSA binding where appropriate rather than relying exclusively on simple bundling.
+
+**Pass condition**
+
+* Composed queries retrieve the correct relationship with ≥ **90% accuracy**.
+* Performance remains significantly above a random or unbound baseline.
+* Composition survives sparsification within the selected operating range.
+
+---
+
+## 7. Selective Forgetting
+
+**Goal:** A concept can be removed from the active cognitive state without permanently storing a modified expanded representation.
+
+Example:
+
+`Clay = A + B + C`
+
+Remove B:
+
+`Clay' = A + C`
+
+**Preferred implementation:** retain active concept IDs/generators and reconstruct the new Clay.
+
+**Pass condition**
+
+* After removing B:
+
+  * A remains retrievable ≥ **95%**
+  * C remains retrievable ≥ **95%**
+  * B falls below the false-positive threshold
+* No unacceptable residual signal from B.
+
+Measure:
+
+`forgetting_ratio = similarity(B_before) / similarity(B_after)`
+
+Target:
+
+* ≥ **90% reduction** in B's resonance, or a predefined statistical separation from retained concepts.
+
+---
+
+## 8. Reset / State Isolation
+
+**Goal:** Reusing Clay must not cause hidden accumulation of previous queries.
+
+Procedure:
+
+`Query A → reset → Query B`
+
+Compare B's result with:
+
+`fresh Clay → Query B`
+
+**Pass condition**
+
+* No statistically significant difference between reused and fresh Clay.
+* State leakage below **1% false-positive rate**.
+* Reset time is negligible relative to reconstruction/reasoning time.
+
+This is critical to the “reusable clay” hypothesis.
+
+---
+
+## 9. Temporal Reuse
+
+**Goal:** The same physical/logical Clay substrate can support many sequential cognitive episodes.
+
+Run:
+
+`Q1 → reset → Q2 → reset → ... → Q10,000`
+
+**Pass condition**
+
+* No measurable degradation in retrieval accuracy over time.
+* Final-query performance remains within **1%** of first-query performance.
+* No cumulative state leakage.
+
+Measure accuracy as a function of query number.
+
+---
+
+## 10. Knowledge-Base Scaling
+
+**Goal:** Demonstrate that expanding available knowledge does not proportionally expand active working memory.
+
+Test knowledge bases of:
+
+`10² → 10³ → 10⁴ → 10⁵ → 10⁶ concepts`
+
+The Clay remains 64K-dimensional.
+
+**Pass condition**
+
+* Active Clay memory remains approximately constant.
+* Generator/address storage grows sublinearly relative to expanded vector storage.
+* Query-time reconstruction remains computationally feasible.
+
+This experiment distinguishes **temporal reuse** from simply hiding a conventional memory system somewhere else.
+
+---
+
+## 11. No “Storage Displacement” Cheat
+
+This is one of the most important criteria.
+
+The system does **not** count as successful if the expanded knowledge has merely been moved into the generator database.
+
+For every representation report:
+
+* generator bytes
+* metadata bytes
+* expanded-vector bytes
+* Clay working-state bytes
+* index bytes
+* decoder/model parameters
+
+**Pass condition**
+
+For the target workload:
+
+`compact representation + Clay`
+
+must provide a meaningful memory advantage over:
+
+`stored expanded vectors`.
+
+A strong result would demonstrate **≥10× lower persistent representation size** for the same tested concept set, while preserving the required task accuracy.
+
+---
+
+## 12. Reconstruction Cost
+
+**Goal:** Recompute-on-demand must be computationally practical.
+
+Measure:
+
+* shape reconstruction time
+* bundling time
+* binding time
+* sparsification time
+* resonance time
+* reset time
+* total query latency
+
+**Pass condition**
+
+* Median end-to-end latency remains within the predefined application budget.
+* Reconstruction cost does not grow prohibitively with knowledge-base size when only a small relevant subset is activated.
+
+Report:
+
+`latency vs number of activated shapes`
+
+rather than merely latency vs total knowledge.
+
+---
+
+# Overall Success Gate
+
+The project should be considered **experimentally successful** only if all of the following are demonstrated:
+
+| Criterion                      |                              Target |
+| ------------------------------ | ----------------------------------: |
+| Fixed Clay size                |                   65,536 dimensions |
+| Deterministic reconstruction   |                                100% |
+| Single-concept retrieval       |                                ≥99% |
+| Multi-concept retrieval        | ≥95% at declared operating capacity |
+| False-positive rate            |                                 ≤1% |
+| Composition                    |                                ≥90% |
+| Selective forgetting           |                    ≥90% suppression |
+| State leakage after reset      |                                 ≤1% |
+| 10,000 sequential reuse cycles |                  No >1% degradation |
+| Persistent storage advantage   |                         ≥10× target |
+| Active working memory          |              Approximately constant |
+| Reconstruction                 |           Computationally practical |
+
+## The Most Important Scientific Result
+
+The experiment does **not** need to prove infinite memory.
+
+The strongest defensible result would be:
+
+> **A fixed 64K-dimensional ternary substrate can be repeatedly reused as a cognitive workspace, while compact generators reconstruct relevant concept shapes on demand, and the resulting system maintains measurable retrieval, composition, forgetting, and state-isolation performance without proportional growth of active working memory.**
+
+## Falsification
+
+The hypothesis should be considered unsupported if:
+
+1. Crosstalk makes useful superposition capacity too small.
+2. Sparsification destroys semantic/relational information.
+3. Composition performs no better than an appropriate baseline.
+4. Reset leaves significant information leakage.
+5. Reconstruction requires storing essentially the same amount of information as the expanded representations.
+6. Query latency grows so rapidly that recomputation eliminates the practical advantage.
+7. Performance collapses after repeated reuse.
+
+A **failure is still a useful result** if it identifies the maximum reliable capacity of the 64K Clay and the conditions under which the representation breaks down.

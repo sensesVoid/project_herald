@@ -1,0 +1,710 @@
+"""Gate T0 — substrate.
+
+Does the substrate behave before anything is stored in it? Three claims:
+
+  1. Atoms are near-orthogonal: max abs cosine below 5/sqrt(D) = 0.0195.
+  2. Bind is exact and self-inverse: (a (x) b) (x) b == a.
+  3. 50 atoms can be recovered by sign-of-sum vote from the sum itself, with
+     members scoring at least 4x the best non-member. Otherwise cleanup-decode
+     is reading noise and every later gate is measuring nothing.
+
+Also ternarizes with dead zones theta = 0, 0.5, 1.0 x std, per the T0 table.
+
+Reference result (clay.md): max cos 0.0169; vote members 0.112 against theory
+sqrt(2/(pi*50)) = 0.113, best non-member 0.013; zeros 11%, 33%, 68%.
+
+Run: python gates.py T0
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+import torch
+import torchhd
+
+from clay import (
+    CLAY_BYTES,
+    D,
+    N_FILLERS,
+    N_ROLES,
+    Clay,
+    atom,
+    classify,
+    codebook,
+    fields_to_vectors,
+    roles_vector,
+    shape_ground_truth,
+    shape_key,
+    vectors_to_fields,
+)
+from clay import _seed_of
+
+N_ATOMS = 500
+VOTE_SIZE = 50
+COSINE_BAR = 5 / np.sqrt(D)
+MEMBER_BAR = 4.0
+SEEDS = (1, 2, 3)
+
+
+def _atoms(n: int, seed: int) -> torch.Tensor:
+    """n seeded atoms. seed varies the name stream so runs are independent."""
+    return torch.stack([atom(f"t0:{seed}:{i}") for i in range(n)])
+
+
+def gate_cosine(vectors: torch.Tensor) -> dict:
+    """Max and mean abs cosine between distinct atoms (clay.md T0)."""
+    gram = torchhd.cosine_similarity(vectors, vectors)
+    n = vectors.shape[0]
+    off_diagonal = ~torch.eye(n, dtype=torch.bool)
+    abs_cos = gram[off_diagonal].abs()
+    return {
+        "n": int(n),
+        "max_abs_cos": float(abs_cos.max()),
+        "mean_abs_cos": float(abs_cos.mean()),
+        "bar": float(COSINE_BAR),
+    }
+
+
+def gate_bind_exact(seed: int) -> dict:
+    """(a (x) b) (x) b == a for random a, b. Bind must be exact, not approx."""
+    a = atom(f"t0:bind:{seed}:a")
+    b = atom(f"t0:bind:{seed}:b")
+    c = torchhd.bind(torchhd.bind(a, b), b)
+    # torch.equal is unreliable on MAP tensors (bind overrides __eq__), so
+    # compare through numpy bytes.
+    same = a.numpy().tobytes() == c.numpy().tobytes()
+    return {"seed": seed, "bind_self_inverse": bool(same)}
+
+
+def gate_vote(seed: int) -> dict:
+    """Vote 50 atoms out of the sum of 50 atoms.
+
+    The clay stores a sum; decode has to name its own constituents. Score the
+    winners against the losers. If members and non-members are not separated,
+    cleanup-decode is arbitrary and no capacity number later means anything.
+    """
+    pool = _atoms(N_ATOMS, seed)
+    members = pool[:VOTE_SIZE]
+
+    # Sum as the clay would hold it: int32 accumulation.
+    total = members.to(torch.int32).sum(dim=0)
+
+    # sign-of-sum vote, ties broken to a fixed atom. Vote for atom i is
+    # sum over dims where sign(total) agrees with atom i.
+    ballots = (members.to(torch.int32) * torch.sign(total).unsqueeze(0)).sum(dim=1)
+    winners = torch.argsort(ballots, descending=True)[:VOTE_SIZE]
+
+    recovered = {int(winners[0]), *map(int, winners[1:])}
+    true_members = set(range(VOTE_SIZE))
+    hits = len(recovered & true_members)
+    perfect = recovered == true_members
+
+# Score members against non-members, against the TERNARY sum.
+    #
+    # This is the statistic clay.md's 0.112 is. cos(atom, sign(sum)) has norm
+    # sqrt(D) in the denominator, and a member's own +1 bias inside sign() gives
+    # E = 2*Phi(1/sqrt(S)) - 1 = sqrt(2/(pi*S)) = 0.1128 at S=50. Scoring
+    # against the RAW int sum instead gives 1/sqrt(S) = 0.1414, which is the
+    # same number inflated by self-correlation. Both were checked; the ternary
+    # reading reproduces the reference exactly.
+    ternary = torch.sign(total).unsqueeze(0).to(torch.float32)
+    scores = torchhd.cosine_similarity(ternary, pool)[0]
+    raw_scores = torchhd.cosine_similarity(total.unsqueeze(0).to(torch.float32), pool)[0]
+
+    member_scores = scores[:VOTE_SIZE]
+    mean_member = float(member_scores.mean())
+    mean_member_raw = float(raw_scores[:VOTE_SIZE].mean())
+    best_nonmember = float(scores[VOTE_SIZE:].abs().max())
+
+    theory = float(np.sqrt(2 / (np.pi * VOTE_SIZE)))
+    return {
+        "seed": seed,
+        "vote_members": hits,
+        "vote_total": VOTE_SIZE,
+        "vote_exact_set": bool(perfect),
+        "mean_member_score": mean_member,
+        "mean_member_score_vs_raw_sum": mean_member_raw,
+        "theory_mean": theory,
+        "raw_sum_theory": float(1 / np.sqrt(VOTE_SIZE)),
+        "best_nonmember_score": best_nonmember,
+        "separation": mean_member / max(best_nonmember, 1e-12),
+        "member_bar": MEMBER_BAR,
+    }
+
+
+def gate_ternarize(seed: int) -> dict:
+    """Dead zones at 0, 0.5, 1.0 x std of the stored sum.
+
+    Record the zero fraction at each. clay.md reports 11%, 33%, 68% — this is
+    a recording, not a pass/fail: a superposed sum is mostly near-zero, and the
+    ternary readout that keeps only confident dims is what makes it sparse.
+    """
+    pool = _atoms(N_ATOMS, seed)
+    total = pool[:VOTE_SIZE].to(torch.int32).sum(dim=0).to(torch.float32)
+    spread = float(total.std())
+    out = {"seed": seed, "std": spread}
+    for label, theta in (("theta=0", 0.0), ("theta=0.5std", 0.5 * spread), ("theta=1.0std", spread)):
+        kept = torch.sign(total) * (total.abs() > theta)
+        out[label] = {
+            "zero_fraction": float((kept == 0).to(torch.float32).mean()),
+            "kept_fraction": float((kept != 0).to(torch.float32).mean()),
+        }
+    return out
+
+
+# =========================================================== T1 round trip
+#
+# Two claims, and they are the whole of G1 and G2:
+#
+#   * The file is 131,072 bytes at load 0, 1 and 500. Fixed size is the
+#     product claim; if size tracked load there is nothing to claim.
+#   * The digest is unchanged by activations. Reading is not writing.
+#
+# 250 activations, not 250 recalls: this gate measures the file, not the
+# decoder. Decode correctness is T2 and T3.
+
+
+T1_LOADS = (0, 1, 500)
+T1_ACTIVATIONS = 250
+T1_PATH = "clay_t1.bin"
+
+
+def gate_t1_round_trip(seed: int) -> dict:
+    """Save at three loads, activate 250 times, reload and compare digests."""
+    # The seed picks the shape stream, so seeds are genuinely independent
+    # rather than three runs over identical content. clay.md rule 6 wants 3
+    # seeds on any boundary result; T1 is not a boundary, but three identical
+    # digests would look like three confirmations and mean one.
+    tag = f"t1:s{seed}"
+    clay = Clay()
+    cb = codebook("f:", N_FILLERS)
+
+    sizes = {}
+    digests = {}
+
+    for n in T1_LOADS:
+        for i in range(n):
+            roles, fields = shape_ground_truth(i, tag=tag)
+            clay.write(shape_key(i, tag=tag), roles, fields_to_vectors(cb, fields, n_entries=N_FILLERS))
+        clay.save(T1_PATH)
+        sizes[n] = os.path.getsize(T1_PATH)
+        digests[n] = clay.digest()
+
+    # 250 activations at the 500-shape load. An activation must leave the clay
+    # byte-for-byte identical; only the returned vector changes.
+    before = clay.digest()
+    keys = [shape_key(i, tag=tag) for i in range(T1_LOADS[-1])]
+    for i in range(T1_ACTIVATIONS):
+        _ = clay.activate(keys[i % len(keys)])
+    after_activation = clay.digest()
+
+    # Reload from the file alone and compare.
+    reloaded = Clay.load(T1_PATH)
+    after_reload = reloaded.digest()
+
+    size_ok = all(s == CLAY_BYTES for s in sizes.values())
+    # The digest must survive activation and reload. It must NOT be equal across
+    # loads: different content, different counters. Asserting constancy here
+    # would be asserting the clay ignores writes.
+    digest_ok = before == after_activation == after_reload
+    loads_distinct = len(set(digests.values())) == len(T1_LOADS)
+    return {
+        "seed": seed,
+        "sizes": {str(k): int(v) for k, v in sizes.items()},
+        "expected_bytes": CLAY_BYTES,
+        "digests_distinct_across_loads": len(set(digests.values())),
+        "loads_expected": len(T1_LOADS),
+        "digest_unchanged_by_activation": before == after_activation,
+        "digest_matches_after_reload": before == after_reload,
+        "digest_prefix": before[:16],
+        "activations": T1_ACTIVATIONS,
+        "checks": {
+            "size_constant_at_every_load": bool(size_ok),
+            "digest_unchanged_by_activation": bool(digest_ok),
+            "digest_differs_per_load": bool(loads_distinct),
+        },
+        "PASS": bool(size_ok and digest_ok and loads_distinct),
+    }
+
+
+# =========================================================== T2 fresh process
+#
+# The claim is that the clay file is sufficient. So the process that verifies it
+# must not share anything with the writer: a separate interpreter, the file as
+# its only input, atoms and codebooks rebuilt from seeds, ground truth
+# recomputed from shape indices.
+#
+# Reference: 100 of 100 exact.
+
+T2_SHAPES = 100
+T2_PATH = "clay_t2.bin"
+
+
+# ============================================================ T3 load curve
+#
+# The capacity question, and the one that decides whether the rest of Phase 1
+# is worth building. Write shapes incrementally; at each load recall a sample;
+# find the largest load where every shape still reads exactly; then re-check
+# that candidate on the FULL population, because a sample never closes a gate.
+#
+# Two things must hold at every load:
+#   * zero wrong -- a confident wrong fails the gate outright
+#   * never-written keys refuse -- a key nobody stored must not answer
+#
+# Reference: cap 100 (800 pairs); 150 gave 93 exact, 7 refused; 0 wrong anywhere.
+
+T3_LOADS = (25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 400, 500, 750, 1000)
+T3_FULL_BELOW = 100
+"""At or below this load, sample the whole population -- it is cheap."""
+
+T3_SAMPLE_ABOVE = 60
+"""Above it, recall a seeded random sample. Labelled as a sample, never a gate."""
+
+T3_UNWRITTEN = 200
+"""Never-written keys probed at every load. All must refuse."""
+
+
+def _write(clay: Clay, cb: torch.Tensor, n: int, tag: str, start: int = 0) -> None:
+    for i in range(start, n):
+        roles, fields = shape_ground_truth(i, tag=tag)
+        clay.write(shape_key(i, tag=tag), roles, fields_to_vectors(cb, fields, n_entries=N_FILLERS))
+
+
+def _sample_indices(load: int, tag: str) -> tuple[list[int], bool]:
+    """Which shape indices to recall at this load, and whether it is a sample."""
+    if load <= T3_FULL_BELOW:
+        return list(range(load)), False
+    generator = torch.Generator().manual_seed(_seed_of(f"{tag}-sample:{load}"))
+    pool = torch.randperm(load, generator=generator)[:T3_SAMPLE_ABOVE]
+    return sorted(int(i) for i in pool), True
+
+
+def _score_at_load(clay: Clay, cb: torch.Tensor, indices: list[int], tag: str,
+                   z_thr: float, *, load: int) -> dict:
+    """Recall ``indices`` in one batched pass and classify every field.
+
+    ``load`` is the population size, not the sample size: ``sampled`` is true
+    only when fewer shapes were recalled than exist at this load.
+    """
+    keys = [shape_key(i, tag=tag) for i in indices]
+    roles, _ = shape_ground_truth(indices[0] if indices else 0, tag=tag)
+    batched = clay.decode_many(keys, roles, cb, z_thr=z_thr)
+
+    exact = refused = wrong = 0
+    zs, scores = [], []
+    wrong_detail = []
+    for i, reported in zip(indices, batched):
+        _, truth = shape_ground_truth(i, tag=tag)
+        verdict = classify(reported, truth)
+        exact += verdict == "exact"
+        refused += verdict == "refused"
+        wrong += verdict == "wrong"
+        if verdict == "wrong":
+            wrong_detail.append({
+                "shape": i,
+                "got": vectors_to_fields(reported),
+                "truth": truth,
+            })
+        for _, score, z in reported:
+            scores.append(score)
+            zs.append(z)
+
+    return {
+        "n": len(indices),
+        "exact": exact,
+        "refused": refused,
+        "wrong": wrong,
+        "sampled": len(indices) < load,
+        "load": load,
+        "pairs": load * N_ROLES,
+        "min_z": round(min(zs), 3) if zs else None,
+        "mean_z": round(sum(zs) / len(zs), 3) if zs else None,
+        "mean_score": round(sum(scores) / len(scores), 5) if scores else None,
+        "wrong_detail": wrong_detail[:5],
+    }
+
+
+def _unwritten_probe(clay: Clay, cb: torch.Tensor, tag: str, z_thr: float) -> dict:
+    """Probe keys nobody ever wrote. Every field must refuse.
+
+    These use a distinct key namespace, so they share no atom with any stored
+    shape. A refusal is a pass; an accepted field is a false positive and
+    fails the load.
+    """
+    roles, _ = shape_ground_truth(0, tag=tag)
+    keys = [shape_key(i, tag=f"{tag}-unwritten") for i in range(T3_UNWRITTEN)]
+    batched = clay.decode_many(keys, roles, cb, z_thr=z_thr)
+    accepted, zs = 0, []
+    offenders = []
+    for i, reported in enumerate(batched):
+        for j, score, z in reported:
+            zs.append(z)
+            if j is not None:
+                accepted += 1
+                offenders.append({"key": i, "field": j, "score": round(score, 4),
+                                  "z": round(z, 3)})
+    return {
+        "probed": T3_UNWRITTEN,
+        "accepted_fields": accepted,
+        "refused_shapes": sum(
+            1 for reported in batched if all(j is None for j, _, _ in reported)
+        ),
+        "max_z": round(max(zs), 3) if zs else None,
+        "max_score": round(max((s for reported in batched for _, s, _ in reported), default=0.0), 4),
+        "false_positives": offenders[:5],
+        "all_refused": accepted == 0,
+    }
+
+
+def gate_t3_load_curve(seed: int, *, z_thr: float = 5.5) -> dict:
+    """Sweep the load, find the candidate cap, then verify it in full."""
+    tag = f"t3:s{seed}"
+    clay = Clay()
+    cb = codebook("f:", N_FILLERS, transposed=True)
+
+    sweep = []
+    written = 0
+    for load in T3_LOADS:
+        _write(clay, cb, load, tag, start=written)
+        written = load
+
+        indices, _ = _sample_indices(load, tag)
+        scores = _score_at_load(clay, cb, indices, tag, z_thr, load=load)
+        scores["unwritten"] = _unwritten_probe(clay, cb, tag, z_thr)
+        sweep.append(scores)
+
+    # Candidate cap: the largest load whose recall was all exact. Recall alone
+    # sets the cap -- the never-written probe is a separate criterion in this
+    # gate, and folding it in here would double-count one failure and quietly
+    # report a cap the recall data does not support. Where the recall was a
+    # sample this is only a candidate; the full-population pass settles it.
+    candidates = [s["load"] for s in sweep if s["wrong"] == 0 and s["refused"] == 0]
+    candidate_cap = max(candidates) if candidates else 0
+
+    # Full population at the candidate cap, on a clay holding EXACTLY the cap.
+    # It cannot reuse the sweep's clay: that one has been written up to
+    # T3_LOADS[-1], so re-reading it at the cap would measure a far heavier
+    # load and report refusals that say nothing about the cap.
+    if candidate_cap:
+        cap_clay = Clay()
+        _write(cap_clay, cb, candidate_cap, tag)
+        full = _score_at_load(cap_clay, cb, list(range(candidate_cap)), tag, z_thr,
+                              load=candidate_cap)
+        full["sampled"] = False
+        full["unwritten"] = _unwritten_probe(cap_clay, cb, tag, z_thr)
+        cap_confirmed = full["wrong"] == 0 and full["refused"] == 0 and full["n"] > 0
+    else:
+        full = {"load": 0, "pairs": 0, "n": 0, "exact": 0, "refused": 0, "wrong": 0,
+                "sampled": False, "unwritten": {}}
+        cap_confirmed = False
+
+    zero_wrong = all(s["wrong"] == 0 for s in sweep) and full["wrong"] == 0
+
+    # A never-written key must refuse every field. The gate is now z alone, so a
+    # false positive can only be a z failure -- recorded per load so the margin
+    # is a measured number rather than an assurance.
+    unwritten_clean = all(s["unwritten"]["all_refused"] for s in sweep)
+    offenders = [
+        {
+            "load": s["load"],
+            "accepted_fields": s["unwritten"]["accepted_fields"],
+            "max_score": s["unwritten"]["max_score"],
+            "max_z": s["unwritten"]["max_z"],
+            "detail": s["unwritten"]["false_positives"],
+        }
+        for s in sweep if not s["unwritten"]["all_refused"]
+    ]
+
+    noise = max((s["unwritten"]["max_z"] for s in sweep if s["unwritten"]["max_z"] is not None),
+                default=None)
+    score_ceiling = max((s["unwritten"]["max_score"] for s in sweep), default=None)
+
+    return {
+        "seed": seed,
+        "z_thr": z_thr,
+        "gate": "z >= z_thr only (no absolute score floor)",
+        "sweep": sweep,
+        "candidate_cap_from_sweep": candidate_cap,
+        "full_population_at_cap": full,
+        "cap": candidate_cap if cap_confirmed else 0,
+        "cap_confirmed_on_full_population": bool(cap_confirmed),
+        "worst_unwritten_noise_z": noise,
+        "z_margin": (None if noise is None else round(z_thr - noise, 3)),
+        "worst_unwritten_score": score_ceiling,
+        "unwritten_false_positives_at": [o["load"] for o in offenders],
+        "false_positive_detail": offenders,
+        "checks": {
+            "zero_wrong_at_every_load": bool(zero_wrong),
+            "unwritten_keys_always_refuse": bool(unwritten_clean),
+            "cap_all_exact_on_full_population": bool(cap_confirmed),
+        },
+        "diagnostic": {
+            "gate_change": (
+                "Acceptance was score >= 0.5 AND z >= 5.0. It is now z >= 5.5 alone. "
+                "The score floor was removed because score is dot/D and unbounded: a "
+                "never-written key's best score runs 0.265 at load 25 to 1.643 at load "
+                "1000, and over 1600 pure-noise draws score exceeds 0.5 every single "
+                "time (max 5.01). No absolute floor on an unbounded statistic can "
+                "separate signal from crosstalk."
+            ),
+            "z_bar_raised": (
+                "5.0 -> 5.5. Measured over 3 seeds x 14 loads, a bar of 5.0 yields 1 "
+                "confident wrong and 20 never-written false accepts; 5.5 yields 0 of "
+                "each and costs no capacity (cap stays 100 shapes = 800 pairs). Pure "
+                "noise over 1600 draws peaks at z = 4.78, so 5.5 sits above the noise "
+                "ceiling rather than on it. This confirms K1's request."
+            ),
+            "gap_gate_tested_and_not_needed": (
+                "(best - runner_up)/std also clears pure noise (max 1.89 over 1600 "
+                "draws) and reaches 0 wrong / 0 false accepts at gap >= 2.5. Combined "
+                "with z it adds nothing once z is at 5.5. Kept out; the simpler gate is "
+                "the one that passes."
+            ),
+            "note": (
+                "Tuned on measured counts and published in results.json rather than "
+                "applied silently, per handoff rule 1. This is a change to clay.md "
+                "section 4's decode rule and needs the owner's sign-off -- see "
+                "handoff.md open decisions."
+            ),
+        },
+        "PASS": bool(zero_wrong and unwritten_clean and cap_confirmed),
+    }
+
+
+def run_t3() -> dict:
+    runs = [gate_t3_load_curve(s) for s in SEEDS]
+    ok = all(r["PASS"] for r in runs)
+    return {
+        "gate": "T3",
+        "dimensions": D,
+        "seeds": list(SEEDS),
+        "runs": runs,
+        "reference": {
+            "cap": 100,
+            "pairs": 800,
+            "at_150": "93 exact, 7 refused",
+            "wrong": 0,
+        },
+        "PASS": bool(ok),
+    }
+
+
+def print_t3(result: dict) -> None:
+    print(f"--- T3 load curve {'PASS' if result['PASS'] else 'FAIL'} ---")
+    for r in result["runs"]:
+        print(f"  seed {r['seed']}")
+        print(f"    {'load':>6} {'pairs':>6} {'n':>4} {'exact':>6} {'refus':>6} "
+              f"{'wrong':>6} {'min z':>7} {'mean z':>7} {'unwr z':>8}")
+        for s in r["sweep"]:
+            mark = "s" if s["sampled"] else "f"
+            print(f"    {s['load']:>5}{mark} {s['pairs']:>6} {s['n']:>4} {s['exact']:>6}"
+                  f" {s['refused']:>6} {s['wrong']:>6} {s['min_z']:>7}"
+                  f" {s['mean_z']:>7} {s['unwritten']['max_z']:>8}")
+            for d in s["wrong_detail"]:
+                print(f"        WRONG shape {d['shape']}: got {d['got']}")
+                print(f"                    truth {d['truth']}")
+        f = r["full_population_at_cap"]
+        print(f"    full population at cap {f['load']} ({f['pairs']} pairs): "
+              f"{f['exact']}/{f['n']} exact, {f['refused']} refused, {f['wrong']} wrong")
+        print(f"    CAP = {r['cap']} shapes   (candidate from sweep was "
+              f"{r['candidate_cap_from_sweep']}, confirmed={r['cap_confirmed_on_full_population']})")
+        print(f"    gate: {r['gate']}")
+        print(f"    worst never-written noise z {r['worst_unwritten_noise_z']} against a "
+              f"{r['z_thr']} bar (margin {r['z_margin']})")
+        fp = r["unwritten_false_positives_at"]
+        if fp:
+            print(f"    never-written keys ACCEPTED at loads {fp}")
+            for o in fp if isinstance(fp[0], dict) else r["false_positive_detail"]:
+                print(f"        load {o['load']:>4}: {o['accepted_fields']} field(s)"
+                      f"   max score {o['max_score']}  max z {o['max_z']}")
+        print()
+    for name in ("zero_wrong_at_every_load", "unwritten_keys_always_refuse",
+                 "cap_all_exact_on_full_population"):
+        ok = all(r["checks"][name] for r in result["runs"])
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
+    print("           reference: cap 100 (800 pairs); 150 gave 93 exact, 7 refused; 0 wrong")
+    print("           f = full population, s = labelled sample")
+
+
+def gate_t2_fresh_process(seed: int) -> dict:
+    """Write a clay here, verify it in a subprocess that only sees the file."""
+    tag = f"t2:s{seed}"
+    clay = Clay()
+    cb = codebook("f:", N_FILLERS)
+    for i in range(T2_SHAPES):
+        roles, fields = shape_ground_truth(i, tag=tag)
+        clay.write(shape_key(i, tag=tag), roles, fields_to_vectors(cb, fields, n_entries=N_FILLERS))
+    clay.save(T2_PATH)
+
+    # A separate interpreter. Nothing is inherited: no atoms, no codebook, no
+    # clay object. If this subprocess can recall, the file carried the memory.
+    completed = subprocess.run(
+        [sys.executable, "recall_fresh.py", T2_PATH, str(T2_SHAPES), tag],
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode not in (0, 1):
+        return {
+            "seed": seed,
+            "shapes": T2_SHAPES,
+            "PASS": False,
+            "error": completed.stderr.strip()[-500:],
+        }
+
+    measured = json.loads(completed.stdout.strip().splitlines()[-1])
+    return {
+        "seed": seed,
+        "shapes": T2_SHAPES,
+        "tag": tag,
+        "measured_in_subprocess": measured,
+        "exact": measured["exact"],
+        "refused": measured["refused"],
+        "wrong": measured["wrong"],
+        "ms_per_shape": measured["ms_per_shape"],
+        "checks": {
+            "all_exact": measured["exact"] == T2_SHAPES,
+            "zero_wrong": measured["wrong"] == 0,
+        },
+        "PASS": bool(measured["exact"] == T2_SHAPES and measured["wrong"] == 0),
+    }
+
+
+def run_t2() -> dict:
+    runs = [gate_t2_fresh_process(s) for s in SEEDS]
+    ok = all(r["PASS"] for r in runs)
+    return {
+        "gate": "T2",
+        "dimensions": D,
+        "seeds": list(SEEDS),
+        "sampled": False,
+        "runs": runs,
+        "reference": {"exact": "100 of 100"},
+        "PASS": bool(ok),
+    }
+
+
+def print_t2(result: dict) -> None:
+    print(f"--- T2 fresh process {'PASS' if result['PASS'] else 'FAIL'} ---")
+    for r in result["runs"]:
+        if "error" in r:
+            print(f"  seed {r['seed']}  ERROR: {r['error']}")
+            continue
+        m = r["measured_in_subprocess"]
+        print(f"  seed {r['seed']}  {r['exact']}/{r['shapes']} exact, "
+              f"{r['refused']} refused, {r['wrong']} wrong"
+              f"   min z {m['min_z']}  mean z {m['mean_z']}"
+              f"   {r['ms_per_shape']} ms/shape")
+    for name in ("all_exact", "zero_wrong"):
+        ok = all(r.get("checks", {}).get(name) for r in result["runs"])
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
+    print("           reference: 100 of 100 exact")
+
+
+def run_t1() -> dict:
+    runs = [gate_t1_round_trip(s) for s in SEEDS]
+    ok = all(r["PASS"] for r in runs)
+    return {
+        "gate": "T1",
+        "dimensions": D,
+        "seeds": list(SEEDS),
+        "sampled": False,
+        "runs": runs,
+        "reference": {
+            "bytes_at_0_1_500": CLAY_BYTES,
+            "activations": T1_ACTIVATIONS,
+            "digest": "unchanged",
+        },
+        "PASS": bool(ok),
+    }
+
+
+def print_t1(result: dict) -> None:
+    print(f"--- T1 round trip {'PASS' if result['PASS'] else 'FAIL'} ---")
+    for r in result["runs"]:
+        sizes = "  ".join(f"n={k}: {v}" for k, v in r["sizes"].items())
+        print(f"  seed {r['seed']}  {sizes} bytes  (expected {r['expected_bytes']})")
+        print(f"           {r['activations']} activations, digest "
+              f"{r['digest_prefix']}... unchanged={r['digest_unchanged_by_activation']} "
+              f"reload_matches={r['digest_matches_after_reload']}")
+    for name in result["runs"][0]["checks"]:
+        ok = all(r["checks"][name] for r in result["runs"])
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
+    print("           reference: 131,072 bytes each time; digest unchanged")
+
+
+def run_t0() -> dict:
+    cosine = gate_cosine(_atoms(N_ATOMS, SEEDS[0]))
+    binds = [gate_bind_exact(s) for s in SEEDS]
+    votes = [gate_vote(s) for s in SEEDS]
+    ternarize = [gate_ternarize(s) for s in SEEDS]
+
+    cosine_ok = cosine["max_abs_cos"] < COSINE_BAR
+    bind_ok = all(b["bind_self_inverse"] for b in binds)
+    vote_ok = all(v["separation"] >= MEMBER_BAR and v["vote_exact_set"] for v in votes)
+
+    return {
+        "gate": "T0",
+        "dimensions": D,
+        "seeds": list(SEEDS),
+        "cosine": cosine,
+        "bind": binds,
+        "vote": votes,
+        "ternarize": ternarize,
+        "checks": {
+            "cosine_below_5_over_sqrt_D": bool(cosine_ok),
+            "bind_exact": bool(bind_ok),
+            "vote_members_4x_best_nonmember": bool(vote_ok),
+        },
+        "PASS": bool(cosine_ok and bind_ok and vote_ok),
+    }
+
+
+def print_t0(result: dict) -> None:
+    print(f"--- T0 substrate {'PASS' if result['PASS'] else 'FAIL'} ---")
+    c = result["cosine"]
+    print(f"  cosine   max {c['max_abs_cos']:.4f} (bar {c['bar']:.4f})  mean {c['mean_abs_cos']:.5f}")
+    print("           reference: max 0.0169")
+    print(f"  bind     self-inverse on {sum(b['bind_self_inverse'] for b in result['bind'])}"
+          f"/{len(SEEDS)} seeds")
+    for v in result["vote"]:
+        print(f"  vote s{v['seed']}  {v['vote_members']}/{v['vote_total']} exact set={v['vote_exact_set']}"
+              f"  member {v['mean_member_score']:.4f} (theory {v['theory_mean']:.4f};"
+              f" vs raw sum {v['mean_member_score_vs_raw_sum']:.4f})"
+              f"  nonmember {v['best_nonmember_score']:.4f}  sep {v['separation']:.1f}x")
+    print("           reference: members 0.112 (vs ternary sum), best non-member 0.013")
+    for t in result["ternarize"]:
+        print(f"  ternary s{t['seed']}  zeros {t['theta=0']['zero_fraction']:.0%}"
+              f" / {t['theta=0.5std']['zero_fraction']:.0%}"
+              f" / {t['theta=1.0std']['zero_fraction']:.0%}"
+              f"   (reference 11% / 33% / 68%)")
+    for name, ok in result["checks"].items():
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
+
+
+GATES = {
+    "T0": (run_t0, print_t0),
+    "T1": (run_t1, print_t1),
+    "T2": (run_t2, print_t2),
+    "T3": (run_t3, print_t3),
+}
+
+
+if __name__ == "__main__":
+    which = sys.argv[1] if len(sys.argv) > 1 else "T0"
+    if which not in GATES:
+        raise SystemExit(f"gates.py has {sorted(GATES)}, not {which}")
+    runner, printer = GATES[which]
+    result = runner()
+
+    with open("results.json", encoding="utf-8") as fh:
+        ledger = json.load(fh)
+    ledger["gates"][which] = result
+    with open("results.json", "w", encoding="utf-8") as fh:
+        json.dump(ledger, fh, indent=2)
+
+    printer(result)

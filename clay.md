@@ -1,0 +1,258 @@
+# Clay: a fixed-size ternary memory that remembers how to become a shape
+
+Experiment proposal and build guide. Written 6 Oct 2026.
+
+You will run this from the start. Every checkbox below is empty. Where I already ran a gate, the "reference result" is what I got, so you can tell whether your build matches mine. Section 5 describes exactly how I built it, including the mistakes that cost me time.
+
+## 1. Thesis
+
+A 64K-dimension vote array (the clay) is the only thing on disk, and its size never changes. Shapes are never stored. A shape is rebuilt on demand from seeded atoms, projected as data, then dropped. Phase 2 pushes this further: the clay stores only recipes (which primitives and operators make a concept) and, where possible, only rules plus exceptions. The clay does not remember the shape. It remembers how to become it.
+
+## 2. Goals
+
+- [ ] G1. Fixed file size regardless of what is trained.
+- [ ] G2. Activate and deactivate a shape on demand with no change to the clay.
+- [ ] G3. Perfect remembering as exact-or-refuse: no confident wrong answer at any load.
+- [ ] G4. Active forgetting by exact subtraction (bit-identical undo).
+- [ ] G5. Store recipes and rules, not content, and measure the capacity gain over flat storage.
+- [ ] G6. Use derived-shape similarity for context matching, including fuzzy lookup.
+- [ ] G7. Show a working dictionary (word to definition) on the final design, with files, size and recall time stated.
+
+## 3. Ground rules
+
+- Honest numbers only. Every claim carries a measured count. A sampled check is labelled as a sample and never closes a gate on its own.
+- Exact-or-refuse is the pass bar. One wrong answer at any load fails the gate.
+- A shape never written (as content, recipe or rule) is never evoked. Decision D1 (section 8) settles whether a rule counts as written.
+- Atoms, codebooks and operators are regenerated from seeds and never stored. Codebooks live in RAM only.
+- Counters never saturate. A write that would overflow is refused.
+- Run a boundary result with at least 3 seeds before quoting it.
+
+## 4. Specification
+
+| Item | Value |
+|---|---|
+| Dimensions D | 65,536 |
+| Clay | 65,536 int16 counters = 131,072 bytes |
+| Atoms | dense ±1, generated from SHA-256 of the name |
+| Bind | elementwise product (self-inverse) |
+| Write / erase | add / subtract `key ⊗ Σ(role ⊗ filler)` |
+| Activate | `M ⊗ key`, held in RAM only |
+| Decode | score against a 1,024-atom codebook; accept if score ≥ 0.5 and z ≥ 5 |
+| z | (best − mean of the rest) / std of the rest, read from the same row |
+| Shape | 8 fields: roles `role:0..7`, fillers from `f:0..1023` |
+| Hardware I used | 2 CPU cores, 8 GB RAM, NumPy only |
+
+The 1,024-atom float32 codebook is 268 MB in RAM. Recall was about 37 ms per 8-field shape.
+
+## 5. How I built it (Phase 1 guide)
+
+Build in this order. Run each gate before moving on.
+
+### 5.1 Atoms and the clay
+
+```python
+import hashlib, numpy as np
+D = 65536
+
+def seed_of(name):                      # name -> 64-bit seed
+    return int.from_bytes(hashlib.sha256(name.encode()).digest()[:8], "little")
+
+def atom(name):                         # dense +-1 int8, regenerated, never stored
+    rng = np.random.default_rng(seed_of(name))
+    return (rng.integers(0, 2, D, dtype=np.int8) * 2 - 1).astype(np.int8)
+
+class Codebook:                         # names f:0..V-1, built in RAM only
+    def __init__(self, prefix, V):
+        self.mat = np.stack([atom(f"{prefix}{i}") for i in range(V)]).astype(np.float32)
+    def scores(self, probes):           # (n, D) -> (n, V); ~1.0 means "present"
+        return (probes.astype(np.float32) @ self.mat.T) / D
+
+class Clay:
+    def __init__(self): self.M = np.zeros(D, np.int16)
+    def digest(self): return hashlib.sha256(self.M.tobytes()).hexdigest()
+    def _add(self, key, shape, sign):   # shape is an int32 vector
+        new = self.M.astype(np.int32) + sign * key.astype(np.int32) * shape
+        if abs(new).max() > 32767: raise OverflowError("would saturate: refuse")
+        self.M = new.astype(np.int16)
+    def write(self, key, roles, fillers):
+        s = sum(r.astype(np.int32) * f.astype(np.int32) for r, f in zip(roles, fillers))
+        self._add(atom(key), s, +1)
+    def erase(self, key, roles, fillers):   # exact inverse of write
+        s = sum(r.astype(np.int32) * f.astype(np.int32) for r, f in zip(roles, fillers))
+        self._add(atom(key), s, -1)
+    def activate(self, key):            # transient; the caller discards it
+        return self.M.astype(np.int32) * atom(key).astype(np.int32)
+    def decode(self, key, roles, cb, z_thr=5.0, tau=0.5):
+        x = self.activate(key)
+        sc = cb.scores(np.stack([x * r.astype(np.int32) for r in roles]))
+        out = []
+        for row in sc:
+            j = int(np.argmax(row)); rest = np.delete(row, j)
+            z = (row[j] - rest.mean()) / max(rest.std(), 1e-12)
+            out.append((j if (z >= z_thr and row[j] >= tau) else None, float(row[j]), float(z)))
+        return out                      # None = refused
+```
+
+Ground truth must be regenerable without storing it:
+
+```python
+def content(i, m, V, tag="shape"):      # deterministic fields of shape i
+    rng = np.random.default_rng(seed_of(f"{tag}-content:{i}"))
+    return [int(v) for v in rng.integers(0, V, m)]
+```
+
+Classify every recall as exact (all fields equal ground truth), refused (any field is None) or wrong (all accepted, at least one differs). Wrong must stay at 0.
+
+### 5.2 Gate-by-gate method and reference results
+
+| Gate | What to do | Pass criteria | Reference result |
+|---|---|---|---|
+| T0 Substrate | 500 atoms: max and mean abs cosine; check `(a*b)*b == a`; vote 50 atoms with `sign(sum)` (tie-break atom) and score members against non-members; ternarise with dead zones θ = 0, 0.5, 1.0 × std | max abs cos below 5/√D = 0.0195; bind exact; members at least 4× best non-member | max cos 0.0169; vote members 0.112 (theory √(2/(π·50)) = 0.113), best non-member 0.013; zeros 11%, 33%, 68% |
+| T1 Round trip | `M.tofile`, check size at 0, 1, 500 shapes; 250 activations; reload and compare digests | size constant; digest unchanged | 131,072 bytes each time; digest unchanged |
+| T2 Fresh process | save M; start a new process that loads only the file, rebuilds codebook from seeds, checks every shape against `content()` | all exact | 100 of 100 |
+
+**T0, T1, T2 rebuilt — all PASS, 3 seeds each. Findings from the rebuild:**
+
+1. **Decode scores are `dot(probe, codebook)/D`, not cosine.** §5.1 specifies a dot product and "~1.0 means present" only holds for one. A write stores `key ⊗ role ⊗ filler`, so probing with `key ⊗ role` recovers that filler at unit magnitude. Cosine divides by `|probe|`, which grows as `√load`: at load 100 the correct entry reads 0.035 and **τ = 0.5 is unreachable** (0/800 above τ). At load 1: dot 1.0066, cosine 0.356. On the correct basis at load 100 the correct entry averages 1.0037 against 0.3591 for the best wrong entry — a 2.8× gap with τ = 0.5 inside it.
+2. **Score against a contiguous `(D, n_entries)` codebook, not `cb.T`.** A transposed view is stride-swapped and torch cannot feed it to BLAS. 8 × 1024 at D = 65,536: 285.3 ms against `cb.T`, 45.6 ms contiguous — **6.3×**. This is most of the 37 ms → 62 ms gap.
+3. **T0's vote must be scored against `sign(sum)`, not the raw sum.** `√(2/(π·50))` = 0.112 is the ternary reading; the raw sum gives `1/√50` = 0.1414, inflated by self-correlation. Derivation in `diag_t0_vote.py`.
+4. **A gate file reused across seeds holds the last seed's content.** Reading it with another seed's tag gives *inverted* scores that read as a physics failure rather than a tag mismatch. This is what made the first T2 run look like a decode bug.
+5. **`torchhd.bind` overrides `__eq__`**, so `torch.equal()` is False on identical MAP tensors. Every digest check must compare numpy bytes, or T1/T4 silently report mismatch.
+
+| T3 Load curve | write shapes incrementally; at loads 25 to 1,000 recall a sample (all shapes up to 100); also test never-written keys; then check every shape at the candidate cap | zero wrong at every load; cap = largest load with all exact, checked on the full population | cap 100 (800 pairs); 150 gave 93 exact, 7 refused; 0 wrong everywhere |
+| T4 Exact undo | 100 shapes loaded, save digest H0; 50 trials: write a new shape, decode it, erase using only the decoded fields, compare digest to H0 | digest equals H0 every time | 50 of 50 |
+| T5 Forgetting | after each erase, decode the key; also decode 200 never-written keys | every field refused | 50 of 50 refused; 0 of 200 accepted; max noise z 4.73 |
+| T6 Admission | write with verification (new shape plus old keys); on failure erase it and compare digest; compare sampling 16 old keys with checking the whole manifest; add a header budget of 800 pairs | rollback bit-identical; all accepted shapes exact | rollback identical; sampled check let one bad write through (124 exact, 1 refused); full manifest 116 of 116; budget 100 of 100 |
+| T7 Projection, prototype plus delta | 100 sentences of 8 words decode to text; 5 prototypes of 20 fields; each instance stores 1 pointer to a prototype plus 3 own fields; compare capacity with flat 23-field records | exact projection; at least 2× flat | 100 of 100; flat 40 instances, by reference 200 (5.0×, every instance checked) |
+
+### 5.3 What went wrong, in order
+
+1. **Absolute thresholds failed.** I first used score ≥ 0.5 and a best-versus-second margin of 0.25. At 300 shapes only 8 of 100 were accepted and never-written keys were falsely accepted. The z-score read from the same row fixed both, because it adapts to load.
+2. **My capacity estimate was wrong.** I predicted about D/25 = 2,600 pairs. Measured: 800. A field needs z ≥ 5 and z itself fluctuates by about ±1, so the mean must be near 9 for all 8 fields to pass. That gives D/81 ≈ 810.
+3. **A timing bug.** I divided 250 recalls by 50. Time only the decode calls.
+4. **Resonator network on a shared clay failed.** 31 of 40 composites recovered with nothing else loaded, 3 of 40 with 100 background shapes. Decode composites through roles and keep the resonator out of the gates.
+5. **Sampled checks hid errors.** A 60-instance sample at 250 by-reference instances looked clean. Checking all 250 found 2 refusals. The real cap was 200.
+6. **Sampled write verification is unsafe.** Checking 16 old keys per write let a degrading write through.
+7. **Saturating counters break undo.** Use non-saturating int16 and refuse overflow.
+8. **A 5-entry codebook gives a useless z.** The z-score needs enough other entries. I padded the prototype codebook to 64 entries.
+9. **Ternary readout needs its own gate.** `sign(x)` costs signal-to-noise and gave confident wrong answers once load passed the cap, because refusal was switched off for that test.
+10. **Sparsity did not help.** Sparse keys and atoms at 50%, 25% and 6% kept the same signal-to-noise and gave slightly lower capacity. All atoms at 25% was clearly worse.
+11. **Superposing clays adds nothing.** Summing two clays is bit-identical to writing everything into one, and it refuses about half of 200 shapes. Hash-sharding across files is lossless.
+
+### 5.4 Side results worth re-checking
+
+- [ ] Sum two clays and confirm the result equals one clay written directly (bitwise).
+- [ ] Hash-shard 200 shapes across 2 files and confirm all exact at 2 × 128 KB.
+- [ ] Sparse atoms (sparse keys 25% and 6%, all atoms 50% and 25%) against the dense baseline at 100, 150, 200 shapes.
+
+## 6. Phase 2 plan
+
+Recipe format: a concept's shape stores pairs `OP`, `ARG1`, `ARG2`. An argument is a primitive atom or the key of another concept. Evoking decodes the recipe, evokes the arguments recursively, applies the operator and returns the vector.
+
+Build notes from Phase 1:
+- Decode each argument against a union codebook of primitives plus concept names. Keep it at 1 to 2K entries at first.
+- Keep every codebook at 64 or more entries so z is meaningful (the op codebook needs padding).
+- Add a total-pair budget header and refuse writes beyond it.
+
+### 6.1 Derivation gates (the main hypothesis)
+
+- [ ] **R0. Depth.** 200 concepts at recipe depth 1, 2, 4, 8.
+  - Pass: 100% exact at every depth; breaking one link makes dependents refuse (100% refused, 0 wrong).
+  - Record: time per depth (expect about 37 ms per level).
+- [ ] **R1. Recipe size versus capacity.** Recipes of 2, 3, 4 pairs per concept in one file.
+  - Pass: at least 300 concepts per file, all exact, at 3 pairs or fewer (flat 8-field baseline: 100).
+  - Record: concepts per file against pairs per recipe. Check every concept.
+- [ ] **R2. Verified derivation.** At write time derive the concept and compare with the source. Refuse and roll back on mismatch.
+  - Pass: 100% of bad recipes refused; M bit-identical after rollback.
+- [ ] **R3. Dependency-safe forgetting.** Forget a primitive's recipe and a mid-level concept.
+  - Pass: every dependent refuses; 0 wrong; re-adding the recipe restores them exactly.
+- [ ] **R4. Cost of depth.** Total recall time and refusal rate for depth 1 to 8 at 50% and 100% of the R1 cap.
+  - Pass: 0 wrong; latency and refusal rate reported.
+
+### 6.2 Rules plus exceptions (the large-gain hypothesis)
+
+- [ ] **M0. Toy morphology.** 20 stems and 10 affix rules give 200 derived words; 10% are exceptions. Store the rules once, the stems, and only the exceptions.
+  - Pass: all 200 exact; stored pairs at most 25% of flat storage.
+- [ ] **M1. Unwritten-by-rule boundary.** Ask for a combination the rule allows but nobody wrote.
+  - Record: whether it is evoked and whether the system labels it as derived, not remembered. This tests D1.
+- [ ] **M2. Exception drift.** Add exceptions until the saving falls below 2× flat.
+  - Record: the exception rate where the rule stops paying.
+
+### 6.3 Context matching
+
+- [ ] **C0. Similarity from shared structure.**
+  - Pass: related pairs score at least 5× unrelated pairs (z-scores reported).
+- [ ] **C1. Noisy context lookup.** Flip 10%, 20%, 30% of a context vector and find the concept among 1,000 derived candidates.
+  - Pass: top-1 at least 95% at 20% noise; 0 false accepts for contexts matching nothing.
+  - Note: scoring 1,000 candidates costs compute, not disk. Record the time.
+- [ ] **C2. Fuzzy headword.** A misspelled headword finds the right entry or refuses.
+  - Pass: 0 wrong across 500 misspellings.
+
+### 6.4 Supporting gates
+
+- [ ] **S0. Sharded dictionary.** Hash the headword to one of 8 files, 800 entries.
+  - Pass: 800 of 800 exact; one file touched per recall; total 8 × 128 KB.
+- [ ] **B0. Block-code sparsity.** Fixed blocks, binding by shift inside a block.
+  - Pass: capacity at least 1.3× dense at the same D. Otherwise drop it and record the negative result.
+- [ ] **D0. Scale with D.** Repeat T3 at D = 131,072 and 262,144.
+  - Pass: cap within 15% of linear (about 2× and 4×).
+- [ ] **K0. Churn.** 5,000 write-and-forget cycles with periodic full recall.
+  - Pass: M bit-identical to baseline after each forget; no counter drift; 0 wrong.
+- [ ] **K1. Margin.** The T5 noise z was 4.73 against 5.0.
+  - Pass: z threshold of at least 5.5 with the same cap, or the trade-off documented.
+- [ ] **K2. Ternary readout.** Give it its own calibrated gate.
+  - Pass: exact-or-refuse at the same load as the integer readout, or document the loss and drop it.
+
+### 6.5 Dictionary demonstration (final)
+
+- [ ] **W0. End to end.** Headwords as keys, definitions as recipes or rules, sharded across files.
+  - Report: entries evoked exactly, file count, total bytes, recall time, refusals, and the same dictionary compressed as plain text for comparison.
+  - Pass: stated honestly even if the clay is bigger than plain text. The claim is fixed size, exact undo and refusal, not compression.
+
+## 7. Order of work
+
+1. Rebuild Phase 1 (T0 to T7), matching the reference results within a few counts.
+2. R0 and R1. If recipes cannot reach 300 concepts per file, the derivation hypothesis is weaker than hoped and the rest changes.
+3. M0 to M2. This is where a large gain could appear.
+4. C0 to C2 once derivation works.
+5. S0, B0, D0, K0 to K2 as supporting work.
+6. W0 last.
+
+After each gate, record counts. Never tick a box on a sampled result alone.
+
+## 8. Open decisions
+
+- [ ] **D1.** Does a shape generated by a written rule count as written? If no, M1 must refuse every unwritten combination. If yes, M1 should label derived results as derived.
+- [ ] **D2.** Target payload: dictionary, facts, or sentences? This picks the recipe format.
+- [ ] **D3.** Accept a lower z threshold in exchange for capacity? It allows a rare wrong answer, so exact-or-refuse would change.
+
+## 9. Risks
+
+- Recipes are information. A concept unrelated to anything stored cannot be shortened. Expect 2 to 5× on dictionary-like data, as measured. Larger gains depend on rules.
+- Recall cost grows with depth and codebook size. A 50,000-word vocabulary needs a hierarchical or sharded codebook.
+- A forgotten dependency breaks everything built on it. R3 and K0 test this.
+- A single-seed run near a boundary can shift by a few counts.
+- Capacity is small: about 1 KB of payload per 128 KB at 8 fields and 10 bits per field. The pitch is fixed size, exact undo and refusal, plus structure sharing.
+
+## 10. Files
+
+Suggested layout for your own build:
+
+| File | Purpose |
+|---|---|
+| `clay.py` | atoms, codebook, clay, decode (section 5.1) |
+| `gates.py` | one function per gate, results saved to `results.json` with a PASS flag |
+| `recall_fresh.py` | fresh-process recall for T2 |
+| `results.json` | raw numbers per gate |
+| **`derivation.md`** | **layer 2 — the ingredient store and its derivation gates (D0–D6). Separate spec, this file stays the substrate.** |
+
+**Layers.** This file specifies **layer 1: the box** — fixed 65,536 int16
+counters, exact undo, exact-or-refuse. T0–T7 test the box.
+
+`derivation.md` specifies **layer 2: derivation** — the clay as an *ingredient
+store* holding concepts and relations, with answers computed by chaining rather
+than stored as templates. The flat capacity measured here (T3: 75–100 shapes =
+600–800 pairs) is the capacity of flat templates, **not** of the derivation
+machine, and must not be quoted as if it were.
+
+My own build is in the same folder as this file. It also has `experiment.html`, the published Phase 1 log.

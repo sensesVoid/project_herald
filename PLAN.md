@@ -1,0 +1,180 @@
+# PLAN — implementing goal.md's twelve criteria
+
+*Written 2026-10-06. `goal.md` is the specification. `clay.md` is the layer-1
+substrate spec. This file is the implementation plan and the honest status
+against goal.md's own success gate.*
+
+---
+
+## 0. What goal.md changes about the work
+
+Three things, all consequential.
+
+**1. The superposition bar is lower than layer 1's, so capacity will be
+higher than T3 reported.** goal.md §4 asks for ≥95% constituent retrieval with
+a ≤1% false-positive rate. T3 asked for **zero** wrong answers at every load.
+These are different questions and give different answers: 95% permits 5%
+failure, so the operating point sits higher than T3's cap. T3's cap of 75–100
+shapes is the *exact-or-refuse* capacity. goal.md's will be larger, and both
+numbers should be published side by side rather than one replacing the other.
+
+**2. §11 forbids storage displacement, and the current build passes it almost
+trivially — which is suspicious rather than reassuring.** A concept here is a
+SHA-256 seed of its own name. The "knowledge base" is a list of names. That is
+a ≥10× advantage over expanded vectors by an enormous margin, but it also means
+the *generators carry no semantics at all*. The meaning has to live somewhere
+real: in the **relations**, which are stored as role-filler bindings in the
+clay. Role atoms carry the semantics; filler atoms are interchangeable. So §6
+composition is achievable, but for a reason worth stating plainly — the system
+does not know what a bird is, it only knows which bird-shaped atom plays the
+role of `isa`. That is a defensible design, and it is not a symbolic knowledge
+base in any usual sense.
+
+**3. §10 and §12 are in direct tension, and this is the experiment most likely
+to fail.** §10 asks for 10⁶ concepts in a fixed 64K Clay. §12 asks for
+practical latency and warns specifically against latency growing with knowledge
+size. Measured: one z-gated read of 8 fields against a 1,024-entry codebook is
+**~9.4 ms batched** (T2), and resonance adds 10–45 ms depending on iterations.
+Reaching 10⁶ concepts by superposition would need ~10⁴ simultaneous activations
+per query — hundreds of seconds. goal.md's own falsification §6 ("query latency
+grows so rapidly that recomputation eliminates the practical advantage") is
+almost certainly the binding constraint, and it should be tested early rather
+than at the end.
+
+---
+
+## 1. Status against goal.md's success gate
+
+Measured numbers are from this build. "untested" means the criterion is
+specified but no gate exists yet — not that it failed.
+
+| # | goal.md criterion | target | status |
+|---|---|---|---|
+| 1 | fixed Clay size | D = 65,536 | ✅ **PASS** (T1: 131,072 bytes at load 0, 1, 500) |
+| 2 | deterministic reconstruction | 100% | ✅ **PASS** (T2: 100/100 exact in a fresh interpreter, seed-derived) |
+| 3 | single-concept resonance | ≥99% top-1 | ✅ **PASS** (T3 at cap: 800/800 fields exact, 3 seeds; 24-seed full-population: 0 wrong) |
+| 4 | superposition capacity | ≥95% at declared N | ⚠️ **PARTIAL** — capacity *is* bounded and measured, but at exact-or-refuse (75–100), not at 95%. Need a threshold sweep to find the 95% point. |
+| 5 | sparsity efficiency | ≥95% at some K, prefer 10× | ❌ **NOT ATTEMPTED** — clay is dense int16. Never tested. |
+| 6 | composition | ≥90% | ❌ **NOT ATTEMPTED** — needs the union codebook (primitives ∪ concept slots) |
+| 7 | selective forgetting | ≥90% suppression | ⚠️ **SUBSTRATE READY, GATE ABSENT** — `Clay.erase` is exact subtraction, verified bit-identical (T4 pattern). Never gated against goal.md's bar. |
+| 8 | reset / state isolation | ≤1% leakage | ✅ **PASS, and provably so** — see §2 below |
+| 9 | temporal reuse, 10,000 cycles | ≤1% degradation | ⚠️ **NOT TESTED at scale** — 250 activations done (T1). 10⁴ cycles untested. |
+| 10 | KB scaling to 10⁶ | constant active memory | ❌ **NOT ATTEMPTED** — and §0.3 predicts latency failure |
+| 11 | no storage displacement | ≥10× | ⚠️ **PASSES TRIVIALLY, see §0.2** — needs an explicit accounting, not an assertion |
+| 12 | reconstruction cost | practical | ⚠️ **PARTIAL** — measured per-stage, not per-query |
+
+**Four criteria pass, two are substrate-ready but ungated, four are untouched.**
+The four untouched ones (5, 6, 10, and the scale half of 12) are where the
+project's actual risk lives.
+
+---
+
+## 2. Criterion 8 is provable rather than measurable — this is a real result
+
+goal.md §8 and §9 ask whether reset leaves hidden accumulation. In an additive
+superposition memory with exact subtraction, this is not an empirical question.
+It is an algebraic identity:
+
+```
+write then erase  ==  subtract the same increments  ==  bit-identical
+```
+
+T1 already measured the pieces: **250 activations left the digest unchanged**,
+and reload matched. `Clay._accumulate` refuses on overflow rather than
+saturating precisely so undo is exact (clay.md §5.3 item 7 records that
+saturating counters break undo).
+
+So criterion 8 passes **by construction**, and criterion 9's "10,000 sequential
+cycles" becomes a test of the *reset implementation*, not of the substrate. If
+a 10⁴-cycle run shows drift, the bug is in reset code, not in the memory model.
+That is worth stating in the results — it converts an open risk into a
+narrow one.
+
+---
+
+## 3. Gate list, in the order that fails fastest
+
+Ordered by information-per-hour, not by goal.md's numbering. Each gate is
+pre-registered before its runner exists.
+
+### G1. Superposition capacity at goal.md's actual bar *(unblocks §4)*
+Sweep N ∈ {1,2,4,…,256}, 8 seeds (not 3 — the 24-seed run showed 3 samples a
+24-seed tail and read a noise ceiling of 5.3 when the truth was 6.4).
+**Pass:** largest N with ≥95% constituent retrieval and ≤1% false positives;
+report the exact-or-refuse N alongside for comparison with T3.
+
+*Already have most of this.* `pipe_budget.py` measured SNR vs load for raw /
+sparsified / resonating stages: median SNR 90 → 45 → 22.7 → 16 → 11.3 at loads
+1 → 4 → 16 → 32 → 64, never-written ceiling ~4.3–5.2 flat, **0 wrong argmaxes
+at every load and every stage**. So the 95% bar is likely met well past 64. G1
+finds where.
+
+### G2. Sparsification *(unblocks §5 — the biggest untouched risk)*
+Sweep K ∈ {128, 256, 512, 1024, 2048, 4096} active coordinates.
+**Pass:** smallest K holding ≥95% retrieval at the operating load from G1;
+report `accuracy / active_coordinates` and `accuracy / bytes`.
+
+Warning: clay.md §5.3 item 9 records a ternary readout giving **confident wrong
+answers** once load passed the cap, and item 10 records that sparsity did *not*
+raise capacity at 50%/25%/6% density. goal.md's K=128 is a 512× reduction from
+65,536 — far past anything tested. **Expect this to be the first hard failure,
+and measure it honestly rather than tuning until it passes.**
+
+### G3. Composition *(unblocks §6)*
+`A binds-to B`, `A isa B`, `A part-of B` via role-filler binding, plus an
+unbound-bundling baseline. Requires the union codebook — concepts must occupy
+slots alongside primitives or a correct concept answer can only refuse
+(verified by probe).
+**Pass:** ≥90% on composed queries, significantly above the unbound baseline.
+
+### G4. Reset and temporal reuse at scale *(closes §8, §9)*
+10,000 cycles of `query → reset → query`, digest checked each cycle.
+**Pass:** digest identical to baseline every cycle; retrieval accuracy within
+1% of first-query at the end. Expected to pass by construction; a failure is a
+reset bug.
+
+### G5. Selective forgetting *(closes §7)*
+`Clay = A+B+C`, remove B by exact subtraction, verify A and C ≥95% and B below
+the false-positive threshold. Report `forgetting_ratio`.
+**Pass:** ≥90% reduction in B's resonance.
+
+### G6. Storage accounting *(closes §11)*
+Report generator bytes, metadata, expanded-vector bytes, clay bytes, index,
+decoder params — for this build and for the expanded-vector baseline.
+**Pass:** ≥10× on persistent representation for the same concept set.
+Must state §0.2's caveat: the generator is a name, so this measures that the
+*representation* is compact, not that the *semantics* are captured.
+
+### G7. Latency versus knowledge size *(closes §12, tests falsification §6)*
+Latency vs number of **activated** shapes, and latency vs total knowledge.
+**Pass:** activated-shape curve flat; report where total-knowledge curve
+breaks the budget. This is the gate that decides whether the workspace thesis
+survives contact with §10.
+
+---
+
+## 4. Standing rules
+
+Inherited from layer 1 and tightened by the 24-seed run:
+
+- **Exact-or-refuse at layer 1; goal.md's own bars at layer 2.** Both
+  published. Never silently substitute one for the other.
+- **z alone, bar 6.5, no absolute score floor.** Score is `dot/D` and
+  unbounded — over 1,600 pure-noise draws it exceeds 0.5 *every time*.
+- **8+ seeds for any max-of-noise statistic**, and report the distribution.
+- **A sampled check never closes a gate.**
+- **Each seed gets its own file**; reused files hold the last seed's content.
+- **Wrong must be 0 at layer 1.** At layer 2, goal.md's declared rates apply
+  and are published as measured, never as "≈".
+- **A failure is a useful result** (goal.md §Falsification). Report the
+  maximum reliable capacity and the breakdown conditions.
+
+## 5. Not being done, and why
+
+- **Goal.md's Track B / cue-driven reshaping.** SR-5 demanded `MISALIGNED`
+  reach 0.90 — a role correlating *nothing* with its item. That bar is wrong
+  for a workspace: partial cue–item correlation is association, not
+  contamination. The redesign is in `derivation.md` §4 and measures the claim
+  that matters — whether the clay adds anything *beyond* what the cue encodes,
+  via a cue-only control at matched correlation.
+- **Infinite memory.** Explicitly not the target, per goal.md.

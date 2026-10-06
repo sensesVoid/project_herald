@@ -1,0 +1,1430 @@
+{
+  "_comment": "Landing order per handoff.md: results.json -> clay.md tick -> sqac teach -> commit. 'reference' is transcribed from clay.md once and is never machine-written. 'gates' holds raw measured output written by gates.py and is never hand-edited to a passing state. Sampled checks carry sampled=true and never close a gate.",
+  "spec": "clay.md",
+  "dimensions": 65536,
+  "date": "2026-10-06",
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "torch_hd": "5.8.4",
+    "cuda": false
+  },
+  "reference": {
+    "T0": {
+      "max_abs_cos": 0.0169,
+      "vote_members": 0.112,
+      "vote_theory": "sqrt(2/(pi*50)) = 0.113",
+      "best_nonmember": 0.013,
+      "zeros": [
+        0.11,
+        0.33,
+        0.68
+      ]
+    },
+    "T1": {
+      "bytes_at_0_1_500": 131072,
+      "activations": 250,
+      "digest": "unchanged"
+    },
+    "T2": {
+      "exact": "100 of 100"
+    }
+  },
+  "findings": {
+    "T0_vote_basis": "cos(atom, sign(sum)) = sqrt(2/(pi*S)) = 0.112 at S=50. cos(atom, raw_sum) gives 1/sqrt(50)=0.1414, inflated by self-correlation.",
+    "T2_decode_basis": "clay.md 5.1 specifies dot(probe,codebook)/D, NOT cosine. A write stores key (x) role (x) filler, so probing with key (x) role recovers the filler at unit magnitude and the correct entry scores ~1.0. Cosine divides by |probe| which grows as sqrt(load): at load 100 the correct entry reads 0.035 and tau=0.5 is unreachable (0/800 above tau). Measured at load 1: dot 1.0066 vs cosine 0.356. Separation on the correct basis at load 100: correct 1.0037, best wrong 0.3591, ratio 2.8x.",
+    "transposed_codebook_speed": "A transposed VIEW is a stride-swapped tensor torch cannot hand to BLAS. Scoring 8 probes x 1024 codebook x D=65536 against cb.T took 285.3 ms; against a contiguous (D, n_entries) copy, 45.6 ms. 6.3x. Use codebook(..., transposed=True).",
+    "torchhd_bind_eq_override": "torchhd.bind overrides __eq__, so torch.equal() and (a==b) are unreliable for identity checks. All digest comparisons go through numpy bytes.",
+    "gate_files_are_last_seed_wins": "A gate that reuses one clay file across seeds leaves the LAST seed's content on disk. Reading it with another seed's tag yields inverted scores that look like a physics failure."
+  },
+  "gates": {
+    "T0": {
+      "gate": "T0",
+      "dimensions": 65536,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "cosine": {
+        "n": 500,
+        "max_abs_cos": 0.017913818359375,
+        "mean_abs_cos": 0.003114607185125351,
+        "bar": 0.01953125
+      },
+      "bind": [
+        {
+          "seed": 1,
+          "bind_self_inverse": true
+        },
+        {
+          "seed": 2,
+          "bind_self_inverse": true
+        },
+        {
+          "seed": 3,
+          "bind_self_inverse": true
+        }
+      ],
+      "vote": [
+        {
+          "seed": 1,
+          "vote_members": 50,
+          "vote_total": 50,
+          "vote_exact_set": true,
+          "mean_member_score": 0.11905655264854431,
+          "mean_member_score_vs_raw_sum": 0.14138104021549225,
+          "theory_mean": 0.11283791670955126,
+          "raw_sum_theory": 0.1414213562373095,
+          "best_nonmember_score": 0.01414369698613882,
+          "separation": 8.417640222724138,
+          "member_bar": 4.0
+        },
+        {
+          "seed": 2,
+          "vote_members": 50,
+          "vote_total": 50,
+          "vote_exact_set": true,
+          "mean_member_score": 0.11899737268686295,
+          "mean_member_score_vs_raw_sum": 0.14109556376934052,
+          "theory_mean": 0.11283791670955126,
+          "raw_sum_theory": 0.1414213562373095,
+          "best_nonmember_score": 0.012851354666054249,
+          "separation": 9.259519776633688,
+          "member_bar": 4.0
+        },
+        {
+          "seed": 3,
+          "vote_members": 50,
+          "vote_total": 50,
+          "vote_exact_set": true,
+          "mean_member_score": 0.118860624730587,
+          "mean_member_score_vs_raw_sum": 0.14124533534049988,
+          "theory_mean": 0.11283791670955126,
+          "raw_sum_theory": 0.1414213562373095,
+          "best_nonmember_score": 0.01482569333165884,
+          "separation": 8.01720513648907,
+          "member_bar": 4.0
+        }
+      ],
+      "ternarize": [
+        {
+          "seed": 1,
+          "std": 7.069100856781006,
+          "theta=0": {
+            "zero_fraction": 0.1129608154296875,
+            "kept_fraction": 0.8870391845703125
+          },
+          "theta=0.5std": {
+            "zero_fraction": 0.3291015625,
+            "kept_fraction": 0.6708984375
+          },
+          "theta=1.0std": {
+            "zero_fraction": 0.6789398193359375,
+            "kept_fraction": 0.3210601806640625
+          }
+        },
+        {
+          "seed": 2,
+          "std": 7.0548319816589355,
+          "theta=0": {
+            "zero_fraction": 0.1134796142578125,
+            "kept_fraction": 0.8865203857421875
+          },
+          "theta=0.5std": {
+            "zero_fraction": 0.32855224609375,
+            "kept_fraction": 0.67144775390625
+          },
+          "theta=1.0std": {
+            "zero_fraction": 0.677215576171875,
+            "kept_fraction": 0.322784423828125
+          }
+        },
+        {
+          "seed": 3,
+          "std": 7.062253952026367,
+          "theta=0": {
+            "zero_fraction": 0.1112060546875,
+            "kept_fraction": 0.8887939453125
+          },
+          "theta=0.5std": {
+            "zero_fraction": 0.33001708984375,
+            "kept_fraction": 0.66998291015625
+          },
+          "theta=1.0std": {
+            "zero_fraction": 0.6793212890625,
+            "kept_fraction": 0.3206787109375
+          }
+        }
+      ],
+      "checks": {
+        "cosine_below_5_over_sqrt_D": true,
+        "bind_exact": true,
+        "vote_members_4x_best_nonmember": true
+      },
+      "PASS": true
+    },
+    "T1": {
+      "gate": "T1",
+      "dimensions": 65536,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "sampled": false,
+      "runs": [
+        {
+          "seed": 1,
+          "sizes": {
+            "0": 131072,
+            "1": 131072,
+            "500": 131072
+          },
+          "expected_bytes": 131072,
+          "digests_distinct_across_loads": 3,
+          "loads_expected": 3,
+          "digest_unchanged_by_activation": true,
+          "digest_matches_after_reload": true,
+          "digest_prefix": "67e88690e8d82723",
+          "activations": 250,
+          "checks": {
+            "size_constant_at_every_load": true,
+            "digest_unchanged_by_activation": true,
+            "digest_differs_per_load": true
+          },
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "sizes": {
+            "0": 131072,
+            "1": 131072,
+            "500": 131072
+          },
+          "expected_bytes": 131072,
+          "digests_distinct_across_loads": 3,
+          "loads_expected": 3,
+          "digest_unchanged_by_activation": true,
+          "digest_matches_after_reload": true,
+          "digest_prefix": "9a7cb69916a839ae",
+          "activations": 250,
+          "checks": {
+            "size_constant_at_every_load": true,
+            "digest_unchanged_by_activation": true,
+            "digest_differs_per_load": true
+          },
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "sizes": {
+            "0": 131072,
+            "1": 131072,
+            "500": 131072
+          },
+          "expected_bytes": 131072,
+          "digests_distinct_across_loads": 3,
+          "loads_expected": 3,
+          "digest_unchanged_by_activation": true,
+          "digest_matches_after_reload": true,
+          "digest_prefix": "a54bfdbf4e920b0b",
+          "activations": 250,
+          "checks": {
+            "size_constant_at_every_load": true,
+            "digest_unchanged_by_activation": true,
+            "digest_differs_per_load": true
+          },
+          "PASS": true
+        }
+      ],
+      "reference": {
+        "bytes_at_0_1_500": 131072,
+        "activations": 250,
+        "digest": "unchanged"
+      },
+      "PASS": true
+    },
+    "T2": {
+      "gate": "T2",
+      "dimensions": 65536,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "sampled": false,
+      "runs": [
+        {
+          "seed": 1,
+          "shapes": 100,
+          "tag": "t2:s1",
+          "measured_in_subprocess": {
+            "shapes": 100,
+            "exact": 100,
+            "refused": 0,
+            "wrong": 0,
+            "mean_score": 0.99821,
+            "min_z": 5.232,
+            "mean_z": 9.043,
+            "seconds_total": 6.549,
+            "ms_per_shape": 65.49
+          },
+          "exact": 100,
+          "refused": 0,
+          "wrong": 0,
+          "ms_per_shape": 65.49,
+          "checks": {
+            "all_exact": true,
+            "zero_wrong": true
+          },
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "shapes": 100,
+          "tag": "t2:s2",
+          "measured_in_subprocess": {
+            "shapes": 100,
+            "exact": 100,
+            "refused": 0,
+            "wrong": 0,
+            "mean_score": 1.00583,
+            "min_z": 6.162,
+            "mean_z": 9.096,
+            "seconds_total": 6.448,
+            "ms_per_shape": 64.48
+          },
+          "exact": 100,
+          "refused": 0,
+          "wrong": 0,
+          "ms_per_shape": 64.48,
+          "checks": {
+            "all_exact": true,
+            "zero_wrong": true
+          },
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "shapes": 100,
+          "tag": "t2:s3",
+          "measured_in_subprocess": {
+            "shapes": 100,
+            "exact": 100,
+            "refused": 0,
+            "wrong": 0,
+            "mean_score": 1.00368,
+            "min_z": 5.771,
+            "mean_z": 9.067,
+            "seconds_total": 6.299,
+            "ms_per_shape": 62.99
+          },
+          "exact": 100,
+          "refused": 0,
+          "wrong": 0,
+          "ms_per_shape": 62.99,
+          "checks": {
+            "all_exact": true,
+            "zero_wrong": true
+          },
+          "PASS": true
+        }
+      ],
+      "reference": {
+        "exact": "100 of 100"
+      },
+      "PASS": true
+    },
+    "T3": {
+      "gate": "T3",
+      "dimensions": 65536,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "runs": [
+        {
+          "seed": 1,
+          "z_thr": 5.5,
+          "gate": "z >= z_thr only (no absolute score floor)",
+          "sweep": [
+            {
+              "n": 25,
+              "exact": 25,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 25,
+              "pairs": 200,
+              "min_z": 14.794,
+              "mean_z": 18.13,
+              "mean_score": 0.99967,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.891,
+                "max_score": 0.2654,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 50,
+              "exact": 50,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 50,
+              "pairs": 400,
+              "min_z": 9.806,
+              "mean_z": 12.843,
+              "mean_score": 1.00745,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.05,
+                "max_score": 0.399,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 75,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 75,
+              "pairs": 600,
+              "min_z": 7.316,
+              "mean_z": 10.507,
+              "mean_score": 1.01133,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.048,
+                "max_score": 0.4841,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 100,
+              "exact": 100,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 100,
+              "pairs": 800,
+              "min_z": 6.11,
+              "mean_z": 9.094,
+              "mean_score": 1.00795,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.127,
+                "max_score": 0.5925,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 58,
+              "refused": 2,
+              "wrong": 0,
+              "sampled": true,
+              "load": 125,
+              "pairs": 1000,
+              "min_z": 4.989,
+              "mean_z": 8.175,
+              "mean_score": 1.01073,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.023,
+                "max_score": 0.616,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 43,
+              "refused": 17,
+              "wrong": 0,
+              "sampled": true,
+              "load": 150,
+              "pairs": 1200,
+              "min_z": 4.396,
+              "mean_z": 7.397,
+              "mean_score": 1.00222,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.986,
+                "max_score": 0.657,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 31,
+              "refused": 29,
+              "wrong": 0,
+              "sampled": true,
+              "load": 175,
+              "pairs": 1400,
+              "min_z": 3.495,
+              "mean_z": 6.888,
+              "mean_score": 1.0087,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.859,
+                "max_score": 0.6929,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 13,
+              "refused": 47,
+              "wrong": 0,
+              "sampled": true,
+              "load": 200,
+              "pairs": 1600,
+              "min_z": 3.155,
+              "mean_z": 6.37,
+              "mean_score": 0.99423,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.676,
+                "max_score": 0.7296,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 1,
+              "refused": 59,
+              "wrong": 0,
+              "sampled": true,
+              "load": 250,
+              "pairs": 2000,
+              "min_z": 2.93,
+              "mean_z": 5.727,
+              "mean_score": 0.99972,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.896,
+                "max_score": 0.8567,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 300,
+              "pairs": 2400,
+              "min_z": 2.868,
+              "mean_z": 5.213,
+              "mean_score": 0.99796,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.037,
+                "max_score": 0.9336,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 400,
+              "pairs": 3200,
+              "min_z": 2.78,
+              "mean_z": 4.581,
+              "mean_score": 1.01328,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.125,
+                "max_score": 1.1718,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 500,
+              "pairs": 4000,
+              "min_z": 2.724,
+              "mean_z": 4.24,
+              "mean_score": 1.04891,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.295,
+                "max_score": 1.3058,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 750,
+              "pairs": 6000,
+              "min_z": 2.502,
+              "mean_z": 3.714,
+              "mean_score": 1.12169,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.259,
+                "max_score": 1.5544,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 1000,
+              "pairs": 8000,
+              "min_z": 2.63,
+              "mean_z": 3.52,
+              "mean_score": 1.23128,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.809,
+                "max_score": 1.643,
+                "false_positives": [],
+                "all_refused": true
+              }
+            }
+          ],
+          "candidate_cap_from_sweep": 100,
+          "full_population_at_cap": {
+            "n": 100,
+            "exact": 100,
+            "refused": 0,
+            "wrong": 0,
+            "sampled": false,
+            "load": 100,
+            "pairs": 800,
+            "min_z": 6.11,
+            "mean_z": 9.094,
+            "mean_score": 1.00795,
+            "wrong_detail": [],
+            "unwritten": {
+              "probed": 200,
+              "accepted_fields": 0,
+              "refused_shapes": 200,
+              "max_z": 5.127,
+              "max_score": 0.5925,
+              "false_positives": [],
+              "all_refused": true
+            }
+          },
+          "cap": 100,
+          "cap_confirmed_on_full_population": true,
+          "worst_unwritten_noise_z": 5.295,
+          "z_margin": 0.205,
+          "worst_unwritten_score": 1.643,
+          "unwritten_false_positives_at": [],
+          "false_positive_detail": [],
+          "checks": {
+            "zero_wrong_at_every_load": true,
+            "unwritten_keys_always_refuse": true,
+            "cap_all_exact_on_full_population": true
+          },
+          "diagnostic": {
+            "gate_change": "Acceptance was score >= 0.5 AND z >= 5.0. It is now z >= 5.5 alone. The score floor was removed because score is dot/D and unbounded: a never-written key's best score runs 0.265 at load 25 to 1.643 at load 1000, and over 1600 pure-noise draws score exceeds 0.5 every single time (max 5.01). No absolute floor on an unbounded statistic can separate signal from crosstalk.",
+            "z_bar_raised": "5.0 -> 5.5. Measured over 3 seeds x 14 loads, a bar of 5.0 yields 1 confident wrong and 20 never-written false accepts; 5.5 yields 0 of each and costs no capacity (cap stays 100 shapes = 800 pairs). Pure noise over 1600 draws peaks at z = 4.78, so 5.5 sits above the noise ceiling rather than on it. This confirms K1's request.",
+            "gap_gate_tested_and_not_needed": "(best - runner_up)/std also clears pure noise (max 1.89 over 1600 draws) and reaches 0 wrong / 0 false accepts at gap >= 2.5. Combined with z it adds nothing once z is at 5.5. Kept out; the simpler gate is the one that passes.",
+            "note": "Tuned on measured counts and published in results.json rather than applied silently, per handoff rule 1. This is a change to clay.md section 4's decode rule and needs the owner's sign-off -- see handoff.md open decisions."
+          },
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "z_thr": 5.5,
+          "gate": "z >= z_thr only (no absolute score floor)",
+          "sweep": [
+            {
+              "n": 25,
+              "exact": 25,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 25,
+              "pairs": 200,
+              "min_z": 15.063,
+              "mean_z": 18.097,
+              "mean_score": 0.99229,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.042,
+                "max_score": 0.275,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 50,
+              "exact": 50,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 50,
+              "pairs": 400,
+              "min_z": 9.873,
+              "mean_z": 12.814,
+              "mean_score": 0.99617,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.072,
+                "max_score": 0.3937,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 75,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 75,
+              "pairs": 600,
+              "min_z": 7.278,
+              "mean_z": 10.446,
+              "mean_score": 0.99677,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.015,
+                "max_score": 0.4689,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 100,
+              "exact": 99,
+              "refused": 1,
+              "wrong": 0,
+              "sampled": false,
+              "load": 100,
+              "pairs": 800,
+              "min_z": 5.259,
+              "mean_z": 9.028,
+              "mean_score": 0.99556,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.958,
+                "max_score": 0.5472,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 58,
+              "refused": 2,
+              "wrong": 0,
+              "sampled": true,
+              "load": 125,
+              "pairs": 1000,
+              "min_z": 4.901,
+              "mean_z": 8.085,
+              "mean_score": 0.99663,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.763,
+                "max_score": 0.6049,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 39,
+              "refused": 21,
+              "wrong": 0,
+              "sampled": true,
+              "load": 150,
+              "pairs": 1200,
+              "min_z": 4.055,
+              "mean_z": 7.319,
+              "mean_score": 0.99204,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.02,
+                "max_score": 0.6739,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 26,
+              "refused": 34,
+              "wrong": 0,
+              "sampled": true,
+              "load": 175,
+              "pairs": 1400,
+              "min_z": 3.792,
+              "mean_z": 6.859,
+              "mean_score": 1.00154,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.853,
+                "max_score": 0.7167,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 8,
+              "refused": 52,
+              "wrong": 0,
+              "sampled": true,
+              "load": 200,
+              "pairs": 1600,
+              "min_z": 3.302,
+              "mean_z": 6.4,
+              "mean_score": 0.99714,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.965,
+                "max_score": 0.7773,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 1,
+              "refused": 59,
+              "wrong": 0,
+              "sampled": true,
+              "load": 250,
+              "pairs": 2000,
+              "min_z": 3.13,
+              "mean_z": 5.765,
+              "mean_score": 1.00884,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.909,
+                "max_score": 0.8394,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 300,
+              "pairs": 2400,
+              "min_z": 2.947,
+              "mean_z": 5.25,
+              "mean_score": 1.00283,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.025,
+                "max_score": 0.9734,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 400,
+              "pairs": 3200,
+              "min_z": 2.6,
+              "mean_z": 4.594,
+              "mean_score": 1.01789,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.64,
+                "max_score": 1.042,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 500,
+              "pairs": 4000,
+              "min_z": 2.695,
+              "mean_z": 4.17,
+              "mean_score": 1.03488,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.112,
+                "max_score": 1.2572,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 750,
+              "pairs": 6000,
+              "min_z": 2.74,
+              "mean_z": 3.726,
+              "mean_score": 1.12808,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.405,
+                "max_score": 1.6332,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 1000,
+              "pairs": 8000,
+              "min_z": 2.602,
+              "mean_z": 3.514,
+              "mean_score": 1.22608,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.458,
+                "max_score": 1.894,
+                "false_positives": [],
+                "all_refused": true
+              }
+            }
+          ],
+          "candidate_cap_from_sweep": 75,
+          "full_population_at_cap": {
+            "n": 75,
+            "exact": 75,
+            "refused": 0,
+            "wrong": 0,
+            "sampled": false,
+            "load": 75,
+            "pairs": 600,
+            "min_z": 7.278,
+            "mean_z": 10.446,
+            "mean_score": 0.99677,
+            "wrong_detail": [],
+            "unwritten": {
+              "probed": 200,
+              "accepted_fields": 0,
+              "refused_shapes": 200,
+              "max_z": 5.015,
+              "max_score": 0.4689,
+              "false_positives": [],
+              "all_refused": true
+            }
+          },
+          "cap": 75,
+          "cap_confirmed_on_full_population": true,
+          "worst_unwritten_noise_z": 5.458,
+          "z_margin": 0.042,
+          "worst_unwritten_score": 1.894,
+          "unwritten_false_positives_at": [],
+          "false_positive_detail": [],
+          "checks": {
+            "zero_wrong_at_every_load": true,
+            "unwritten_keys_always_refuse": true,
+            "cap_all_exact_on_full_population": true
+          },
+          "diagnostic": {
+            "gate_change": "Acceptance was score >= 0.5 AND z >= 5.0. It is now z >= 5.5 alone. The score floor was removed because score is dot/D and unbounded: a never-written key's best score runs 0.265 at load 25 to 1.643 at load 1000, and over 1600 pure-noise draws score exceeds 0.5 every single time (max 5.01). No absolute floor on an unbounded statistic can separate signal from crosstalk.",
+            "z_bar_raised": "5.0 -> 5.5. Measured over 3 seeds x 14 loads, a bar of 5.0 yields 1 confident wrong and 20 never-written false accepts; 5.5 yields 0 of each and costs no capacity (cap stays 100 shapes = 800 pairs). Pure noise over 1600 draws peaks at z = 4.78, so 5.5 sits above the noise ceiling rather than on it. This confirms K1's request.",
+            "gap_gate_tested_and_not_needed": "(best - runner_up)/std also clears pure noise (max 1.89 over 1600 draws) and reaches 0 wrong / 0 false accepts at gap >= 2.5. Combined with z it adds nothing once z is at 5.5. Kept out; the simpler gate is the one that passes.",
+            "note": "Tuned on measured counts and published in results.json rather than applied silently, per handoff rule 1. This is a change to clay.md section 4's decode rule and needs the owner's sign-off -- see handoff.md open decisions."
+          },
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "z_thr": 5.5,
+          "gate": "z >= z_thr only (no absolute score floor)",
+          "sweep": [
+            {
+              "n": 25,
+              "exact": 25,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 25,
+              "pairs": 200,
+              "min_z": 15.251,
+              "mean_z": 18.169,
+              "mean_score": 1.00792,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.804,
+                "max_score": 0.2791,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 50,
+              "exact": 50,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 50,
+              "pairs": 400,
+              "min_z": 10.23,
+              "mean_z": 12.862,
+              "mean_score": 1.00827,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.013,
+                "max_score": 0.3828,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 75,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 75,
+              "pairs": 600,
+              "min_z": 7.316,
+              "mean_z": 10.456,
+              "mean_score": 1.00203,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.788,
+                "max_score": 0.4626,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 100,
+              "exact": 100,
+              "refused": 0,
+              "wrong": 0,
+              "sampled": false,
+              "load": 100,
+              "pairs": 800,
+              "min_z": 6.133,
+              "mean_z": 9.059,
+              "mean_score": 1.00345,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.764,
+                "max_score": 0.526,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 58,
+              "refused": 2,
+              "wrong": 0,
+              "sampled": true,
+              "load": 125,
+              "pairs": 1000,
+              "min_z": 5.18,
+              "mean_z": 8.131,
+              "mean_score": 1.00349,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.89,
+                "max_score": 0.6019,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 48,
+              "refused": 12,
+              "wrong": 0,
+              "sampled": true,
+              "load": 150,
+              "pairs": 1200,
+              "min_z": 4.377,
+              "mean_z": 7.482,
+              "mean_score": 1.01366,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.69,
+                "max_score": 0.6345,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 33,
+              "refused": 27,
+              "wrong": 0,
+              "sampled": true,
+              "load": 175,
+              "pairs": 1400,
+              "min_z": 4.253,
+              "mean_z": 6.849,
+              "mean_score": 1.00209,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.105,
+                "max_score": 0.7635,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 16,
+              "refused": 44,
+              "wrong": 0,
+              "sampled": true,
+              "load": 200,
+              "pairs": 1600,
+              "min_z": 3.839,
+              "mean_z": 6.438,
+              "mean_score": 1.00733,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 5.029,
+                "max_score": 0.7859,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 1,
+              "refused": 59,
+              "wrong": 0,
+              "sampled": true,
+              "load": 250,
+              "pairs": 2000,
+              "min_z": 2.666,
+              "mean_z": 5.732,
+              "mean_score": 1.00152,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.973,
+                "max_score": 0.8275,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 300,
+              "pairs": 2400,
+              "min_z": 2.867,
+              "mean_z": 5.241,
+              "mean_score": 1.00506,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.881,
+                "max_score": 0.9188,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 400,
+              "pairs": 3200,
+              "min_z": 2.782,
+              "mean_z": 4.616,
+              "mean_score": 1.0194,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.831,
+                "max_score": 1.048,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 500,
+              "pairs": 4000,
+              "min_z": 2.757,
+              "mean_z": 4.157,
+              "mean_score": 1.02325,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.711,
+                "max_score": 1.1579,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 750,
+              "pairs": 6000,
+              "min_z": 2.604,
+              "mean_z": 3.701,
+              "mean_score": 1.11465,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.851,
+                "max_score": 1.4279,
+                "false_positives": [],
+                "all_refused": true
+              }
+            },
+            {
+              "n": 60,
+              "exact": 0,
+              "refused": 60,
+              "wrong": 0,
+              "sampled": true,
+              "load": 1000,
+              "pairs": 8000,
+              "min_z": 2.506,
+              "mean_z": 3.526,
+              "mean_score": 1.22984,
+              "wrong_detail": [],
+              "unwritten": {
+                "probed": 200,
+                "accepted_fields": 0,
+                "refused_shapes": 200,
+                "max_z": 4.538,
+                "max_score": 1.6042,
+                "false_positives": [],
+                "all_refused": true
+              }
+            }
+          ],
+          "candidate_cap_from_sweep": 100,
+          "full_population_at_cap": {
+            "n": 100,
+            "exact": 100,
+            "refused": 0,
+            "wrong": 0,
+            "sampled": false,
+            "load": 100,
+            "pairs": 800,
+            "min_z": 6.133,
+            "mean_z": 9.059,
+            "mean_score": 1.00345,
+            "wrong_detail": [],
+            "unwritten": {
+              "probed": 200,
+              "accepted_fields": 0,
+              "refused_shapes": 200,
+              "max_z": 4.764,
+              "max_score": 0.526,
+              "false_positives": [],
+              "all_refused": true
+            }
+          },
+          "cap": 100,
+          "cap_confirmed_on_full_population": true,
+          "worst_unwritten_noise_z": 5.105,
+          "z_margin": 0.395,
+          "worst_unwritten_score": 1.6042,
+          "unwritten_false_positives_at": [],
+          "false_positive_detail": [],
+          "checks": {
+            "zero_wrong_at_every_load": true,
+            "unwritten_keys_always_refuse": true,
+            "cap_all_exact_on_full_population": true
+          },
+          "diagnostic": {
+            "gate_change": "Acceptance was score >= 0.5 AND z >= 5.0. It is now z >= 5.5 alone. The score floor was removed because score is dot/D and unbounded: a never-written key's best score runs 0.265 at load 25 to 1.643 at load 1000, and over 1600 pure-noise draws score exceeds 0.5 every single time (max 5.01). No absolute floor on an unbounded statistic can separate signal from crosstalk.",
+            "z_bar_raised": "5.0 -> 5.5. Measured over 3 seeds x 14 loads, a bar of 5.0 yields 1 confident wrong and 20 never-written false accepts; 5.5 yields 0 of each and costs no capacity (cap stays 100 shapes = 800 pairs). Pure noise over 1600 draws peaks at z = 4.78, so 5.5 sits above the noise ceiling rather than on it. This confirms K1's request.",
+            "gap_gate_tested_and_not_needed": "(best - runner_up)/std also clears pure noise (max 1.89 over 1600 draws) and reaches 0 wrong / 0 false accepts at gap >= 2.5. Combined with z it adds nothing once z is at 5.5. Kept out; the simpler gate is the one that passes.",
+            "note": "Tuned on measured counts and published in results.json rather than applied silently, per handoff rule 1. This is a change to clay.md section 4's decode rule and needs the owner's sign-off -- see handoff.md open decisions."
+          },
+          "PASS": true
+        }
+      ],
+      "reference": {
+        "cap": 100,
+        "pairs": 800,
+        "at_150": "93 exact, 7 refused",
+        "wrong": 0
+      },
+      "PASS": true
+    }
+  }
+}

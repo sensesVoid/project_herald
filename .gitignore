@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Index/cache — regenerable, never evidence
+.codegraph/
+*.egg-info/
+
+# Gate working files. Regenerable from gates.py; results.json is the ledger.
+clay_t*.bin
+*.clay
+
+# Large derived caches. t3_seed_stats.json is 28 MB of per-field statistics
+# rebuilt by t3_wide_seeds.py; t3_wide_report.json (the summary) IS committed.
+t3_seed_stats.json
+pipe_stage_budget.json
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
