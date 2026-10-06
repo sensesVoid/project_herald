@@ -7,44 +7,67 @@ shape. Clean-room rebuild from `clay.md`, which is the source of truth.
 
 ## 1. Retrieval procedure (do these in order)
 
-1. Read `clay.md`. It is the spec and the only source of truth. Every gate,
-   bar and reference number comes from it.
-2. Read this file top to bottom.
-3. Run the gates (each writes its own raw numbers into `results.json`):
+1. Read `specs/goal.md`. It is the **goal** — twelve success criteria and the
+   falsification conditions.
+2. Read `specs/clay.md`. It is **layer 1, the substrate**, and the source of
+   truth for every gate bar and reference number in T0–T7.
+3. Read this file top to bottom.
+4. Run the gates **from the repo root** (each writes its own raw numbers into
+   `results/results.json`):
    ```
-   .\.venv\Scripts\python.exe gates.py T0
-   .\.venv\Scripts\python.exe gates.py T1
-   .\.venv\Scripts\python.exe gates.py T2
+   .\.venv\Scripts\python.exe experiments\gates.py T0
+   .\.venv\Scripts\python.exe experiments\gates.py T1
+   .\.venv\Scripts\python.exe experiments\gates.py T2
+   .\.venv\Scripts\python.exe experiments\gates.py T3
    ```
-4. Query the project memory for prior findings:
+5. Query the project memory for prior findings:
    ```
    sqac search "<topic>" --db .sqac/project.sqac
    ```
-5. Check `results.json` for recorded gate outcomes.
+6. Check `results/results.json` for recorded gate outcomes.
 
 ---
 
 ## 2. Where things are
 
+```
+specs/        the five documents that define the work
+src/          the substrate and the fresh-process verifier
+experiments/  gate runners and diagnostics
+results/      the evidence ledger and reports
+.artifacts/   regenerable working files (gitignored)
+```
+
 | Thing | Path |
 |---|---|
-| **THE SPEC (source of truth)** | `clay.md` |
-| Substrate: atoms, codebook, Clay, decode | `clay.py` |
-| Gates, one function each | `gates.py` |
-| Fresh-process verifier for T2 | `recall_fresh.py` |
-| T0 vote-definition investigation | `diag_t0_vote.py` |
-| T2 tau/scoring-basis investigation | `diag_t2_tau.py` |
-| T2 single-shape unpack investigation | `diag_t2_unpack.py` |
-| Recorded gate numbers | `results.json` |
-| Project memory cartridge | `.sqac/project.sqac` |
+| **THE GOAL** | `specs/goal.md` |
+| **Layer-1 substrate (source of truth for the box)** | `specs/clay.md` |
+| Training regime (dictionary, infinite regress) | `specs/TRAINING.md` |
+| Layer 2 — derivation and composition | `specs/derivation.md` |
+| Gate order and status against goal.md | `specs/PLAN.md` |
+| Substrate: atoms, codebook, Clay, decode | `src/clay.py` |
+| Folder layout, single source of truth | `src/paths.py` |
+| Gates, one function each | `experiments/gates.py` |
+| Fresh-process verifier for T2 | `src/recall_fresh.py` |
+| Investigations whose answers became law | `experiments/diag_*.py` |
+| 24-seed threshold comparison | `experiments/t3_wide_seeds.py`, `experiments/t3_report.py` |
+| Recorded gate numbers | `results/results.json` |
+| Wide-seed report | `results/t3_wide_report.json` |
+| Project memory cartridge | `.sqac/project.sqac` (gitignored — rebuild with `sqac init . -o .sqac`) |
 | Interpreter | `.venv\Scripts\python.exe` |
 
 **Reference material, NOT source of truth** (read if a question comes up,
 never cite as a result):
 - `Grey_Alien\Project_SynthQuant\HD_MOE` — a related but *different* program.
-  Its SR-2..SR-7 tested "cue drives the clay" and mostly falsified it; its
-  "clay" is not necessarily the same machine as this one.
-- `Grey_Alien\_archive` — retired work (KGM, HRR/SDD literature notes).
+  Its SR-2..SR-7 tested "cue drives the clay"; note the owner's ruling on that
+  series: SR-2 declared its own probe **vacuous**, SR-6 was **falsified by its
+  own run**, and SR-6b found a **second leak axis** the SR-5 law did not have.
+  Treat SR's conclusions as *unproven*, not settled — but its two useful
+  measurements stand: CONTAINMENT-0 (≥128 role-bound slots clean, depth 6) and
+  the DCT graduation regime reused in `specs/TRAINING.md`.
+- `Grey_Alien\_archive` — retired work (KGM, HRR/SDD literature notes). Source of
+  the BAG law (definitions are order-free sets) and the A-9.1 law (never snap a
+  bind/unbind product).
 
 ---
 
@@ -54,15 +77,22 @@ never cite as a result):
 |---|---|---|
 | **T0 substrate** | ✅ **PASS**, 3 seeds | cosine max 0.0179 (bar 0.0195, ref 0.0169) · bind self-inverse 3/3 · vote 50/50 exact set, member 0.119 (ref 0.112), best non-member 0.013 (ref 0.013), separation 8.0–9.3× against a 4× bar · ternary zeros 11%/33%/68% (ref identical) |
 | **T1 round trip** | ✅ **PASS**, 3 seeds | 131,072 bytes at load 0, 1 and 500 (ref identical) · 250 activations left the digest unchanged · reload from file matched the digest exactly |
-| **T2 fresh process** | ✅ **PASS**, 3 seeds | 100/100 exact, 0 refused, 0 wrong in a separate interpreter given only the clay file (ref 100/100) · min z 5.23–6.16, mean z ~9.05 · 62–67 ms/shape |
-| T3 load curve | not started | |
+| **T2 fresh process** | ✅ **PASS at z=5.0**, ⚠️ 98–100/100 at z=5.5, 3 seeds | 100/100 exact at the original bar; at the current bar seed 1 reads 98/100 (2 fields at min_z 5.232 refuse), seeds 2–3 stay 100/100. **0 wrong everywhere.** Separate interpreter given only the clay file · min z 5.23–6.16, mean z ~9.05 · 66–76 ms/shape |
+| **T3 load curve** | ✅ **PASS**, 24 seeds | cap **75 shapes (600 pairs)** at the current z=6.5 bar on 22/24 seeds; 0 wrong at every load from 25 to 1,000 · noise ceiling **6.402** over 384,000 never-written probes · never-written keys refuse at every load |
 | T4–T7 | not started | |
-| Phase 2 (R/M/C/S/B/D/K/W) | not started | |
+| Layer 2 (D-series) | not started | |
+| Training regime (G-R0…G-R6) | not started | — **G-R1 blocks the rest** (codebook RAM) |
 
-**T0, T1 and T2 are ticked in `clay.md` §5.2.** T3 (load curve, capacity cap) is next.
+**T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
+undo against a full manifest) or G-R0 (data integrity, no clay).
 
-Timing note: 62 ms/shape against clay.md's 37 ms reference, on CPU with no
+Timing note: 66–76 ms/shape against clay.md's 37 ms reference, on CPU with no
 GPU. The gap is the codebook matmul; see law 8 below before chasing it.
+
+**Threshold history — do not compare runs across these without checking.**
+z = 5.0 (original) → 5.5 (after the 3-seed T3 run) → 6.5 (after the 24-seed run,
+which showed the true noise ceiling was 6.402 and not ~5.3). Each raise cost
+capacity: 5.5 → cap 100, 6.5 → cap 75. Every gate result now records its own bar.
 
 ---
 
@@ -108,7 +138,8 @@ These come from `clay.md` §3. They are not negotiable per-gate.
    break undo (clay.md §5.3 item 7).
 6. **3 seeds minimum** on any boundary result before quoting it.
 7. **Never tick a box on a sampled result.** Full-population check, then tick.
-8. **Landing order:** `results.json` → `clay.md` tick → sqac teach → commit.
+8. **Landing order:** `results/results.json` → `specs/clay.md` tick → sqac
+   teach → commit.
 9. **A gate that has zero instances is not evidence.** If a gate would pass
    vacuously, it is not a gate.
 

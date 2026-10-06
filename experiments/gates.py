@@ -27,6 +27,9 @@ import numpy as np
 import torch
 import torchhd
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+
 from clay import (
     CLAY_BYTES,
     D,
@@ -43,6 +46,7 @@ from clay import (
     vectors_to_fields,
 )
 from clay import _seed_of
+from paths import ARTIFACTS, LEDGER, RECALL_FRESH, ensure_artifacts
 
 N_ATOMS = 500
 VOTE_SIZE = 50
@@ -171,7 +175,7 @@ def gate_ternarize(seed: int) -> dict:
 
 T1_LOADS = (0, 1, 500)
 T1_ACTIVATIONS = 250
-T1_PATH = "clay_t1.bin"
+T1_PATH = os.path.join(ARTIFACTS, "clay_t1.bin")
 
 
 def gate_t1_round_trip(seed: int) -> dict:
@@ -180,6 +184,7 @@ def gate_t1_round_trip(seed: int) -> dict:
     # rather than three runs over identical content. clay.md rule 6 wants 3
     # seeds on any boundary result; T1 is not a boundary, but three identical
     # digests would look like three confirmations and mean one.
+    ensure_artifacts()
     tag = f"t1:s{seed}"
     clay = Clay()
     cb = codebook("f:", N_FILLERS)
@@ -242,7 +247,7 @@ def gate_t1_round_trip(seed: int) -> dict:
 # Reference: 100 of 100 exact.
 
 T2_SHAPES = 100
-T2_PATH = "clay_t2.bin"
+T2_PATH = os.path.join(ARTIFACTS, "clay_t2.bin")
 
 
 # ============================================================ T3 load curve
@@ -531,8 +536,15 @@ def print_t3(result: dict) -> None:
     print("           f = full population, s = labelled sample")
 
 
-def gate_t2_fresh_process(seed: int) -> dict:
-    """Write a clay here, verify it in a subprocess that only sees the file."""
+def gate_t2_fresh_process(seed: int, *, z_thr: float = 5.5) -> dict:
+    """Write a clay here, verify it in a subprocess that only sees the file.
+
+    ``z_thr`` is passed explicitly and recorded in the result, because the bar
+    is a property of the measurement and a run whose bar is not recorded cannot
+    be compared against any other run. T2's published "100 of 100" reference
+    was measured at 5.0; at 5.5 seed 1 reads 98/100.
+    """
+    ensure_artifacts()
     tag = f"t2:s{seed}"
     clay = Clay()
     cb = codebook("f:", N_FILLERS)
@@ -544,7 +556,7 @@ def gate_t2_fresh_process(seed: int) -> dict:
     # A separate interpreter. Nothing is inherited: no atoms, no codebook, no
     # clay object. If this subprocess can recall, the file carried the memory.
     completed = subprocess.run(
-        [sys.executable, "recall_fresh.py", T2_PATH, str(T2_SHAPES), tag],
+        [sys.executable, RECALL_FRESH, T2_PATH, str(T2_SHAPES), tag, str(z_thr)],
         capture_output=True,
         text=True,
     )
@@ -561,6 +573,7 @@ def gate_t2_fresh_process(seed: int) -> dict:
         "seed": seed,
         "shapes": T2_SHAPES,
         "tag": tag,
+        "z_thr": z_thr,
         "measured_in_subprocess": measured,
         "exact": measured["exact"],
         "refused": measured["refused"],
@@ -701,10 +714,10 @@ if __name__ == "__main__":
     runner, printer = GATES[which]
     result = runner()
 
-    with open("results.json", encoding="utf-8") as fh:
+    with open(LEDGER, encoding="utf-8") as fh:
         ledger = json.load(fh)
     ledger["gates"][which] = result
-    with open("results.json", "w", encoding="utf-8") as fh:
+    with open(LEDGER, "w", encoding="utf-8") as fh:
         json.dump(ledger, fh, indent=2)
 
     printer(result)

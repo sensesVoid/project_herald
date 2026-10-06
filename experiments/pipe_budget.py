@@ -38,6 +38,13 @@ import numpy as np
 import torch
 import torchhd
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+from paths import PIPE_BUDGET
+
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+
 from clay import (
     D,
     N_FILLERS,
@@ -204,9 +211,9 @@ def main():
                   f"{ceil:>8.2f} {med - ceil:>8.2f} {wrong:>9}")
         print()
 
-    with open("pipe_stage_budget.json", "w", encoding="utf-8") as fh:
+    with open(PIPE_BUDGET, "w", encoding="utf-8") as fh:
         json.dump(all_rows, fh, indent=2)
-    print("wrote pipe_stage_budget.json")
+    print(f"wrote {PIPE_BUDGET}")
 
 
 if __name__ == "__main__":

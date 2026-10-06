@@ -24,6 +24,9 @@ This measures the score and z distributions against load and decides.
 import numpy as np
 import torch
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+
 from clay import (
     D,
     N_FILLERS,

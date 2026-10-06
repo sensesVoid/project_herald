@@ -32,6 +32,13 @@ import sys
 import numpy as np
 import torch
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+from paths import T3_STATS
+
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+
 from clay import (
     D,
     N_FILLERS,
@@ -51,7 +58,7 @@ SCREEN_LOADS = (200, 300, 500, 1000)
 """Above the cap. Sampled, to show z stays load-independent and never-wrong."""
 
 N_PROBE = 200
-CACHE = "t3_seed_stats.json"
+CACHE = T3_STATS
 
 THRESHOLDS = (5.0, 5.25, 5.5, 5.75, 6.0, 6.5)
 

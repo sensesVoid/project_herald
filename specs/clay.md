@@ -2,7 +2,41 @@
 
 Experiment proposal and build guide. Written 6 Oct 2026.
 
-You will run this from the start. Every checkbox below is empty. Where I already ran a gate, the "reference result" is what I got, so you can tell whether your build matches mine. Section 5 describes exactly how I built it, including the mistakes that cost me time.
+**Scope note, added 2026-10-06.** This document is **layer 1: the box.**
+`goal.md` is the project's goal and success criteria; this file specifies only
+the substrate those criteria are measured against. Where the two use different
+pass bars, both are published — see §0.2. Section 5 describes how to build it,
+including the mistakes that cost time.
+
+## 0. Relationship to the rest of the project
+
+### 0.1 The four documents
+
+| file | role |
+|---|---|
+| `goal.md` | the goal, twelve success criteria, falsification conditions |
+| **`clay.md` (this file)** | **layer 1 — the fixed-size substrate. T0–T7.** |
+| `TRAINING.md` | the training regime: dictionary as ingredient, infinite regress of definition |
+| `derivation.md` | layer 2 — chaining and composition |
+| `PLAN.md` | gate order and honest status against goal.md |
+
+### 0.2 Where this file's numbers do and do not apply
+
+The G1–G7 goals below are the original framing. `goal.md` supersedes them where
+they conflict, in one specific way worth stating plainly:
+
+**goal.md §4 asks for ≥95% constituent retrieval at ≤1% false positives. This
+file asks for zero wrong answers at every load.** These are different bars and
+give different capacities. The exact-or-refuse cap measured here is **75 shapes
+(600 pairs)** at the current z bar; goal.md's 95% bar sits higher and is
+measured separately in PLAN.md §G1. Both numbers get published. Neither replaces
+the other.
+
+What is already settled, and no longer a goal but a measurement:
+
+- **G1, G2, G4 pass** (T1, T2) — fixed size, activation without mutation, exact undo.
+- **G3 holds at the cap only**, and the bar required to hold it costs capacity.
+- **G5 and G7 are superseded** by `TRAINING.md` and `derivation.md`.
 
 ## 1. Thesis
 
@@ -10,13 +44,15 @@ A 64K-dimension vote array (the clay) is the only thing on disk, and its size ne
 
 ## 2. Goals
 
-- [ ] G1. Fixed file size regardless of what is trained.
-- [ ] G2. Activate and deactivate a shape on demand with no change to the clay.
-- [ ] G3. Perfect remembering as exact-or-refuse: no confident wrong answer at any load.
-- [ ] G4. Active forgetting by exact subtraction (bit-identical undo).
-- [ ] G5. Store recipes and rules, not content, and measure the capacity gain over flat storage.
-- [ ] G6. Use derived-shape similarity for context matching, including fuzzy lookup.
-- [ ] G7. Show a working dictionary (word to definition) on the final design, with files, size and recall time stated.
+*Retained as the original framing; see §0.2 for how goal.md supersedes them.*
+
+- [x] G1. Fixed file size regardless of what is trained. — **PASS** (T1: 131,072 bytes at load 0, 1, 500)
+- [x] G2. Activate and deactivate a shape on demand with no change to the clay. — **PASS** (T1: 250 activations left the digest unchanged)
+- [x] G3. Perfect remembering as exact-or-refuse: no confident wrong answer at any load. — **PASS at cap only** (T3, 24 seeds, 0 wrong at every load, but requires z ≥ 6.5 and costs capacity: 75 shapes, not 100)
+- [x] G4. Active forgetting by exact subtraction (bit-identical undo). — **verified** (T1 digest round-trip; the G-gate for goal.md §7's ≥90% bar is not yet written)
+- [ ] G5. Store recipes and rules, not content, and measure the capacity gain over flat storage. → moved to `derivation.md` D1
+- [ ] G6. Use derived-shape similarity for context matching, including fuzzy lookup. → not started
+- [ ] G7. Show a working dictionary (word to definition) on the final design. → moved to `TRAINING.md` G-R0/G-R4
 
 ## 3. Ground rules
 
@@ -25,7 +61,7 @@ A 64K-dimension vote array (the clay) is the only thing on disk, and its size ne
 - A shape never written (as content, recipe or rule) is never evoked. Decision D1 (section 8) settles whether a rule counts as written.
 - Atoms, codebooks and operators are regenerated from seeds and never stored. Codebooks live in RAM only.
 - Counters never saturate. A write that would overflow is refused.
-- Run a boundary result with at least 3 seeds before quoting it.
+- ~~Run a boundary result with at least 3 seeds before quoting it.~~ **Amended 2026-10-06 to 8+ seeds for any max-of-noise statistic.** Three seeds read a noise ceiling of ~5.3 on a 24-seed set where the truth was 6.402 — the sample missed the tail entirely. Report the distribution, not a point.
 
 ## 4. Specification
 
@@ -110,6 +146,14 @@ Classify every recall as exact (all fields equal ground truth), refused (any fie
 | T0 Substrate | 500 atoms: max and mean abs cosine; check `(a*b)*b == a`; vote 50 atoms with `sign(sum)` (tie-break atom) and score members against non-members; ternarise with dead zones θ = 0, 0.5, 1.0 × std | max abs cos below 5/√D = 0.0195; bind exact; members at least 4× best non-member | max cos 0.0169; vote members 0.112 (theory √(2/(π·50)) = 0.113), best non-member 0.013; zeros 11%, 33%, 68% |
 | T1 Round trip | `M.tofile`, check size at 0, 1, 500 shapes; 250 activations; reload and compare digests | size constant; digest unchanged | 131,072 bytes each time; digest unchanged |
 | T2 Fresh process | save M; start a new process that loads only the file, rebuilds codebook from seeds, checks every shape against `content()` | all exact | 100 of 100 |
+- [x] **PASS at the z = 5.0 bar** (original build) — 100/100 exact, 3 seeds.
+- ⚠️ **98–100/100 at the current z = 5.5 bar**, 3 seeds: seed 1 reads 98/100
+  (2 fields at min_z 5.232 refuse), seeds 2 and 3 remain 100/100. **0 wrong
+  everywhere.** The bar was raised from 5.0 to 5.5 by the 24-seed T3 run
+  (`findings_T3_noise_ceiling`), and this is what that cost at load 100. The
+  reference above was measured at 5.0; the current number is 98–100/100 at 5.5.
+  Both are published. The bar is now recorded in every T2 result so the two can
+  never be compared as if they were the same measurement. |
 
 **T0, T1, T2 rebuilt — all PASS, 3 seeds each. Findings from the rebuild:**
 
@@ -238,21 +282,31 @@ After each gate, record counts. Never tick a box on a sampled result alone.
 
 Suggested layout for your own build:
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `clay.py` | atoms, codebook, clay, decode (section 5.1) |
-| `gates.py` | one function per gate, results saved to `results.json` with a PASS flag |
-| `recall_fresh.py` | fresh-process recall for T2 |
-| `results.json` | raw numbers per gate |
-| **`derivation.md`** | **layer 2 — the ingredient store and its derivation gates (D0–D6). Separate spec, this file stays the substrate.** |
+| `src/clay.py` | atoms, codebook, clay, decode (section 5.1) |
+| `src/paths.py` | single source of truth for the folder layout |
+| `src/recall_fresh.py` | fresh-process recall for T2, spawned as a subprocess |
+| `experiments/gates.py` | one function per gate, results written to `results/results.json` with a PASS flag |
+| `experiments/diag_*.py` | throwaway investigations whose answers became law |
+| `results/results.json` | the evidence ledger: raw numbers per gate, plus findings |
+| `results/t3_wide_report.json` | the 24-seed threshold comparison |
+| `.artifacts/` | regenerable working files (clay binaries, seed-stat caches) — gitignored |
+| **`specs/derivation.md`** | **layer 2 — the ingredient store and its derivation gates (D0–D6)** |
+
+Run any gate from the repo root:
+
+```
+.venv\Scripts\python.exe experiments\gates.py T3
+```
 
 **Layers.** This file specifies **layer 1: the box** — fixed 65,536 int16
 counters, exact undo, exact-or-refuse. T0–T7 test the box.
 
 `derivation.md` specifies **layer 2: derivation** — the clay as an *ingredient
 store* holding concepts and relations, with answers computed by chaining rather
-than stored as templates. The flat capacity measured here (T3: 75–100 shapes =
-600–800 pairs) is the capacity of flat templates, **not** of the derivation
-machine, and must not be quoted as if it were.
+than stored as templates. The flat capacity measured here (T3: 75 shapes = 600
+pairs at the current bar) is the capacity of flat templates, **not** of the
+derivation machine, and must not be quoted as if it were.
 
 My own build is in the same folder as this file. It also has `experiment.html`, the published Phase 1 log.

@@ -20,8 +20,12 @@ import os
 
 import numpy as np
 
-CACHE = "t3_seed_stats.json"
-REPORT = "t3_wide_report.json"
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+from paths import T3_REPORT, T3_STATS
+
+CACHE = T3_STATS
+REPORT = T3_REPORT
 CAP_LOADS = (50, 75, 100, 125, 150)
 THRESHOLDS = (5.0, 5.25, 5.5, 5.75, 6.0, 6.5)
 

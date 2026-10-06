@@ -42,7 +42,7 @@ conflating them would let the graph shortcut its own regress.
 
 **Licensing is a hard gate.** CC BY-SA 3.0 is share-alike. Any published
 result carrying dictionary-derived content must attribute Wiktionary and
-Kaikki.org. Recorded in `results.json` per run, not left to memory.
+Kaikki.org. Recorded in `results/results.json` per run, not left to memory.
 
 ## 2. Representation — the one decision that matters
 

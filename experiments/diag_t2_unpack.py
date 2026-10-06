@@ -9,6 +9,9 @@ single shape at load 1 where there is no crosstalk at all.
 import torch
 import torchhd
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+
 from clay import D, N_FILLERS, N_ROLES, Clay, codebook, shape_ground_truth, shape_key
 
 TAG = "load1"

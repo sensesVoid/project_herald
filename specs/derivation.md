@@ -177,7 +177,7 @@ that failure turned into a mechanical gate.
   here, use **8+** seeds, and prefer reporting the whole distribution.)*
 - **Gate files reused across seeds hold the last seed's content.** Give each
   seed its own file.
-- **Landing order:** `results.json` → tick → sqac teach → commit.
+- **Landing order:** `results/results.json` → tick → sqac teach → commit.
 - **A gate with zero instances is not evidence.**
 
 ---

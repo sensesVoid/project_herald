@@ -26,13 +26,17 @@ import time
 import torch
 import torchhd
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "src"))
+
+from paths import ARTIFACTS
 from clay import N_FILLERS, N_ROLES, Clay, codebook, shape_ground_truth, shape_key
 
 D = 65536
 TAG = "t2:s3"  # clay_t2.bin holds the LAST seed T2 wrote; SEEDS = (1, 2, 3)
 N = 100
 
-clay = Clay.load("clay_t2.bin")
+clay = Clay.load(os.path.join(ARTIFACTS, "clay_t2.bin"))
 cb = codebook("f:", N_FILLERS)
 
 print("clay: |M| max", int(clay.M.abs().max()), " rms", round(float(clay.M.to(torch.float32).pow(2).mean().sqrt()), 3))

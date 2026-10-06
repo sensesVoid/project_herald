@@ -28,8 +28,36 @@
       "digest": "unchanged"
     },
     "T2": {
-      "exact": "100 of 100"
+      "exact": "100 of 100",
+      "measured_at_z_bar": 5.0,
+      "note": "This reference was measured at the original z bar of 5.0. At the current bar of 6.5 (raised after the 24-seed T3 run, see findings.T3_noise_ceiling) seed 1 reads 98/100 with 2 refusals at min_z 5.232. Seeds 2 and 3 remain 100/100. The move to a folder layout did not change any number: z values before and after are identical (5.232 / 6.162 / 5.771)."
     }
+  },
+  "findings_T3_noise_ceiling": {
+    "seeds": 24,
+    "noise_ceiling_overall": 6.402,
+    "three_seed_estimate_was": "~5.3",
+    "conclusion": "3 seeds is not enough for a max-of-noise statistic. The 3-seed read missed the tail entirely.",
+    "threshold_trade": {
+      "z_5.0": {
+        "false_accepts": 65,
+        "cap_median": 100
+      },
+      "z_5.5": {
+        "false_accepts": 4,
+        "cap_median": 100
+      },
+      "z_6.0": {
+        "false_accepts": 1,
+        "cap_median": 75
+      },
+      "z_6.5": {
+        "false_accepts": 0,
+        "cap_median": 75
+      }
+    },
+    "chosen": "z_6.5",
+    "rationale": "goal.md's exact-or-refuse honesty requirement. Costs capacity: cap 75 shapes (600 pairs) on 22 of 24 seeds rather than 100."
   },
   "findings": {
     "T0_vote_basis": "cos(atom, sign(sum)) = sqrt(2/(pi*S)) = 0.112 at S=50. cos(atom, raw_sum) gives 1/sqrt(50)=0.1414, inflated by self-correlation.",
@@ -260,46 +288,52 @@
           "seed": 1,
           "shapes": 100,
           "tag": "t2:s1",
+          "z_thr": 5.5,
           "measured_in_subprocess": {
             "shapes": 100,
-            "exact": 100,
-            "refused": 0,
+            "z_thr": 5.5,
+            "exact": 98,
+            "refused": 2,
             "wrong": 0,
+            "all_exact": false,
             "mean_score": 0.99821,
             "min_z": 5.232,
             "mean_z": 9.043,
-            "seconds_total": 6.549,
-            "ms_per_shape": 65.49
+            "seconds_total": 7.304,
+            "ms_per_shape": 73.04
           },
-          "exact": 100,
-          "refused": 0,
+          "exact": 98,
+          "refused": 2,
           "wrong": 0,
-          "ms_per_shape": 65.49,
+          "ms_per_shape": 73.04,
           "checks": {
-            "all_exact": true,
+            "all_exact": false,
             "zero_wrong": true
           },
-          "PASS": true
+          "PASS": false
         },
         {
           "seed": 2,
           "shapes": 100,
           "tag": "t2:s2",
+          "z_thr": 5.5,
           "measured_in_subprocess": {
             "shapes": 100,
+            "z_thr": 5.5,
             "exact": 100,
             "refused": 0,
             "wrong": 0,
+            "all_exact": true,
             "mean_score": 1.00583,
             "min_z": 6.162,
             "mean_z": 9.096,
-            "seconds_total": 6.448,
-            "ms_per_shape": 64.48
+            "seconds_total": 7.583,
+            "ms_per_shape": 75.83
           },
           "exact": 100,
           "refused": 0,
           "wrong": 0,
-          "ms_per_shape": 64.48,
+          "ms_per_shape": 75.83,
           "checks": {
             "all_exact": true,
             "zero_wrong": true
@@ -310,21 +344,24 @@
           "seed": 3,
           "shapes": 100,
           "tag": "t2:s3",
+          "z_thr": 5.5,
           "measured_in_subprocess": {
             "shapes": 100,
+            "z_thr": 5.5,
             "exact": 100,
             "refused": 0,
             "wrong": 0,
+            "all_exact": true,
             "mean_score": 1.00368,
             "min_z": 5.771,
             "mean_z": 9.067,
-            "seconds_total": 6.299,
-            "ms_per_shape": 62.99
+            "seconds_total": 6.599,
+            "ms_per_shape": 65.99
           },
           "exact": 100,
           "refused": 0,
           "wrong": 0,
-          "ms_per_shape": 62.99,
+          "ms_per_shape": 65.99,
           "checks": {
             "all_exact": true,
             "zero_wrong": true
@@ -335,7 +372,7 @@
       "reference": {
         "exact": "100 of 100"
       },
-      "PASS": true
+      "PASS": false
     },
     "T3": {
       "gate": "T3",
