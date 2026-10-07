@@ -916,19 +916,21 @@ T4_BASE = 100
 T4_TRIALS = 50
 
 
-def gate_t4_exact_undo(seed: int, *, z_thr: float = 6.5) -> dict:
-    """One seed of T4 at one bar. See the module note above for the bar."""
-    # the seed must reach the content stream, or every "seed" repeats one run
-    tag = f"t4-s{seed}"
+def gate_t4_exact_undo(seed: int, *, z_thr: float = 6.5,
+                       base: int = T4_BASE) -> dict:
+    """One seed of T4 at one bar and one base load."""
+    # the seed must reach the content stream, or every "seed" repeats one run;
+    # a non-default base gets its own tag so variants never share content
+    tag = f"t4-s{seed}" if base == T4_BASE else f"t4-b{base}-s{seed}"
     cb = codebook("f:", N_FILLERS, transposed=True)
     clay = Clay()
-    _write(clay, cb, T4_BASE, tag=tag)
+    _write(clay, cb, base, tag=tag)
     h0 = clay.digest()
 
     trials = []
     matched_count = 0
     for t in range(T4_TRIALS):
-        i = T4_BASE + t
+        i = base + t
         key = shape_key(i, tag=tag)
         roles, truth = shape_ground_truth(i, tag=tag)
         clay.write(key, roles, fields_to_vectors(cb, truth, n_entries=N_FILLERS))
@@ -973,7 +975,7 @@ def gate_t4_exact_undo(seed: int, *, z_thr: float = 6.5) -> dict:
     return {
         "seed": seed,
         "z_thr": z_thr,
-        "base_shapes": T4_BASE,
+        "base_shapes": base,
         "trials": T4_TRIALS,
         "matched": matched_count,
         "verdicts": {
@@ -991,6 +993,11 @@ def run_t4() -> dict:
     """T4 at the headline bar, plus the 5.5 bar for comparison, both published."""
     headline = [gate_t4_exact_undo(s, z_thr=Z_HEADLINE) for s in SEEDS]
     comparison = [gate_t4_exact_undo(s, z_thr=5.5) for s in SEEDS]
+    # Diagnostic, pre-registered BEFORE it runs: if the headline failures are
+    # refusals caused by load 100 sitting above T3's cap of 75 -- not an undo
+    # defect -- then repeating T4 at base 75 must give 150/150 at the SAME
+    # headline bar. A failure there would falsify that diagnosis.
+    load75 = [gate_t4_exact_undo(s, z_thr=Z_HEADLINE, base=75) for s in SEEDS]
     ok = all(r["PASS"] for r in headline)
     return {
         "gate": "T4",
@@ -1012,6 +1019,16 @@ def run_t4() -> dict:
         "runs_at_5_5": comparison,
         "matched_at_5_5": sum(r["matched"] for r in comparison),
         "trials_at_5_5": sum(r["trials"] for r in comparison),
+        "diagnostic_at_load_75": {
+            "purpose": ("test the refusal diagnosis: load 100 sits above "
+                        "T3's cap of 75, so refusals -- not an undo defect -- "
+                        "would explain the headline failures"),
+            "z_thr": Z_HEADLINE,
+            "runs": load75,
+            "matched": sum(r["matched"] for r in load75),
+            "trials": sum(r["trials"] for r in load75),
+            "supports_refusal_diagnosis": all(r["PASS"] for r in load75),
+        },
         "PASS": bool(ok),
     }
 
@@ -1035,9 +1052,130 @@ def print_t4(result: dict) -> None:
                 if not t["digest_match"]:
                     print(f"      trial {t['trial']}: {t['verdict']}, "
                           f"min_z {t['min_z']}")
+    d = result["diagnostic_at_load_75"]
+    verdict = "supports" if d["supports_refusal_diagnosis"] else "UNDERMINES"
+    print(f"  diagnostic base=75 at headline z: {d['matched']}/{d['trials']} "
+          f"digests identical — {verdict} the load-above-cap diagnosis")
     print("           reference: 50 of 50 per seed (clay.md section 5.2)")
     print("  erase used ONLY decoded fields; repairs restore H0 after the "
           "digest is recorded and never count as success")
+
+
+"""K0 — churn (clay.md section 6.4).
+
+Pre-registered BEFORE this runner exists:
+
+  bar       M bit-identical to baseline after EVERY one of 5,000 forgets
+            (sha256 equality — any counter drift changes it), plus a full
+            recall of the base population every 500 cycles with 0 wrong.
+            3 seeds. One drifted cycle or one wrong answer fails the gate.
+  method    base = 75 shapes (T3's exact-or-refuse cap at the headline bar),
+            digest H0. Each cycle writes one fresh churn shape from its own
+            tag stream and erases it by name — ground truth regenerated from
+            the name, never stored; the post-forget digest must equal H0.
+            Recalls at cycles 500 ... 5000 classify every base shape
+            exact/refused/wrong. wrong must be 0 (the bar); refused is
+            published but not barred — clay.md's wording is "0 wrong".
+  reference none in clay.md: this build's first run at 5,000 cycles.
+  no repair a drifted cycle stays drifted and is counted; repairing would
+            erase the very evidence K0 exists to collect.
+"""
+
+K0_CYCLES = 5000
+K0_RECALL_EVERY = 500
+K0_BASE = 75
+"""T3's exact-or-refuse cap at the headline bar: the population whose full
+recall is checked periodically during churn."""
+
+
+def gate_k0_churn(seed: int, *, z_thr: float = 6.5) -> dict:
+    """One seed of K0; see the pre-registration note above."""
+    tag = f"k0-s{seed}"
+    cb = codebook("f:", N_FILLERS, transposed=True)
+    clay = Clay()
+    # roles are the tag-free role:0..7 atoms; build them once
+    roles, _ = shape_ground_truth(0, tag=f"{tag}-base")
+    _write(clay, cb, K0_BASE, tag=f"{tag}-base")
+    h0 = clay.digest()
+    base_keys = [shape_key(i, tag=f"{tag}-base") for i in range(K0_BASE)]
+    base_truth = [content(i, N_ROLES, N_FILLERS, tag=f"{tag}-base")
+                  for i in range(K0_BASE)]
+
+    drift_cycles: list[int] = []
+    recalls: list[dict] = []
+    for c in range(1, K0_CYCLES + 1):
+        truth = content(c - 1, N_ROLES, N_FILLERS, tag=f"{tag}-churn")
+        key = shape_key(c - 1, tag=f"{tag}-churn")
+        fillers = fields_to_vectors(cb, truth, n_entries=N_FILLERS)
+        clay.write(key, roles, fillers)
+        clay.erase(key, roles, fillers)
+        if clay.digest() != h0:
+            drift_cycles.append(c)
+        if c % K0_RECALL_EVERY == 0:
+            batched = clay.decode_many(base_keys, roles, cb, z_thr=z_thr)
+            exact = refused = wrong = 0
+            for truth_b, reported in zip(base_truth, batched):
+                v = classify(reported, truth_b)
+                exact += v == "exact"
+                refused += v == "refused"
+                wrong += v == "wrong"
+            recalls.append({"cycle": c, "exact": exact, "refused": refused,
+                            "wrong": wrong,
+                            "digest_ok": clay.digest() == h0})
+
+    wrong_total = sum(r["wrong"] for r in recalls)
+    return {
+        "seed": seed,
+        "z_thr": z_thr,
+        "cycles": K0_CYCLES,
+        "recall_every": K0_RECALL_EVERY,
+        "base_shapes": K0_BASE,
+        "drift_count": len(drift_cycles),
+        "drift_cycles": drift_cycles,
+        "recalls": recalls,
+        "exact_total": sum(r["exact"] for r in recalls),
+        "refused_total": sum(r["refused"] for r in recalls),
+        "wrong_total": wrong_total,
+        "PASS": (len(drift_cycles) == 0 and wrong_total == 0
+                 and all(r["digest_ok"] for r in recalls)),
+    }
+
+
+def run_k0() -> dict:
+    """K0 churn: 3 seeds x 5,000 write-and-forget cycles, periodic full recall."""
+    runs = [gate_k0_churn(s) for s in SEEDS]
+    ok = all(r["PASS"] for r in runs)
+    return {
+        "gate": "K0",
+        "namespace": "substrate_gates",
+        "question": ("do 5,000 write-and-forget cycles leave the clay "
+                     "bit-identical, with periodic full recall clean?"),
+        "bar": ("M bit-identical to baseline after every forget; 0 wrong at "
+                "every periodic full recall (clay.md section 6.4)"),
+        "seeds": list(SEEDS),
+        "cycles_total": sum(r["cycles"] for r in runs),
+        "drift_total": sum(r["drift_count"] for r in runs),
+        "wrong_total": sum(r["wrong_total"] for r in runs),
+        "refused_total": sum(r["refused_total"] for r in runs),
+        "runs": runs,
+        "PASS": bool(ok),
+    }
+
+
+def print_k0(result: dict) -> None:
+    print(f"--- K0 churn {'PASS' if result['PASS'] else 'FAIL'} ---")
+    for r in result["runs"]:
+        print(f"  seed {r['seed']}  {r['cycles']} cycles  "
+              f"drift {r['drift_count']}  recalls exact {r['exact_total']} "
+              f"refused {r['refused_total']} wrong {r['wrong_total']}")
+        for rec in r["recalls"]:
+            if rec["wrong"] or rec["refused"] or not rec["digest_ok"]:
+                print(f"    cycle {rec['cycle']}: exact {rec['exact']} "
+                      f"refused {rec['refused']} wrong {rec['wrong']} "
+                      f"digest_ok {rec['digest_ok']}")
+    print(f"  totals: drift {result['drift_total']}, "
+          f"wrong {result['wrong_total']}, refused {result['refused_total']} "
+          f"(bar: 0 drift, 0 wrong — clay.md section 6.4)")
 
 
 # Two namespaces, deliberately kept apart in the ledger:
@@ -1061,6 +1199,7 @@ GATES = {
     "T2": (run_t2, print_t2),
     "T3": (run_t3, print_t3),
     "T4": (run_t4, print_t4),
+    "K0": (run_k0, print_k0),
 }
 
 NAMESPACE = {
@@ -1069,6 +1208,7 @@ NAMESPACE = {
     "T2": "substrate_gates",
     "T3": "substrate_gates",
     "T4": "substrate_gates",
+    "K0": "substrate_gates",
 }
 
 Z_HEADLINE = 6.5

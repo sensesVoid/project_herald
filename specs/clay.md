@@ -181,6 +181,11 @@ Classify every recall as exact (all fields equal ground truth), refused (any fie
 - Disclosed repair: failed trials were restored to H0 only *after* the digest
   was recorded, never counted as success — 8/8 repairs landed exactly, so
   H0 is always reachable; the residue is exactly (true write − decoded erase).
+- 🔎 **Diagnostic, pre-registered before it ran: T4 at base 75 — inside the
+  cap — gives 150/150 at the same headline z 6.5 bar** (3 seeds), and the
+  base-100 rerun reproduced 142/150 exactly, trial for trial. The
+  load-above-cap diagnosis is confirmed: refusals, not undo, were the whole
+  headline failure. (`substrate_gates.T4 :: diagnostic_at_load_75`.)
 | T5 Forgetting | after each erase, decode the key; also decode 200 never-written keys | every field refused | 50 of 50 refused; 0 of 200 accepted; max noise z 4.73 |
 | T6 Admission | write with verification (new shape plus old keys); on failure erase it and compare digest; compare sampling 16 old keys with checking the whole manifest; add a header budget of 800 pairs | rollback bit-identical; all accepted shapes exact | rollback identical; sampled check let one bad write through (124 exact, 1 refused); full manifest 116 of 116; budget 100 of 100 |
 | T7 Projection, prototype plus delta | 100 sentences of 8 words decode to text; 5 prototypes of 20 fields; each instance stores 1 pointer to a prototype plus 3 own fields; compare capacity with flat 23-field records | exact projection; at least 2× flat | 100 of 100; flat 40 instances, by reference 200 (5.0×, every instance checked) |
@@ -261,8 +266,13 @@ Build notes from Phase 1:
   - Pass: capacity at least 1.3× dense at the same D. Otherwise drop it and record the negative result.
 - [ ] **D0. Scale with D.** Repeat T3 at D = 131,072 and 262,144.
   - Pass: cap within 15% of linear (about 2× and 4×).
-- [ ] **K0. Churn.** 5,000 write-and-forget cycles with periodic full recall.
+- [x] **K0. Churn.** 5,000 write-and-forget cycles with periodic full recall. — **PASS, 3 seeds** (2026-10-07, `gates.py K0`).
   - Pass: M bit-identical to baseline after each forget; no counter drift; 0 wrong.
+  - Result: 15,000 cycles total — **drift 0 after every one of the 5,000 forgets
+    per seed** (post-forget sha256 == H0); 10 full recalls per seed at cycles
+    500…5000 → **2,250/2,250 shape recalls exact, 0 refused, 0 wrong** at the
+    headline bar. No clay.md reference number exists — this build's first run,
+    bar pre-registered in the runner before the code ran.
 - [ ] **K1. Margin.** The T5 noise z was 4.73 against 5.0.
   - Pass: z threshold of at least 5.5 with the same cap, or the trade-off documented.
 - [ ] **K2. Ternary readout.** Give it its own calibrated gate.

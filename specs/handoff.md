@@ -87,8 +87,10 @@ never cite as a result):
    z 6.5: **142/150 FAIL** — refusals only, 0 wrong, because load 100 sits
    above T3's cap of 75; all 8 failed trials repaired back to H0 after the
    digest was recorded. First build had a seed-blind tag (3 identical
-   "seeds") — fixed and recorded as clay.md §5.3 item 12. K0 churn and G4
-   reset remain owed.
+   "seeds") — fixed and recorded as clay.md §5.3 item 12. **Diagnostic
+   confirms the diagnosis: base 75 at headline z → 150/150. K0 DONE: 15,000
+   cycles, drift 0, 0 wrong (2,250/2,250 recalls exact).** G4 reset remains
+   the one owed sequential-framing proof.
 3. **E0 → G-R1** — encoding registry (`specs/encoding.md` §8), then the
    codebook-RAM gate that blocks G-R2…G-R6.
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
@@ -106,6 +108,7 @@ never cite as a result):
 | **T3 load curve** | ✅ **PASS** at headline z=6.5, 3 seeds **unanimous** | cap **75 shapes (600 pairs)** on all 3 seeds, confirmed full-population (75/75 each) · noise ceilings 5.072-5.127, margins **+1.37 to +1.43** · 0 wrong and 0 never-written false accepts at every load 25-1,000 · at the looser z=5.5 bar cap is 100/75/100 with margins as thin as +0.07, which is why 6.5 is the headline |
 | T4 exact undo | ✅ **PASS at z 5.5** (150/150 = reference) · ❌ **FAIL at headline 6.5** (142/150) | refusals only, 0 wrong; load 100 > cap 75; repairs all landed; 3 seeds |
 | T5–T7 | not started | |
+| K0 churn | ✅ **PASS**, 3 seeds | 15,000 write-and-forget cycles, **drift 0** after every forget · 10 recalls/seed → 2,250/2,250 exact, 0 refused, 0 wrong |
 | Layer 2 (D-series) | not started | |
 | Training regime (G-R0…G-R6) | not started | — **G-R1 blocks the rest** (codebook RAM) |
 
