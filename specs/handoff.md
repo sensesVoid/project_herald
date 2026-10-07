@@ -45,6 +45,7 @@ results/      the evidence ledger and reports
 | Training regime (dictionary, infinite regress) | `specs/TRAINING.md` |
 | Layer 2 — derivation and composition | `specs/derivation.md` |
 | Gate order and status against goal.md | `specs/PLAN.md` |
+| Encoding: word/shape IDs, dataset swap, gates E0–E3 | `specs/encoding.md` |
 | Substrate: atoms, codebook, Clay, decode | `src/clay.py` |
 | Folder layout, single source of truth | `src/paths.py` |
 | Gates, one function each | `experiments/gates.py` |
@@ -72,6 +73,25 @@ never cite as a result):
 ---
 
 ## 3. State at handoff (2026-10-06)
+
+**Prioritized pending tasks (2026-10-07):**
+
+1. ~~**G2 full run**~~ **DONE 2026-10-07: FAIL — measured, as pre-registered.**
+   4 seeds × 3 loads × K ∈ {128…4096}: no K meets ≥95%; best 10.2% at the
+   operating load 100 (K=4096), 79% at load 50; wrong = 0 and FP = 0
+   throughout (all refusals). Signal retained flat 0.53–0.59 = top-K selects
+   crosstalk. Recorded: `goal_gates.G2`, `results/g2_sparsity.json`, PLAN §1
+   row 5.
+2. **T4 exact undo vs full manifest** — owed proof #1 for the
+   sequential-framing claim (with K0 churn, G4 reset cycles).
+3. **E0 → G-R1** — encoding registry (`specs/encoding.md` §8), then the
+   codebook-RAM gate that blocks G-R2…G-R6.
+4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
+   the recipe format R0 and R1 need.
+5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
+   encoding.md cross-refs done — TRAINING §7 amendment row, PLAN E0–E3 gate
+   entry, and this file's map row. 6 base-36 IDs **decided**
+   (`specs/encoding.md` §1.1, §11).
 
 | Gate | Status | Result |
 |---|---|---|
@@ -265,7 +285,7 @@ cost real time once.
 Rebuild T0–T7 matching clay.md's reference results within a few counts, then
 tick the boxes in `clay.md` §5.2 one gate at a time. Order per §7:
 
-1. Phase 1 T0 → T7. *(T0, T1, T2 done. T3 next.)*
+1. Phase 1 T0 → T7. *(T0–T3 done; T4 next — see the prioritized list in §3.)*
 2. R0 and R1. If recipes cannot reach 300 concepts per file, the derivation
    hypothesis is weaker than hoped and the rest changes.
 3. M0–M2. Where the large gain could appear.

@@ -67,8 +67,8 @@ specified but no gate exists yet — not that it failed.
 | 1 | fixed Clay size | D = 65,536 | ✅ **PASS** (T1: 131,072 bytes at load 0, 1, 500) |
 | 2 | deterministic reconstruction | 100% | ✅ **PASS** (T2: 100/100 exact in a fresh interpreter, seed-derived) |
 | 3 | single-concept resonance | ≥99% top-1 | ✅ **PASS** (T3 at cap: 800/800 fields exact, 3 seeds; 24-seed full-population: 0 wrong) |
-| 4 | superposition capacity | ≥95% at declared N | ⚠️ **PARTIAL** — capacity *is* bounded and measured, but at exact-or-refuse (75–100), not at 95%. Need a threshold sweep to find the 95% point. |
-| 5 | sparsity efficiency | ≥95% at some K, prefer 10× | ❌ **NOT ATTEMPTED** — clay is dense int16. Never tested. |
+| 4 | superposition capacity | ≥95% at declared N | ✅ **PASS** (G1, 8 seeds, every quoted load on the full population: **N = 200** shapes = 1,600 pairs at z 4.5; **N = 100** = 800 pairs at the headline z 6.5 — both ≥95% retrieval, ≤1% FP; exact-or-refuse N = 75 reported alongside per §4) |
+| 5 | sparsity efficiency | ≥95% at some K, prefer 10× | ❌ **FAIL — measured** (G2: 4 seeds × 3 loads × K 128–4096, z 6.5): no K meets ≥95%. Best = 79% at load 50, **10.2% at the operating load 100** (both K=4096); K ≤ 1024 ≈ 0. wrong = 0 and FP = 0 throughout — refusals, not errors. Pre-registered prediction confirmed: top-K selects crosstalk. |
 | 6 | composition | ≥90% | ❌ **NOT ATTEMPTED** — needs the union codebook (primitives ∪ concept slots) |
 | 7 | selective forgetting | ≥90% suppression | ⚠️ **SUBSTRATE READY, GATE ABSENT** — `Clay.erase` is exact subtraction, verified bit-identical (T4 pattern). Never gated against goal.md's bar. |
 | 8 | reset / state isolation | ≤1% leakage | ✅ **PASS, and provably so** — see §2 below |
@@ -117,6 +117,11 @@ Sweep N ∈ {1,2,4,…,256}, 8 seeds (not 3 — the 24-seed run showed 3 samples
 **Pass:** largest N with ≥95% constituent retrieval and ≤1% false positives;
 report the exact-or-refuse N alongside for comparison with T3.
 
+*Recorded: **PASS** (`results/results.json :: goal_gates.G1`) — N = 200
+(1,600 pairs) at z 4.5, N = 100 (800 pairs) at the headline z 6.5; 8 seeds,
+every quoted load confirmed on the full population; exact-or-refuse 75
+alongside. Both bars published per §4.*
+
 *Already have most of this.* `pipe_budget.py` measured SNR vs load for raw /
 sparsified / resonating stages: median SNR 90 → 45 → 22.7 → 16 → 11.3 at loads
 1 → 4 → 16 → 32 → 64, never-written ceiling ~4.3–5.2 flat, **0 wrong argmaxes
@@ -133,6 +138,14 @@ answers** once load passed the cap, and item 10 records that sparsity did *not*
 raise capacity at 50%/25%/6% density. goal.md's K=128 is a 512× reduction from
 65,536 — far past anything tested. **Expect this to be the first hard failure,
 and measure it honestly rather than tuning until it passes.**
+
+*Recorded 2026-10-07: **FAIL** (`results/results.json :: goal_gates.G2`,
+exit 1) — pooled over 4 seeds: retrieval at load 50 rises 0 → 79% across
+K 128 → 4096; at the operating load 100 it tops out at **10.2%** (K=4096);
+load 200 ≤ 0.3%. wrong = 0 and FP = 0 at every row — all refusals, so
+exact-or-refuse holds but vacuously, published per §4. Signal retained flat
+at 0.53–0.59 for every K: the probe's large-magnitude coordinates are
+crosstalk, exactly as pre-registered. No K passed; nothing was tuned.*
 
 ### G3. Composition *(unblocks §6)*
 `A binds-to B`, `A isa B`, `A part-of B` via role-filler binding, plus an
@@ -164,6 +177,13 @@ Latency vs number of **activated** shapes, and latency vs total knowledge.
 **Pass:** activated-shape curve flat; report where total-knowledge curve
 breaks the budget. This is the gate that decides whether the workspace thesis
 survives contact with §10.
+
+### E0–E3. Encoding registry *(prerequisite for the G-R chain; specs/encoding.md §8)*
+Word/shape IDs from the pinned WordNet release: **E0** registry integrity
+(inherits G-R0's ≥100k bar), **E1** id → atom stability, **E2** stop-class
+routing, **E3** prefix-shard readout (feeds G-R1). Bars pre-registered in
+`specs/encoding.md` §8 before any loader exists. Priority: after G2 this is
+the next chain to unblock — G-R1 blocks G-R2…G-R6.
 
 ---
 

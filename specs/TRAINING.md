@@ -29,6 +29,12 @@ actually living in the relations rather than in the generators.
 
 ## 1. Data source
 
+> **Amended 2026-10-07 (pre-registered):** the primary source swaps to a
+> pinned **WordNet** release. The decision, the word/shape ID grammar and
+> gates E0–E3 live in `specs/encoding.md` (§6, §8). The dump described below
+> stays valid as the fallback / hybrid path (encoding.md decision O4), and its
+> CC BY-SA attribution rule still binds any result derived from it.
+
 [`tdulcet/compact-dictionaries`](https://github.com/tdulcet/compact-dictionaries) —
 JSON Lines, one object per word, weekly-updated from Wiktionary via
 Wiktextract. CC BY-SA 3.0 (attribution required in any published result).
@@ -345,3 +351,4 @@ before the affected runner exists.
 | 2026-10-06 | G-R5: SEAL broken out, never counted as graduated | A seal is a structural artifact after the 50-loop cap, not evidence of learning. |
 | 2026-10-06 | G-R5 scope narrowed to robustness, not rule extraction | A definition edge is a relation; HD_MOE's `(mask, shift)` is a rule. DCT here cannot support HTEA-0's claim. |
 | 2026-10-06 | §5: bar-per-representation rule added | A z threshold is meaningless across a change of scale. |
+| 2026-10-07 | §1: primary source swaps to pinned WordNet, pre-registered in `specs/encoding.md` §6 (IDs, gates E0–E3; ConceptNet deferred) | user asked for an ID encoding over WordNet/ConceptNet; WordNet alone is ≈10⁵ senses, so G-R1's RAM gate and goal.md §10's 10⁶ stay separate problems (encoding.md O4) |
