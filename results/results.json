@@ -7499,6 +7499,183 @@
         "reason": "goal.md 8 names no number; the 10% line was invented pre-run without derivation and sat below the measurement's own cross-run noise (~1.4 points of spread against a 0.3-0.5 point miss). Decided line: reset >= 4x cheaper than query, so the reuse cycle stays >=4:1 query-dominated, with headroom over noise. DISCLOSED: set after seeing the measurement; the as-pre-registered FAIL is preserved as PASS_as_pre_registered and the measured ratios stay published unchanged."
       },
       "PASS_as_pre_registered": false
+    },
+    "G-R0": {
+      "gate": "G-R0",
+      "namespace": "goal_gates",
+      "date": "2026-10-07",
+      "question": "does the pinned WordNet dictionary load into a word set with definitions, published edge counts, and recorded attribution?",
+      "bars": {
+        "words_with_definition": {
+          "bar": ">=100000",
+          "measured": 117659
+        },
+        "edge_count_published": {
+          "bar": true,
+          "measured": true,
+          "edges_resolved": 801193,
+          "edge_pairs_expanded": 4642845
+        },
+        "attribution_recorded": {
+          "bar": true,
+          "measured": true
+        }
+      },
+      "verify": {
+        "duplicate_entry_keys": {
+          "bar": 0,
+          "measured": 0
+        },
+        "unmappable_lines": {
+          "bar": 0,
+          "measured": 0
+        },
+        "ids_match_e0_registry": {
+          "bar": true,
+          "measured": true
+        }
+      },
+      "measurements": {
+        "population": "full corpus, no sampling",
+        "word_unit": "one sense-level W ID (encoding.md section 6, O1 default); headword + POS + synset = one entry",
+        "edge_definition": "word w --token t--> sense IDs of t; each gloss token that resolves through E0's lemma index counts one edge; expanded pairs count every target sense. The lemma index is POS-agnostic (encoding.md 6: lemma -> [IDs]), so one token can resolve across POS -- target-sense filtering is a regress/role decision for G-R1+",
+        "words_total": 117659,
+        "words_without_definition": 0,
+        "empty_gloss_lines": 0,
+        "per_pos": {
+          "N": {
+            "words": 82115,
+            "with_definition": 82115,
+            "edges": 558666,
+            "tokens": 1031915
+          },
+          "V": {
+            "words": 13767,
+            "with_definition": 13767,
+            "edges": 93142,
+            "tokens": 163587
+          },
+          "A": {
+            "words": 18156,
+            "with_definition": 18156,
+            "edges": 123304,
+            "tokens": 222191
+          },
+          "R": {
+            "words": 3621,
+            "with_definition": 3621,
+            "edges": 26081,
+            "tokens": 45181
+          }
+        },
+        "mean_definition_length_tokens": 12.43,
+        "tokens_total": 1462874,
+        "tokens_by_resolution_tier": {
+          "exact": 786952,
+          "lower": 10662,
+          "hyphen_to_underscore": 441,
+          "possessive_strip": 3138
+        },
+        "tokens_stop_class": 262999,
+        "tokens_unresolved_oov": 398682,
+        "top_unresolved_tokens": [
+          [
+            "of",
+            76564
+          ],
+          [
+            "or",
+            40163
+          ],
+          [
+            "and",
+            31016
+          ],
+          [
+            "to",
+            30641
+          ],
+          [
+            "with",
+            14173
+          ],
+          [
+            "for",
+            11872
+          ],
+          [
+            "is",
+            10001
+          ],
+          [
+            "from",
+            7407
+          ],
+          [
+            "having",
+            5888
+          ],
+          [
+            "was",
+            4473
+          ],
+          [
+            "into",
+            2990
+          ],
+          [
+            "states",
+            2943
+          ],
+          [
+            "relating",
+            2669
+          ],
+          [
+            "something",
+            2457
+          ],
+          [
+            "flowers",
+            2122
+          ]
+        ],
+        "words_with_outgoing_edge": 116958,
+        "words_cited_by_some_definition": 66151,
+        "words_cited_pct": 56.22,
+        "reachability_note": "in-degree reading: a word counts cited if its headword appears as a resolved token in any gloss; words nobody cites are a data fact (published), not a failure -- TRAINING section 4 lists reachability under verify, and its pass line names only the three bars",
+        "multi_sense_lemmas": 26349,
+        "unmappable_records": [],
+        "attribution": {
+          "source": "Princeton WordNet 3.0",
+          "version": "3.0",
+          "download_url": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+          "retrieved": "2026-10-07",
+          "license": "Princeton WordNet license -- free use, copy, modify and distribute with copyright notice retained (full text is the header block of every dict file)",
+          "license_header_lines": {
+            "noun": 29,
+            "verb": 29,
+            "adj": 29,
+            "adv": 29
+          },
+          "license_header_sha256": {
+            "noun": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66",
+            "verb": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66",
+            "adj": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66",
+            "adv": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66"
+          },
+          "license_header_in_all_data_files": true,
+          "tarball_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+          "dict_files_sha256": {
+            "data.noun": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc",
+            "data.verb": "7fff397e93b4fb152fdaee116747cf1c40d7badedccb4b63f5503e8e962d9102",
+            "data.adj": "f24b635368be441501c9b8001e9271fd3b30b203f00d91e332979e6f8fe35646",
+            "data.adv": "e66dbbda0e0359e41b7f225bff71dd0c263dc7c66c1b61abc9ba334973d92979"
+          }
+        },
+        "seconds": 7.8
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

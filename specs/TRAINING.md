@@ -166,11 +166,25 @@ Each bar is set before its runner exists. A failure is a finding
 Load the dictionary, build the word set, verify:
 - every word with a definition is reachable as an edge target
 - no duplicate headwords; POS and definition counts recorded
-- **CC BY-SA attribution recorded**
+- **attribution recorded** (the CC BY-SA/Wiktionary wording below predates
+  the §1 source swap; attribution is recorded per §1 — pinned WordNet)
 - report corpus words, mean definition length, edge count
 
 **Pass:** ≥100,000 words with ≥1 definition, edge count published, attribution
 recorded. **This gate can fail on data alone** and that is fine.
+
+**Result 2026-10-07 — ✅ PASS** (`experiments/gr0_dictionary.py`,
+`results/gr0_dictionary.json`): **117,659** words with ≥1 definition (bar
+≥100k); **801,193** resolved definition-token edges / **4,642,845** expanded
+(word, sense) pairs; mean definition length 12.43 tokens; 0 duplicate entry
+keys, 0 unmappable lines, regenerated IDs byte-equal to E0's registry;
+attribution recorded per §1 (Princeton WordNet 3.0, license headers + tarball
+and dict sha256s). Reachability published both ways: 66,151 words (56.22%)
+are cited as a token by ≥1 definition — the rest are a data fact, not a
+failure (this section lists reachability under *verify*; its pass line names
+the three bars). Stop-class tokens 262,999; unresolved OOV 398,682 (top
+offenders in the result). Lemma-index resolution is POS-agnostic —
+target-sense filtering is a G-R1+ regress decision, published as such.
 
 ### G-R1. Codebook sizing — the blocking gate
 **Pass:** a codebook holding the top-K words reconstructs target identity at
