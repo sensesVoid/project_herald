@@ -208,6 +208,15 @@ routing, **E3** prefix-shard readout (feeds G-R1). Bars pre-registered in
 `specs/encoding.md` §8 before any loader exists. Priority: after G2 this is
 the next chain to unblock — G-R1 blocks G-R2…G-R6.
 
+**RAN 2026-10-07 — full PASS (exit 0):** E0 ✅, E1 ✅, E2 ✅; E3 published.
+WordNet 3.0 → **117,659 word IDs**, 0 collisions / 0 non-canonical / 0
+unmappable, 117,659 with ≥1 definition (bar ≥100k); fresh process rebuilt
+byte-identical atom + codebook-row digests for **every** ID (483 s each),
+0 variant IDs; stop-class routing **118,731/118,731** at 1.000000. E3 readout:
+whole 30.84 GB → prefix-N 21.53 GB → hash256 max **0.147 GB** per query.
+Frozen stoplists (P 43, D 29, `#` 0–999) published in
+`results/e0_registry.json`; runner `experiments/e0_registry.py`. **Next: G-R1.**
+
 ---
 
 ## 4. Standing rules

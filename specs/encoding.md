@@ -191,6 +191,7 @@ stoplist, made addressable: classes `P` (pronoun), `D` (determiner/article),
   pre-registered gate, not an encoding detail.
 - The exact frozen lists (English pronouns, determiners) are **published by E0
   from the loader output**, not hand-typed into this spec from memory.
+  *(Published 2026-10-07: P 43, D 29, `#` 0–999 — `results/e0_registry.json`)*
 
 ---
 
@@ -271,6 +272,17 @@ measured 5.0× from prototype sharing). Published plainly: **this file is not a
 E0–E2 are plumbing bars (smoke-grade); none closes a goal.md criterion alone —
 G-R0 does, and it needs E0's numbers. **Full population, never a sample, for
 any bar that closes a gate** (TRAINING.md §5).
+
+**Results (2026-10-07, `experiments/e0_registry.py`, `results/e0_registry.json`)
+— all bars pre-registered above, run against the pinned WordNet 3.0 tarball
+(sha256 `658b1ba1…`):**
+
+| gate | verdict | measured |
+|---|---|---|
+| E0 | ✅ **PASS** | 117,659 synsets parsed (N 82,115 · V 13,767 · A 18,156 incl. **10,693 satellites** mapped from the data-file `s` POS · R 3,621); **0** unmappable, **0** collisions, **0** non-canonical; **117,659** entries with ≥1 definition (bar ≥100k); registry = pointers only, 11,412,636 B, round-trips key-for-key; frozen stoplists published (P 43, D 29, `#` 0–999); 24 stoplist tokens also exist as corpus lemmas (class test must precede lemma lookup); attribution recorded — license header in all four files, tarball + dict sha256s |
+| E1 | ✅ **PASS** | fresh process rebuilt all 117,659 IDs from the corpus alone; atom SHA-256 **and** float32 codebook-row digests byte-identical parent↔child (483 s each); variant IDs **0** (lowercase/NFC/NFD never resolve to a second ID) |
+| E2 | ✅ **PASS** | routing accuracy **1.000000** over 118,731 IDs (P 43 + D 29 + `#` 1,000 leaves; W 117,659 non-leaves); 0 mismatches, pure string split before any clay access |
+| E3 | report only | bytes per query: whole codebook **30.84 GB** vs prefix-N shard **21.53 GB** vs hash256 shard (256 buckets, 407–560 rows) max **0.147 GB** — no verdict; G-R1 owns the ≥95% / RAM bar |
 
 ---
 
@@ -372,6 +384,7 @@ unchanged by this section.
 | 2026-10-07 | File created: ID grammar, sentence framing, POS/ISA split, pronoun/article classes, WordNet chosen, E0–E3 pre-registered | before any registry or loader code exists |
 | 2026-10-07 | §11 Shape IDs added (registry = pointers, 6-char base-36 ids); amendment log renumbered to §12 | shape_id sizing asked before any registry code exists |
 | 2026-10-07 | 6 base-36 locked as **decided** for word and shape IDs (§1.1, §11); §7.1 goal-fit table added | user approved the recommended width — lock it before any registry code exists |
+| 2026-10-07 | E0 loader maps WordNet data-file satellite POS `s` → class `A` (satellites are adjective synsets); frozen P/D stoplists + `#` 0–999 range published in `results/e0_registry.json` | `<pos> := N \| V \| A \| R` left satellite handling to the loader; decided at E0 with counts published (10,693 satellites) |
 
 **Owed on adoption** (not done by this file): a TRAINING.md §7 amendment-log
 entry for the dataset swap in §1, and cross-references from PLAN.md /

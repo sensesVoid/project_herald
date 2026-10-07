@@ -7501,5 +7501,362 @@
       "PASS_as_pre_registered": false
     }
   },
-  "headline_z_bar": 6.5
+  "headline_z_bar": 6.5,
+  "encoding_gates": {
+    "E0": {
+      "gate": "E0",
+      "namespace": "encoding_gates",
+      "question": "does the pinned WordNet release load into an append-only, pointer-only registry with zero ID collisions, zero non-canonical strings, >=100k word entries with >=1 definition, and attribution recorded?",
+      "bars": {
+        "collisions": {
+          "bar": 0,
+          "measured": 0
+        },
+        "non_canonical": {
+          "bar": 0,
+          "measured": 0,
+          "per_class": {
+            "W": 0,
+            "P": 0,
+            "D": 0,
+            "#": 0
+          }
+        },
+        "entries_with_definition": {
+          "bar": ">=100000",
+          "measured": 117659
+        },
+        "attribution_recorded": {
+          "bar": true,
+          "measured": true
+        }
+      },
+      "internal_invariants": {
+        "stoplists_disjoint": true,
+        "stoplists_unique": true,
+        "registry_round_trip": true
+      },
+      "measurements": {
+        "population": "full corpus, no sampling",
+        "issuance_order": "data.noun, data.verb, data.adj, data.adv; line order within file; one global base-36 serial, 6-char UPPERCASE",
+        "n_word_ids": 117659,
+        "per_pos_counts": {
+          "N": 82115,
+          "V": 13767,
+          "A": 18156,
+          "R": 3621
+        },
+        "satellites_mapped_to_A": 10693,
+        "entries_without_definition": 0,
+        "duplicate_pointers": 0,
+        "unmappable_lines": 0,
+        "unmappable_records": [],
+        "per_class_counts": {
+          "W": 117659,
+          "P": 43,
+          "D": 29,
+          "#": 1000,
+          "A": 0,
+          "S": 0,
+          "E": 0,
+          "note": "A/S/E literal classes are bounded sets generated on demand by the tokenizer; not instantiated by this loader, their frozen sets are still open"
+        },
+        "stoplists_published": {
+          "P": [
+            "i",
+            "me",
+            "my",
+            "mine",
+            "myself",
+            "you",
+            "your",
+            "yours",
+            "yourself",
+            "yourselves",
+            "he",
+            "him",
+            "his",
+            "himself",
+            "she",
+            "her",
+            "hers",
+            "herself",
+            "it",
+            "its",
+            "itself",
+            "we",
+            "us",
+            "our",
+            "ours",
+            "ourselves",
+            "they",
+            "them",
+            "their",
+            "theirs",
+            "themselves",
+            "one",
+            "ones",
+            "oneself",
+            "who",
+            "whom",
+            "whose",
+            "whoever",
+            "whomever",
+            "which",
+            "what",
+            "whatever",
+            "whichever"
+          ],
+          "D": [
+            "a",
+            "an",
+            "the",
+            "this",
+            "that",
+            "these",
+            "those",
+            "every",
+            "each",
+            "all",
+            "both",
+            "any",
+            "some",
+            "no",
+            "either",
+            "neither",
+            "another",
+            "such",
+            "enough",
+            "much",
+            "many",
+            "few",
+            "several",
+            "little",
+            "most",
+            "less",
+            "least",
+            "other",
+            "same"
+          ],
+          "numeral_range": [
+            0,
+            999
+          ],
+          "numeral_id_count": 1000,
+          "numeral_range_note": "0..999 frozen here as E2's # population; full numeral grammar (negatives/floats) remains O5"
+        },
+        "stoplist_overlap_tokens": [],
+        "stoplist_duplicates": {
+          "P": 0,
+          "D": 0
+        },
+        "stoplist_tokens_also_in_corpus": [
+          "a",
+          "all",
+          "any",
+          "each",
+          "either",
+          "enough",
+          "few",
+          "he",
+          "i",
+          "least",
+          "less",
+          "little",
+          "many",
+          "mine",
+          "most",
+          "much",
+          "neither",
+          "no",
+          "one",
+          "other",
+          "same",
+          "some",
+          "such",
+          "whatever"
+        ],
+        "non_ascii_lemma_mentions": 0,
+        "lemma_index_entries": 149229,
+        "index_lemma_counts": {
+          "noun": 117798,
+          "verb": 11529,
+          "adj": 21479,
+          "adv": 4481
+        },
+        "registry": {
+          "path": ".artifacts/e0_registry.json",
+          "entries": 117659,
+          "bytes": 11412636,
+          "sha256": "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3",
+          "round_trip_key_order": true,
+          "pointer_fields": [
+            "pos",
+            "offset"
+          ],
+          "stores_glosses": false
+        },
+        "attribution": {
+          "source": "Princeton WordNet 3.0",
+          "version": "3.0",
+          "download_url": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+          "retrieved": "2026-10-07",
+          "license": "Princeton WordNet license -- free use, copy, modify and distribute with copyright notice retained (full text is the header block of every dict file)",
+          "license_header_lines": {
+            "noun": 29,
+            "verb": 29,
+            "adj": 29,
+            "adv": 29
+          },
+          "license_header_sha256": {
+            "noun": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66",
+            "verb": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66",
+            "adj": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66",
+            "adv": "61f4c59b3bb58f69dff966d0f8dae0e539cae585c7d25e04d06bb185f02dee66"
+          },
+          "license_header_in_all_data_files": true,
+          "tarball_sha256": "658b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8",
+          "dict_files_sha256": {
+            "data.noun": "489f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc",
+            "data.verb": "7fff397e93b4fb152fdaee116747cf1c40d7badedccb4b63f5503e8e962d9102",
+            "data.adj": "f24b635368be441501c9b8001e9271fd3b30b203f00d91e332979e6f8fe35646",
+            "data.adv": "e66dbbda0e0359e41b7f225bff71dd0c263dc7c66c1b61abc9ba334973d92979"
+          }
+        }
+      },
+      "PASS": true
+    },
+    "E1": {
+      "gate": "E1",
+      "namespace": "encoding_gates",
+      "question": "does a fresh process rebuild the registry from the dataset alone with byte-identical atoms and codebook rows for every ID, and do case/NFC variants never resolve to a second ID?",
+      "bars": {
+        "atom_bytes_identical": "100% (SHA-256 digest equality, all IDs, parent vs fresh child)",
+        "codebook_rows_identical": "100% (float32 row bytes, same population)",
+        "variant_ids": 0
+      },
+      "checks": {
+        "child_ran": true,
+        "n_ids_match": true,
+        "ids_order_match": true,
+        "atom_digest_match": true,
+        "row_digest_match": true,
+        "child_registry_file_match": true,
+        "variant_ids_within_bar": true
+      },
+      "measurements": {
+        "population": "full registry, no sampling",
+        "method": "clay.atom(id) over every word ID in both processes; a codebook row for a word IS atom(id) in float32 (clay.codebook stacks atoms and casts), so the row digest goes through the .to(float32) cast path and both digests are compared independently",
+        "n_ids": 117659,
+        "ids_sha256": "f7fa36c48a0ec5df854331b13617d4f3d3a360b66efc7f8f989af9278909b108",
+        "atom_sha256_parent": "ec422acfdf4f023b52f28cc2836ae0f34fdab5d073ddedf95ca5efc9048a294f",
+        "atom_sha256_child": "ec422acfdf4f023b52f28cc2836ae0f34fdab5d073ddedf95ca5efc9048a294f",
+        "row_sha256_parent": "ec422acfdf4f023b52f28cc2836ae0f34fdab5d073ddedf95ca5efc9048a294f",
+        "row_sha256_child": "ec422acfdf4f023b52f28cc2836ae0f34fdab5d073ddedf95ca5efc9048a294f",
+        "parent_digest_seconds": 483.4,
+        "child": {
+          "pid": 21840,
+          "n_ids": 117659,
+          "ids_sha256": "f7fa36c48a0ec5df854331b13617d4f3d3a360b66efc7f8f989af9278909b108",
+          "atom_sha256": "ec422acfdf4f023b52f28cc2836ae0f34fdab5d073ddedf95ca5efc9048a294f",
+          "row_sha256": "ec422acfdf4f023b52f28cc2836ae0f34fdab5d073ddedf95ca5efc9048a294f",
+          "digest_seconds": 471.5,
+          "variant": {
+            "lowercase_variant_resolutions": 0,
+            "nfc_variant_resolutions": 0,
+            "nfd_variant_resolutions": 0,
+            "non_canonical_keys": 0,
+            "variant_ids": 0
+          },
+          "registry_file_key_order_match": true,
+          "seconds": 483.1
+        },
+        "child_error": null,
+        "variant": {
+          "lowercase_variant_resolutions": 0,
+          "nfc_variant_resolutions": 0,
+          "nfd_variant_resolutions": 0,
+          "non_canonical_keys": 0,
+          "variant_ids": 0
+        }
+      },
+      "PASS": true
+    },
+    "E2": {
+      "classifier": "pure string: id.split('-')[1] in {P, D, #}; no clay import, no registry lookup, runs before any clay access",
+      "population": {
+        "P": {
+          "population": 43,
+          "mismatches": 0
+        },
+        "D": {
+          "population": 29,
+          "mismatches": 0
+        },
+        "#": {
+          "population": 1000,
+          "mismatches": 0
+        },
+        "W": {
+          "population": 117659,
+          "mismatches": 0
+        }
+      },
+      "checks": 118731,
+      "mismatches": 0,
+      "accuracy": 1.0,
+      "PASS": true,
+      "gate": "E2",
+      "namespace": "encoding_gates",
+      "question": "do all P/D/# IDs classify as regress leaves from the string alone, before any clay access, and W IDs not?"
+    },
+    "E3": {
+      "report_only": true,
+      "PASS": null,
+      "note": "pass/fail belongs to G-R1 (>=95% retrieval + RAM bar); E3 publishes bytes only. Stop-class tokens (P/D/#) never reach a codebook row, so rows = word entries.",
+      "row_bytes": 262144,
+      "whole_codebook": {
+        "rows": 117659,
+        "bytes": 30843600896,
+        "gb": 30.84
+      },
+      "prefix_shard_by_pos": {
+        "N": {
+          "rows": 82115,
+          "bytes": 21525954560,
+          "gb": 21.53
+        },
+        "V": {
+          "rows": 13767,
+          "bytes": 3608936448,
+          "gb": 3.61
+        },
+        "A": {
+          "rows": 18156,
+          "bytes": 4759486464,
+          "gb": 4.76
+        },
+        "R": {
+          "rows": 3621,
+          "bytes": 949223424,
+          "gb": 0.95
+        }
+      },
+      "hash_shard_256": {
+        "buckets": 256,
+        "mean_rows": 459.6,
+        "max_rows": 560,
+        "min_rows": 407,
+        "max_bytes": 146800640,
+        "max_gb": 0.147,
+        "example_query": "EN-W-N-000000",
+        "example_bucket": 69,
+        "example_bucket_rows": 474,
+        "example_bucket_bytes": 124256256
+      },
+      "gate": "E3",
+      "namespace": "encoding_gates",
+      "question": "bytes materialized per query: whole codebook vs prefix-narrowed shard vs hash shard (feeds G-R1)"
+    }
+  }
 }
