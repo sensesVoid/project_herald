@@ -89,8 +89,10 @@ never cite as a result):
    digest was recorded. First build had a seed-blind tag (3 identical
    "seeds") — fixed and recorded as clay.md §5.3 item 12. **Diagnostic
    confirms the diagnosis: base 75 at headline z → 150/150. K0 DONE: 15,000
-   cycles, drift 0, 0 wrong (2,250/2,250 recalls exact).** G4 reset remains
-   the one owed sequential-framing proof.
+   cycles, drift 0, 0 wrong (2,250/2,250 recalls exact).** G4 **RAN**: FAIL
+   on the runner's pre-registered 10% reset-time line alone (measured
+   10.3–10.5%); drift 0 over 30,000 resets, accuracy delta ≤ +0.001, reused
+   == fresh, FP 0 — every other bar passed on all 3 seeds.
 3. **E0 → G-R1** — encoding registry (`specs/encoding.md` §8), then the
    codebook-RAM gate that blocks G-R2…G-R6.
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
@@ -99,6 +101,9 @@ never cite as a result):
    encoding.md cross-refs done — TRAINING §7 amendment row, PLAN E0–E3 gate
    entry, and this file's map row. 6 base-36 IDs **decided**
    (`specs/encoding.md` §1.1, §11).
+6. **Decide G4's bar 6** — pre-registered 10% reset-time line vs measured
+   10.3–10.5%; goal.md §8 says "negligible" without a number. Amend with the
+   finding logged, or keep the FAIL as final. No other work blocks on it.
 
 | Gate | Status | Result |
 |---|---|---|
@@ -211,7 +216,11 @@ cost real time once.
   the clay now. So unlimited shapes may pass through in sequence at low-load
   accuracy, conditional on rotation landing back at baseline — T4 (full-
   manifest undo), K0 (5,000 churn cycles, M bit-identical) and G4 (10,000
-  reset cycles) are the owed proof, all unrun. Rotation does NOT relax §6
+  reset cycles) were the owed proofs — **all three have run (2026-10-07): T4
+  PASS at z 5.5 / FAIL at 6.5 on refusals alone (load-75 diagnostic confirms),
+  K0 PASS 15,000 cycles drift 0, G4 FAIL only on its pre-registered 10%
+  reset-time line (identity, accuracy and leakage bars all passed).**
+  Rotation does NOT relax §6
   composition: simultaneous interaction still costs the concurrent N.
   Noted in goal.md §4, PLAN.md §0 item 4, and sqac (2026-10-06).
 - **Decode scores are `dot(probe, codebook) / D`, never cosine.** clay.md §5.1

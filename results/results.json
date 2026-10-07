@@ -6823,6 +6823,671 @@
       "smallest_passing_K_at_every_load": null,
       "passing_K_at_every_load": [],
       "PASS": false
+    },
+    "G4": {
+      "gate": "G4",
+      "namespace": "goal_gates",
+      "question": "does 10,000 query->reset episodes leave accuracy undegraded, with zero cumulative state leakage, and a reused clay indistinguishable from a fresh one?",
+      "operationalization": "episode = write W_c (query: decode it) -> erase W_c by name (reset) -> digest vs H0. Activation is RAM-only (T1), so M is the state under test; goal.md 8's fresh-vs-reused comparison runs at the end on identical verdict streams.",
+      "bars": {
+        "drift": "0 of every reset (digest identity)",
+        "accuracy_delta": "|last bin - first bin| <= 0.01 (goal.md 9)",
+        "wrong": 0,
+        "post_reset_leak": "0 accepted fields on sampled erased keys",
+        "fresh_vs_reused": "identical verdicts; both field FP <= 1%",
+        "reset_time": "erase mean < 10% of decode mean",
+        "z": 6.5
+      },
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "cycles": 10000,
+      "runs": [
+        {
+          "seed": 1,
+          "cycles": 10000,
+          "base_shapes": 75,
+          "drift_count": 0,
+          "drift_cycles": [],
+          "wrong_total": 0,
+          "episode_bins": [
+            {
+              "lo": 1,
+              "hi": 1000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 1001,
+              "hi": 2000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 2001,
+              "hi": 3000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 3001,
+              "hi": 4000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 4001,
+              "hi": 5000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 5001,
+              "hi": 6000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 6001,
+              "hi": 7000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 7001,
+              "hi": 8000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 8001,
+              "hi": 9000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 9001,
+              "hi": 10000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            }
+          ],
+          "first_bin_accuracy": 1.0,
+          "last_bin_accuracy": 1.0,
+          "accuracy_delta": 0.0,
+          "accuracy_curve": [
+            {
+              "cycle": 0,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 1000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 2000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 3000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 4000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 5000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 6000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 7000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 8000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 9000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 10000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            }
+          ],
+          "reset_checks": {
+            "checked": 20,
+            "fully_refused": 20,
+            "accepted_fields": 0
+          },
+          "fresh_vs_reused": {
+            "identical_verdicts": true,
+            "fp_reused": 0.0,
+            "fp_fresh": 0.0,
+            "fp_bar": 0.01
+          },
+          "timing_ms": {
+            "query_mean": 37.178,
+            "reset_mean": 3.906,
+            "verify_digest_mean": 0.242,
+            "reset_over_query": 0.10506
+          },
+          "PASS": false
+        },
+        {
+          "seed": 2,
+          "cycles": 10000,
+          "base_shapes": 75,
+          "drift_count": 0,
+          "drift_cycles": [],
+          "wrong_total": 0,
+          "episode_bins": [
+            {
+              "lo": 1,
+              "hi": 1000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 1001,
+              "hi": 2000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 2001,
+              "hi": 3000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 3001,
+              "hi": 4000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 4001,
+              "hi": 5000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 5001,
+              "hi": 6000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 6001,
+              "hi": 7000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 7001,
+              "hi": 8000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 8001,
+              "hi": 9000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 9001,
+              "hi": 10000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            }
+          ],
+          "first_bin_accuracy": 1.0,
+          "last_bin_accuracy": 1.0,
+          "accuracy_delta": 0.0,
+          "accuracy_curve": [
+            {
+              "cycle": 0,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 1000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 2000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 3000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 4000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 5000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 6000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 7000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 8000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 9000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 10000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            }
+          ],
+          "reset_checks": {
+            "checked": 20,
+            "fully_refused": 20,
+            "accepted_fields": 0
+          },
+          "fresh_vs_reused": {
+            "identical_verdicts": true,
+            "fp_reused": 0.0,
+            "fp_fresh": 0.0,
+            "fp_bar": 0.01
+          },
+          "timing_ms": {
+            "query_mean": 36.925,
+            "reset_mean": 3.886,
+            "verify_digest_mean": 0.241,
+            "reset_over_query": 0.10523
+          },
+          "PASS": false
+        },
+        {
+          "seed": 3,
+          "cycles": 10000,
+          "base_shapes": 75,
+          "drift_count": 0,
+          "drift_cycles": [],
+          "wrong_total": 0,
+          "episode_bins": [
+            {
+              "lo": 1,
+              "hi": 1000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 1001,
+              "hi": 2000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 2001,
+              "hi": 3000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 3001,
+              "hi": 4000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 4001,
+              "hi": 5000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 5001,
+              "hi": 6000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 6001,
+              "hi": 7000,
+              "exact": 999,
+              "refused": 1,
+              "wrong": 0
+            },
+            {
+              "lo": 7001,
+              "hi": 8000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 8001,
+              "hi": 9000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            },
+            {
+              "lo": 9001,
+              "hi": 10000,
+              "exact": 1000,
+              "refused": 0,
+              "wrong": 0
+            }
+          ],
+          "first_bin_accuracy": 0.999,
+          "last_bin_accuracy": 1.0,
+          "accuracy_delta": 0.001,
+          "accuracy_curve": [
+            {
+              "cycle": 0,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 1000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 2000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 3000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 4000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 5000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 6000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 7000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 8000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 9000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            },
+            {
+              "cycle": 10000,
+              "exact": 75,
+              "refused": 0,
+              "wrong": 0,
+              "accuracy": 1.0,
+              "fp_fields": 0,
+              "fp_total": 1600,
+              "fp_rate": 0.0
+            }
+          ],
+          "reset_checks": {
+            "checked": 20,
+            "fully_refused": 20,
+            "accepted_fields": 0
+          },
+          "fresh_vs_reused": {
+            "identical_verdicts": true,
+            "fp_reused": 0.0,
+            "fp_fresh": 0.0,
+            "fp_bar": 0.01
+          },
+          "timing_ms": {
+            "query_mean": 35.978,
+            "reset_mean": 3.69,
+            "verify_digest_mean": 0.238,
+            "reset_over_query": 0.10257
+          },
+          "PASS": false
+        }
+      ],
+      "drift_total": 0,
+      "wrong_total": 0,
+      "PASS": false
     }
   },
   "headline_z_bar": 6.5
