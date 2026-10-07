@@ -168,6 +168,19 @@ Classify every recall as exact (all fields equal ground truth), refused (any fie
 - **At the looser bar z ≥ 5.5** (published for comparison): cap 100 on 2 seeds, **75 on seed 2** — unstable — with noise margins as thin as +0.07. That instability is why the headline is 6.5.
 - ⚠️ **This is not goal.md §4.** §4 asks how many shapes superpose at ≥95% retrieval with ≤1% false positives; T3 asks how many coexist with *zero* wrong answers. G1 in `PLAN.md` answers §4. Both numbers are published; neither replaces the other. |
 | T4 Exact undo | 100 shapes loaded, save digest H0; 50 trials: write a new shape, decode it, erase using only the decoded fields, compare digest to H0 | digest equals H0 every time | 50 of 50 |
+- ❌ **FAIL at the current headline bar z ≥ 6.5, 3 seeds** (rebuilt 2026-10-07,
+  `gates.py T4`): **142/150** digests identical to H0 (seed 1: 49/50, seed 2:
+  46/50, seed 3: 47/50). Every failure is a **refusal, 0 wrong** — the trial's
+  decode declined one field (min_z 5.788–6.466, just under 6.5), so an erase
+  using only the decoded fields could not be exact. Load 100 sits **above
+  T3's cap of 75** at this bar, so refusal is exact-or-refuse working as
+  designed: the reference's 50/50 is a property of the bar it was measured
+  at (5.0, where cap = 100), not of the substrate alone.
+- ✅ **PASS at the comparison bar z ≥ 5.5: 150/150** (50/50 on all 3 seeds),
+  matching the reference above. Both bars published per PLAN §4.
+- Disclosed repair: failed trials were restored to H0 only *after* the digest
+  was recorded, never counted as success — 8/8 repairs landed exactly, so
+  H0 is always reachable; the residue is exactly (true write − decoded erase).
 | T5 Forgetting | after each erase, decode the key; also decode 200 never-written keys | every field refused | 50 of 50 refused; 0 of 200 accepted; max noise z 4.73 |
 | T6 Admission | write with verification (new shape plus old keys); on failure erase it and compare digest; compare sampling 16 old keys with checking the whole manifest; add a header budget of 800 pairs | rollback bit-identical; all accepted shapes exact | rollback identical; sampled check let one bad write through (124 exact, 1 refused); full manifest 116 of 116; budget 100 of 100 |
 | T7 Projection, prototype plus delta | 100 sentences of 8 words decode to text; 5 prototypes of 20 fields; each instance stores 1 pointer to a prototype plus 3 own fields; compare capacity with flat 23-field records | exact projection; at least 2× flat | 100 of 100; flat 40 instances, by reference 200 (5.0×, every instance checked) |
@@ -185,6 +198,11 @@ Classify every recall as exact (all fields equal ground truth), refused (any fie
 9. **Ternary readout needs its own gate.** `sign(x)` costs signal-to-noise and gave confident wrong answers once load passed the cap, because refusal was switched off for that test.
 10. **Sparsity did not help.** Sparse keys and atoms at 50%, 25% and 6% kept the same signal-to-noise and gave slightly lower capacity. All atoms at 25% was clearly worse.
 11. **Superposing clays adds nothing.** Summing two clays is bit-identical to writing everything into one, and it refuses about half of 200 shapes. Hash-sharding across files is lossless.
+12. **A gate whose tag omits the seed runs one experiment N times.** T4's
+    first build used a fixed `tag="t4"`, so all three "seeds" produced
+    byte-identical failures — same trials, same min_z — which showed up in
+    the output itself before anything was recorded. The tag carries the
+    content stream, so the seed must reach it: `tag=f"t4-s{seed}"`.
 
 ### 5.4 Side results worth re-checking
 

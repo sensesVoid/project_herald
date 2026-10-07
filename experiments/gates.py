@@ -889,6 +889,157 @@ def print_t0(result: dict) -> None:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
 
 
+"""T4 — exact undo against a full manifest (clay.md section 5.2).
+
+Pre-registered BEFORE this runner exists:
+
+  bar       the digest, not a statistic: after every trial's erase the clay
+            must be bit-identical to H0. Reference result: 50 of 50. Three
+            seeds (handoff rule 6), headline z bar. A single mismatch fails.
+  method    100 shapes loaded, digest H0 saved. Each of 50 trials: write a
+            new shape, decode it, erase using ONLY the decoded fields,
+            compare digest to H0. The erase gets no help from ground truth —
+            a refused field is not erased, a wrong field is erased wrong, and
+            either way the digest moves. That is the claim sequential framing
+            makes (goal.md 4, PLAN 0 item 4): erase-by-name returns the clay
+            to baseline.
+  disclosed repair    a failed trial leaves residue that would cascade into
+            every later trial and measure one bug 50 times. So AFTER the
+            digest is compared and recorded, the residue (true write minus
+            whatever was erased) is subtracted to restore H0, and the trial
+            stays counted as a failure. repair is reported, never success.
+  second bar    5.5 published alongside, per PLAN 4: two bars, two numbers,
+            both published, neither substituted for the other.
+"""
+
+T4_BASE = 100
+T4_TRIALS = 50
+
+
+def gate_t4_exact_undo(seed: int, *, z_thr: float = 6.5) -> dict:
+    """One seed of T4 at one bar. See the module note above for the bar."""
+    # the seed must reach the content stream, or every "seed" repeats one run
+    tag = f"t4-s{seed}"
+    cb = codebook("f:", N_FILLERS, transposed=True)
+    clay = Clay()
+    _write(clay, cb, T4_BASE, tag=tag)
+    h0 = clay.digest()
+
+    trials = []
+    matched_count = 0
+    for t in range(T4_TRIALS):
+        i = T4_BASE + t
+        key = shape_key(i, tag=tag)
+        roles, truth = shape_ground_truth(i, tag=tag)
+        clay.write(key, roles, fields_to_vectors(cb, truth, n_entries=N_FILLERS))
+
+        reported = clay.decode(key, roles, cb, z_thr=z_thr, transposed=True)
+        decoded = [j for j, _, _ in reported]
+
+        # erase using ONLY the decoded fields: refused fields are not erased
+        keep = [(r, j) for r, j in zip(roles, decoded) if j is not None]
+        if keep:
+            clay.erase(
+                key,
+                torch.stack([r for r, _ in keep]),
+                fields_to_vectors(cb, [j for _, j in keep], n_entries=N_FILLERS),
+            )
+        digest = clay.digest()
+        matched = digest == h0
+        verdict = classify(reported, truth)
+
+        repaired = False
+        if not matched:
+            # residue = true write minus whatever the decoded erase removed
+            true_vec = fields_to_vectors(cb, truth, n_entries=N_FILLERS)
+            dec_vec = torch.stack([
+                fields_to_vectors(cb, [j], n_entries=N_FILLERS)[0]
+                if j is not None else torch.zeros(D)
+                for j in decoded
+            ])
+            clay.erase(key, roles, (true_vec - dec_vec).to(torch.int32))
+            repaired = clay.digest() == h0
+
+        matched_count += matched
+        trials.append({
+            "trial": t,
+            "shape": i,
+            "digest_match": matched,
+            "verdict": verdict,
+            "repaired_to_h0": repaired,
+            "min_z": round(min(z for _, _, z in reported), 3),
+        })
+
+    return {
+        "seed": seed,
+        "z_thr": z_thr,
+        "base_shapes": T4_BASE,
+        "trials": T4_TRIALS,
+        "matched": matched_count,
+        "verdicts": {
+            v: sum(1 for tr in trials if tr["verdict"] == v)
+            for v in ("exact", "refused", "wrong")
+        },
+        "repaired": sum(1 for tr in trials if tr["repaired_to_h0"]),
+        "digest_equals_h0_every_trial": matched_count == T4_TRIALS,
+        "trial_log": trials,
+        "PASS": matched_count == T4_TRIALS,
+    }
+
+
+def run_t4() -> dict:
+    """T4 at the headline bar, plus the 5.5 bar for comparison, both published."""
+    headline = [gate_t4_exact_undo(s, z_thr=Z_HEADLINE) for s in SEEDS]
+    comparison = [gate_t4_exact_undo(s, z_thr=5.5) for s in SEEDS]
+    ok = all(r["PASS"] for r in headline)
+    return {
+        "gate": "T4",
+        "namespace": "substrate_gates",
+        "question": ("does erase using ONLY the decoded fields restore the "
+                     "exact digest, trial after trial?"),
+        "bar": ("digest bit-identical to H0 on every trial (clay.md section "
+                "5.2: 50 of 50), at the headline z bar"),
+        "headline_z_bar": Z_HEADLINE,
+        "seeds": list(SEEDS),
+        "reference_clay_md": {"trials_per_seed": T4_TRIALS,
+                              "expected_per_seed": "50 of 50"},
+        "repair_policy": ("failed trials repaired to H0 AFTER the digest was "
+                          "recorded, so residue cannot cascade; repair is "
+                          "never counted as success"),
+        "runs_at_headline": headline,
+        "matched_at_headline": sum(r["matched"] for r in headline),
+        "trials_at_headline": sum(r["trials"] for r in headline),
+        "runs_at_5_5": comparison,
+        "matched_at_5_5": sum(r["matched"] for r in comparison),
+        "trials_at_5_5": sum(r["trials"] for r in comparison),
+        "PASS": bool(ok),
+    }
+
+
+def print_t4(result: dict) -> None:
+    print(f"--- T4 exact undo {'PASS' if result['PASS'] else 'FAIL'} "
+          f"(headline z bar {result['headline_z_bar']}) ---")
+    for label, runs, matched, total in (
+        ("headline", result["runs_at_headline"],
+         result["matched_at_headline"], result["trials_at_headline"]),
+        ("z 5.5", result["runs_at_5_5"],
+         result["matched_at_5_5"], result["trials_at_5_5"]),
+    ):
+        print(f"  {label}: {matched}/{total} digests identical to H0")
+        for r in runs:
+            v = r["verdicts"]
+            print(f"    seed {r['seed']}  {r['matched']}/{r['trials']}  "
+                  f"(read exact {v['exact']}, refused {v['refused']}, "
+                  f"wrong {v['wrong']}; repaired {r['repaired']})")
+            for t in r["trial_log"]:
+                if not t["digest_match"]:
+                    print(f"      trial {t['trial']}: {t['verdict']}, "
+                          f"min_z {t['min_z']}")
+    print("           reference: 50 of 50 per seed (clay.md section 5.2)")
+    print("  erase used ONLY decoded fields; repairs restore H0 after the "
+          "digest is recorded and never count as success")
+
+
 # Two namespaces, deliberately kept apart in the ledger:
 #
 #   substrate_gates  the T-series. Does the BOX work? Fixed size, exact
@@ -909,6 +1060,7 @@ GATES = {
     "T1": (run_t1, print_t1),
     "T2": (run_t2, print_t2),
     "T3": (run_t3, print_t3),
+    "T4": (run_t4, print_t4),
 }
 
 NAMESPACE = {
@@ -916,6 +1068,7 @@ NAMESPACE = {
     "T1": "substrate_gates",
     "T2": "substrate_gates",
     "T3": "substrate_gates",
+    "T4": "substrate_gates",
 }
 
 Z_HEADLINE = 6.5
