@@ -385,6 +385,7 @@ unchanged by this section.
 | 2026-10-07 | §11 Shape IDs added (registry = pointers, 6-char base-36 ids); amendment log renumbered to §12 | shape_id sizing asked before any registry code exists |
 | 2026-10-07 | 6 base-36 locked as **decided** for word and shape IDs (§1.1, §11); §7.1 goal-fit table added | user approved the recommended width — lock it before any registry code exists |
 | 2026-10-07 | E0 loader maps WordNet data-file satellite POS `s` → class `A` (satellites are adjective synsets); frozen P/D stoplists + `#` 0–999 range published in `results/e0_registry.json` | `<pos> := N \| V \| A \| R` left satellite handling to the loader; decided at E0 with counts published (10,693 satellites) |
+| 2026-10-09 | D1 + D2 decided (clay.md §8): payload = **sentences + facts** (LLM-like); **shape_ids are produced BY clay as the cue and harvested when a shape forms during training — never stored in the clay** (registry entry created at harvest, generator side); expert-registry expansion declared: harvested shape_ids bindable so a combination resolves into ONE concept, ids **≤ 1 byte preferred**, updateable ("our version of weights"); Python proves, **Rust is the target runtime**, speed deferred | the ≤ 1-byte width conflicts with §11's 2026-10-07 6-base-36 lock — scope (live-slot cue handle vs global replacement) pending user answer; recorded before any registry code |
 
 **Owed on adoption** (not done by this file): a TRAINING.md §7 amendment-log
 entry for the dataset swap in §1, and cross-references from PLAN.md /
