@@ -225,8 +225,10 @@ results `results/gr1_codebook.json`, runner `experiments/gr1_codebook.py`.
 **G-R2 ran 2026-10-08 — FAIL as measured** (one z-margin refusal of
 11,904 walks; wrong = 0 everywhere; uncapped arm 100% exact through
 depth 16). Numbers in `specs/TRAINING.md` §4, result
-`results/gr2_depth.json`. Next: a disclosed decision on the margin
-finding, or proceed to G-R3.
+`results/gr2_depth.json`. Decision 2026-10-08: FAIL kept, no bar change,
+MAX_DEPTH stays 4 (any recalibrated hop-z is a future pre-registration,
+§5's vehicle, using this run's refusal distribution as evidence).
+Next gate per plan.
 
 ---
 

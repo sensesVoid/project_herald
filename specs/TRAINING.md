@@ -304,6 +304,21 @@ convention); codebook rows stay `atom(id)`, byte-identical to E1's
 digests. Multi-token definition bags remain G-R4's problem (a decode
 probe needs the token to build the role — discovery is the open part).
 
+**Decision 2026-10-08 — KEEP THE FAIL, no bar moves.** The bar was explicit
+and pre-registered (100% exact, z ≥ 6.5, §3 verbatim) and the data missed
+it; a z threshold lowered because one instance missed by 0.026 is post-hoc
+tuning however it is disclosed. Contrast G4, whose amendment was justified
+by a spec gap — goal.md's "negligible" carried no number, so the number was
+always a pending decision; §3 and §4 leave no gap here. The bar-change
+vehicle this file already defines is §5's: a recalibrated hop-z arrives as
+its own pre-registration, written before its runner exists, with this run's
+refusal distribution (min 6.474 · p1 8.012 · median 10.455 · max 13.980)
+as evidence. **MAX_DEPTH therefore stays at §3's honest default, 4**; the
+capability record (uncapped 100% exact through 16, wrong 0) is candidate
+input for the pre-registration that would raise it, not a reason to raise it
+now on a failed gate. The refusal itself is the layer working: it declined
+to answer rather than answering wrong.
+
 ### G-R3. Head-role upgrade *(optional, R-CTX)*
 Swap R-DEF for R-CTX head-noun roles.
 **Pass:** ≥5 points top-1 over R-DEF at equal load, or the upgrade is dropped

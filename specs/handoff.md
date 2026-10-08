@@ -115,8 +115,12 @@ never cite as a result):
    capped arm refused 100% beyond MAX_DEPTH=4 (depth_cap), uncapped arm
    100% exact at EVERY depth through 16 — capability did not break;
    first_break_depth = 1 by rule, published as a margin event not a
-   depth event. **Next: decision needed** — treat the margin finding
-   (pre-registered bar decision, disclosed) or keep FAIL and proceed.
+   depth event. **Decision 2026-10-08: KEEP THE FAIL — no bar moves.**
+   No spec gap existed (contrast G4), so lowering z after a 0.026 miss is
+   post-hoc tuning; §5's vehicle applies instead — any recalibrated hop-z
+   is a fresh pre-registration using this run's distribution as evidence.
+   MAX_DEPTH stays at the §3 default 4; the ≥16 capability record feeds
+   that future pre-registration. Next gate per plan.
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -144,7 +148,7 @@ never cite as a result):
 | **G-R1 codebook sizing** | ✅ **PASS** | K* = 1,024 words = 0.500 GiB (bar 4.000 GiB) · z* = 5.0 on 17,879 pooled calib probes (ceiling 4.9538) · top-1 0.977/0.976/0.970 at K*=1024, 0.998 at K=15360 · wrong = 0 only at K = 1,024 (larger K: 1–5 non-target winners) · 3 seeds × 5 K points, full population · runner `experiments/gr1_codebook.py` |
 | **G-R2 depth curve** | ❌ **FAIL as measured** | 11,904 walks (3 seeds × 2 arms × 1,984 chains, K=1,024 vocab, 600-pair background) · 1 refusal of 11,904 (z 6.474 vs 6.5, margin −0.026, post-hoc diagnostic) broke 100%-exact at depth 1 · wrong **0** everywhere · capped arm refused 100% at depths 8/16 (depth_cap) · uncapped arm **100% exact through depth 16** · ms/hop ≈ 32 · runner `experiments/gr2_depth.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. Decision pending: margin-bar call (disclosed amendment) or keep FAIL. G-R3…G-R6 not started; T-3 answered (K = 1,024) |
+| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** G-R3…G-R6 not started; T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).
