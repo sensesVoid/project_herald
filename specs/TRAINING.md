@@ -324,6 +324,24 @@ Swap R-DEF for R-CTX head-noun roles.
 **Pass:** ≥5 points top-1 over R-DEF at equal load, or the upgrade is dropped
 and the negative result recorded. Both outcomes are results.
 
+**Pre-registered 2026-10-08 — frozen before the runner exists.** The
+extractor below is a heuristic (no parser in this repo); a negative result
+indicts it as much as R-CTX, and that is stated here so neither side can be
+walked back after data:
+
+| decision | frozen value |
+|---|---|
+| role formula | **R-CTX(t) = `atom(f"ctx:{h}")`**, h = head of t's clause — §2.1's table literally (role = context_head(t) alone, shared across words). The `ctx:` namespace keeps roles out of the codebook-row namespace: G-R2 measured what a shared namespace costs. |
+| clause split | deterministic, parser-free: gloss tokens split at punctuation `, ; : —`. This is what "clause" means here; no NLP dependency, disclosed. |
+| head selection | **last non-stop token of the clause** (frozen P/D/# stoplists excluded; if none survives, the word's own ID) — the hypernym-at-end convention of definitional glosses. Frozen once; never tuned after data. |
+| load & vocab | **equal load = G-R1's operating point: K = 1,024** (K\*), seeds 1-3, same nested-prefix permutations, union codebook 2,048 rows. |
+| probes | protocol A unchanged: core(w) compiled at ⌈m/4⌉ from in-vocab edges; probe = role ⊗ core(w) under each arm's scheme (R-DEF `atom(f"{w}:{t}")` vs R-CTX) — the role scheme is the ONLY variable. |
+| z bar | **z\* = 5.0, both arms**, carried from G-R1: the representation (compiled ternary probe, dot/D) is unchanged — role choice changes what is bound, not the decode scale. Intra-representation carry, argued here, not silent inheritance. |
+| metric | G-R1's exact top-1 semantics (accepted = z ≥ z\*, correct = accepted ∧ winner is target; refusals count against), full eligible population, never sampled. |
+| R-DEF arm | computed **fresh in the same runner** (paired, identical data), then cross-checked byte-equal against G-R1's published K = 1,024 numbers — disagreement means the runner is wrong, not the record. |
+| single-clause note | clause-shared roles mean every edge of a single-clause word probes identically, so non-dominant constituents can pass only if cleanup names them — exactly what the ±5 points measures. Disclosed, not hidden. |
+| pass | **Δ = top1(R-CTX) − top1(R-DEF) ≥ +5.0 points, pooled over 3 seeds**; per-seed Δ published; wrong = 0 in both arms (standing law). Fail ⇒ R-CTX dropped, negative result recorded, per the gate text above. |
+
 ### G-R4. Real-word composition *(the goal.md §6 analogue)*
 Composed queries: "a four-legged mammal of feline family" → reconstruct
 `cat`'s definition from its edges and confirm every constituent word reads
@@ -332,6 +350,23 @@ back correctly against the codebook.
 significantly above an order-shuffled baseline.
 **Baseline is mandatory** — a shuffled-definition control proves the model
 uses the graph rather than memorizing a bag.
+
+**Pre-registered 2026-10-08 — frozen before the runner exists.** Reading
+decided 2026-10-08: **constituent readback** — the stub's literal flow.
+Disclosed up front: a literal token-*order* shuffle changes nothing under
+§2's BAG law, so a baseline built on it could not fail; the two frozen
+controls below replace it with constructions that actually break something:
+
+| decision | frozen value |
+|---|---|
+| what a query is | composed query Q(w) = core(w), compiled exactly as protocol A from word w's full in-vocab edge set — the phrase IS the edge set, order-free by the BAG law. Headword w known to the pipeline (same information G-R1's probes had). |
+| readback | per constituent edge t: probe = role(w,t) ⊗ core(w) (R-DEF), scored against G-R1's union codebook at K = 1,024 (2,048 rows), **z\* = 5.0** (same representation as G-R1 — same bar, carried with §5 rationale). |
+| query verdict | **exact** = every constituent accepted (z ≥ z\*) with winner = its in-vocab target · **refused** = ≥1 refused, none accepted-wrong · **wrong** = ≥1 accepted wrong winner. Exact-or-refuse at the QUERY level, not the edge level. |
+| population | G-R1's K = 1,024 vocab, seeds 1-3; every word with ≥1 in-vocab-target edge — full population, never sampled. |
+| pass | **≥90% of composed queries exact** (goal.md §6's number) **AND wrong = 0** (standing law) **AND ≥ +10.0 points over EACH control**, pooled over 3 seeds; per-seed table published. The dual-control bar is stricter than goal.md's "or" — deliberate: §6 asks for binding *over* bundling, so both claims are tested. |
+| control C1 — shuffled definition | deterministic derangement π of the seed's vocabulary (rng seed 7000+seed): compile core_ctrl(w) by protocol A from **π(w)'s edges** (π's own roles included), then probe with **w's** real roles and judge against **w's** real targets. Breaks the (word → definition) graph, keeps the token multiset — the stub's shuffled-definition control. |
+| control C2 — unbound bundle | bundling without binding: core = ternarize(Σ atom(sense_t), ⌈m/4⌉), read back by direct cleanup (no role unbind), same z\*, same judging. This is goal.md §6's unbound baseline: if it lands within 10 points of the bound arm, §6's binding claim is unsupported (falsification #3) and the gate FAILs. |
+| record | per-seed exact/refused/wrong for main and both controls, deltas vs each, ms per query, constituents-per-query distribution. |
 
 ### G-R5. DCT graduation *(HD_MOE's regime, adapted — and stating what changed)*
 

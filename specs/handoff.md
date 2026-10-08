@@ -120,7 +120,15 @@ never cite as a result):
    post-hoc tuning; §5's vehicle applies instead — any recalibrated hop-z
    is a fresh pre-registration using this run's distribution as evidence.
    MAX_DEPTH stays at the §3 default 4; the ≥16 capability record feeds
-   that future pre-registration. Next gate per plan.
+   that future pre-registration.
+   **G-R3 + G-R4 pre-registered 2026-10-08** in TRAINING §4, before any
+   runner: G-R3 freezes the R-CTX head extractor (clause split at
+   punctuation, last non-stop token as head, ctx: namespace), paired vs a
+   fresh R-DEF arm at K = 1,024, z* = 5.0, Δ ≥ +5.0 points pooled; G-R4
+   freezes constituent readback (protocol A), query-level exact-or-refuse,
+   pass = ≥90% exact AND wrong 0 AND ≥ +10 points over BOTH controls
+   (C1 shuffled-definition derangement, C2 unbound bundle — literal order
+   shuffle is a BAG-law no-op, disclosed). **Runners not yet written.**
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -148,7 +156,7 @@ never cite as a result):
 | **G-R1 codebook sizing** | ✅ **PASS** | K* = 1,024 words = 0.500 GiB (bar 4.000 GiB) · z* = 5.0 on 17,879 pooled calib probes (ceiling 4.9538) · top-1 0.977/0.976/0.970 at K*=1024, 0.998 at K=15360 · wrong = 0 only at K = 1,024 (larger K: 1–5 non-target winners) · 3 seeds × 5 K points, full population · runner `experiments/gr1_codebook.py` |
 | **G-R2 depth curve** | ❌ **FAIL as measured** | 11,904 walks (3 seeds × 2 arms × 1,984 chains, K=1,024 vocab, 600-pair background) · 1 refusal of 11,904 (z 6.474 vs 6.5, margin −0.026, post-hoc diagnostic) broke 100%-exact at depth 1 · wrong **0** everywhere · capped arm refused 100% at depths 8/16 (depth_cap) · uncapped arm **100% exact through depth 16** · ms/hop ≈ 32 · runner `experiments/gr2_depth.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** G-R3…G-R6 not started; T-3 answered (K = 1,024) |
+| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R3/G-R4 pre-registered 2026-10-08** (runners not written); G-R5…G-R6 not started; T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).

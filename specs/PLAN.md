@@ -228,7 +228,8 @@ depth 16). Numbers in `specs/TRAINING.md` §4, result
 `results/gr2_depth.json`. Decision 2026-10-08: FAIL kept, no bar change,
 MAX_DEPTH stays 4 (any recalibrated hop-z is a future pre-registration,
 §5's vehicle, using this run's refusal distribution as evidence).
-Next gate per plan.
+Next: G-R3 + G-R4 pre-registered in
+TRAINING §4 (2026-10-08); runners not yet written.
 
 ---
 
