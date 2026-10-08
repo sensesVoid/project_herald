@@ -108,7 +108,15 @@ never cite as a result):
    winners, so exact-or-refuse passes only at K = 1,024. First launch was
    killed by an OS teardown mid-run; runner gained a per-point crash
    checkpoint (progress persistence only, disclosed in TRAINING §7).
-   **Next: G-R2** (depth curve), unblocked at K = 1,024 (T-3 answered).
+   **G-R2 ❌ 2026-10-08 FAIL as measured** (`experiments/gr2_depth.py`,
+   `results/gr2_depth.json`, exit 1): one z-refusal (z = 6.474 vs 6.5,
+   short 0.026) in seed 3's depth-1 population broke 100%-exact — 1
+   refusal in 11,904 walks. Record both ways: wrong = 0 everywhere,
+   capped arm refused 100% beyond MAX_DEPTH=4 (depth_cap), uncapped arm
+   100% exact at EVERY depth through 16 — capability did not break;
+   first_break_depth = 1 by rule, published as a margin event not a
+   depth event. **Next: decision needed** — treat the margin finding
+   (pre-registered bar decision, disclosed) or keep FAIL and proceed.
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -134,8 +142,9 @@ never cite as a result):
 | **E0–E3 encoding** | ✅ **E0/E1/E2 PASS**, E3 report | WordNet 3.0 → **117,659** word IDs (N 82,115 · V 13,767 · A 18,156 incl. 10,693 satellites · R 3,621), 0 collisions / 0 non-canonical / 0 unmappable, 117,659 with ≥1 definition · fresh process: atom+row digests identical on all IDs, 0 variant IDs · routing 118,731/118,731 · E3: whole 30.84 GB vs prefix-N 21.53 GB vs hash256 max 0.147 GB |
 | **G-R0 dictionary** | ✅ **PASS** | 117,659 words with ≥1 definition (bar ≥100k) · 801,193 resolved definition-token edges / 4,642,845 expanded pairs, mean 12.43 tokens · 0 duplicates, 0 unmappable, IDs byte-equal to E0's registry · cited-by-definition 66,151 (56.22%) published, not a bar · runner `experiments/gr0_dictionary.py` |
 | **G-R1 codebook sizing** | ✅ **PASS** | K* = 1,024 words = 0.500 GiB (bar 4.000 GiB) · z* = 5.0 on 17,879 pooled calib probes (ceiling 4.9538) · top-1 0.977/0.976/0.970 at K*=1024, 0.998 at K=15360 · wrong = 0 only at K = 1,024 (larger K: 1–5 non-target winners) · 3 seeds × 5 K points, full population · runner `experiments/gr1_codebook.py` |
+| **G-R2 depth curve** | ❌ **FAIL as measured** | 11,904 walks (3 seeds × 2 arms × 1,984 chains, K=1,024 vocab, 600-pair background) · 1 refusal of 11,904 (z 6.474 vs 6.5, margin −0.026, post-hoc diagnostic) broke 100%-exact at depth 1 · wrong **0** everywhere · capped arm refused 100% at depths 8/16 (depth_cap) · uncapped arm **100% exact through depth 16** · ms/hop ≈ 32 · runner `experiments/gr2_depth.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅**; G-R2 next | **G-R1 PASS: K* = 1,024 (0.500 GiB)** — z* = 5.0; wrong = 0 is the binding bar (top-1 0.977→0.998 across K, FP ≤ 0.04%); out-of-codebook arm still deferred; G-R2…G-R6 unblocked at K = 1,024 |
+| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. Decision pending: margin-bar call (disclosed amendment) or keep FAIL. G-R3…G-R6 not started; T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).

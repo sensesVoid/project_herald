@@ -259,6 +259,51 @@ are all in the codebook, plus unrelated background at the cap load.
 **Record:** the depth at which accuracy first breaks. That number sets
 MAX_DEPTH for everything downstream.
 
+**Result 2026-10-08 — ❌ FAIL as measured** (`experiments/gr2_depth.py`,
+`results/gr2_depth.json`, exit 1). Full population: **11,904 walks**
+(3 seeds × 2 arms × 1,984 disjoint chains over the G-R1 K = 1,024
+vocabulary), every instance carrying 600 pairs of unrelated background
+(T3's cap, pairs interpretation frozen in the runner before the run),
+layer-1 chase at z ≥ 6.5, 906 s; ms/hop ≈ 32 published (no timing bar).
+
+| depth | chains/seed | capped (MAX_DEPTH=4) exact/refused/wrong | uncapped (cap 32) exact/refused/wrong |
+|---|---|---|---|
+| 1 | 1,024 | 3,071 / **1** / 0 (pooled 3 seeds) | 3,071 / **1** / 0 |
+| 2 | 512 | 1,536 / 0 / 0 | 1,536 / 0 / 0 |
+| 4 | 256 | 768 / 0 / 0 | 768 / 0 / 0 |
+| 8 | 128 | 0 / 384 (`depth_cap`) / 0 | **384 / 0 / 0** |
+| 16 | 64 | 0 / 192 (`depth_cap`) / 0 | **192 / 0 / 0** |
+
+**The bar that failed:** 100% exact at every depth ≤ MAX_DEPTH — seed 3's
+depth-1 population read 1,023/1,024: one hop refused at **z = 6.474
+against 6.5, short by 0.026** (post-hoc forensic re-walk of that
+population, published as a diagnostic: next-lowest z 7.285, median
+10.455, max 13.980 — 1 refusal in 11,904 walks). No bar moves after
+seeing data: the gate FAILs as pre-registered.
+
+**The record, both ways:** wrong = **0** everywhere — all 11,904 walks
+were exact or refused, never wrong. The capped arm refused 100% at
+depths 8 and 16 (`depth_cap` reason) and answered 100% at 1, 2, 4 —
+section 3's stop mechanics behave exactly as written, leaf check
+included. The uncapped arm was **100% exact at every tested depth
+through 16** (384/384 at 8, 192/192 at 16): capability did not break
+anywhere in the tested range. `first_break_depth` = 1 by the
+pre-registered rule (any exact < 100% counts), but the measured break
+is a single noise-margin event at the *shallowest* depth while every
+deperer population was perfect — a margin fact, not a depth fact. Both
+numbers are published; the MAX_DEPTH decision downstream belongs to the
+next pre-registration, not to this result.
+
+**Mechanism note (frozen by smoke before any verdict data):** bind is
+symmetric, so a shared key/filler namespace makes activating node_j read
+back both its successor and its predecessor at unit strength — the walk
+2-cycles. Caught by smoke before any verdict data ran (15/21 → 18/21 →
+21/21 across the three repair rounds); keys are
+written `key:{id}` in their own namespace (clay.py's `shape-key:{i}`
+convention); codebook rows stay `atom(id)`, byte-identical to E1's
+digests. Multi-token definition bags remain G-R4's problem (a decode
+probe needs the token to build the role — discovery is the open part).
+
 ### G-R3. Head-role upgrade *(optional, R-CTX)*
 Swap R-DEF for R-CTX head-noun roles.
 **Pass:** ≥5 points top-1 over R-DEF at equal load, or the upgrade is dropped

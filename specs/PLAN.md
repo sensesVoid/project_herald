@@ -222,7 +222,11 @@ Frozen stoplists (P 43, D 29, `#` 0–999) published in
 top-1 0.977 → 0.998 across the K curve but wrong = 0 binds, so exact-or-refuse
 passes only at K = 1,024. Bars and full table in `specs/TRAINING.md` §4;
 results `results/gr1_codebook.json`, runner `experiments/gr1_codebook.py`.
-**Next: G-R2** (depth curve) at K = 1,024.
+**G-R2 ran 2026-10-08 — FAIL as measured** (one z-margin refusal of
+11,904 walks; wrong = 0 everywhere; uncapped arm 100% exact through
+depth 16). Numbers in `specs/TRAINING.md` §4, result
+`results/gr2_depth.json`. Next: a disclosed decision on the margin
+finding, or proceed to G-R3.
 
 ---
 

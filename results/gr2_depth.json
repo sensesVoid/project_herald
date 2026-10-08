@@ -1,0 +1,565 @@
+{
+ "gate": "G-R2",
+ "namespace": "goal_gates",
+ "date": "2026-10-08",
+ "question": "how deep can a definition chain be walked over the K=1,024 codebook before accuracy breaks, and does the capped walk refuse exactly when it must?",
+ "bars": {
+  "pass": "100% exact at every depth <= MAX_DEPTH; crossing MAX_DEPTH refuses 100%; wrong == 0 everywhere (both arms, all seeds)",
+  "max_depth": 4,
+  "z": 6.5,
+  "cap_pairs": 600,
+  "wrong_bar": 0
+ },
+ "protocol": {
+  "mechanism": "layer-1 ingredient store: write(key, [defined-by], [target]); hop = activate -> probe x relation -> decode (derivation.md section 2)",
+  "stop_conditions": [
+   "leaf (E2 string test, precedes cap)",
+   "depth cap (MAX_DEPTH=4)",
+   "z refusal (z < 6.5)"
+  ],
+  "arms": {
+   "capped": 4,
+   "uncapped": 32
+  },
+  "depths": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "vocab": "G-R1 K=1024 per seed (nested prefix permutation, same law as the codebook gate)",
+  "codebook_rows": 2304,
+  "chains_per_depth": {
+   "1": 1024,
+   "2": 512,
+   "4": 256,
+   "8": 128,
+   "16": 64
+  },
+  "background": "600 - d single-field records per instance; pairs budget = T3's cap (75x8)",
+  "relation": "defined-by"
+ },
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cu130",
+  "device": "cpu",
+  "atoms_generated_on": "cpu (E1 digest law)"
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "depth": 1,
+   "arm": "capped",
+   "exact": 1024,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 30.071093400067184,
+   "instance": 1024
+  },
+  {
+   "seed": 1,
+   "depth": 1,
+   "arm": "uncapped",
+   "exact": 1024,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 29.99205819974304,
+   "instance": 1024
+  },
+  {
+   "seed": 1,
+   "depth": 2,
+   "arm": "capped",
+   "exact": 512,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 30.252447600418236,
+   "instance": 512
+  },
+  {
+   "seed": 1,
+   "depth": 2,
+   "arm": "uncapped",
+   "exact": 512,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 30.089311000105226,
+   "instance": 512
+  },
+  {
+   "seed": 1,
+   "depth": 4,
+   "arm": "capped",
+   "exact": 256,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.30979410005966,
+   "instance": 256
+  },
+  {
+   "seed": 1,
+   "depth": 4,
+   "arm": "uncapped",
+   "exact": 256,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.5574764997873,
+   "instance": 256
+  },
+  {
+   "seed": 1,
+   "depth": 8,
+   "arm": "capped",
+   "exact": 0,
+   "refused": 128,
+   "wrong": 0,
+   "reasons": {
+    "depth_cap": 128
+   },
+   "hops": 512,
+   "hop_seconds": 16.76156409981195,
+   "instance": 128
+  },
+  {
+   "seed": 1,
+   "depth": 8,
+   "arm": "uncapped",
+   "exact": 128,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.69001059996663,
+   "instance": 128
+  },
+  {
+   "seed": 1,
+   "depth": 16,
+   "arm": "capped",
+   "exact": 0,
+   "refused": 64,
+   "wrong": 0,
+   "reasons": {
+    "depth_cap": 64
+   },
+   "hops": 256,
+   "hop_seconds": 8.348219699750189,
+   "instance": 64
+  },
+  {
+   "seed": 1,
+   "depth": 16,
+   "arm": "uncapped",
+   "exact": 64,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.53524489988922,
+   "instance": 64
+  },
+  {
+   "seed": 2,
+   "depth": 1,
+   "arm": "capped",
+   "exact": 1024,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 34.42943829932483,
+   "instance": 1024
+  },
+  {
+   "seed": 2,
+   "depth": 1,
+   "arm": "uncapped",
+   "exact": 1024,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 34.294902800174896,
+   "instance": 1024
+  },
+  {
+   "seed": 2,
+   "depth": 2,
+   "arm": "capped",
+   "exact": 512,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 35.169574199651834,
+   "instance": 512
+  },
+  {
+   "seed": 2,
+   "depth": 2,
+   "arm": "uncapped",
+   "exact": 512,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 35.06731539987959,
+   "instance": 512
+  },
+  {
+   "seed": 2,
+   "depth": 4,
+   "arm": "capped",
+   "exact": 256,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 36.57093940011691,
+   "instance": 256
+  },
+  {
+   "seed": 2,
+   "depth": 4,
+   "arm": "uncapped",
+   "exact": 256,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 36.798445000255015,
+   "instance": 256
+  },
+  {
+   "seed": 2,
+   "depth": 8,
+   "arm": "capped",
+   "exact": 0,
+   "refused": 128,
+   "wrong": 0,
+   "reasons": {
+    "depth_cap": 128
+   },
+   "hops": 512,
+   "hop_seconds": 16.254544600029476,
+   "instance": 128
+  },
+  {
+   "seed": 2,
+   "depth": 8,
+   "arm": "uncapped",
+   "exact": 128,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.59216280016699,
+   "instance": 128
+  },
+  {
+   "seed": 2,
+   "depth": 16,
+   "arm": "capped",
+   "exact": 0,
+   "refused": 64,
+   "wrong": 0,
+   "reasons": {
+    "depth_cap": 64
+   },
+   "hops": 256,
+   "hop_seconds": 8.684020800050348,
+   "instance": 64
+  },
+  {
+   "seed": 2,
+   "depth": 16,
+   "arm": "uncapped",
+   "exact": 64,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 35.56879110017326,
+   "instance": 64
+  },
+  {
+   "seed": 3,
+   "depth": 1,
+   "arm": "capped",
+   "exact": 1023,
+   "refused": 1,
+   "wrong": 0,
+   "reasons": {
+    "z": 1
+   },
+   "hops": 1023,
+   "hop_seconds": 34.49738269968657,
+   "instance": 1024
+  },
+  {
+   "seed": 3,
+   "depth": 1,
+   "arm": "uncapped",
+   "exact": 1023,
+   "refused": 1,
+   "wrong": 0,
+   "reasons": {
+    "z": 1
+   },
+   "hops": 1023,
+   "hop_seconds": 34.192169400135754,
+   "instance": 1024
+  },
+  {
+   "seed": 3,
+   "depth": 2,
+   "arm": "capped",
+   "exact": 512,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.317621099879034,
+   "instance": 512
+  },
+  {
+   "seed": 3,
+   "depth": 2,
+   "arm": "uncapped",
+   "exact": 512,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.49828429942136,
+   "instance": 512
+  },
+  {
+   "seed": 3,
+   "depth": 4,
+   "arm": "capped",
+   "exact": 256,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 33.65168400015682,
+   "instance": 256
+  },
+  {
+   "seed": 3,
+   "depth": 4,
+   "arm": "uncapped",
+   "exact": 256,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 33.852075299888384,
+   "instance": 256
+  },
+  {
+   "seed": 3,
+   "depth": 8,
+   "arm": "capped",
+   "exact": 0,
+   "refused": 128,
+   "wrong": 0,
+   "reasons": {
+    "depth_cap": 128
+   },
+   "hops": 512,
+   "hop_seconds": 15.970577100029914,
+   "instance": 128
+  },
+  {
+   "seed": 3,
+   "depth": 8,
+   "arm": "uncapped",
+   "exact": 128,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 31.961683499626815,
+   "instance": 128
+  },
+  {
+   "seed": 3,
+   "depth": 16,
+   "arm": "capped",
+   "exact": 0,
+   "refused": 64,
+   "wrong": 0,
+   "reasons": {
+    "depth_cap": 64
+   },
+   "hops": 256,
+   "hop_seconds": 8.311904100060929,
+   "instance": 64
+  },
+  {
+   "seed": 3,
+   "depth": 16,
+   "arm": "uncapped",
+   "exact": 64,
+   "refused": 0,
+   "wrong": 0,
+   "reasons": {},
+   "hops": 1024,
+   "hop_seconds": 32.972944699868094,
+   "instance": 64
+  }
+ ],
+ "pooled": {
+  "capped": {
+   "1": {
+    "exact": 3071,
+    "refused": 1,
+    "wrong": 0,
+    "reasons": {
+     "z": 1
+    },
+    "hops": 3071,
+    "hop_seconds": 98.99791439907858,
+    "instance": 3072,
+    "ms_per_hop": 32.24,
+    "seeds": 3
+   },
+   "2": {
+    "exact": 1536,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "hops": 3072,
+    "hop_seconds": 97.7396428999491,
+    "instance": 1536,
+    "ms_per_hop": 31.82,
+    "seeds": 3
+   },
+   "4": {
+    "exact": 768,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "hops": 3072,
+    "hop_seconds": 102.5324175003334,
+    "instance": 768,
+    "ms_per_hop": 33.38,
+    "seeds": 3
+   },
+   "8": {
+    "exact": 0,
+    "refused": 384,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 384
+    },
+    "hops": 1536,
+    "hop_seconds": 48.98668579987134,
+    "instance": 384,
+    "ms_per_hop": 31.89,
+    "seeds": 3
+   },
+   "16": {
+    "exact": 0,
+    "refused": 192,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 192
+    },
+    "hops": 768,
+    "hop_seconds": 25.344144599861465,
+    "instance": 192,
+    "ms_per_hop": 33.0,
+    "seeds": 3
+   }
+  },
+  "uncapped": {
+   "1": {
+    "exact": 3071,
+    "refused": 1,
+    "wrong": 0,
+    "reasons": {
+     "z": 1
+    },
+    "hops": 3071,
+    "hop_seconds": 98.47913040005369,
+    "instance": 3072,
+    "ms_per_hop": 32.07,
+    "seeds": 3
+   },
+   "2": {
+    "exact": 1536,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "hops": 3072,
+    "hop_seconds": 97.65491069940617,
+    "instance": 1536,
+    "ms_per_hop": 31.79,
+    "seeds": 3
+   },
+   "4": {
+    "exact": 768,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "hops": 3072,
+    "hop_seconds": 103.2079967999307,
+    "instance": 768,
+    "ms_per_hop": 33.6,
+    "seeds": 3
+   },
+   "8": {
+    "exact": 384,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "hops": 3072,
+    "hop_seconds": 97.24385689976043,
+    "instance": 384,
+    "ms_per_hop": 31.65,
+    "seeds": 3
+   },
+   "16": {
+    "exact": 192,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "hops": 3072,
+    "hop_seconds": 101.07698069993057,
+    "instance": 192,
+    "ms_per_hop": 32.9,
+    "seeds": 3
+   }
+  }
+ },
+ "first_break_depth": 1,
+ "checks": {
+  "exact_all_le_max": false,
+  "refuse_beyond_max": true,
+  "wrong_zero_everywhere": true
+ },
+ "seconds_total": 905.6,
+ "PASS": false
+}
