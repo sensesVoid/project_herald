@@ -1,0 +1,10371 @@
+{
+ "gate": "G-R5",
+ "namespace": "goal_gates",
+ "date": "2026-10-08",
+ "question": "does the DCT regime graduate >= 90% of battery-bearing concepts within 50 loops at K = 1,024?",
+ "bars": {
+  "graduated": 0.9,
+  "graduated_rule": "every seed",
+  "dct": 0.95,
+  "gc": 1.0,
+  "loops": 50,
+  "z": 5.0,
+  "note": "frozen 2026-10-06 prose bars + 2026-10-08 pre-registration table (commit 645c6ee), before this runner existed"
+ },
+ "protocol": {
+  "K": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "loops": 50,
+  "trained_state": "one float32 accumulator per concept from the protocol-A original bundle; band ceil(m0/4); re-ternarized each loop",
+  "battery": "REORDER 4 seeded gloss permutations (m0>=2), DROP one item per in-vocab constituent (m0>=2), SYNONYM smallest eligible single-token synset lemma; SHA-256 E1 digest seeds",
+  "answer": "G-R4 verdict per mutant query (exact/ refused/ wrong) at z* = 5.0",
+  "graduation": "DCT >= 0.95 (integer-exact) AND GC = 1 - H(verdicts)/ln N = 1.0 exactly",
+  "harvest": "dV = role(w,t) x (V_target - V_wrong) on disagreement dims x (1-DCT) into the float32 state; V_target = best target row; V_wrong = argmax unless target then strongest non-target",
+  "seal": "per-dim strict majority over the scored-core trajectory at the cap; no majority -> 0"
+ },
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "atoms_generated_on": "cpu (E1 digest law)",
+  "torch": "2.14.1+cu130",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+ },
+ "loader": {
+  "extraction_equals_gr1_load_edges": true,
+  "stats": {
+   "tokens_resolved": 801193,
+   "tokens_stop": 262999,
+   "tokens_oov": 398682
+  }
+ },
+ "cross_checks": {
+  "z_star": 5.0,
+  "g4_population": [
+   {
+    "seed": 1,
+    "population_words": 442,
+    "constituents": 748,
+    "match": true
+   },
+   {
+    "seed": 2,
+    "population_words": 383,
+    "constituents": 572,
+    "match": true
+   },
+   {
+    "seed": 3,
+    "population_words": 587,
+    "constituents": 1097,
+    "match": true
+   }
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "concepts": 442,
+   "population_words": 442,
+   "original_constituents": 748,
+   "battery": {
+    "reorder": 716,
+    "drop": 485,
+    "synonym": 459,
+    "total": 1660,
+    "synonym_skipped": 289,
+    "concepts_m0_ge2": 179,
+    "skipped_no_candidate": 0,
+    "skipped_not_single_token": 1,
+    "skipped_in_gloss": 119,
+    "skipped_unresolved": 0,
+    "skipped_empty_mutant": 169
+   },
+   "battery_empty": 215,
+   "denominator": 227,
+   "graduated": 223,
+   "sealed": 4,
+   "non_graduating": 4,
+   "grad_rate": 0.982379,
+   "loops_to_graduation": {
+    "mean": 1.54,
+    "median": 1.0
+   },
+   "dct_distribution": {
+    "min": 0.1,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0
+   },
+   "gc_distribution": {
+    "min": 0.7296,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0
+   },
+   "per_loop_ms": [
+    5819.9,
+    1113.2,
+    474.6,
+    362.7,
+    285.3,
+    322.8,
+    256.6,
+    325.1,
+    273.1,
+    317.5,
+    264.3,
+    624.4,
+    1166.0,
+    1090.3,
+    367.5,
+    365.2,
+    291.8,
+    301.2,
+    281.2,
+    327.7,
+    263.9,
+    310.0,
+    258.0,
+    379.4,
+    915.0,
+    1988.6,
+    438.7,
+    660.4,
+    438.5,
+    383.3,
+    308.4,
+    349.3,
+    812.3,
+    1679.9,
+    645.8,
+    460.9,
+    763.8,
+    1771.4,
+    680.4,
+    566.2,
+    392.5,
+    395.0,
+    436.4,
+    460.6,
+    390.9,
+    448.7,
+    335.8,
+    813.1,
+    1242.3,
+    891.5
+   ],
+   "loops_run": 50,
+   "never_retilt": true,
+   "graduated_sealed_disjoint": true,
+   "per_concept": [
+    {
+     "wid": "EN-W-N-001G9Y",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00268H",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00297U",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002563",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001O1P",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000TAQ",
+     "status": "graduated",
+     "items": 16,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001O6G",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000J0Q",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002BXN",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000SLH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001POQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0009ZU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000KPX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002565",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001Y8Q",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WBG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002ETU",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000QJ1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028EX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000NLI",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GSF",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001S4T",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000JMM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002G1T",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000CTL",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000N5G",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00287E",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002H2W",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000QQC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001R77",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001XMI",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000XD9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WFS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001IWK",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0028MQ",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VAW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0021OU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000VBP",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002HQ0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000JAX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000D16",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002AL6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001PJK",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000YG5",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000UMG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001LLE",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001BRW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001NGE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0008CZ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001EYN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001BJM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GPR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028UR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0000PQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000EM6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000KB6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024SI",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0000TY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00048S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001J3A",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FFG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002AQO",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000DX2",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002FFQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0014U2",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00270G",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000SAC",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0000XR",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000LOT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001YX5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001KYD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000258",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002HTC",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001Y0K",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002576",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001PND",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001ULB",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000GXN",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0013N1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00260Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001034",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002F08",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002HMD",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0022CN",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001YQV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001DYL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001D3U",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000KMZ",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00285A",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IC8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000QQ3",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00135F",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000WTH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0029Q1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000LJK",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0027XW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001Z2O",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000GXX",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001ZH3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GX5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001I24",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015ST",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002I89",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002CO0",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0017XU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001KX1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024EN",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YW4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001NJG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002F7J",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000ZAS",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000J5G",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000UC5",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002CMC",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GUE",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0029MY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002B3J",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001VDH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001Q9Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VTB",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000BHI",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001WRE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000XIP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001ZXK",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000RUE",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0027EU",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002IFR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002B47",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0001QL",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001KKW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023CG",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000KMF",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000WNY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000M0U",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015ER",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000K8R",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000K5G",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0026JF",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000D8H",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000VW1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001SIX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002E2N",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GNA",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002EFS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0022MW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0021BQ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001R9H",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0005AU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ES6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0012X1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0003W7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0019CT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002541",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001Z3D",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0029U2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001465",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0021PX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000O93",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002AQ3",
+     "status": "graduated",
+     "items": 16,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000KHO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000L3S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000576",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002CIR",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001Z2S",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000DVO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0013A8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0012HF",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0002GY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028SF",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0003IO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023OV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UST",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0028EM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00298Z",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028GJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00291I",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000R8Q",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000RP4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000F8Q",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001OIG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000F8J",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000L9E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001LB8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001NKJ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001ML3",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001TQ0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000KAC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023DC",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001HDE",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001O6O",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002G7U",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0027GB",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0007FH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0022A2",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002D2A",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-V-001UJQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001Q5T",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WTB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002CRA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000RRP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002HEY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002A7K",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001WIT",
+     "status": "graduated",
+     "items": 18,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000ATN",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0004AB",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WT4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002AKQ",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0000DK",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000GSN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024J5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0004PR",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001NYQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0021DU",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000UIU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000U4P",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002HXC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0018LO",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002H0K",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000TN0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000TZ9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000IPW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0022GX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00243O",
+     "status": "graduated",
+     "items": 18,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000FVO",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001U5E",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000DEC",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000TSS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024SH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001QGC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GA6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001D1L",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000MYP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0025IR",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000M9T",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002ETK",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001QCV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VPO",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-0011HJ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001139",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WM4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-00297B",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000LU5",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0001Z5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000MWJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0027DQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000QJ0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002EM7",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0010K8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FLW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024OT",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002C0N",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0016G4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001LCB",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001YSG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002CYF",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001P68",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002IHT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000V8N",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CS0",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000VXO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000WHV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001FWY",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000TT8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001O9T",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Y0C",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001I2K",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000OZ1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002HDL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001TXY",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0025MT",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0028H8",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000U47",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00238S",
+     "status": "graduated",
+     "items": 16,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000KMD",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000K0L",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002664",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0029W4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SW8",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-A-002FJC",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0018DP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00244M",
+     "status": "sealed",
+     "items": 10,
+     "dct": 0.1,
+     "gc": 0.8588,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 1,
+      "refused": 9,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 0,
+       "refused": 4,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 1,
+       "refused": 2,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 3,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001W8E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000KZG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0004TD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000V30",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000GUQ",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0025FW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000GNQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000UJC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000TU2",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000KBA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GG8",
+     "status": "graduated",
+     "items": 20,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002911",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000UNW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000YJM",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0006F2",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001LR0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0003W4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001AG6",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002EX3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GDO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001D34",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000W1Q",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002CTE",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002G4D",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00031R",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000OE6",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0029H2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028NR",
+     "status": "graduated",
+     "items": 11,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002AIK",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000JRD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BPX",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00174S",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002E2V",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00104O",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001FGO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0029SS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DWD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000H7S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000JBQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FNN",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001PN8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0022IA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BO0",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002CLJ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-00215Q",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00188S",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002I3J",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001UZ1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001YRV",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0021QE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002IJS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0026Q8",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001KQR",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002DTQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0003ST",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000CCK",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-00258B",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000M0K",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0012XM",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001U5Z",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SZX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0025AF",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002EL9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001382",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028GA",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001RMS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015LW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001JX",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0012KQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000Q3W",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000I6J",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000JX2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00282P",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001QEE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0003UO",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0024BB",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000XWU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002ESJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001R82",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000JDS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002G5Q",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001MDQ",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001Y0H",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001X23",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IDJ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001V4X",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000P73",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000470",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000Y1X",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001J3O",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0006L0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001U6O",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001BQ7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001T2D",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001XUH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WJC",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00235O",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000R5A",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002ID7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000HAO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028O9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SIA",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UT4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FYO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0026VJ",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GMC",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001IHK",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001W0S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ZJL",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002EIK",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0027UP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000SKA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000QYV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001JBL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001BCV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0012MF",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001ML8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002H6Z",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VN9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0019B1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002G5D",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001T0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002FUN",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-N-001JIL",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VXD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001IMO",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001X3B",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002II4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001BMX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001XRS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024X4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0026NJ",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001UKC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DWO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FHV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GJX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001QLO",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0020JR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0009UX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001QNW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001CPN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000EHA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0027UK",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000IBY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0021MP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000W9U",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0013AU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0000DS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000V95",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001VFP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VV2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GAA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000HRJ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000AHN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002FPM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000NQ5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001RI0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000JF8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-002143",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00027R",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002I90",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    }
+   ],
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full",
+   "seconds": 43.4
+  },
+  {
+   "seed": 2,
+   "concepts": 383,
+   "population_words": 383,
+   "original_constituents": 572,
+   "battery": {
+    "reorder": 504,
+    "drop": 315,
+    "synonym": 330,
+    "total": 1149,
+    "synonym_skipped": 242,
+    "concepts_m0_ge2": 126,
+    "skipped_no_candidate": 0,
+    "skipped_not_single_token": 0,
+    "skipped_in_gloss": 88,
+    "skipped_unresolved": 0,
+    "skipped_empty_mutant": 154
+   },
+   "battery_empty": 204,
+   "denominator": 179,
+   "graduated": 175,
+   "sealed": 4,
+   "non_graduating": 4,
+   "grad_rate": 0.977654,
+   "loops_to_graduation": {
+    "mean": 1.72,
+    "median": 1.0
+   },
+   "dct_distribution": {
+    "min": 0.2,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0
+   },
+   "gc_distribution": {
+    "min": 0.7296,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0
+   },
+   "per_loop_ms": [
+    4881.9,
+    976.1,
+    523.5,
+    457.9,
+    370.1,
+    377.1,
+    837.2,
+    1584.8,
+    674.8,
+    375.0,
+    844.0,
+    1812.3,
+    539.5,
+    386.7,
+    314.6,
+    369.6,
+    364.0,
+    377.9,
+    327.2,
+    355.5,
+    745.7,
+    1443.4,
+    807.2,
+    476.4,
+    407.4,
+    352.3,
+    341.1,
+    360.1,
+    319.5,
+    718.6,
+    1340.7,
+    1000.3,
+    418.0,
+    383.8,
+    318.8,
+    390.1,
+    311.1,
+    761.4,
+    1120.4,
+    1091.7,
+    419.4,
+    464.9,
+    337.8,
+    353.8,
+    327.7,
+    356.1,
+    329.9,
+    353.8,
+    316.4,
+    268.7
+   ],
+   "loops_run": 50,
+   "never_retilt": true,
+   "graduated_sealed_disjoint": true,
+   "per_concept": [
+    {
+     "wid": "EN-W-N-0012EA",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001S2W",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000PRW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000QS9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00299S",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0018MT",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00130U",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002HGP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0021Z0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0002HE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000RHX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002H36",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0013FB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000L92",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002IKW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000BM0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002G4R",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0004Z1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001B4C",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000TD4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002H7C",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0027T7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0023GF",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000FRU",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FNH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001M97",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001KY8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001S3J",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001S1O",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002CJS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001JDX",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001YH4",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000OPF",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BSZ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002684",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00158E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000VU3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001FCL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024EP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000GQB",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001T1C",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002A01",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0001NH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002G09",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UD6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001UYV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000THD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WNK",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0029XG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000HKC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0002I2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000PTA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0013BP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000H3M",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-00201O",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0013LA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001HOG",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000YSV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0020DE",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001B2S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028F7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002F5Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000LD3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000U53",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CWU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001A82",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002AWW",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FI3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001073",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000YDY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VDA",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000HF1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BW2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028FL",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001FUM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0012A9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00035F",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0022MS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001SP2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BWW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000Y5P",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002HVQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FKQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001V3Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002HOL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0017FE",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000NUP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002ILB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002EHK",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0024CP",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001E8L",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001Y3L",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002436",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YD0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002376",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WDT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001PWD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WP9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000P34",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0019QT",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002IRP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VUB",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0029W8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002FU0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000HGU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000XWT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00224P",
+     "status": "graduated",
+     "items": 11,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000D02",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001TS3",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000O1F",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002HTS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000HNR",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GIS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0022J0",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001GCK",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0000DL",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 6
+    },
+    {
+     "wid": "EN-W-N-000OUF",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002AR1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000CAB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001A5",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00231T",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0005H3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023IC",
+     "status": "graduated",
+     "items": 18,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-0016IZ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GV5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00045C",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028JM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0016EB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001AB9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GNU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000U3Z",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0006ET",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00004K",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002I5E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0012PQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000GHY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WJX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WBH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Z7B",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DE2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001AG6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00107G",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0020O1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0020P9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001JJ7",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000GAC",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002ETR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001TWO",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002933",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015DM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000OFI",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0019WB",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001ONR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001X11",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001C6X",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DD4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00284W",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000UJR",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001JXH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0020BX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002C4Y",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002HEM",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WY2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ZTE",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0020IP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028TS",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001TN1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000GLC",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001A3O",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WKT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002DAH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0025T0",
+     "status": "graduated",
+     "items": 19,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WKP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000B1P",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000OIN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001RMC",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000H01",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000XJM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001CPN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002EQY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001XKM",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0025FC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002A0V",
+     "status": "graduated",
+     "items": 11,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000ZCJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000OKO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002FJV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0011DX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GW3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0003I9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000NWA",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001AWB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001S2S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001IME",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0012TI",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-002472",
+     "status": "sealed",
+     "items": 10,
+     "dct": 0.2,
+     "gc": 0.7827,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 2,
+      "refused": 8,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 0,
+       "refused": 4,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 1,
+       "refused": 2,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 1,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-A-0022RY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001I9Z",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YE3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001EW6",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000OZM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FT5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0018IG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VSV",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001L01",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002IAN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00173T",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001I2O",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001CB5",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001YTM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001XNO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000NYZ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000V8S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001GHV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YYG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001MUK",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000UQZ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001PSV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001UDR",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CZG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0026PN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Y5Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00291H",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001WS4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000L9Z",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000LWB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001LWA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WFT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001J6Y",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0021W7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002EKI",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VS0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001TW0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002AMT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001T0E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001200",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00237X",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0001AS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000OMT",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001GJH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001XET",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000TU0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000UVV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001NKY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000366",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DVT",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001QYA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001ZDW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DAL",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001IWT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0005GQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BXV",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000KO9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001H0Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0022UV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0017U7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000W4Q",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FXS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001KN3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0025EJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002C9H",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00220C",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001XXT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0022TX",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.25,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 2,
+      "refused": 0,
+      "wrong": 6
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 0,
+       "refused": 0,
+       "wrong": 4
+      },
+      "drop": {
+       "exact": 1,
+       "refused": 0,
+       "wrong": 2
+      },
+      "synonym": {
+       "exact": 1,
+       "refused": 0,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001SLI",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00134S",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001K3N",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002379",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0023TB",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002G3K",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001XXM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001BKB",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000EQX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000QOC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001V12",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GX7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000OTJ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001OZ0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-R-002H0L",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0028FF",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-A-0024K3",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 19
+    },
+    {
+     "wid": "EN-W-V-001VYY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001CO3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001WLS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0002TZ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000PW9",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000T1S",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002DXC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000SS8",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002H3W",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0004IV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00272F",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000JCW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00164R",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0000D1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0010BK",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001ZTA",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002EQP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-00205S",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00287Q",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002DLI",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0019Y6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FY5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000SN7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FPG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001P1X",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001T6V",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002F98",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001PS3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0002UE",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001Y50",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0023FN",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000LKE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001C7Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000F0P",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001U43",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-00265W",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0004KM",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-A-0029QS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000X0Y",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001WR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001U21",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001L9K",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Z8J",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002FFR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0003G6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001UOC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00122M",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SH1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002EGR",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002HY3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SV8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0019MT",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0024IB",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0027TS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000MEV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00045W",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001XQO",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001NQ0",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002BJ3",
+     "status": "graduated",
+     "items": 13,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001J8G",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000XZF",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000BVJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000EY8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001QBL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002H3F",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ELQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000Z62",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SST",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0021MP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002DRJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000M5J",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000RO3",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001RUX",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001ENO",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0027I6",
+     "status": "graduated",
+     "items": 11,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-0012J5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00100Q",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001407",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000SBQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001MSH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VN4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000GX3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001DM4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0021L0",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000PXC",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0003AA",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0019DV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BO3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000P33",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FMF",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002HHA",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-00135J",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00267M",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001KV8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001YD8",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0024IW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0002X9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ZPG",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001F1G",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002I6Q",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Y91",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001GFL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001B77",
+     "status": "battery_empty",
+     "items": 0
+    }
+   ],
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full",
+   "seconds": 44.0
+  },
+  {
+   "seed": 3,
+   "concepts": 587,
+   "population_words": 587,
+   "original_constituents": 1097,
+   "battery": {
+    "reorder": 1140,
+    "drop": 795,
+    "synonym": 876,
+    "total": 2811,
+    "synonym_skipped": 221,
+    "concepts_m0_ge2": 285,
+    "skipped_no_candidate": 0,
+    "skipped_not_single_token": 0,
+    "skipped_in_gloss": 95,
+    "skipped_unresolved": 0,
+    "skipped_empty_mutant": 126
+   },
+   "battery_empty": 148,
+   "denominator": 439,
+   "graduated": 431,
+   "sealed": 8,
+   "non_graduating": 8,
+   "grad_rate": 0.981777,
+   "loops_to_graduation": {
+    "mean": 2.56,
+    "median": 2.0
+   },
+   "dct_distribution": {
+    "min": 0.0,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0
+   },
+   "gc_distribution": {
+    "min": 0.7296,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.0,
+    "max": 1.0
+   },
+   "per_loop_ms": [
+    11578.8,
+    6057.2,
+    1982.6,
+    1215.6,
+    968.7,
+    2940.7,
+    908.5,
+    909.0,
+    810.4,
+    2603.5,
+    1110.0,
+    2556.7,
+    1145.4,
+    677.2,
+    618.7,
+    644.2,
+    2568.2,
+    905.5,
+    590.1,
+    613.2,
+    575.4,
+    650.6,
+    2448.7,
+    1097.9,
+    589.6,
+    2521.2,
+    1037.1,
+    633.5,
+    584.4,
+    2102.4,
+    1367.8,
+    591.5,
+    539.8,
+    2657.2,
+    977.2,
+    628.1,
+    553.6,
+    1893.4,
+    1417.5,
+    520.7,
+    453.1,
+    535.1,
+    462.4,
+    505.6,
+    1866.0,
+    1343.1,
+    595.7,
+    553.9,
+    507.3,
+    292.7
+   ],
+   "loops_run": 50,
+   "never_retilt": true,
+   "graduated_sealed_disjoint": true,
+   "per_concept": [
+    {
+     "wid": "EN-W-V-001YCU",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000B48",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-00056N",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000E5G",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002C63",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 31
+    },
+    {
+     "wid": "EN-W-V-001XXE",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0025TD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0026VJ",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00239V",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001G6K",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001OC6",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0006T9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002BCO",
+     "status": "graduated",
+     "items": 18,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0014SJ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001NB6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IB5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UGH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0016IG",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0008HP",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001QYN",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00035E",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000ZR9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0026PS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000VQU",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001Z9F",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0001N6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SW4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001US6",
+     "status": "graduated",
+     "items": 22,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000YL1",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0000NC",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000JCP",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-N-0000VG",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 6
+    },
+    {
+     "wid": "EN-W-N-001P29",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002HXJ",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 5
+    },
+    {
+     "wid": "EN-W-V-0020JZ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001L9G",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 31
+    },
+    {
+     "wid": "EN-W-N-00172F",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000H6X",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001MR2",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000A00",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002GAT",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001TM9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WY1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0005LT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001X8E",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0000UG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001TVD",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001RF0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000CW3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0020PD",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000IK2",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000ELW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0008WZ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0028GD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002D1D",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001OHJ",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-N-000LUP",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001B95",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001US7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001DJR",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000LZO",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001TZV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001BSO",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000KVH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000LOY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BDA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001MFA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0012VI",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-R-002GJ1",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001XYS",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0017HY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GCG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0017BA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002C9F",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000R2R",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001OEJ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0025V1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000RNO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001I4A",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0011CI",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-N-000MRR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000I2O",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001EBD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00255F",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001W2C",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001YZ",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 8
+    },
+    {
+     "wid": "EN-W-N-0012KR",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-0021B0",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 31
+    },
+    {
+     "wid": "EN-W-V-001W21",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000PZ5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000WE7",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002HDW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000AWD",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000Y1L",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 30
+    },
+    {
+     "wid": "EN-W-V-001Y28",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015VU",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-R-002IMV",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0024FB",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-00248X",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0023BV",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0004SV",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0022QT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VWC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000WS5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0015EZ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000B9D",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Y3F",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001WAQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001LMO",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IE7",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-0011YJ",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001PZ1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00004Q",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002752",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001TUQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001XZX",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000UD6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001EXP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-R-002I8L",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000O47",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001ULD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0019JQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001KH6",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000NTL",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00281C",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000Y57",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001X8Z",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000BST",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00118P",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0006AL",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FOV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-00206T",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001952",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001XEL",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001I7O",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001AVA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002A8M",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002986",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00127Z",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000RLT",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0012BZ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0009D2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0026WT",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000KP7",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000GAO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002B47",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000UL7",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000CBJ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001RV7",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000H03",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0024JV",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002BSJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000EYP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001LZ9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001QU0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001QXZ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001R50",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001Y0O",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001IXW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001NCO",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001B88",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023UV",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0002D0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000MZ3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001LZI",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000NLG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001PS6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IIS",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YFS",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00177W",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000M1O",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0014HX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0022RL",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0006G0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0028UZ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ON5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024ZF",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000WAU",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0020F5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0000TS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023GW",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001FQV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GIL",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000SEN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015CQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0002DU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002BRO",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002I6F",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001J33",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002854",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YBH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001FTU",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0000A5",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001Z7I",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-002AWP",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-001IXX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001SRX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000QHN",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0021HB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001NS4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001NLY",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000W9V",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000N97",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VD1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000S5K",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001ZHD",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000W5F",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0025CI",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000HEA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001TGB",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-000DPR",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FWV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YCY",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001SMP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001ZH0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0024CJ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000UO8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001J5F",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0025S8",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000TB0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000SNY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000OEV",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0021E0",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000718",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001W1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00102J",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000OI4",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000F2R",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001UJ3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001LS9",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-000EXM",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000CGW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001L40",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000ND7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0019VD",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DMG",
+     "status": "graduated",
+     "items": 11,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000J2Y",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0024B6",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000U9D",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000G6M",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000RRG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000OFJ",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 6
+    },
+    {
+     "wid": "EN-W-N-000OWI",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000N49",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000ZC8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ZIR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0024UG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000J39",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000071",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001JGE",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001NSW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000YS7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0025B3",
+     "status": "graduated",
+     "items": 18,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0028SM",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000QUE",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000NUZ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000HUV",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023UW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001CIP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0022J2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002EKG",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000TBH",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0011UB",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001T6A",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001KEN",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001MTY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002C1S",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CEO",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000U8L",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001CGX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0009OE",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002A2Y",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000MXM",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001W6E",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000F0T",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VYF",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000NDW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002ASH",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002HRW",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001YOR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001IBU",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0021V0",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000MMS",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0027JA",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000CGG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002HEQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000RWH",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0023VR",
+     "status": "graduated",
+     "items": 16,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0019G8",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000WQT",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000J37",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000TUJ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000OR3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0001G2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000965",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-00080H",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001SW8",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001U2J",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001XLT",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-00218E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0029JX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0016UM",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000EIA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0023FT",
+     "status": "sealed",
+     "items": 18,
+     "dct": 0.0,
+     "gc": 1.0,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 0,
+      "refused": 18,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 0,
+       "refused": 4,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 0,
+       "refused": 7,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 7,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001VZK",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000UYN",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00179S",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001SS0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-002CYB",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-R-002I70",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0011MS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001WW2",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000J5H",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0011CH",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001WJG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000SCZ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001MU1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000YXV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001RG5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DS6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002FN0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0023IZ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0011O9",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000JQK",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0028JU",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00192W",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CPY",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0017G9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0002JK",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001QLA",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000SIW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IIM",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0011JL",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-00079K",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UVW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0024AV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-0021GW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001NKV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000I8J",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0011GF",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000VK1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0011BI",
+     "status": "graduated",
+     "items": 13,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-0016T1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001037",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0010Q5",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001MI3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000HZZ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001TOV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00229V",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002BKY",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000BB9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001IKI",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-R-002IMZ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-002AV7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CJQ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001SY5",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001KX1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002CZ6",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00269K",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001Y21",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001IZ7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00065F",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00039N",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0023TQ",
+     "status": "graduated",
+     "items": 16,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000TUO",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002505",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000OZ4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001CXV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002607",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002E93",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0018I1",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001XYZ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000K3O",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0011MH",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002FLP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0006YM",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001GD4",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-00272S",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002DG6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002EJ1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001JTJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0029TU",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0008NS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DVP",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 9
+    },
+    {
+     "wid": "EN-W-R-002HU8",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001NRW",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0002RO",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0027CZ",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002DCR",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002B2O",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000FHY",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001QT5",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0001NE",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001R2T",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0004PQ",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-R-002IPU",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0013Z1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VPG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-00206C",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000FM5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001YYZ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000T83",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000OVB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002490",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0007X8",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000S46",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002H2V",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0017MX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002D6A",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001JPA",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FYV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001W1Y",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-00145L",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001I21",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0010TW",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001QBX",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0029O2",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000IH3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001J6Q",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000ZK9",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0001J6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001P92",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001K6L",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000YN3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-0025O0",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000ZGM",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000C9B",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GAH",
+     "status": "graduated",
+     "items": 28,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000XH9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0022Q7",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0028MP",
+     "status": "graduated",
+     "items": 18,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 39
+    },
+    {
+     "wid": "EN-W-N-000PS2",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002389",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000WC5",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VVH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002FPI",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002627",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001AI5",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0003YO",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002BS5",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-0021JT",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-A-00239J",
+     "status": "graduated",
+     "items": 13,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002206",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000WJR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002ID3",
+     "status": "graduated",
+     "items": 9,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001QWH",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0005SQ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-R-002IKN",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001WX3",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001W1E",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000L3W",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002493",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-0021D5",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0008IK",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000ERH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000358",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001TK5",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001JJW",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 30
+    },
+    {
+     "wid": "EN-W-N-00152W",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000YPP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000UP7",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00031J",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000NP1",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0004V3",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001SW7",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0015ZT",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FAG",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000XAQ",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-002COD",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0000MC",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000DDH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0015K6",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001C1V",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001UPJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000TPF",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001D86",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000Z3N",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-0007JR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-R-002H3K",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0013OY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0026QA",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001ZIG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UCN",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002DZ4",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001VE5",
+     "status": "graduated",
+     "items": 16,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000KMK",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001MLN",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001SPM",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000TOY",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001QLL",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001Z3W",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001QT3",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000UM0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002I35",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0005VP",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001MQJ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001RDH",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000T6E",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001FMI",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000JJG",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YNY",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001XTO",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-00001O",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001SJV",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001ZC4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000PZ8",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001G3R",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0008U6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001RDB",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000Y0F",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0017E4",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00124T",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000RGE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0011MR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000ZOJ",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0023HT",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000R3T",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001H3P",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000PUA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0002JG",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-001E22",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001E1Y",
+     "status": "sealed",
+     "items": 8,
+     "dct": 0.75,
+     "gc": 0.7296,
+     "loops": 50,
+     "final_verdicts": {
+      "exact": 6,
+      "refused": 2,
+      "wrong": 0
+     },
+     "by_kind": {
+      "reorder": {
+       "exact": 4,
+       "refused": 0,
+       "wrong": 0
+      },
+      "drop": {
+       "exact": 2,
+       "refused": 0,
+       "wrong": 0
+      },
+      "synonym": {
+       "exact": 0,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    {
+     "wid": "EN-W-V-001ZHR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-A-0025AU",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000KDG",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-V-001TEP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0012AP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001TM6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000WVB",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001ICV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IOR",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-V-001X4J",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002IOA",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000UHF",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001VOW",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001UOS",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001TUW",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-0028WW",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000PBI",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-002FO0",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000FQ4",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000C4Z",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001I0D",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000IDJ",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001WKJ",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-0000M8",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000JRD",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000YUV",
+     "status": "graduated",
+     "items": 12,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 15
+    },
+    {
+     "wid": "EN-W-A-0028CT",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-000WAE",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000UMD",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001AHS",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0017DB",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000B1C",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000WH1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000TIU",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000TEC",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001SC6",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-000TXS",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001GQV",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-00028N",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-001KDS",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001NDA",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-A-00228F",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0029IJ",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 4
+    },
+    {
+     "wid": "EN-W-N-000PT6",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-0019QQ",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000UZX",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000FXR",
+     "status": "graduated",
+     "items": 7,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-0016J3",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002GP7",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 3
+    },
+    {
+     "wid": "EN-W-N-00125L",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-002CXR",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 16
+    },
+    {
+     "wid": "EN-W-A-002CW6",
+     "status": "graduated",
+     "items": 11,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-A-002DYM",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-A-0029AR",
+     "status": "graduated",
+     "items": 6,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000DMT",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-V-001RP9",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-001NJF",
+     "status": "graduated",
+     "items": 10,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-00035O",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001YI1",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-V-001ZNJ",
+     "status": "graduated",
+     "items": 14,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-R-002H51",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-001K9W",
+     "status": "battery_empty",
+     "items": 0
+    },
+    {
+     "wid": "EN-W-N-000WX9",
+     "status": "graduated",
+     "items": 1,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 2
+    },
+    {
+     "wid": "EN-W-N-000LSD",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    },
+    {
+     "wid": "EN-W-N-000RSP",
+     "status": "graduated",
+     "items": 8,
+     "dct": 1.0,
+     "gc": 1.0,
+     "loops": 1
+    }
+   ],
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full",
+   "seconds": 85.3
+  }
+ ],
+ "pooled": {
+  "graduated": 829,
+  "denominator": 845,
+  "grad_rate": 0.981065,
+  "sealed": 16,
+  "battery_empty": 567
+ },
+ "disclosures": [
+  "G-R5 measures robustness to surface mutation, never rule extraction — the gate's own disclaimer (TRAINING section 4), stated before data so the result cannot later be read wider.",
+  "battery mutants and glosses exist only in this run's memory: the purge audit below proves the written artifact carries no exemplar text.",
+  "every cap-loser is sealed (the cap's seal procedure is unconditional), so non_graduating equals sealed by construction; both counts are published as the record row requires.",
+  "SYNONYM skips are published by reason; a low SYNONYM score is the archived 0/5 job, not evidence against the representation."
+ ],
+ "edge_stats": {
+  "tokens_resolved": 801193,
+  "tokens_stop": 262999,
+  "tokens_oov": 398682
+ },
+ "seconds_total": 180.1,
+ "purge_audit": {
+  "leaf_strings_checked": 2851,
+  "leaf_non_label": 0,
+  "leaf_examples": [],
+  "sequence_texts_checked": 7032,
+  "sequence_found": 0,
+  "sequence_found_examples": [],
+  "single_token_texts_excluded_from_sequence_scan": 0,
+  "narrative_keys_exempt": [
+   "bars",
+   "disclosures",
+   "environment",
+   "notes",
+   "protocol",
+   "question"
+  ],
+  "note": "a single-token text cannot carry an exemplar sequence and would collide with field vocabulary; if persisted as a value the leaf whitelist still catches it"
+ },
+ "checks": {
+  "grad_ge_90_every_seed": true,
+  "graduated_sealed_disjoint": true,
+  "never_retilt": true,
+  "purge_ok": true
+ },
+ "PASS": true
+}

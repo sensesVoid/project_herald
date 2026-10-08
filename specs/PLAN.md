@@ -242,7 +242,15 @@ recorded, no bar moved. Numbers in `specs/TRAINING.md` §4, result
 **G-R5 + G-R6 pre-registered 2026-10-08** in TRAINING §4 — G-R5's
 battery, probe-space harvest (synthetic-checked pre-runner, §7 row),
 SEAL/purge rules; G-R6's 100 ms budget + 1.5× flatness and timing
-protocol. Neither runner is written yet.
+protocol.
+**G-R5 ran 2026-10-08 — ✅ PASS:** full population K = 1,024, seeds
+1-3, **829/845 graduated = 98.1%** (97.8–98.2% per seed vs the
+≥90% bar on every seed), 16 sealed published separately and
+disjoint, never-re-tilt byte check passed, purge audit clean;
+battery 5,620 items, 567 battery_empty excluded per the frozen
+table. Numbers in `specs/TRAINING.md` §4, result
+`results/gr5_dct.json`, runner `experiments/gr5_dct.py`. G-R6's
+runner is not written yet.
 
 ---
 

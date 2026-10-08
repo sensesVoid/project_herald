@@ -513,7 +513,7 @@ means), and the residual profile of every non-graduating concept.
 3. graduated cores are never re-tilted by a later harvest (verified by
    comparing core bytes before and after any subsequent concept's training)
 4. purge leaves **only the edge set — no exemplar blobs**. That last clause is
-   goal.md §11's anti-displacement requirementenforced mechanically rather than
+   goal.md §11's anti-displacement requirement enforced mechanically rather than
    asserted.
 
 **Pre-registered 2026-10-08 — frozen before any runner exists.** The bars
@@ -534,6 +534,41 @@ after data. No `experiments/gr5_*` file existed when this was written.
 | store, purge | battery mutants are NEVER persisted — regenerated from their seeds on demand. The run's final step is **purge**: trained accumulators/cores and all battery state are dropped; the surviving store is the edge set (regenerable from the pinned corpus) plus the published result records — goal.md §11's anti-displacement enforced mechanically, with the artifact field audit published. Trained-core bytes are training-time RAM, reported under §11 accounting while the run lives, never written to disk. |
 | record | per seed: graduated / sealed / battery-empty / non-graduating counts, DCT and GC distributions (not means), mean and median loops to graduation, residual profile per non-graduating concept, ms per loop. |
 | pass | the four conditions above, together — ≥90% graduated within 50 loops (seals excluded from the numerator), never-re-tilt byte verification, purge verification. Fail ⇒ recorded as measured; the rule-extraction disclaimer above stands either way. |
+
+**Result 2026-10-08 — ✅ PASS** (`experiments/gr5_dct.py`,
+`results/gr5_dct.json`, exit 0), full population at K = 1,024, seeds 1-3,
+z\* = 5.0, 180 s, cuda/gpu-full. Population paired with G-R4 exactly and
+raise-on-mismatch: 442/383/587 words and 748/572/1,097 original
+constituents — G-R4's 1,412 / 2,417, all matched. Per-concept extraction
+asserted equal to `gr1.load_edges` for every vocab word.
+
+| seed | battery items | battery_empty | denominator | graduated | sealed | grad % | loops to grad (mean) |
+|---|---|---|---|---|---|---|---|
+| 1 | 1,660 | 215 | 227 | 223 | 4 | **98.2%** | 1.54 |
+| 2 | 1,149 | 204 | 179 | 175 | 4 | **97.8%** | 1.72 |
+| 3 | 2,811 | 148 | 439 | 431 | 8 | **98.2%** | 2.56 |
+| **pooled** | **5,620** | 567 | **845** | **829** | 16 | **98.1%** | — |
+
+**All four conditions cleared:** ≥90% graduated on EVERY seed (97.8–98.2%
+against the bar) — sealed concepts (16) published separately and asserted
+disjoint from graduated; never-re-tilt byte verification passed on every
+graduated core (re-derived from the accumulator at end of run); purge
+audit clean — 2,851 string leaves, 0 non-label, 0 of 7,032 gloss/mutant
+sequences found in the written artifact, so nothing textual was ever
+persisted. Battery pooled = 2,360 REORDER + 1,595 DROP + 1,665 SYNONYM
+items with 752 synonym skips published by reason. Median DCT and GC are
+both 1.0; graduation was fast (mean 1.5–2.6 loops); the 16 sealed sit at
+the floor of the DCT distribution (per-seed mins 0.1 / 0.2 / 0.0) and are
+counted nowhere as graduated.
+
+**Disclosures, as frozen:** 567 of 1,412 concepts (40%) had an empty
+battery — m₀ = 1 with no eligible synonym, so REORDER/DROP cannot be
+generated — excluded from the denominator exactly as the table froze it
+and published per seed; graduation here is robustness to surface
+mutation, never rule extraction (the gate's own disclaimer, stated
+before data); a low SYNONYM score would indict the heuristic extractor
+alongside the representation — the skips that shaped the battery are in
+the record either way.
 
 ### G-R6. Regeneration and cost
 Report per query: shape reconstruction, bundling, binding, sparsification,
