@@ -365,6 +365,23 @@ corpus already holds — but they must be counted as generator bytes (goal.md
 fields (`role:0..7 × filler` per shape): the payload duplicated outside the
 clay would fail §11 outright.
 
+**4. Two-level addressing — the 1-byte live handle (decided 2026-10-09).**
+The global name stays 6-char base-36 (point 1's invertibility and the
+2026-10-07 lock stand). What clay **produces as the cue** — the thing
+harvested at training (D1) and the thing bindings address — is a **1-byte
+slot handle**: 256 live shapes per clay/expert scope. It fits measured
+capacity (T3's cap 75, G1's largest quoted load 200, both < 256), costs
+one byte per live slot, and is "our version of weights": the registry
+mapping (scope, byte) → global name → payload source is mutable and
+easily updatable, while nothing enters the clay (D1). The registry
+allocates a handle on write and frees it on erase, so the byte space
+tracks the live set — sequential reuse (handoff §6's direction), not
+lifetime allocation. A 257th shape live *simultaneously* cannot be
+addressed: exact-or-refuse — the manifest refuses the write (clay.md
+§5.3 item 7's refuse-don't-saturate law); it is never silently evicted.
+A combined concept resolves to ONE registry entry with its own handle
+the same way (the expert-registry binding D2 declared).
+
 **Duplicate-write hazard (T6).** Writes are additive: writing the same
 `shape_id` twice leaves amplitude 2, and one erase leaves residue. The
 manifest — never a sample — must refuse a write whose shape_id is already
@@ -386,6 +403,7 @@ unchanged by this section.
 | 2026-10-07 | 6 base-36 locked as **decided** for word and shape IDs (§1.1, §11); §7.1 goal-fit table added | user approved the recommended width — lock it before any registry code exists |
 | 2026-10-07 | E0 loader maps WordNet data-file satellite POS `s` → class `A` (satellites are adjective synsets); frozen P/D stoplists + `#` 0–999 range published in `results/e0_registry.json` | `<pos> := N \| V \| A \| R` left satellite handling to the loader; decided at E0 with counts published (10,693 satellites) |
 | 2026-10-09 | D1 + D2 decided (clay.md §8): payload = **sentences + facts** (LLM-like); **shape_ids are produced BY clay as the cue and harvested when a shape forms during training — never stored in the clay** (registry entry created at harvest, generator side); expert-registry expansion declared: harvested shape_ids bindable so a combination resolves into ONE concept, ids **≤ 1 byte preferred**, updateable ("our version of weights"); Python proves, **Rust is the target runtime**, speed deferred | the ≤ 1-byte width conflicts with §11's 2026-10-07 6-base-36 lock — scope (live-slot cue handle vs global replacement) pending user answer; recorded before any registry code |
+| 2026-10-09 | Two-level shape_id addressing decided (**§11 point 4**): global 6-char base-36 names kept; the cue clay emits and bindings address is a **1-byte live handle** — 256 live shapes per clay/expert scope, allocated on write, freed on erase, 257th live shape refused (exact-or-refuse) | user chose live-handle scope over global replacement — measured caps 75/200 fit under 256; resolves the pending-width item logged earlier today |
 
 **Owed on adoption** (not done by this file): a TRAINING.md §7 amendment-log
 entry for the dataset swap in §1, and cross-references from PLAN.md /
