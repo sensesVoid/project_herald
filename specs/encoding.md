@@ -365,6 +365,20 @@ corpus already holds — but they must be counted as generator bytes (goal.md
 fields (`role:0..7 × filler` per shape): the payload duplicated outside the
 clay would fail §11 outright.
 
+**Teaching lifecycle (2026-10-09, user):** source databases (a science
+corpus, a facts DB) are training **inputs**, never system storage. Words
+are resolved through word_ids (§3's `EN[id id ...]` framing), shapes are
+harvested as id-frames, and the source database is **not saved** — what
+persists is the knowledge *pattern* only: registry recipes (generator
+bytes, counted) plus live clay bindings. The full corpus text is needed
+only during parse runs (and for erasing pointer-style entries, point 1);
+runtime stays corpus-free because atoms derive from ids (E1) and
+display lemmas come from the registry's `lemma_index` (counted
+metadata). Red line unchanged: recipes that only *point into* a
+retained database ARE goal §11's displacement cheat — discard-the-DB is
+honest only with self-contained (inline) frames, and those bytes are
+counted (G6 decides if the strategy clears ≥10×).
+
 **4. Two-level addressing — the 1-byte live handle (decided 2026-10-09).**
 The global name stays 6-char base-36 (point 1's invertibility and the
 2026-10-07 lock stand). What clay **produces as the cue** — the thing
@@ -404,6 +418,7 @@ unchanged by this section.
 | 2026-10-07 | E0 loader maps WordNet data-file satellite POS `s` → class `A` (satellites are adjective synsets); frozen P/D stoplists + `#` 0–999 range published in `results/e0_registry.json` | `<pos> := N \| V \| A \| R` left satellite handling to the loader; decided at E0 with counts published (10,693 satellites) |
 | 2026-10-09 | D1 + D2 decided (clay.md §8): payload = **sentences + facts** (LLM-like); **shape_ids are produced BY clay as the cue and harvested when a shape forms during training — never stored in the clay** (registry entry created at harvest, generator side); expert-registry expansion declared: harvested shape_ids bindable so a combination resolves into ONE concept, ids **≤ 1 byte preferred**, updateable ("our version of weights"); Python proves, **Rust is the target runtime**, speed deferred | the ≤ 1-byte width conflicts with §11's 2026-10-07 6-base-36 lock — scope (live-slot cue handle vs global replacement) pending user answer; recorded before any registry code |
 | 2026-10-09 | Two-level shape_id addressing decided (**§11 point 4**): global 6-char base-36 names kept; the cue clay emits and bindings address is a **1-byte live handle** — 256 live shapes per clay/expert scope, allocated on write, freed on erase, 257th live shape refused (exact-or-refuse) | user chose live-handle scope over global replacement — measured caps 75/200 fit under 256; resolves the pending-width item logged earlier today |
+| 2026-10-09 | Teaching lifecycle recorded in §11.3: source databases are training **inputs**, never storage — words resolved through word_ids, shapes harvested as self-contained id-frames, source DB not saved; knowledge pattern only persists (recipes + bindings); corpus text needed only for parse runs and pointer-style erase; runtime corpus-free via id-derived atoms + registry `lemma_index` | user design statement on how science/facts get taught after D2; ties §11.3 to goal §11's displacement red line (pointing into a retained DB = cheat; G6 rules on ≥10×) |
 
 **Owed on adoption** (not done by this file): a TRAINING.md §7 amendment-log
 entry for the dataset swap in §1, and cross-references from PLAN.md /
