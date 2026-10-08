@@ -368,6 +368,47 @@ controls below replace it with constructions that actually break something:
 | control C2 — unbound bundle | bundling without binding: core = ternarize(Σ atom(sense_t), ⌈m/4⌉), read back by direct cleanup (no role unbind), same z\*, same judging. This is goal.md §6's unbound baseline: if it lands within 10 points of the bound arm, §6's binding claim is unsupported (falsification #3) and the gate FAILs. |
 | record | per-seed exact/refused/wrong for main and both controls, deltas vs each, ms per query, constituents-per-query distribution. |
 
+**Result 2026-10-08 — ✅ PASS** (`experiments/gr4_composition.py`,
+`results/gr4_composition.json`, exit 0), full population: **1,412
+composed queries** (3 seeds × every K = 1,024 word with ≥1 in-vocab edge;
+2,417 constituents; distribution 1:822 · 2:364 · 3:128 · 4:47 · 5:31 ·
+6:9 · 7:7 · 8:2 · 9:1 · 12:1). 51 s, cuda/gpu-full, z\* = 5.0.
+
+| arm | queries | exact | refused | wrong | exact % |
+|---|---|---|---|---|---|
+| main (bound, protocol A) | 1,412 | 1,352 | 60 | **0** | **95.75%** (bar ≥ 90%) |
+| C1 shuffled definition | 1,412 | **0** | 1,412 | 0 | 0.00% |
+| C2 unbound bundle | 1,412 | 997 | 0 | 415 | 70.61% |
+
+**Deltas: main − C1 = +95.75 pts, main − C2 = +25.14 pts** (bar +10
+each) — both cleared with margin; ms/query 8.99 / 1.71 / 5.69. C1
+collapsing to exactly **0** (255/236/258 of the refusals had sourceless
+cores because π(w) had no in-vocab edges; the rest refused at z) is the
+graph-use proof the stub demanded: break the (word → definition) pairing
+and readback vanishes entirely. C2 at 70.61% with 415 wrongs is the
+bundling baseline's structural limit — one cleanup winner cannot be the
+right answer for every constituent of a multi-constituent query — so
+binding-over-bundling is what the +25.14 pts measures (goal.md §6's
+claim), and every wrong belongs to the control, never to the system.
+
+**Disclosure — reading of "wrong = 0":** applied to the **main arm**, the
+system's own answers (0 of 1,412). Controls are deliberate degradations,
+not system answers; under an all-arms reading the gate would be
+unsatisfiable by construction (C2's single-winner judging makes an
+accepted wrong unavoidable for every accepted multi-constituent query),
+which no sincere test intends. Both readings' numbers are published above.
+Honest gap: goal.md §6's third bullet (composition survives
+sparsification) was **not pre-registered in this gate and is not tested
+here** — published as untested, not as passed.
+
+**Integrity:** the main arm IS G-R1's K = 1,024 probe set — the runner
+asserts probe-level integers against `results/gr1_codebook.json` per seed
+before writing any verdict (748/731, 572/558, 1,097/1,064 — all matched
+exactly) and raises rather than publish on mismatch. Smoke 21/21 before
+the run; a derangement stall (re-permuting only the fixed-point subset
+hangs when one fixed point survives) was caught by smoke and fixed to a
+full reshuffle before any data.
+
 ### G-R5. DCT graduation *(HD_MOE's regime, adapted — and stating what changed)*
 
 **What DCT trains here, stated accurately.** HD_MOE concepts were

@@ -1,0 +1,310 @@
+{
+ "gate": "G-R4",
+ "namespace": "goal_gates",
+ "date": "2026-10-08",
+ "question": "does a composed real-word query read every constituent back against the codebook, above a broken-graph AND an unbound control?",
+ "bars": {
+  "queries_exact": 0.9,
+  "wrong": 0,
+  "delta_points_each_control": 10.0,
+  "z": 5.0,
+  "controls": [
+   "C1_shuffled_definition",
+   "C2_unbound_bundle"
+  ],
+  "note": "dual-control bar stricter than goal.md's 'or' — pre-registered 2026-10-08 in TRAINING section 4"
+ },
+ "protocol": {
+  "reading": "constituent readback (pre-registered decision)",
+  "query": "core(w) compiled by protocol A from w's full in-vocab edge set; phrase IS the edge set",
+  "readback": "probe = role(w,t) x core(w), R-DEF, union codebook",
+  "verdict": "exact-or-refuse at the query level",
+  "K": 1024,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "codebook_rows": 2048,
+  "derangement": "rng default_rng(7000+seed), full reshuffle until no fixed points remain",
+  "unbound": "one cleanup row per word; single (winner,z) judged against every constituent",
+  "population": "every K=1,024 word with >=1 in-vocab-target edge; full, never sampled",
+  "pooling": "rates pooled over queries across seeds"
+ },
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "atoms_generated_on": "cpu (E1 digest law)",
+  "torch": "2.14.1+cu130",
+  "cuda": true,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "arm": "main",
+   "queries": 442,
+   "exact": 427,
+   "refused": 15,
+   "wrong": 0,
+   "exact_rate": 0.966063,
+   "probes": 748,
+   "empty_core_queries": 0,
+   "seconds": 4.66,
+   "ms_per_query": 10.53,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 1,
+   "arm": "ctrl",
+   "queries": 442,
+   "exact": 0,
+   "refused": 442,
+   "wrong": 0,
+   "exact_rate": 0.0,
+   "probes": 306,
+   "empty_core_queries": 255,
+   "seconds": 0.41,
+   "ms_per_query": 0.92,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 1,
+   "arm": "unbound",
+   "queries": 442,
+   "exact": 325,
+   "refused": 0,
+   "wrong": 117,
+   "exact_rate": 0.735294,
+   "probes": 442,
+   "empty_core_queries": 0,
+   "seconds": 1.33,
+   "ms_per_query": 3.0,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 2,
+   "arm": "main",
+   "queries": 383,
+   "exact": 369,
+   "refused": 14,
+   "wrong": 0,
+   "exact_rate": 0.963446,
+   "probes": 572,
+   "empty_core_queries": 0,
+   "seconds": 2.86,
+   "ms_per_query": 7.45,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 2,
+   "arm": "ctrl",
+   "queries": 383,
+   "exact": 0,
+   "refused": 383,
+   "wrong": 0,
+   "exact_rate": 0.0,
+   "probes": 226,
+   "empty_core_queries": 236,
+   "seconds": 0.57,
+   "ms_per_query": 1.48,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 2,
+   "arm": "unbound",
+   "queries": 383,
+   "exact": 309,
+   "refused": 0,
+   "wrong": 74,
+   "exact_rate": 0.806789,
+   "probes": 383,
+   "empty_core_queries": 0,
+   "seconds": 3.32,
+   "ms_per_query": 8.67,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 3,
+   "arm": "main",
+   "queries": 587,
+   "exact": 556,
+   "refused": 31,
+   "wrong": 0,
+   "exact_rate": 0.947189,
+   "probes": 1097,
+   "empty_core_queries": 0,
+   "seconds": 5.17,
+   "ms_per_query": 8.81,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 3,
+   "arm": "ctrl",
+   "queries": 587,
+   "exact": 0,
+   "refused": 587,
+   "wrong": 0,
+   "exact_rate": 0.0,
+   "probes": 623,
+   "empty_core_queries": 258,
+   "seconds": 1.43,
+   "ms_per_query": 2.43,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  },
+  {
+   "seed": 3,
+   "arm": "unbound",
+   "queries": 587,
+   "exact": 363,
+   "refused": 0,
+   "wrong": 224,
+   "exact_rate": 0.618399,
+   "probes": 587,
+   "empty_core_queries": 0,
+   "seconds": 3.39,
+   "ms_per_query": 5.78,
+   "scoring_device": "cuda",
+   "scoring_strategy": "gpu-full"
+  }
+ ],
+ "pooled": {
+  "main": {
+   "queries": 1412,
+   "exact": 1352,
+   "refused": 60,
+   "wrong": 0,
+   "exact_rate": 0.957507,
+   "ms_per_query": 8.99
+  },
+  "ctrl": {
+   "queries": 1412,
+   "exact": 0,
+   "refused": 1412,
+   "wrong": 0,
+   "exact_rate": 0.0,
+   "ms_per_query": 1.71
+  },
+  "unbound": {
+   "queries": 1412,
+   "exact": 997,
+   "refused": 0,
+   "wrong": 415,
+   "exact_rate": 0.706091,
+   "ms_per_query": 5.69
+  }
+ },
+ "deltas_points": {
+  "main_minus_C1": 95.75,
+  "main_minus_C2": 25.14
+ },
+ "population": [
+  {
+   "seed": 1,
+   "population_words": 442,
+   "words_no_in_vocab_edge": 582,
+   "edges_out_of_vocab": 6201,
+   "constituents": 748,
+   "constituents_distribution": {
+    "1": 263,
+    "2": 111,
+    "3": 37,
+    "4": 15,
+    "5": 8,
+    "6": 5,
+    "7": 2,
+    "8": 1
+   }
+  },
+  {
+   "seed": 2,
+   "population_words": 383,
+   "words_no_in_vocab_edge": 641,
+   "edges_out_of_vocab": 6258,
+   "constituents": 572,
+   "constituents_distribution": {
+    "1": 257,
+    "2": 89,
+    "3": 21,
+    "4": 11,
+    "5": 3,
+    "7": 1,
+    "8": 1
+   }
+  },
+  {
+   "seed": 3,
+   "population_words": 587,
+   "words_no_in_vocab_edge": 437,
+   "edges_out_of_vocab": 6068,
+   "constituents": 1097,
+   "constituents_distribution": {
+    "1": 302,
+    "2": 164,
+    "3": 70,
+    "4": 21,
+    "5": 20,
+    "6": 4,
+    "7": 4,
+    "9": 1,
+    "12": 1
+   }
+  }
+ ],
+ "constituents_per_query_pooled": {
+  "1": 822,
+  "2": 364,
+  "3": 128,
+  "4": 47,
+  "5": 31,
+  "6": 9,
+  "7": 7,
+  "8": 2,
+  "9": 1,
+  "12": 1
+ },
+ "checks": {
+  "main_ge_90": true,
+  "wrong_zero": true,
+  "delta_c1_ge_10": true,
+  "delta_c2_ge_10": true
+ },
+ "g1_cross_check": {
+  "z_star": 5.0,
+  "per_seed": [
+   {
+    "seed": 1,
+    "probes": 748,
+    "correct": 731,
+    "match": true
+   },
+   {
+    "seed": 2,
+    "probes": 572,
+    "correct": 558,
+    "match": true
+   },
+   {
+    "seed": 3,
+    "probes": 1097,
+    "correct": 1064,
+    "match": true
+   }
+  ]
+ },
+ "edge_stats": {
+  "tokens_resolved": 801193,
+  "tokens_stop": 262999,
+  "tokens_oov": 398682
+ },
+ "seconds_total": 51.3,
+ "PASS": true
+}
