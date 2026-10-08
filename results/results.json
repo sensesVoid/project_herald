@@ -7676,6 +7676,663 @@
         "seconds": 7.8
       },
       "PASS": true
+    },
+    "G-R1": {
+      "gate": "G-R1",
+      "namespace": "goal_gates",
+      "date": "2026-10-07",
+      "question": "how large a word codebook reconstructs edge-target identity at >=95% top-1, <=1% FP, wrong 0, inside a 4 GiB RAM budget?",
+      "bars": {
+        "top1": 0.95,
+        "fp": 0.01,
+        "wrong": 0,
+        "ram_budget_bytes": 4294967296,
+        "z_bar": "recalibrated on ternary probes (see calibration)"
+      },
+      "calibration": {
+        "z_star": 5.0,
+        "sweep": {
+          "4.0": {
+            "wrong": 36,
+            "fp_rate": 0.0020135354326304604
+          },
+          "4.5": {
+            "wrong": 4,
+            "fp_rate": 0.00022372615918116225
+          },
+          "5.0": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          },
+          "5.5": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          },
+          "6.0": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          },
+          "6.5": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          },
+          "7.0": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          },
+          "7.5": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          },
+          "8.0": {
+            "wrong": 0,
+            "fp_rate": 0.0
+          }
+        },
+        "calibration_probes": 17879,
+        "calibration_seeds": [
+          91,
+          92,
+          93
+        ],
+        "calibration_K": 4096,
+        "ternary_noise_ceiling_z": 4.953822135925293,
+        "note": "smallest grid z with wrong==0 and fp<=1% on pooled calibration; layer-1 z=6.5 never used as verdict"
+      },
+      "environment": {
+        "python": "3.11.9",
+        "numpy": "2.4.6",
+        "torch": "2.14.1+cu130",
+        "cuda": true,
+        "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+        "vram_bytes": 4294443008,
+        "atoms_generated_on": "cpu (E1 digest law)"
+      },
+      "edge_stats": {
+        "tokens_resolved": 801193,
+        "tokens_stop": 262999,
+        "tokens_oov": 398682
+      },
+      "K_points": [
+        {
+          "K": 1024,
+          "seed": 1,
+          "codebook_rows": 2048,
+          "codebook_bytes": 536870912,
+          "within_ram_bar": true,
+          "words_in_vocab": 1024,
+          "probes": 748,
+          "edges_out_of_vocab": 6201,
+          "words_no_probe": 582,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 9.2,
+          "score_seconds": 0.6,
+          "verdict": {
+            "probes": 748,
+            "correct": 731,
+            "refused": 17,
+            "wrong": 0,
+            "top1": 0.9772727272727273,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 748,
+            "correct": 731,
+            "refused": 17,
+            "wrong": 0,
+            "top1": 0.9772727272727273,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 1024,
+          "seed": 2,
+          "codebook_rows": 2048,
+          "codebook_bytes": 536870912,
+          "within_ram_bar": true,
+          "words_in_vocab": 1024,
+          "probes": 572,
+          "edges_out_of_vocab": 6258,
+          "words_no_probe": 641,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 8.7,
+          "score_seconds": 0.4,
+          "verdict": {
+            "probes": 572,
+            "correct": 558,
+            "refused": 14,
+            "wrong": 0,
+            "top1": 0.9755244755244755,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 572,
+            "correct": 558,
+            "refused": 14,
+            "wrong": 0,
+            "top1": 0.9755244755244755,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 1024,
+          "seed": 3,
+          "codebook_rows": 2048,
+          "codebook_bytes": 536870912,
+          "within_ram_bar": true,
+          "words_in_vocab": 1024,
+          "probes": 1097,
+          "edges_out_of_vocab": 6068,
+          "words_no_probe": 437,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 10.9,
+          "score_seconds": 1.6,
+          "verdict": {
+            "probes": 1097,
+            "correct": 1064,
+            "refused": 33,
+            "wrong": 0,
+            "top1": 0.9699179580674567,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 1097,
+            "correct": 1064,
+            "refused": 33,
+            "wrong": 0,
+            "top1": 0.9699179580674567,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 2048,
+          "seed": 1,
+          "codebook_rows": 3072,
+          "codebook_bytes": 805306368,
+          "within_ram_bar": true,
+          "words_in_vocab": 2048,
+          "probes": 2059,
+          "edges_out_of_vocab": 12302,
+          "words_no_probe": 879,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 18.6,
+          "score_seconds": 3.3,
+          "verdict": {
+            "probes": 2059,
+            "correct": 2024,
+            "refused": 35,
+            "wrong": 0,
+            "top1": 0.9830014570179699,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 2059,
+            "correct": 2024,
+            "refused": 35,
+            "wrong": 0,
+            "top1": 0.9830014570179699,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 2048,
+          "seed": 2,
+          "codebook_rows": 3072,
+          "codebook_bytes": 805306368,
+          "within_ram_bar": true,
+          "words_in_vocab": 2048,
+          "probes": 1734,
+          "edges_out_of_vocab": 12258,
+          "words_no_probe": 1009,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 16.0,
+          "score_seconds": 3.1,
+          "verdict": {
+            "probes": 1734,
+            "correct": 1696,
+            "refused": 38,
+            "wrong": 0,
+            "top1": 0.9780853517877739,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 1734,
+            "correct": 1696,
+            "refused": 38,
+            "wrong": 0,
+            "top1": 0.9780853517877739,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 2048,
+          "seed": 3,
+          "codebook_rows": 3072,
+          "codebook_bytes": 805306368,
+          "within_ram_bar": true,
+          "words_in_vocab": 2048,
+          "probes": 2713,
+          "edges_out_of_vocab": 11398,
+          "words_no_probe": 724,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 19.8,
+          "score_seconds": 3.6,
+          "verdict": {
+            "probes": 2713,
+            "correct": 2647,
+            "refused": 65,
+            "wrong": 1,
+            "top1": 0.9756726870622927,
+            "fp_rate": 0.00036859565057132326
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 2713,
+            "correct": 2647,
+            "refused": 65,
+            "wrong": 1,
+            "top1": 0.9756726870622927,
+            "fp_rate": 0.00036859565057132326
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 4096,
+          "seed": 1,
+          "codebook_rows": 5120,
+          "codebook_bytes": 1342177280,
+          "within_ram_bar": true,
+          "words_in_vocab": 4096,
+          "probes": 6339,
+          "edges_out_of_vocab": 22253,
+          "words_no_probe": 1099,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 44.8,
+          "score_seconds": 9.9,
+          "verdict": {
+            "probes": 6339,
+            "correct": 6271,
+            "refused": 68,
+            "wrong": 0,
+            "top1": 0.989272755955198,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 6339,
+            "correct": 6271,
+            "refused": 68,
+            "wrong": 0,
+            "top1": 0.989272755955198,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 4096,
+          "seed": 2,
+          "codebook_rows": 5120,
+          "codebook_bytes": 1342177280,
+          "within_ram_bar": true,
+          "words_in_vocab": 4096,
+          "probes": 5346,
+          "edges_out_of_vocab": 22756,
+          "words_no_probe": 1377,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 39.9,
+          "score_seconds": 12.1,
+          "verdict": {
+            "probes": 5346,
+            "correct": 5265,
+            "refused": 81,
+            "wrong": 0,
+            "top1": 0.9848484848484849,
+            "fp_rate": 0.0
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 5346,
+            "correct": 5265,
+            "refused": 81,
+            "wrong": 0,
+            "top1": 0.9848484848484849,
+            "fp_rate": 0.0
+          },
+          "meets_bars": true
+        },
+        {
+          "K": 4096,
+          "seed": 3,
+          "codebook_rows": 5120,
+          "codebook_bytes": 1342177280,
+          "within_ram_bar": true,
+          "words_in_vocab": 4096,
+          "probes": 7082,
+          "edges_out_of_vocab": 21145,
+          "words_no_probe": 1075,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 53.8,
+          "score_seconds": 12.7,
+          "verdict": {
+            "probes": 7082,
+            "correct": 6984,
+            "refused": 96,
+            "wrong": 2,
+            "top1": 0.9861621011013838,
+            "fp_rate": 0.0002824060999717594
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 7082,
+            "correct": 6984,
+            "refused": 96,
+            "wrong": 2,
+            "top1": 0.9861621011013838,
+            "fp_rate": 0.0002824060999717594
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 8192,
+          "seed": 1,
+          "codebook_rows": 9216,
+          "codebook_bytes": 2415919104,
+          "within_ram_bar": true,
+          "words_in_vocab": 8192,
+          "probes": 18585,
+          "edges_out_of_vocab": 38338,
+          "words_no_probe": 1268,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 117.9,
+          "score_seconds": 45.0,
+          "verdict": {
+            "probes": 18585,
+            "correct": 18486,
+            "refused": 98,
+            "wrong": 1,
+            "top1": 0.9946731234866828,
+            "fp_rate": 5.380683346785042e-05
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 18585,
+            "correct": 18483,
+            "refused": 102,
+            "wrong": 0,
+            "top1": 0.9945117029862792,
+            "fp_rate": 0.0
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 8192,
+          "seed": 2,
+          "codebook_rows": 9216,
+          "codebook_bytes": 2415919104,
+          "within_ram_bar": true,
+          "words_in_vocab": 8192,
+          "probes": 16983,
+          "edges_out_of_vocab": 38677,
+          "words_no_probe": 1548,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 113.3,
+          "score_seconds": 40.0,
+          "verdict": {
+            "probes": 16983,
+            "correct": 16893,
+            "refused": 88,
+            "wrong": 2,
+            "top1": 0.994700582935877,
+            "fp_rate": 0.00011776482364717659
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 16983,
+            "correct": 16893,
+            "refused": 89,
+            "wrong": 1,
+            "top1": 0.994700582935877,
+            "fp_rate": 5.8882411823588296e-05
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 8192,
+          "seed": 3,
+          "codebook_rows": 9216,
+          "codebook_bytes": 2415919104,
+          "within_ram_bar": true,
+          "words_in_vocab": 8192,
+          "probes": 21409,
+          "edges_out_of_vocab": 35115,
+          "words_no_probe": 1115,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full",
+          "build_seconds": 130.8,
+          "score_seconds": 42.9,
+          "verdict": {
+            "probes": 21409,
+            "correct": 21273,
+            "refused": 134,
+            "wrong": 2,
+            "top1": 0.993647531412023,
+            "fp_rate": 9.341865570554439e-05
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 21409,
+            "correct": 21273,
+            "refused": 135,
+            "wrong": 1,
+            "top1": 0.993647531412023,
+            "fp_rate": 4.6709327852772196e-05
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 15360,
+          "seed": 1,
+          "codebook_rows": 16384,
+          "codebook_bytes": 4294967296,
+          "within_ram_bar": true,
+          "words_in_vocab": 15360,
+          "probes": 48287,
+          "edges_out_of_vocab": 57590,
+          "words_no_probe": 1253,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-blocks",
+          "build_seconds": 325.6,
+          "score_seconds": 217.0,
+          "verdict": {
+            "probes": 48287,
+            "correct": 48201,
+            "refused": 84,
+            "wrong": 2,
+            "top1": 0.9982189823347899,
+            "fp_rate": 4.141901547000228e-05
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 48287,
+            "correct": 48201,
+            "refused": 86,
+            "wrong": 0,
+            "top1": 0.9982189823347899,
+            "fp_rate": 0.0
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 15360,
+          "seed": 2,
+          "codebook_rows": 16384,
+          "codebook_bytes": 4294967296,
+          "within_ram_bar": true,
+          "words_in_vocab": 15360,
+          "probes": 44471,
+          "edges_out_of_vocab": 60002,
+          "words_no_probe": 1575,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-blocks",
+          "build_seconds": 311.2,
+          "score_seconds": 193.9,
+          "verdict": {
+            "probes": 44471,
+            "correct": 44381,
+            "refused": 89,
+            "wrong": 1,
+            "top1": 0.9979762092149941,
+            "fp_rate": 2.248656427784399e-05
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 44471,
+            "correct": 44381,
+            "refused": 90,
+            "wrong": 0,
+            "top1": 0.9979762092149941,
+            "fp_rate": 0.0
+          },
+          "meets_bars": false
+        },
+        {
+          "K": 15360,
+          "seed": 3,
+          "codebook_rows": 16384,
+          "codebook_bytes": 4294967296,
+          "within_ram_bar": true,
+          "words_in_vocab": 15360,
+          "probes": 53414,
+          "edges_out_of_vocab": 51729,
+          "words_no_probe": 1273,
+          "core_empty": 0,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-blocks",
+          "build_seconds": 355.4,
+          "score_seconds": 214.3,
+          "verdict": {
+            "probes": 53414,
+            "correct": 53309,
+            "refused": 103,
+            "wrong": 2,
+            "top1": 0.9980342232373535,
+            "fp_rate": 3.744336690755233e-05
+          },
+          "verdict_at_layer1_z_6_5": {
+            "probes": 53414,
+            "correct": 53309,
+            "refused": 105,
+            "wrong": 0,
+            "top1": 0.9980342232373535,
+            "fp_rate": 0.0
+          },
+          "meets_bars": false
+        }
+      ],
+      "per_K": {
+        "1024": {
+          "all_seeds_meet": true,
+          "seed_top1": [
+            0.9772727272727273,
+            0.9755244755244755,
+            0.9699179580674567
+          ],
+          "seed_wrong": [
+            0,
+            0,
+            0
+          ],
+          "codebook_bytes": 536870912,
+          "codebook_gib": 0.5
+        },
+        "2048": {
+          "all_seeds_meet": false,
+          "seed_top1": [
+            0.9830014570179699,
+            0.9780853517877739,
+            0.9756726870622927
+          ],
+          "seed_wrong": [
+            0,
+            0,
+            1
+          ],
+          "codebook_bytes": 805306368,
+          "codebook_gib": 0.75
+        },
+        "4096": {
+          "all_seeds_meet": false,
+          "seed_top1": [
+            0.989272755955198,
+            0.9848484848484849,
+            0.9861621011013838
+          ],
+          "seed_wrong": [
+            0,
+            0,
+            2
+          ],
+          "codebook_bytes": 1342177280,
+          "codebook_gib": 1.25
+        },
+        "8192": {
+          "all_seeds_meet": false,
+          "seed_top1": [
+            0.9946731234866828,
+            0.994700582935877,
+            0.993647531412023
+          ],
+          "seed_wrong": [
+            1,
+            2,
+            2
+          ],
+          "codebook_bytes": 2415919104,
+          "codebook_gib": 2.25
+        },
+        "15360": {
+          "all_seeds_meet": false,
+          "seed_top1": [
+            0.9982189823347899,
+            0.9979762092149941,
+            0.9980342232373535
+          ],
+          "seed_wrong": [
+            2,
+            1,
+            2
+          ],
+          "codebook_bytes": 4294967296,
+          "codebook_gib": 4.0
+        }
+      },
+      "K_star": 1024,
+      "passing_K": [
+        1024
+      ],
+      "seconds_total": 2530.3,
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

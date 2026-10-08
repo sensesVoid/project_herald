@@ -191,6 +191,20 @@ target-sense filtering is a G-R1+ regress decision, published as such.
 ≥95% top-1 with ≤1% false positives, at a RAM size that actually fits.
 Report the K curve and the RAM cost per K.
 
+**Pre-registered 2026-10-07 — every decision below frozen before the runner
+exists** (bar 6's amendment taught the cost of the reverse order):
+
+| decision | frozen value |
+|---|---|
+| RAM bar ("actually fits") | union codebook ≤ **4 GiB** = (1,024 primitive + K concept rows) × 262,144 B → **K ≤ 15,360**. Machine has 15.3 GiB physical; 12.8 GB at 50k words is exactly the not-fits figure §2.2 measured. |
+| probe protocol | **A — raw bundle, one word at a time**: write word w's edges `Σ role⊗atom` directly into the counters (§2's formula, no key wrap); compile `core(w)` at `t = ⌈m/4⌉` where m = edge terms (§2's "K edges" — written `M_w` everywhere so it cannot collide with codebook-K); probe an edge as `role_{w,t} ⊗ core(w)` (ternary by construction; **never snap a bind product**, A-9.1); score `dot/D` against the union codebook; z = (best − mean of rest)/std of rest, as always. |
+| vocabulary at each K | sampled without replacement, **3 seeds** (WordNet has no frequency data, so "top-K" cannot be ranked — sampling is what makes K a generalization, not one lucky slice). Calibration uses **separate seeds 91–93**, so no verdict point is also a calibration point. |
+| K points | 1,024 · 2,048 · 4,096 · 8,192 · **15,360** (the budget cap); RAM bytes per K published. |
+| z bar | **recalibrated on ternary probes before any pass/fail** (§2's mandate): smallest z ∈ {4.0, 4.5, …, 8.0} with wrong = 0 **and** field-FP ≤ 1% on the calibration population (seeds 91–93 at K = 4,096, full population). The layer-1 z = 6.5 is published alongside for comparison, never used as the verdict bar. |
+| verdict | **PASS ⇔** some K within budget has top-1 ≥ 95% (correct / total over **all** in-vocab-target edges — refusals count against accuracy) AND field-FP ≤ 1% AND wrong = 0. Reported **K\* = largest such K**. Out-of-vocab-target edges are counted and published; handling them is the “must answer” arm below. |
+| population | **full** — every in-vocab-target edge of every sampled word; edges are never sampled. |
+| edge targets | resolve through E0's POS-agnostic lemma index; success = top-1 winner ∈ {in-vocab sense IDs of the token's lemma}. |
+
 **Must answer:** how does the clay name a concept outside the union codebook?
 Three candidates, gated in order:
 - **hash-shard** the concept space across files (clay.md §5.3 item 11 measured
@@ -202,6 +216,40 @@ Three candidates, gated in order:
 **If none works, the regress is gated to a small vocabulary and goal.md §10's
 10⁶ target is unreachable on this architecture.** That is a real result and
 must be published, not engineered around.
+
+**Result 2026-10-08 — ✅ PASS** (`experiments/gr1_codebook.py`,
+`results/gr1_codebook.json`, exit 0). Calibration pooled 17,879 probes
+(seeds 91–93 at K = 4,096, full population) → **z\* = 5.0**; ternary noise
+ceiling 4.9538 — the chosen bar sits just above the measured ceiling, and
+the rule (smallest grid z with wrong = 0 and fp ≤ 1%) picked it, so it is
+published as-is. K curve, all 3 seeds per K:
+
+| K | rows | GiB | probes (seed 1) | top-1 by seed 1/2/3 | wrong by seed | meets |
+|---|---|---|---|---|---|---|
+| 1,024 | 2,048 | 0.500 | 748 | 0.977 / 0.976 / 0.970 | 0 / 0 / 0 | **yes** |
+| 2,048 | 3,072 | 0.750 | 2,059 | 0.983 / 0.978 / 0.976 | 0 / 0 / 1 | no |
+| 4,096 | 5,120 | 1.250 | 6,339 | 0.989 / 0.985 / 0.986 | 0 / 0 / 2 | no |
+| 8,192 | 9,216 | 2.250 | 18,585 | 0.995 / 0.995 / 0.994 | 1 / 2 / 2 | no |
+| 15,360 | 16,384 | 4.000 | 48,287 | 0.998 / 0.998 / 0.998 | 2 / 1 / 2 | no |
+
+**K\* = 1,024 words (0.500 GiB with primitives) against the 4.000 GiB bar.**
+The binding bar is wrong = 0, not accuracy: top-1 *rises* with K
+(0.977 → 0.998) and field-FP = wrong/n ≤ 0.04% everywhere (bar 1%), but
+the exact-or-refuse law fails at every K > 1,024 — 1–5 accepted non-target
+winners per seed: as the union codebook grows, more non-target rows clear
+z = 5.0. Layer-1 z = 6.5 comparison (never the verdict): wrong = 0 / 1 / 2 /
+2 / 0 across the K row. Out-of-vocab-target edges counted and published
+(6,068–60,002 per seed as K grows), never written — the deferred "must
+answer" arm is untouched here. Scoring on RTX 3050 Ti (torch 2.14.1+cu130;
+gpu-full under 60% VRAM, else 4,096-col blocks), atoms always generated on
+CPU (E1 digest law), 2,530 s total.
+
+Runner amendment 2026-10-08 (disclosed, see §7): the first launch was
+hard-killed by an OS process teardown mid K = 8192 and, because results
+write only at the end, left no artifact; a per-point crash checkpoint was
+added so the relaunch resumes. Progress persistence only — deterministic
+points, no bar, seed, protocol or measurement change. Calibration
+reproduced bit-identical on the relaunch.
 
 ### G-R2. Depth curve *(unblocks §3)*
 Build a synthetic definition chain of depth 1, 2, 4, 8, 16 over concepts that
@@ -338,9 +386,13 @@ crosses the budget.
       (`dog → animal → living thing → thing`). Does the clay detect a cycle and
       refuse, or follow it until MAX_DEPTH? Default: **detect and refuse**,
       because a silently-truncated chain looks like an answer.
-- [ ] **T-3.** The K in G-R1. This is the single number that decides whether
+- [x] **T-3.** The K in G-R1. This is the single number that decides whether
       the regress runs over a real vocabulary or a toy one, and it is bounded
-      by RAM, not by taste. **Blocks G-R2 through G-R6.**
+      by RAM, not by taste. **Blocks G-R2 through G-R6.** — **answered
+      2026-10-08: K = 1,024** (K\*, 0.500 GiB): the largest K with wrong = 0
+      on all 3 seeds at the calibrated z = 5.0. Larger K score higher top-1
+      but break exact-or-refuse (§4 result table). G-R2…G-R6 unblocked at
+      K = 1,024.
 - [ ] **T-4.** Does a *definition reconstructed by walking the graph* count as
       "remembered"? This is clay.md's **D1** and it still blocks the honesty
       semantics: a derived answer was never written.
@@ -366,3 +418,4 @@ before the affected runner exists.
 | 2026-10-06 | G-R5 scope narrowed to robustness, not rule extraction | A definition edge is a relation; HD_MOE's `(mask, shift)` is a rule. DCT here cannot support HTEA-0's claim. |
 | 2026-10-06 | §5: bar-per-representation rule added | A z threshold is meaningless across a change of scale. |
 | 2026-10-07 | §1: primary source swaps to pinned WordNet, pre-registered in `specs/encoding.md` §6 (IDs, gates E0–E3; ConceptNet deferred) | user asked for an ID encoding over WordNet/ConceptNet; WordNet alone is ≈10⁵ senses, so G-R1's RAM gate and goal.md §10's 10⁶ stay separate problems (encoding.md O4) |
+| 2026-10-08 | G-R1 runner: per-point crash checkpoint added *mid-gate* (the log-here-first rule inverted, disclosed) | First launch was hard-killed by an OS process teardown; results write only at the end, so ~40 min of scoring left zero artifact. Checkpoint = progress persistence only: points are deterministic (seeded vocab, CPU atoms frozen by E1), so a resumed run equals an uninterrupted one. No bar, seed, protocol or measurement changed; calibration reproduced bit-identical. |

@@ -215,7 +215,14 @@ byte-identical atom + codebook-row digests for **every** ID (483 s each),
 0 variant IDs; stop-class routing **118,731/118,731** at 1.000000. E3 readout:
 whole 30.84 GB → prefix-N 21.53 GB → hash256 max **0.147 GB** per query.
 Frozen stoplists (P 43, D 29, `#` 0–999) published in
-`results/e0_registry.json`; runner `experiments/e0_registry.py`. **Next: G-R1.**
+`results/e0_registry.json`; runner `experiments/e0_registry.py`.
+
+**G-R0 ✅ 2026-10-07 · G-R1 ✅ 2026-10-08 — PASS.** G-R1: K* = 1,024 words
+(0.500 GiB against the 4 GiB bar), z recalibrated to 5.0 on ternary probes;
+top-1 0.977 → 0.998 across the K curve but wrong = 0 binds, so exact-or-refuse
+passes only at K = 1,024. Bars and full table in `specs/TRAINING.md` §4;
+results `results/gr1_codebook.json`, runner `experiments/gr1_codebook.py`.
+**Next: G-R2** (depth curve) at K = 1,024.
 
 ---
 

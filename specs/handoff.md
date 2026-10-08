@@ -101,6 +101,14 @@ never cite as a result):
    on every ID (0 variant IDs); routing 118,731/118,731. **Next: G-R1**
    (codebook RAM) — still blocks G-R2…G-R6. **G-R0 ✅ same day** (word set
    and edges, no clay): 117,659 words, 801,193 resolved edges.
+   **G-R1 ✅ 2026-10-08** (`experiments/gr1_codebook.py`, results
+   `results/gr1_codebook.json`): PASS, K* = 1,024 words (0.500 GiB of the
+   4 GiB bar); z* = 5.0 recalibrated on ternary probes; top-1 rises with K
+   (0.977→0.998) but wrong == 0 binds — larger K accepted 1–5 non-target
+   winners, so exact-or-refuse passes only at K = 1,024. First launch was
+   killed by an OS teardown mid-run; runner gained a per-point crash
+   checkpoint (progress persistence only, disclosed in TRAINING §7).
+   **Next: G-R2** (depth curve), unblocked at K = 1,024 (T-3 answered).
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -125,8 +133,9 @@ never cite as a result):
 | K0 churn | ✅ **PASS**, 3 seeds | 15,000 write-and-forget cycles, **drift 0** after every forget · 10 recalls/seed → 2,250/2,250 exact, 0 refused, 0 wrong |
 | **E0–E3 encoding** | ✅ **E0/E1/E2 PASS**, E3 report | WordNet 3.0 → **117,659** word IDs (N 82,115 · V 13,767 · A 18,156 incl. 10,693 satellites · R 3,621), 0 collisions / 0 non-canonical / 0 unmappable, 117,659 with ≥1 definition · fresh process: atom+row digests identical on all IDs, 0 variant IDs · routing 118,731/118,731 · E3: whole 30.84 GB vs prefix-N 21.53 GB vs hash256 max 0.147 GB |
 | **G-R0 dictionary** | ✅ **PASS** | 117,659 words with ≥1 definition (bar ≥100k) · 801,193 resolved definition-token edges / 4,642,845 expanded pairs, mean 12.43 tokens · 0 duplicates, 0 unmappable, IDs byte-equal to E0's registry · cited-by-definition 66,151 (56.22%) published, not a bar · runner `experiments/gr0_dictionary.py` |
+| **G-R1 codebook sizing** | ✅ **PASS** | K* = 1,024 words = 0.500 GiB (bar 4.000 GiB) · z* = 5.0 on 17,879 pooled calib probes (ceiling 4.9538) · top-1 0.977/0.976/0.970 at K*=1024, 0.998 at K=15360 · wrong = 0 only at K = 1,024 (larger K: 1–5 non-target winners) · 3 seeds × 5 K points, full population · runner `experiments/gr1_codebook.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅**; G-R1 next | **G-R1 blocks G-R2…G-R6** (codebook RAM; 4 GiB bar decided 2026-10-07, K ≤ 15,360 concept slots + primitives) |
+| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅**; G-R2 next | **G-R1 PASS: K* = 1,024 (0.500 GiB)** — z* = 5.0; wrong = 0 is the binding bar (top-1 0.977→0.998 across K, FP ≤ 0.04%); out-of-codebook arm still deferred; G-R2…G-R6 unblocked at K = 1,024 |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).
