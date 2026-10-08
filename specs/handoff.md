@@ -221,6 +221,20 @@ never cite as a result):
    at z* on seeds 1–3 with unchanged bars; hop-z is
    per-representation — headline 6.5 and every T-gate bar stay
    untouched. **No runner is written.**
+   **G-R8 ✅ 2026-10-08 PASS** (`experiments/gr8_hopz.py`,
+   `results/gr8_hopz.json`, exit 0, 204.7 s): the frozen rule found
+   **z\* = 4.50** — the FA bar binds (4.00: 7.54%, 4.25: 2.65%,
+   both > 1%; 4.50: 0.73% with pooled wrong = 0 over 3,840
+   calibration walks on seeds 91–93). Verdict at z\* on seeds 1–3
+   holds all three G-R2 bars: exact 3,072/1,536/768 at depths
+   1/2/4, refused 384/192 at 8/16, wrong 0 both arms, uncapped
+   exact through 16. Offline z = 6.5 re-evaluation **ALL MATCHES
+   G-R2's stored counts (10/10 rows)**, so the collect-once
+   evaluator and the cuda f32 device move are faithful (smoke:
+   offline ≡ gr2's live walk; CPU-vs-GPU identical paths,
+   max |dz| 1.5e-05). Curve published: refusals 0 ≤ 6.25, 1 at
+   6.5, 31 at 8.0 (never a criterion). z\* is per-representation:
+   headline 6.5 and T-gates untouched; MAX_DEPTH stays 4.
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -252,7 +266,7 @@ never cite as a result):
 | **G-R5 DCT graduation** | ✅ **PASS** | full population, K = 1,024, seeds 1-3, z* = 5.0, 180 s · **829/845 graduated = 98.1%** (per-seed 98.2 / 97.8 / 98.2% vs ≥90% bar on every seed) · 16 sealed, published separately and asserted disjoint · battery 5,620 items (2,360 REORDER / 1,595 DROP / 1,665 SYNONYM, 752 synonym skips), 567 battery_empty excluded from the denominator per the frozen table · DCT = GC = 1.0 at the median · never-re-tilt byte check passed, purge audit clean (0 of 7,032 sequences in the artifact) · population paired with G-R4 exactly (442/383/587 words, 748/572/1,097 constituents) · runner `experiments/gr5_dct.py` |
 | **G-R6 regeneration and cost** | ❌ **FAIL as measured** | 45 points (3 seeds × 5 K × N ∈ {1, 8, 256}), §7-amended schedule, 427 s · flatness **15/15 FAIL**, ratios **67.1–162.8×** vs ≤ 1.5× (reconstruct ~67% of every cycle, ≈6 ms/shape uncached) · vocabulary curve N = 8: **no crossing ≤ K = 15,360 on any seed** (59.7–87.1 ms; published, never barred) · atom-call + zeros audits clean at all points · runner `experiments/gr6_latency.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R8) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); **G-R7 ✅ PASS 2026-10-08** (warm flat 15/15 at 0.89–1.23×, workspace 133,120 B ≤ 1 MiB); **G-R8 pre-registered 2026-10-08**, runner not written; T-3 answered (K = 1,024) |
+| Training regime (G-R0…G-R8) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); **G-R7 ✅ PASS 2026-10-08** (warm flat 15/15 at 0.89–1.23×, workspace 133,120 B ≤ 1 MiB); **G-R8 ✅ PASS 2026-10-08** (z\* = 4.50 by the frozen rule — FA bar binds at 0.73%; all three G-R2 bars hold at z\*; z = 6.5 rerun matches G-R2 10/10); T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).

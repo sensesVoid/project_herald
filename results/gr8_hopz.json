@@ -1,0 +1,935 @@
+{
+ "gate": "G-R8",
+ "namespace": "goal_gates",
+ "date": "2026-10-08",
+ "question": "does G-R1's calibration rule, hop-adapted on seeds 91-93, produce a z* at which G-R2's three verdict bars hold exactly on seeds 1-3?",
+ "bars": {
+  "calibration_rule": "smallest grid z with pooled wrong == 0 AND background FA <= 0.01 (seeds 91-93); no candidate => FAIL loudly",
+  "grid": [
+   4.0,
+   4.25,
+   4.5,
+   4.75,
+   5.0,
+   5.25,
+   5.5,
+   5.75,
+   6.0,
+   6.25,
+   6.5,
+   6.75,
+   7.0,
+   7.25,
+   7.5,
+   7.75,
+   8.0
+  ],
+  "calib_seeds": [
+   91,
+   92,
+   93
+  ],
+  "verdict": "100% exact at every depth <= 4 (capped); 100% refuse crossing the cap; wrong == 0 everywhere (both arms, all seeds) — one refusal fails",
+  "max_depth": 4,
+  "z_star": 4.5,
+  "z_gr2_published": 6.5,
+  "cap_pairs": 600,
+  "wrong_bar": 0,
+  "fa_bar": 0.01
+ },
+ "protocol": {
+  "mechanism": "G-R2 verbatim, imported: write(key, [defined-by], [target]); hop = activate -> probe x relation -> decode",
+  "collection": "one ungated recording pass per chain; every candidate z evaluated offline (collect-once/evaluate-offline, disclosed); equivalence to a live z-gated walk proven in smoke against gr2's walk",
+  "calibration_population": "depths [1, 4] x G-R2's full chain populations x seeds 91-93",
+  "bg_fa_population": "every calibration seed's 1,024 word keys probed on the depth-matched background clay (600 - d records, no word key ever written); pooled over 6 cells = 6144 probes per grid point",
+  "arms": {
+   "capped": 4,
+   "uncapped": 32
+  },
+  "depths": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "verdict_seeds": [
+   1,
+   2,
+   3
+  ],
+  "vocab": "G-R1 K=1024 per seed, nested prefix permutation",
+  "codebook_rows": 2304,
+  "background": "600 - d records per instance, G-R2's accounting",
+  "relation": "defined-by",
+  "refusal_rates": "published per grid z; never a criterion (frozen table)"
+ },
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "device": "cuda-f32-resident",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "cublas_workspace_config": ":4096:8",
+  "atoms_generated_on": "cpu (E1 digest law)"
+ },
+ "calibration": {
+  "curve": [
+   {
+    "z": 4.0,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 463,
+    "fa_probes": 6144,
+    "fa_rate": 0.075358
+   },
+   {
+    "z": 4.25,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 163,
+    "fa_probes": 6144,
+    "fa_rate": 0.02653
+   },
+   {
+    "z": 4.5,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 45,
+    "fa_probes": 6144,
+    "fa_rate": 0.007324
+   },
+   {
+    "z": 4.75,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 9,
+    "fa_probes": 6144,
+    "fa_rate": 0.001465
+   },
+   {
+    "z": 5.0,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 1,
+    "fa_probes": 6144,
+    "fa_rate": 0.000163
+   },
+   {
+    "z": 5.25,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 5.5,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 5.75,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 6.0,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 6.25,
+    "pooled_exact": 3840,
+    "pooled_refused": 0,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 0,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 6.5,
+    "pooled_exact": 3839,
+    "pooled_refused": 1,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 1,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 6.75,
+    "pooled_exact": 3839,
+    "pooled_refused": 1,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 1,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 7.0,
+    "pooled_exact": 3837,
+    "pooled_refused": 3,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 3,
+     "4": 0
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 7.25,
+    "pooled_exact": 3834,
+    "pooled_refused": 6,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 3,
+     "4": 3
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 7.5,
+    "pooled_exact": 3832,
+    "pooled_refused": 8,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 4,
+     "4": 4
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 7.75,
+    "pooled_exact": 3826,
+    "pooled_refused": 14,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 7,
+     "4": 7
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   },
+   {
+    "z": 8.0,
+    "pooled_exact": 3809,
+    "pooled_refused": 31,
+    "pooled_wrong": 0,
+    "pooled_instance": 3840,
+    "refusal_by_depth": {
+     "1": 12,
+     "4": 19
+    },
+    "fa_accepts": 0,
+    "fa_probes": 6144,
+    "fa_rate": 0.0
+   }
+  ],
+  "z_star": 4.5,
+  "rule_row": {
+   "z": 4.5,
+   "pooled_exact": 3840,
+   "pooled_refused": 0,
+   "pooled_wrong": 0,
+   "pooled_instance": 3840,
+   "refusal_by_depth": {
+    "1": 0,
+    "4": 0
+   },
+   "fa_accepts": 45,
+   "fa_probes": 6144,
+   "fa_rate": 0.007324
+  },
+  "walks": 3840,
+  "hops": 6144,
+  "ms_per_hop": 5.11
+ },
+ "verdict": {
+  "z": 4.5,
+  "per_seed": [
+   {
+    "seed": 1,
+    "depth": 1,
+    "arm": "capped",
+    "exact": 1024,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 1024
+   },
+   {
+    "seed": 1,
+    "depth": 1,
+    "arm": "uncapped",
+    "exact": 1024,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 1024
+   },
+   {
+    "seed": 1,
+    "depth": 2,
+    "arm": "capped",
+    "exact": 512,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 512
+   },
+   {
+    "seed": 1,
+    "depth": 2,
+    "arm": "uncapped",
+    "exact": 512,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 512
+   },
+   {
+    "seed": 1,
+    "depth": 4,
+    "arm": "capped",
+    "exact": 256,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 256
+   },
+   {
+    "seed": 1,
+    "depth": 4,
+    "arm": "uncapped",
+    "exact": 256,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 256
+   },
+   {
+    "seed": 1,
+    "depth": 8,
+    "arm": "capped",
+    "exact": 0,
+    "refused": 128,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 128
+    },
+    "instance": 128
+   },
+   {
+    "seed": 1,
+    "depth": 8,
+    "arm": "uncapped",
+    "exact": 128,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 128
+   },
+   {
+    "seed": 1,
+    "depth": 16,
+    "arm": "capped",
+    "exact": 0,
+    "refused": 64,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 64
+    },
+    "instance": 64
+   },
+   {
+    "seed": 1,
+    "depth": 16,
+    "arm": "uncapped",
+    "exact": 64,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 64
+   },
+   {
+    "seed": 2,
+    "depth": 1,
+    "arm": "capped",
+    "exact": 1024,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 1024
+   },
+   {
+    "seed": 2,
+    "depth": 1,
+    "arm": "uncapped",
+    "exact": 1024,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 1024
+   },
+   {
+    "seed": 2,
+    "depth": 2,
+    "arm": "capped",
+    "exact": 512,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 512
+   },
+   {
+    "seed": 2,
+    "depth": 2,
+    "arm": "uncapped",
+    "exact": 512,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 512
+   },
+   {
+    "seed": 2,
+    "depth": 4,
+    "arm": "capped",
+    "exact": 256,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 256
+   },
+   {
+    "seed": 2,
+    "depth": 4,
+    "arm": "uncapped",
+    "exact": 256,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 256
+   },
+   {
+    "seed": 2,
+    "depth": 8,
+    "arm": "capped",
+    "exact": 0,
+    "refused": 128,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 128
+    },
+    "instance": 128
+   },
+   {
+    "seed": 2,
+    "depth": 8,
+    "arm": "uncapped",
+    "exact": 128,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 128
+   },
+   {
+    "seed": 2,
+    "depth": 16,
+    "arm": "capped",
+    "exact": 0,
+    "refused": 64,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 64
+    },
+    "instance": 64
+   },
+   {
+    "seed": 2,
+    "depth": 16,
+    "arm": "uncapped",
+    "exact": 64,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 64
+   },
+   {
+    "seed": 3,
+    "depth": 1,
+    "arm": "capped",
+    "exact": 1024,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 1024
+   },
+   {
+    "seed": 3,
+    "depth": 1,
+    "arm": "uncapped",
+    "exact": 1024,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 1024
+   },
+   {
+    "seed": 3,
+    "depth": 2,
+    "arm": "capped",
+    "exact": 512,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 512
+   },
+   {
+    "seed": 3,
+    "depth": 2,
+    "arm": "uncapped",
+    "exact": 512,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 512
+   },
+   {
+    "seed": 3,
+    "depth": 4,
+    "arm": "capped",
+    "exact": 256,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 256
+   },
+   {
+    "seed": 3,
+    "depth": 4,
+    "arm": "uncapped",
+    "exact": 256,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 256
+   },
+   {
+    "seed": 3,
+    "depth": 8,
+    "arm": "capped",
+    "exact": 0,
+    "refused": 128,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 128
+    },
+    "instance": 128
+   },
+   {
+    "seed": 3,
+    "depth": 8,
+    "arm": "uncapped",
+    "exact": 128,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 128
+   },
+   {
+    "seed": 3,
+    "depth": 16,
+    "arm": "capped",
+    "exact": 0,
+    "refused": 64,
+    "wrong": 0,
+    "reasons": {
+     "depth_cap": 64
+    },
+    "instance": 64
+   },
+   {
+    "seed": 3,
+    "depth": 16,
+    "arm": "uncapped",
+    "exact": 64,
+    "refused": 0,
+    "wrong": 0,
+    "reasons": {},
+    "instance": 64
+   }
+  ],
+  "pooled": {
+   "capped": {
+    "1": {
+     "exact": 3072,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 3072,
+     "seeds": 3
+    },
+    "2": {
+     "exact": 1536,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 1536,
+     "seeds": 3
+    },
+    "4": {
+     "exact": 768,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 768,
+     "seeds": 3
+    },
+    "8": {
+     "exact": 0,
+     "refused": 384,
+     "wrong": 0,
+     "reasons": {
+      "depth_cap": 384
+     },
+     "instance": 384,
+     "seeds": 3
+    },
+    "16": {
+     "exact": 0,
+     "refused": 192,
+     "wrong": 0,
+     "reasons": {
+      "depth_cap": 192
+     },
+     "instance": 192,
+     "seeds": 3
+    }
+   },
+   "uncapped": {
+    "1": {
+     "exact": 3072,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 3072,
+     "seeds": 3
+    },
+    "2": {
+     "exact": 1536,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 1536,
+     "seeds": 3
+    },
+    "4": {
+     "exact": 768,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 768,
+     "seeds": 3
+    },
+    "8": {
+     "exact": 384,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 384,
+     "seeds": 3
+    },
+    "16": {
+     "exact": 192,
+     "refused": 0,
+     "wrong": 0,
+     "reasons": {},
+     "instance": 192,
+     "seeds": 3
+    }
+   }
+  },
+  "walks": 5952,
+  "hops": 15360,
+  "ms_per_hop": 5.14
+ },
+ "gr2_crosscheck": {
+  "available": true,
+  "z": 6.5,
+  "all_counts_match": true,
+  "rows": [
+   {
+    "arm": "capped",
+    "depth": 1,
+    "stored": {
+     "exact": 3071,
+     "refused": 1,
+     "wrong": 0,
+     "instance": 3072
+    },
+    "rerun": {
+     "exact": 3071,
+     "refused": 1,
+     "wrong": 0,
+     "instance": 3072
+    },
+    "match": true
+   },
+   {
+    "arm": "capped",
+    "depth": 2,
+    "stored": {
+     "exact": 1536,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 1536
+    },
+    "rerun": {
+     "exact": 1536,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 1536
+    },
+    "match": true
+   },
+   {
+    "arm": "capped",
+    "depth": 4,
+    "stored": {
+     "exact": 768,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 768
+    },
+    "rerun": {
+     "exact": 768,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 768
+    },
+    "match": true
+   },
+   {
+    "arm": "capped",
+    "depth": 8,
+    "stored": {
+     "exact": 0,
+     "refused": 384,
+     "wrong": 0,
+     "instance": 384
+    },
+    "rerun": {
+     "exact": 0,
+     "refused": 384,
+     "wrong": 0,
+     "instance": 384
+    },
+    "match": true
+   },
+   {
+    "arm": "capped",
+    "depth": 16,
+    "stored": {
+     "exact": 0,
+     "refused": 192,
+     "wrong": 0,
+     "instance": 192
+    },
+    "rerun": {
+     "exact": 0,
+     "refused": 192,
+     "wrong": 0,
+     "instance": 192
+    },
+    "match": true
+   },
+   {
+    "arm": "uncapped",
+    "depth": 1,
+    "stored": {
+     "exact": 3071,
+     "refused": 1,
+     "wrong": 0,
+     "instance": 3072
+    },
+    "rerun": {
+     "exact": 3071,
+     "refused": 1,
+     "wrong": 0,
+     "instance": 3072
+    },
+    "match": true
+   },
+   {
+    "arm": "uncapped",
+    "depth": 2,
+    "stored": {
+     "exact": 1536,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 1536
+    },
+    "rerun": {
+     "exact": 1536,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 1536
+    },
+    "match": true
+   },
+   {
+    "arm": "uncapped",
+    "depth": 4,
+    "stored": {
+     "exact": 768,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 768
+    },
+    "rerun": {
+     "exact": 768,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 768
+    },
+    "match": true
+   },
+   {
+    "arm": "uncapped",
+    "depth": 8,
+    "stored": {
+     "exact": 384,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 384
+    },
+    "rerun": {
+     "exact": 384,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 384
+    },
+    "match": true
+   },
+   {
+    "arm": "uncapped",
+    "depth": 16,
+    "stored": {
+     "exact": 192,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 192
+    },
+    "rerun": {
+     "exact": 192,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 192
+    },
+    "match": true
+   }
+  ]
+ },
+ "first_break_depth": null,
+ "checks": {
+  "calibration_rule_found_z_star": true,
+  "exact_all_le_max": true,
+  "refuse_beyond_max": true,
+  "wrong_zero_everywhere": true,
+  "gr2_counts_match_at_6_5": true
+ },
+ "scope_note": "hop-z is per-representation: headline z = 6.5 and every T-gate bar are untouched by this gate",
+ "seconds_total": 204.7,
+ "PASS": true
+}

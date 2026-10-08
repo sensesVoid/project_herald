@@ -280,6 +280,17 @@ recalibration: G-R1's calibration rule hop-adapted (smallest grid
 z with wrong = 0 and background FA ≤ 1% on seeds 91–93), G-R2's
 mechanism scored offline at every grid z, verdict re-runs G-R2
 verbatim at z* on seeds 1–3 with unchanged bars. No runner yet.
+**G-R8 ran 2026-10-08 — ✅ PASS:** the frozen rule found z\* =
+4.50 (FA bar binding: 7.54% → 2.65% → 0.73% ≤ 1% at 4.50,
+pooled wrong = 0 over 3,840 calibration walks on seeds 91–93);
+verdict at z\* on seeds 1–3 holds G-R2's three bars exactly
+(capped 3,072/1,536/768 exact at depths 1/2/4, 384/192 refused
+at 8/16, wrong 0 both arms, uncapped exact through 16).
+Offline z = 6.5 re-evaluation matches G-R2's stored counts
+10/10 — collect-once evaluator and device move faithful. z\* is
+per-representation: headline 6.5 untouched. Numbers in
+`specs/TRAINING.md` §4, result `results/gr8_hopz.json`, runner
+`experiments/gr8_hopz.py`.
 
 ---
 

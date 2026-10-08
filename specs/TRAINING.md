@@ -719,6 +719,47 @@ verdict re-run on 1–3, no criterion tuned to the observed event.
 | budget | whole run < 10 min wall (standing). Stage machinery wraps gr2's runner utilities; atoms always CPU (E1); device, torch, python, and z\* published. |
 | pass | the three G-R2 bars at z\* on seeds 1–3. Fail ⇒ recorded as measured; MAX_DEPTH stays 4; 6.5 stays the headline either way. |
 
+**Result 2026-10-08 — ✅ PASS** (`results/gr8_hopz.json`, exit 0,
+**204.7 s**; log `.artifacts/gr8_hopz_run.log`):
+
+- **The rule found z\* = 4.50** (grid 4.00–8.00 step 0.25, 17 points;
+  6,144 background probes per point over seeds 91–93 × depths {1, 4}).
+  The FA bar was binding, not the walk errors: 4.00 → 463/6,144
+  (7.54%) and 4.25 → 163 (2.65%) both exceed 1%; **4.50 → 45
+  (0.73%) with pooled wrong = 0** over 3,840 calibration walks → the
+  smallest grid z satisfying both frozen conditions. wrong = 0 at
+  **every** grid z (never the binding condition); the no-candidate
+  FAIL path was not taken.
+- **Calibration curve (published, never a criterion):** zero refusals
+  through z = 6.25, 1 refusal at 6.5, 31 at 8.0 — G-R2's
+  single-refusal mechanism appears on seeds 91–93 only at the old
+  bar, and z\* = 4.50 sits far below it **by rule, not by tuning**
+  (the rule never reads refusal rates).
+- **Verdict at z\* on seeds 1–3 (G-R2's protocol verbatim):** capped
+  arm **exact 3,072 / 1,536 / 768 at depths 1 / 2 / 4** (100% each),
+  **refused 384 / 192 at depths 8 / 16** (100% depth_cap),
+  **wrong = 0** both arms all depths; uncapped arm exact through
+  depth 16 (first_break = none). All three bars ✓ — one refusal
+  would have failed, none occurred.
+- **Device-move faithfulness:** offline re-evaluation at z = 6.5
+  reproduces G-R2's stored counts **ALL MATCH — 10/10 (arm × depth)
+  rows** on exact/refused/wrong/instance, including the original
+  single refusal, despite cuda f32 residency. Smoke proved both
+  halves directly: offline evaluator ≡ gr2's live walk (capped and
+  uncapped) and CPU-vs-GPU identical paths with max |Δz| = 1.5e-05.
+- **Mechanics:** 21,504 hops at 5.11–5.14 ms/hop (cuda f32 resident,
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8`, atoms always CPU per E1);
+  calibration 3,840 walks / 6,144 hops + verdict 5,952 walks /
+  15,360 hops; one ungated recording pass per chain with every
+  candidate z evaluated offline (collect-once pattern, disclosed in
+  the table and the runner docstring). Smoke 18/18 + house smoke
+  ALL PASS before launch.
+- **Disclosures:** FA at z\* is 0.73%, not 0 — the rule's frozen 1%
+  allowance accepted 45 of 6,144 never-written probes at 4.50; the
+  verdict's wrong = 0 held strictly regardless. Scope: z\* = 4.50
+  applies to hop walks only — headline z = 6.5 and every T-gate bar
+  are untouched (§5's law), and MAX_DEPTH stays 4 either way.
+
 ## 5. Standing rules
 
 - **Pre-register before code.** Bars above are frozen; amendments logged with
