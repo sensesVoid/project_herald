@@ -9208,6 +9208,245 @@
       },
       "seconds_total": 51.3,
       "PASS": true
+    },
+    "G-R3": {
+      "gate": "G-R3",
+      "namespace": "goal_gates",
+      "date": "2026-10-08",
+      "question": "does swapping R-DEF for clause-head R-CTX roles gain >= +5.0 top-1 points at equal load?",
+      "bars": {
+        "delta_points_pooled": 5.0,
+        "wrong": 0,
+        "z": 5.0,
+        "arms": [
+          "R-DEF",
+          "R-CTX"
+        ],
+        "note": "frozen 2026-10-08 in TRAINING.md section 4 before this runner existed; fail => R-CTX dropped, negative recorded"
+      },
+      "protocol": {
+        "K": 1024,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "codebook_rows": 2048,
+        "roles": {
+          "R-DEF": "atom(f\"{w}:{t}\")",
+          "R-CTX": "atom(f\"ctx:{h}\")"
+        },
+        "scheme_position": "each arm's scheme fills BOTH role slots of protocol A (bundle sum and probe); everything else byte-identical across arms",
+        "core": "bundle = sum role \u2297 F_t over in-vocab edges; ternarize at ceil(m/4)",
+        "probe": "role \u2297 core(w), ternary, no snap (A-9.1)",
+        "metric": "G-R1 exact top-1: accepted = z >= 5.0, correct = accepted AND winner in targets, refusals count against; full eligible population, never sampled",
+        "eligibility": "per-arm G-R1 rule: word dropped if core empty (published per arm)",
+        "clauses": "split at literal , ; : \u2014 (U+2014); head = last non-stop token (frozen P/D/#), lowercased; all-stop clause -> word's own ID",
+        "head_is_pre_resolution": true,
+        "carry": "z*=5.0 carried from G-R1 (intra-representation, argued in the table)"
+      },
+      "environment": {
+        "python": "3.11.9",
+        "numpy": "2.4.6",
+        "atoms_generated_on": "cpu (E1 digest law)",
+        "torch": "2.14.1+cu130",
+        "cuda": true,
+        "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+      },
+      "loader": {
+        "edge_list_equals_gr1_load_edges": true,
+        "stats_equals_gr1_load_edges": true,
+        "stats": {
+          "tokens_resolved": 801193,
+          "tokens_stop": 262999,
+          "tokens_oov": 398682
+        }
+      },
+      "per_seed": [
+        {
+          "seed": 1,
+          "arm": "rdef",
+          "probes": 748,
+          "correct": 731,
+          "refused": 17,
+          "wrong": 0,
+          "top1": 0.9772727272727273,
+          "fp_rate": 0.0,
+          "core_empty": 0,
+          "seconds": 5.15,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full"
+        },
+        {
+          "seed": 1,
+          "arm": "rctx",
+          "probes": 748,
+          "correct": 660,
+          "refused": 2,
+          "wrong": 86,
+          "top1": 0.8823529411764706,
+          "fp_rate": 0.11497326203208556,
+          "core_empty": 0,
+          "seconds": 4.82,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full"
+        },
+        {
+          "seed": 2,
+          "arm": "rdef",
+          "probes": 572,
+          "correct": 558,
+          "refused": 14,
+          "wrong": 0,
+          "top1": 0.9755244755244755,
+          "fp_rate": 0.0,
+          "core_empty": 0,
+          "seconds": 2.87,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full"
+        },
+        {
+          "seed": 2,
+          "arm": "rctx",
+          "probes": 572,
+          "correct": 519,
+          "refused": 2,
+          "wrong": 51,
+          "top1": 0.9073426573426573,
+          "fp_rate": 0.08916083916083917,
+          "core_empty": 0,
+          "seconds": 3.18,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full"
+        },
+        {
+          "seed": 3,
+          "arm": "rdef",
+          "probes": 1097,
+          "correct": 1064,
+          "refused": 33,
+          "wrong": 0,
+          "top1": 0.9699179580674567,
+          "fp_rate": 0.0,
+          "core_empty": 0,
+          "seconds": 6.64,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full"
+        },
+        {
+          "seed": 3,
+          "arm": "rctx",
+          "probes": 1097,
+          "correct": 868,
+          "refused": 3,
+          "wrong": 226,
+          "top1": 0.7912488605287147,
+          "fp_rate": 0.20601640838650867,
+          "core_empty": 0,
+          "seconds": 8.37,
+          "scoring_device": "cuda",
+          "scoring_strategy": "gpu-full"
+        }
+      ],
+      "per_seed_delta": [
+        {
+          "seed": 1,
+          "delta_points": -9.49
+        },
+        {
+          "seed": 2,
+          "delta_points": -6.82
+        },
+        {
+          "seed": 3,
+          "delta_points": -17.87
+        }
+      ],
+      "pooled": {
+        "rdef": {
+          "probes": 2417,
+          "correct": 2353,
+          "refused": 64,
+          "wrong": 0,
+          "top1": 0.9735208936698386
+        },
+        "rctx": {
+          "probes": 2417,
+          "correct": 2047,
+          "refused": 7,
+          "wrong": 363,
+          "top1": 0.8469176665287547
+        }
+      },
+      "delta_points": -12.66,
+      "population": [
+        {
+          "seed": 1,
+          "words_in_vocab": 1024,
+          "words_no_probe": 582,
+          "edges_out_of_vocab": 6201
+        },
+        {
+          "seed": 2,
+          "words_in_vocab": 1024,
+          "words_no_probe": 641,
+          "edges_out_of_vocab": 6258
+        },
+        {
+          "seed": 3,
+          "words_in_vocab": 1024,
+          "words_no_probe": 437,
+          "edges_out_of_vocab": 6068
+        }
+      ],
+      "checks": {
+        "delta_ge_5": false,
+        "wrong_zero_rdef": true,
+        "wrong_zero_rctx": false
+      },
+      "g1_cross_check": {
+        "z_star": 5.0,
+        "per_seed": [
+          {
+            "seed": 1,
+            "probes": 748,
+            "correct": 731,
+            "published_probes": 748,
+            "published_correct": 731,
+            "byte_equal_g1_builder": true,
+            "match": true
+          },
+          {
+            "seed": 2,
+            "probes": 572,
+            "correct": 558,
+            "published_probes": 572,
+            "published_correct": 558,
+            "byte_equal_g1_builder": true,
+            "match": true
+          },
+          {
+            "seed": 3,
+            "probes": 1097,
+            "correct": 1064,
+            "published_probes": 1097,
+            "published_correct": 1064,
+            "byte_equal_g1_builder": true,
+            "match": true
+          }
+        ]
+      },
+      "disclosures": [
+        "single-clause note (frozen table): clause-shared roles make every edge of a single-clause word probe identically, so non-dominant constituents pass only if cleanup names them",
+        "extractor is a heuristic (no parser); a negative result indicts it as much as R-CTX (frozen table)"
+      ],
+      "edge_stats": {
+        "tokens_resolved": 801193,
+        "tokens_stop": 262999,
+        "tokens_oov": 398682
+      },
+      "seconds_total": 81.0,
+      "PASS": false
     }
   },
   "headline_z_bar": 6.5,

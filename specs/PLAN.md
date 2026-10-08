@@ -231,8 +231,14 @@ MAX_DEPTH stays 4 (any recalibrated hop-z is a future pre-registration,
 G-R4 ran 2026-10-08 — ✅ PASS:
 1,412 composed queries at 95.75% exact, wrong 0, +95.75 / +25.14 pts over
 both pre-registered controls (goal.md §6 composition number met; its
-sparsification bullet untested, disclosed). G-R3 pre-registered, runner
-not yet written.
+sparsification bullet untested, disclosed).
+**G-R3 ran 2026-10-08 — ❌ FAIL as measured:** R-CTX vs a fresh R-DEF
+arm at K = 1,024, z\* = 5.0, 2,417 probes/arm — pooled Δ = **-12.66
+pts** against the +5.0 bar (R-DEF 97.35%, R-CTX 84.69%), **wrong =
+363** in the R-CTX arm (R-DEF wrong = 0, byte + integer cross-checked
+against G-R1's published K=1,024 points). R-CTX dropped, negative
+recorded, no bar moved. Numbers in `specs/TRAINING.md` §4, result
+`results/gr3_headrole.json`.
 
 ---
 

@@ -342,6 +342,38 @@ walked back after data:
 | single-clause note | clause-shared roles mean every edge of a single-clause word probes identically, so non-dominant constituents can pass only if cleanup names them — exactly what the ±5 points measures. Disclosed, not hidden. |
 | pass | **Δ = top1(R-CTX) − top1(R-DEF) ≥ +5.0 points, pooled over 3 seeds**; per-seed Δ published; wrong = 0 in both arms (standing law). Fail ⇒ R-CTX dropped, negative result recorded, per the gate text above. |
 
+**Result 2026-10-08 — ❌ FAIL as measured** (`experiments/gr3_headrole.py`,
+`results/gr3_headrole.json`, exit 1), full eligible population at K = 1,024,
+seeds 1-3, z\* = 5.0, 2,417 probes per arm (`core_empty` = 0 at every one
+of the six arm-seed points, so the two arms are paired probe-for-probe).
+
+| seed | R-DEF top-1 | R-CTX top-1 | wrong R-DEF | wrong R-CTX | Δ pts |
+|---|---|---|---|---|---|
+| 1 | **0.9773** (731/748) | 0.8824 (660/748) | 0 | 86 | **-9.49** |
+| 2 | **0.9755** (558/572) | 0.9073 (519/572) | 0 | 51 | **-6.82** |
+| 3 | **0.9699** (1,064/1,097) | 0.7912 (868/1,097) | 0 | 226 | **-17.87** |
+| **pooled** | **0.9735 (2,353/2,417)** | 0.8469 (2,047/2,417) | **0** | **363** | **-12.66** |
+
+**Δ = -12.66 points against the +5.0 bar, AND wrong = 363 in the R-CTX
+arm against the standing wrong = 0 law — both pass conditions fail. R-CTX
+is dropped per the gate text; the negative is recorded.** Refusals in the
+R-CTX arm were near-zero (7 pooled): the arm answers confidently and
+*wrongly* — the shared-role mechanism the single-clause note predicted.
+Every edge of a single-clause word probes identically, one cleanup winner
+is accepted, and every non-dominant constituent of that word lands
+accepted-wrong instead of refused; R-DEF's one-role-per-edge binding is
+what holds wrong = 0. The heuristic extractor is indicted as much as R-CTX
+(disclosed above), so the negative belongs to both. Bars, load, z\*, and
+decode did not move.
+
+**Integrity:** the R-DEF arm IS G-R1's K = 1,024 probe set — probe rows
+byte-compared against `gr1.build_probes` per seed AND probe/correct
+integers asserted against `results/gr1_codebook.json` (748/731, 572/558,
+1,097/1,064 — all matched; raise-on-mismatch, no verdict from a wrong
+runner); the clause-aware loader's edge list and stats are byte-equal to
+`gr1.load_edges` over all 117,659 words. Smoke 42/42 before the run.
+81 s, cuda/gpu-full.
+
 ### G-R4. Real-word composition *(the goal.md §6 analogue)*
 Composed queries: "a four-legged mammal of feline family" → reconstruct
 `cat`'s definition from its edges and confirm every constituent word reads
