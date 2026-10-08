@@ -226,6 +226,10 @@ Build notes from Phase 1:
 
 ### 6.1 Derivation gates (the main hypothesis)
 
+*Bars, grids, seeds, z and the two pre-run decisions are frozen in*
+*`derivation.md` section 8 (2026-10-09), written before any R0/R1*
+*runner existed. Amend there, never here, and never after data.*
+
 - [ ] **R0. Depth.** 200 concepts at recipe depth 1, 2, 4, 8.
   - Pass: 100% exact at every depth; breaking one link makes dependents refuse (100% refused, 0 wrong).
   - Record: time per depth (expect about 37 ms per level).

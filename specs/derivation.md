@@ -195,8 +195,130 @@ that failure turned into a mechanical gate.
 
 ## 7. Open decisions
 
-- [ ] **D2-1.** Which relations are primitives and which are derived? A fixed
-      set (`isa`, `part_of`, `causes`) or free-form?
-- [ ] **D2-2.** Is a derived answer allowed to be returned as if remembered?
-      This is clay.md's **D1** and it blocks D0's refusal semantics: a chain
-      that succeeds did not store its answer.
+- [x] **D2-1.** DECIDED 2026-10-09 (user): **fixed set `isa`, `part_of`,
+      `causes`** - every recipe pair draws its OP from these three; relation
+      atoms are `atom(f"rel:{op}")`, regenerated from seeds. Free-form
+      relations rejected for R0/R1: a bounded role vocabulary keeps the union
+      codebook's crosstalk statement honest.
+- [x] **D2-2.** ANSWERED 2026-10-09 via clay.md section 8 **D1**: a
+      rule-generated shape counts as written, and a derived answer is returned
+      labeled as derived from harvest provenance (M1 owns the label test). It
+      does not block R0's refusal semantics: refusal is structural - any
+      refusing hop refuses the chain, and a chain never returns a
+      partially-supported answer (section 2).
+
+
+---
+
+## 8. Pre-registration: R0 and R1 (clay.md section 6.1)
+
+*Frozen 2026-10-09, before any `experiments/r0_*` or `experiments/r1_*` file
+exists. clay.md section 6.1 owns the bars (quoted verbatim below); this
+section freezes everything clay.md leaves unspecified. Once data exists,
+nothing here changes - amendments go in the log at the bottom, before any
+runner is written.*
+
+### 8.1 The forks, decided before writing
+
+| open item | decision | who / when |
+|---|---|---|
+| z bar for layer-2 recipes | **z\* = 5.0** - intra-representation carry: compiled ternary probe, role-bound filler decode, union codebook, `dot/D`; the representation G-R1/G-R4/G-R5 already calibrated at 5.0. TRAINING section 5's bar-per-representation law permits the carry only because the representation is unchanged. | user, 2026-10-09 |
+| section 7 D2-1 (which relations are primitives) | **DECIDED: fixed set {isa, part_of, causes}.** | user, 2026-10-09 |
+| section 7 D2-2 (may a derived answer be returned as if remembered) | **Answered by clay.md D1 (2026-10-09)**: it counts as written and is labeled derived from harvest provenance; R0's refusal semantics are structural and unaffected. | resolved via clay.md section 8 |
+| 1-byte handle (encoding.md section 11 point 4, 256 live shapes) vs R1's 300-concept bar | **Handles do not bind recipe concepts.** derivation.md section 2: a concept is addressed by name, regenerated from SHA-256, never stored - recipe keys are name atoms and fillers are union-codebook slots. The 256 cap scopes layer 1's harvested cue handles. R1 nevertheless publishes its measured cap next to the number 256, so the tension stays visible if the machine stops short. | decided here, disclosed |
+
+### 8.2 Representation and mechanism (frozen)
+
+- **`store(concept, relation, target)`** = one clay write: `key = atom(name)`,
+  `roles = [atom(f"rel:{op}")]`, `fillers = [union_slot(target)]`.
+- **Recipe** = the set of stored pairs for one concept; clay.md section 6:
+  pairs `OP, ARG1, ARG2`, an argument being a primitive atom or another
+  concept's key.
+- **Union codebook**: `f:` primitives in `[0, n_prim)`, `c:` concept slots in
+  `[n_prim, n_prim + n_concepts)`; always >= 64 entries (clay.md section 5.3
+  item 8), target 1-2K (clay.md section 6 build note).
+- **Evocation** decodes the recipe, evokes arguments recursively, applies the
+  operator. **Refusal is structural**: any refusing hop refuses the chain; a
+  chain never returns a partially-supported answer (section 2).
+- **Depth** of a concept = hops from its recipe down to a primitive leaf.
+- **Verdict classes** per recall: exact / refused / wrong. **wrong must be 0**
+  (R0's own bar, quoted below).
+- **Timing** is published as ms per hop; clay.md's "~37 ms per level" is a
+  CPU-era reference and is **not a bar**.
+- **R0 subsumes section 3's D0**: same mechanism (chain, 40 distractors,
+  break-link, restore). One runner, both spec lines, so the two documents do
+  not measure the same claim twice.
+
+### 8.3 R0 - Depth
+
+Verbatim bar (clay.md section 6.1): *"200 concepts at recipe depth 1, 2, 4, 8.
+Pass: 100% exact at every depth; breaking one link makes dependents refuse
+(100% refused, 0 wrong). Record: time per depth (expect about 37 ms per
+level)."*
+
+| what | frozen |
+|---|---|
+| depths | d in {1, 2, 4, 8}, a separate build per depth |
+| queried population | 200 concepts at depth exactly d, full population, never sampled |
+| construction | shared parent pool of 8 concepts per intermediate level (1..d-1); 200 queried concepts at level d; each concept holds 2 pairs (distinct OPs); plus 40 distractor concepts with unrelated relations (section 3 D0's number) |
+| storage published | total concepts and total pairs written per depth; any refusal is recorded as measured, never trimmed |
+| seeds | 1, 2, 3 - one clay file per seed (law: a reused file holds the last seed's content) |
+| z | verdict at z\* = 5.0; raw z collected once per probe, 6.5 and 4.5 evaluated offline as **disclosed diagnostics only** (T3's collect-once pattern) |
+| break-link | after the build, erase one link one level below the queried set; every dependent must refuse: 100% refused, 0 wrong |
+| restore | re-add that link; every dependent must return exact (section 3 D0's pass line) |
+| **R0.pass** | 100% exact at every depth AND break-link 100% refused with 0 wrong |
+| R0.restore | reported as its own PASS/FAIL, **not** folded into R0.pass - it is derivation.md's line, not clay.md's |
+| record | exact / refused / wrong per depth per seed; ms per hop; capability depth (first depth where any wrong appears) |
+
+### 8.4 R1 - Recipe size versus capacity
+
+Verbatim bar (clay.md section 6.1): *"Recipes of 2, 3, 4 pairs per concept in
+one file. Pass: at least 300 concepts per file, all exact, at 3 pairs or fewer
+(flat 8-field baseline: 100). Record: concepts per file against pairs per
+recipe. Check every concept."*
+
+| what | frozen |
+|---|---|
+| pairs per recipe | p in {2, 3, 4} |
+| load grid | N in {50, 100, 150, 200, 250, 300, 350, 400, 500} at every p |
+| file | one clay file, 131,072 bytes; concepts addressed by name atom |
+| seeds | 1, 2, 3 |
+| population | every concept checked at every N - full population, never sampled |
+| z | verdict at z\* = 5.0; raw z collected once, 6.5 and 4.5 published offline as diagnostics only |
+| cap(p, seed) | largest N with 100% exact AND wrong = 0 at that p |
+| **R1.pass** | cap >= 300 for at least one p <= 3, on **every** seed |
+| flat control | 8-field flat templates on the same N grid, same seeds; evaluated offline at z in {5.0, 5.5, 6.5} and published beside clay.md's reference 100 (measured at z 5.5). The control is a **published comparison, never a bar for R1**; its layer-1 behavior is already recorded by G1's z ladder. |
+| handle check | publish cap next to 256 (section 8.1's reading) |
+| record | cap per p per seed; exact/refused/wrong at each N; ms per query; flat-control cap |
+
+### 8.5 Honest-outcome rules
+
+- cap < 300 at every p <= 3 -> **R1 FAIL as measured**, no bar moves after
+  data; report the maximum reliable capacity and the breakdown conditions
+  (PLAN section 4, goal.md's falsification clause). clay.md section 7 says the
+  stakes plainly: if recipes cannot reach 300 concepts per file, the
+  derivation hypothesis is weaker than hoped and the rest changes.
+- any wrong at any depth -> **R0 FAIL as measured**; wrong is never traded for
+  a refusal after the fact.
+- no z, seed, population or grid change after data exists.
+- a sampled check never closes either gate.
+- Ledger: `results/results.json :: goal_gates.R0` and `:: goal_gates.R1` -
+  recorded in the goal namespace per handoff section 3's deliberately-separate
+  two-namespace rule (these test whether the goal's thesis holds, not whether
+  the box is sound).
+
+### 8.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| R0 runner | `experiments/r0_depth.py` |
+| R1 runner | `experiments/r1_recipe_size.py` |
+| R0 result | `results/r0_depth.json` |
+| R1 result | `results/r1_recipe_size.json` |
+| ledger | `results/results.json :: goal_gates.{R0,R1}` |
+
+### 8.7 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-09 | section created; z\* = 5.0, relations {isa, part_of, causes}, handle reading, grids and bars frozen | pre-registration, no runner exists yet |
