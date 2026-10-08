@@ -69,17 +69,18 @@ specified but no gate exists yet — not that it failed.
 | 3 | single-concept resonance | ≥99% top-1 | ✅ **PASS** (T3 at cap: 800/800 fields exact, 3 seeds; 24-seed full-population: 0 wrong) |
 | 4 | superposition capacity | ≥95% at declared N | ✅ **PASS** (G1, 8 seeds, every quoted load on the full population: **N = 200** shapes = 1,600 pairs at z 4.5; **N = 100** = 800 pairs at the headline z 6.5 — both ≥95% retrieval, ≤1% FP; exact-or-refuse N = 75 reported alongside per §4) |
 | 5 | sparsity efficiency | ≥95% at some K, prefer 10× | ❌ **FAIL — measured** (G2: 4 seeds × 3 loads × K 128–4096, z 6.5): no K meets ≥95%. Best = 79% at load 50, **10.2% at the operating load 100** (both K=4096); K ≤ 1024 ≈ 0. wrong = 0 and FP = 0 throughout — refusals, not errors. Pre-registered prediction confirmed: top-K selects crosstalk. |
-| 6 | composition | ≥90% | ❌ **NOT ATTEMPTED** — needs the union codebook (primitives ∪ concept slots) |
+| 6 | composition | ≥90% | ✅ **PASS (G-R4, 2026-10-08)** — 1,412 composed queries at **95.75% exact, wrong 0**, +95.75 / +25.14 pts over both pre-registered controls; needs the union codebook (primitives ∪ concept slots); goal.md's sparsification bullet untested, disclosed |
 | 7 | selective forgetting | ≥90% suppression | ⚠️ **SUBSTRATE READY, GATE ABSENT** — `Clay.erase` is exact subtraction, verified bit-identical (T4 pattern). Never gated against goal.md's bar. |
 | 8 | reset / state isolation | ≤1% leakage | ✅ **PASS (G4, all 3 conditions)** — leakage **0** over 30,000 resets, reused-vs-fresh verdicts identical, FP 0 on both; reset 3.69–3.91 ms = 10.3–10.5% of query, passing the **decided ≤25% bar (amended 2026-10-07, logged — the as-pre-registered 10% line recorded FAIL and is preserved as `PASS_as_pre_registered`)**. Algebraic argument still holds — see §2 |
 | 9 | temporal reuse, 10,000 cycles | ≤1% degradation | ✅ **PASS (G4, 3 seeds × 10,000 query→reset episodes)** — accuracy delta 0.0 / 0.0 / +0.001 (bar ±1%), wrong 0, drift 0 after every reset, accuracy-vs-query-number curve published as goal.md §9 asks |
-| 10 | KB scaling to 10⁶ | constant active memory | ❌ **NOT ATTEMPTED** — and §0.3 predicts latency failure |
+| 10 | KB scaling to 10⁶ | constant active memory | ⚠️ **HALF MEASURED (G-R7, 2026-10-08); scale half NOT ATTEMPTED** — active memory **133,120 B** per set (≤ 1 MiB bar) with warm latency flat 15/15 across N ∈ {1, 8, 256} at K ≤ 15,360; the 10⁶-concept scaling half is still untested and §0.3 still predicts latency failure there |
 | 11 | no storage displacement | ≥10× | ⚠️ **PASSES TRIVIALLY, see §0.2** — needs an explicit accounting, not an assertion |
 | 12 | reconstruction cost | practical | ⚠️ **PARTIAL** — measured per-stage, not per-query |
 
-**Four criteria pass, two are substrate-ready but ungated, four are untouched.**
-The four untouched ones (5, 6, 10, and the scale half of 12) are where the
-project's actual risk lives.
+**Seven criteria pass (1, 2, 3, 4, 6, 8, 9), two are substrate-ready but
+ungated (7, 11), one fails as measured (5), and two are half-measured
+(10, 12).** The project's actual risk lives in 5's mechanism, the
+untouched scale half of 10, and the per-query half of 12.
 
 ---
 
@@ -267,6 +268,18 @@ set) carries the warm-flatness bar; reconstruction LRU diagnostic
 (expected still failing, decomposition only); cold arm cross-checks
 G-R6; reuse answered as endpoints + amortization formula. No runner
 yet.
+**G-R7 ran 2026-10-08 — ✅ PASS:** warm flat at all 15 seed × K
+points (ratios 0.89–1.23 vs 1.5×) with workspace worst 133,120 B
+against the 1 MiB bar; cold arm 1,732–2,255 ms at N=256
+reproduces G-R6 (45-point cross-check 0.751–1.307); arm R
+17.8–70.1× — the predicted decomposition (write/erase survive
+any reconstruction cache). Numbers in `specs/TRAINING.md` §4,
+result `results/gr7_reuse.json`, runner `experiments/gr7_reuse.py`.
+**G-R8 pre-registered 2026-10-08** in TRAINING §4 — hop-z
+recalibration: G-R1's calibration rule hop-adapted (smallest grid
+z with wrong = 0 and background FA ≤ 1% on seeds 91–93), G-R2's
+mechanism scored offline at every grid z, verdict re-runs G-R2
+verbatim at z* on seeds 1–3 with unchanged bars. No runner yet.
 
 ---
 

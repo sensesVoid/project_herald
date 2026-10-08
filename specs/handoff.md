@@ -195,6 +195,32 @@ never cite as a result):
    answered by endpoints plus the amortization formula, not a live
    reuse-length curve. Run budget < 10 min (standing). **No runner
    is written.**
+   **G-R7 ✅ 2026-10-08 PASS** (`experiments/gr7_reuse.py`,
+   `results/gr7_reuse.json`, exit 0, 461 s wall incl. 127.5 s
+   setup): both frozen bars cleared — warm flatness **15/15**
+   (ratios 0.89–1.23 vs 1.5×; N=256 6.7–21.4 ms vs N=1
+   6.2–22.6 ms, flat across K ≤ 15,360) and workspace worst
+   **133,120 B** vs the 1 MiB bar (snapshot 131,072 + set ids).
+   Restore = 0.19 ms of a 6.47 ms warm cycle — G-R6's
+   ≈6 ms/shape rebuild never runs. Cold arm 1,732–2,255 ms at
+   N=256 (G-R6 path reproduced; 45-point cross-check ratio
+   0.751–1.307); arm R **17.8–70.1×** — the frozen
+   prediction confirmed (write/erase survive any reconstruction
+   cache), decomposition published. Audits clean (atom_calls ==
+   cycles × N, restore byte-exact, teardown zeros); amortization
+   `total(R)` curves per point — smallest doubling-grid R under
+   the 100 ms budget at N=256 is 32 (continuous frozen R* = 21
+   at seed 1, K=1,024, both published).
+   **G-R8 pre-registered 2026-10-08** in TRAINING §4, before any
+   runner: hop-z recalibration with G-R1's calibration rule
+   hop-adapted (user choice) — z* = smallest grid z ∈ {4.0…8.0,
+   0.25 step} with pooled wrong == 0 AND background FA ≤ 1% on
+   seeds 91–93; G-R2's mechanism at depths 1 and 4, one walk
+   pass per seed scored offline at every grid z (refusal rates
+   published, never a criterion); verdict re-runs G-R2 verbatim
+   at z* on seeds 1–3 with unchanged bars; hop-z is
+   per-representation — headline 6.5 and every T-gate bar stay
+   untouched. **No runner is written.**
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -226,7 +252,7 @@ never cite as a result):
 | **G-R5 DCT graduation** | ✅ **PASS** | full population, K = 1,024, seeds 1-3, z* = 5.0, 180 s · **829/845 graduated = 98.1%** (per-seed 98.2 / 97.8 / 98.2% vs ≥90% bar on every seed) · 16 sealed, published separately and asserted disjoint · battery 5,620 items (2,360 REORDER / 1,595 DROP / 1,665 SYNONYM, 752 synonym skips), 567 battery_empty excluded from the denominator per the frozen table · DCT = GC = 1.0 at the median · never-re-tilt byte check passed, purge audit clean (0 of 7,032 sequences in the artifact) · population paired with G-R4 exactly (442/383/587 words, 748/572/1,097 constituents) · runner `experiments/gr5_dct.py` |
 | **G-R6 regeneration and cost** | ❌ **FAIL as measured** | 45 points (3 seeds × 5 K × N ∈ {1, 8, 256}), §7-amended schedule, 427 s · flatness **15/15 FAIL**, ratios **67.1–162.8×** vs ≤ 1.5× (reconstruct ~67% of every cycle, ≈6 ms/shape uncached) · vocabulary curve N = 8: **no crossing ≤ K = 15,360 on any seed** (59.7–87.1 ms; published, never barred) · atom-call + zeros audits clean at all points · runner `experiments/gr6_latency.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); **G-R7 pre-registered 2026-10-08**, runner not written; T-3 answered (K = 1,024) |
+| Training regime (G-R0…G-R8) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); **G-R7 ✅ PASS 2026-10-08** (warm flat 15/15 at 0.89–1.23×, workspace 133,120 B ≤ 1 MiB); **G-R8 pre-registered 2026-10-08**, runner not written; T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).
@@ -268,11 +294,15 @@ gate that decodes inside its loop.
 ```
 .venv\Scripts\python.exe       Python 3.11.9
 numpy 2.4.6
-torch 2.14.1+cpu               CPU only, no CUDA on this box
+torch 2.14.1+cu130             CUDA available (RTX 3050 Ti Laptop GPU, 4,294,443,008 B VRAM);
+                               the old '+cpu / no CUDA' line was stale, corrected 2026-10-08
 torch-hd 5.8.4
 ```
 
-**No GPU.** D-scaling gates (D0) will be CPU-bound; budget accordingly.
+**GPU present (corrected 2026-10-08):** RTX 3050 Ti, torch 2.14.1+cu130,
+`CUBLAS_WORKSPACE_CONFIG=:4096:8`; G-R4–G-R7 artifacts record it, and
+G-R6/G-R7 timed on cuda (f16 resident readout). Atoms stay CPU (E1) and
+CPU-only builds remain valid fallbacks; budget D-scaling gates accordingly.
 
 `sqac` is not on PATH. The real binary is:
 

@@ -659,6 +659,66 @@ curve. The table freezes the rest.
 | timing | CUDA synchronized before/after every stage timer (G-R6's rule, unchanged); median AND p95 per stage and total; device, torch, python published. Whole run **< 10 min wall** (user-directed, standing budget). Harness reuse disclosed: G-R6's parallel byte-equality-asserted codebook build carries, as do the union codebook (1,024+K rows, f16-resident readout) and CPU atoms (E1). A-9.1 untouched — the snapshot is M, never a bind product. |
 | pass | **warm arm flat at every seed × K: median total(N=256) ≤ 1.5× median total(N=1), AND workspace ≤ 1 MiB per active set.** Cold arm, arm R, amortization: published, never barred. Fail ⇒ recorded as measured; the rule-extraction and fiction disclaimers of §4 stand either way. |
 
+**Result 2026-10-08 — ✅ PASS** (`results/gr7_reuse.json`, exit 0,
+**461 s wall** including 127.5 s setup; log `.artifacts/gr7_reuse_run.log`):
+
+- **Bar 1, warm flatness: PASS at 15/15.** Ratios **0.89–1.23** (bar
+  1.5×): N = 256 totals 6.7–21.4 ms against N = 1 at 6.2–22.6 ms,
+  flat across K = 1,024 → 15,360. Stage record (seed 1, K = 1,024,
+  N = 8): keygen 2.34 / restore 0.19 / bind 0.74 / sparsify 0.56 /
+  resonance 2.39 → total 6.47 ms — restore is ~3% of a warm cycle and
+  G-R6's ≈6 ms/shape rebuild never runs.
+- **Bar 2, workspace: PASS.** Worst point **133,120 B** (131,072-byte
+  snapshot + 2,048 bytes of set ids) against the 1,048,576 B bar —
+  ~7.9× headroom, audited per point; snapshot is M itself, RAM-only,
+  never persisted; teardown zeros audited.
+- **Cold arm (informational):** 1,732–2,255 ms at N = 256 — G-R6's
+  full-rebuild path reproduced; the frozen 45-point cross-check
+  against `results/gr6_latency.json` lands at ratios **0.751–1.307**
+  (different wall temperature and schedules, same mechanism — published).
+- **Arm R (diagnostic, frozen as expected-to-fail):** ratios
+  **17.8–70.1×** — write/erase ≈1.7 ms/shape survive a reconstruction
+  LRU exactly as predicted; the reconstruction-vs-activation
+  decomposition is now measured rather than argued.
+- **Reuse / amortization (never barred):** per-point
+  `total(R) = cold/R + warm×(R−1)/R` curves published on
+  R ∈ {1, 2, 4, …, 64}: at N = 256 the smallest grid R under the 100 ms
+  budget is 32 at every point (the frozen continuous formula gives
+  R\* = 21 at seed 1, K = 1,024 — arithmetic on the published
+  endpoints, both answers published); at N = 1 every point already
+  sits under budget (R = 1).
+- Audits: `atom_calls == cycles × N` at every point (no hidden cache,
+  proven by real call counts), restore byte-exact (M == snapshot),
+  teardown zeros, Σ stage medians ≤ total; smoke 25/25 on the runner
+  (incl. byte-identity of the parallel codebook build) + house 9/9.
+  Env: RTX 3050 Ti, cuda f16 resident, torch 2.14.1+cu130,
+  python 3.11.9, atoms always CPU (E1), synchronized timers,
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8` — all in the artifact.
+
+### G-R8. Hop-z recalibration *(closes G-R2's open decision; the §5 vehicle)*
+
+G-R2 failed on **one** true-walk refusal — z 6.474 against the 6.5 bar,
+margin −0.026, of 11,904 walks — with wrong = 0 everywhere and the
+uncapped arm exact through depth 16. The 24-seed noise ceiling is
+6.402, so 6.5 buys ~0.098 on the noise side and may over-refuse hop
+reads. The logged 2026-10-08 decision kept the FAIL, kept MAX_DEPTH =
+4, and routed recalibration here. User choice, 2026-10-08: **G-R1's
+proven calibration rule, hop-adapted** — calibration on disjoint seeds,
+verdict re-run on 1–3, no criterion tuned to the observed event.
+
+**Pre-registered 2026-10-08 — frozen before any runner exists.** No
+`experiments/gr8_*` file existed when this table was written.
+
+| decision | frozen value |
+|---|---|
+| calibration rule | **z\* = smallest z on the grid {4.0, 4.25, …, 8.0} with pooled wrong == 0 AND background false-accept rate ≤ 1%** over calibration seeds **91, 92, 93** (disjoint from verdict seeds 1–3 — G-R1's exact pattern). No candidate satisfies the rule ⇒ the gate FAILs loudly. The grid is 0.25-step (finer than G-R1's 0.5, costless because evaluation is offline) and spans both sides of the evidence so the window cannot be tuned from either end. |
+| evidence, disclosed | the rule was chosen from G-R2's record before any gr8 file: 1 refusal of 11,904 walks at z 6.474 (true walk, margin −0.026), wrong = 0 everywhere, 24-seed noise ceiling 6.402. **Refusal rates at every grid z are published as the calibration curve but are never a criterion** — the rule must not chase a 1-in-12k event; whether refusals clear at z\* is decided by the verdict bars below, as measured. |
+| calibration population | G-R2's capped-arm mechanism verbatim (write(key, [defined-by], [target]); hop = activate → probe ⊗ relation → decode; 600-pair background; K = 1,024 vocab) at **depths 1 and 4** — the refusal depth and the cap boundary — with G-R2's full chain populations at those depths, seeds 91–93. Hop scores are z-independent (chain topology is generated; z only truncates counting), so **one walk pass per seed scores everything and every candidate z is evaluated offline** — T3's collect-once/evaluate-offline pattern, disclosed. |
+| verdict re-run | G-R2's protocol verbatim at z\*: both arms (capped 4, uncapped 32), depths {1, 2, 4, 8, 16}, seeds 1–3, full populations, 600-pair background, MAX_DEPTH stays 4. Bars unchanged: **100% exact at every depth ≤ 4; 100% refuse crossing the cap; wrong == 0 everywhere.** One refusal fails. G-R2's z = 6.5 numbers published alongside (informational, never a comparison bar). |
+| scope | hop-z is PER-REPRESENTATION (§5's law): whatever z\* lands, the layer-1 headline z = 6.5 and every T-gate bar are untouched; this gate moves nothing outside its own hop walks. |
+| budget | whole run < 10 min wall (standing). Stage machinery wraps gr2's runner utilities; atoms always CPU (E1); device, torch, python, and z\* published. |
+| pass | the three G-R2 bars at z\* on seeds 1–3. Fail ⇒ recorded as measured; MAX_DEPTH stays 4; 6.5 stays the headline either way. |
+
 ## 5. Standing rules
 
 - **Pre-register before code.** Bars above are frozen; amendments logged with
