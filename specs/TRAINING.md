@@ -513,8 +513,27 @@ means), and the residual profile of every non-graduating concept.
 3. graduated cores are never re-tilted by a later harvest (verified by
    comparing core bytes before and after any subsequent concept's training)
 4. purge leaves **only the edge set — no exemplar blobs**. That last clause is
-   goal.md §11's anti-displacement requirement enforced mechanically rather
-   than asserted.
+   goal.md §11's anti-displacement requirementenforced mechanically rather than
+   asserted.
+
+**Pre-registered 2026-10-08 — frozen before any runner exists.** The bars
+above were written 2026-10-06 (§7 rows); the table below freezes the
+choices they leave open — what a battery item IS, what one answer is, and
+how the harvest moves — so neither the machinery nor the reading can drift
+after data. No `experiments/gr5_*` file existed when this was written.
+
+| decision | frozen value |
+|---|---|
+| population | G-R1's operating point: K = 1,024 (K\*), seeds 1, 2, 3, nested-prefix vocabularies, union codebook 2,048 rows. Concepts = every vocab word with ≥1 in-vocab edge (G-R4's population). A concept whose generated battery comes out empty is published (`battery_empty`) and excluded from the graduated fraction's denominator — it has nothing to answer. Full population, never sampled. |
+| trained state | ONE core per concept: the protocol-A bundle of its ORIGINAL definition as a float32 accumulator (band t = ⌈m₀/4⌉, m₀ = the original in-vocab edge count, frozen per concept), ternarized to the same {-1,0,+1} core after every loop. The accumulator width is pre-compile state — like §2's `int32_sum` — so **the compiled representation and the scored probe bytes are unchanged and z\* is untouched**; A-9.1 untouched (the accumulator is a bundle, never a bind product). Battery items probe THROUGH this trained state: probe = role(w,t) ⊗ ternarize(acc). |
+| battery item | one surface mutation of the concept's GLOSS, re-extracted to constituents and probed against the trained core; verdict = G-R4's query-level exact-or-refused/wrong over the mutant's in-vocab constituents at z\* = 5.0. Frozen constructions — **REORDER**: 4 seeded permutations of the gloss token multiset, generated only at m₀ ≥ 2 (a singleton permutation is the identity, disclosed); **DROP**: one item per in-vocab constituent occurrence removed, generated only at m₀ ≥ 2 (m₀ = 1 would leave an empty query); **SYNONYM**: one item per in-vocab constituent substituted by the lexicographically smallest single-token synonym from the synset lemmas of the senses it resolves to — the WordNet reading of §1's excluded `"s"` field, source amended 2026-10-07 — skipping synonyms already in the gloss, failing to resolve through the lemma index, or leaving the mutant with zero in-vocab constituents (a permanently-refusable item would make its concept un-graduable by construction; skips published as `synonym_skipped`). Battery population = this generated set, fully deterministic: every seed derives from SHA-256 of `gr5\|{seed}\|{wid}\|{kind}\|{i}` — E1's digest law, never tuned after data. |
+| answer, DCT, GC | one answer per item = its verdict ∈ {exact, refused, wrong}. **DCT** = fraction exact, bar ≥ 0.95 (refusals and wrongs count against). **GC** = 1 − H(p)/ln N over the verdict distribution (natural log, N = battery size; N = 1 → 1.0 trivially), bar **1.0 exactly** ⟺ every item casts the same verdict. Consequence stated so it cannot later be read as weaker: DCT ≥ 0.95 ∧ GC = 1.0 together mean EVERY battery item exact — both of HD_MOE's criteria carried as written. |
+| harvest — decided 2026-10-08, before the runner | **probe-space, oriented difference**: for each failing item, ΔV = role(w,t) ⊗ (V_target − V_wrong) — nonzero exactly on the disagreement (misvoting) dims — scaled by **(1 − DCT)**, accumulated into that concept's float32 state; re-ternarize at t after each loop. V_wrong = the current argmax row when it is not the target, else the strongest non-target row (a target-winner below z\* is trained by pulling away from its strongest competitor). The role is unbound because probe = role ⊗ core: the tilt must land where the probe reads it. **The archive's literal product ΔV = V_target ⊗ V_wrong was tested on synthetic vectors BEFORE this runner exists** (`.artifacts/gr5_harvest_check.py`, 40 trials, D = 65,536): the bipolar product is signless on disagreement dims — target-wins 0.45–0.55, a coin flip, dim agreement capped at 0.78 — while the difference form reaches 1.00 agreement / 1.00 target-wins within 5 loops at gain ≥ 0.5. Logged in §7; the deviation is decided pre-data, not after. |
+| loops, SEAL | max 50 loops per concept; each loop = batch-score the FULL battery of every non-graduated concept, then harvest. A concept graduates the moment its conjunction holds; graduated cores are frozen (condition 3, byte-verified). `SEAL` at the cap: per-dim majority sign over the loop trajectory; dims without a strict majority → 0. Sealed concepts logged separately and **never** enter the graduated numerator — the denominator is unchanged, so a seal cannot improve the fraction. |
+| z bar | z\* = 5.0 — same representation as G-R1/G-R4 (ternary core, role ⊗ core probe, union codebook, dot/D): intra-representation carry argued here. §5's bar-per-representation law binds changes of representation; there is none. |
+| store, purge | battery mutants are NEVER persisted — regenerated from their seeds on demand. The run's final step is **purge**: trained accumulators/cores and all battery state are dropped; the surviving store is the edge set (regenerable from the pinned corpus) plus the published result records — goal.md §11's anti-displacement enforced mechanically, with the artifact field audit published. Trained-core bytes are training-time RAM, reported under §11 accounting while the run lives, never written to disk. |
+| record | per seed: graduated / sealed / battery-empty / non-graduating counts, DCT and GC distributions (not means), mean and median loops to graduation, residual profile per non-graduating concept, ms per loop. |
+| pass | the four conditions above, together — ≥90% graduated within 50 loops (seals excluded from the numerator), never-re-tilt byte verification, purge verification. Fail ⇒ recorded as measured; the rule-extraction disclaimer above stands either way. |
 
 ### G-R6. Regeneration and cost
 Report per query: shape reconstruction, bundling, binding, sparsification,
@@ -522,6 +541,22 @@ resonance, reset, total. Plus **latency vs activated shapes** (flat) and
 **latency vs total vocabulary** (the one goal.md §12 predicts will break).
 **Pass:** activated-shape curve flat; publish where the vocabulary curve
 crosses the budget.
+
+**Pre-registered 2026-10-08 — frozen before any runner exists.** The
+prose above names the curves; the table freezes the numbers, the harness,
+and the protocol. No `experiments/gr6_*` file existed when this was
+written.
+
+| decision | frozen value |
+|---|---|
+| budget | **100 ms median end-to-end query.** goal.md §12 demands a "predefined application budget" but names no number — this is that number, chosen here pre-runner and disclosed as chosen, not inherited. The vocabulary curve's crossing point against it is **published, not barred**: "no crossing ≤ K = 15,360" is a valid report. |
+| flatness bar | at EVERY (seed × K) point: median total latency at activated N = 256 ≤ **1.5×** median total latency at N = 1. One failing point fails the gate (G-R1's all-points rule). |
+| N grid | N ∈ {1, 2, 4, 8, 16, 32, 64, 128, 256} — goal.md §4's doubling grid. Timing only: T3's 75-shape cap is an accuracy cap and is not re-tested here. |
+| K grid | K ∈ {1,024, 2,048, 4,096, 8,192, 15,360} (G-R1's K_POINTS, the 4 GiB budget cap), seeds 1-3. The vocabulary curve is measured at fixed activated N = 8 — goal.md §12's "small relevant subset activated" while the knowledge base grows. |
+| workload | one full layer-1 query per goal.md's pipeline — reconstruct the N named shapes **from generators, never from a cache** (a memoized expanded shape makes the latency a fiction and dodges §10/§12's whole question), bundle, bind the query, sparsify, resonance readout, reset. Stages wrap the existing layer-1 utilities (`src/clay.py` + the T-series harness); G-R6 times them, it does not reimplement them. |
+| timing protocol | 50 untimed warmups, then ≥500 timed queries per (seed × K × N); CUDA synchronized immediately before and after every stage timer (unsynchronized GPU timing is fiction); **median AND p95 published per stage — the bar is on median total**; device, torch build and python published. |
+| record | per stage (shape reconstruction, bundling, binding, sparsification, resonance, reset) median and p95 ms at every (seed, K, N), plus total (sum and measured overhead, both published); the activated-shape curve per K; the vocabulary curve at N = 8 with the 100 ms crossing; G-R2's ≈32 ms/hop alongside (informational, never a bar). |
+| pass | activated-shape curve flat at every seed × K (≤ 1.5×); budget crossing published either way. The vocabulary curve is report-only: goal.md §12 and falsification #6 predict it breaks — this gate measures WHERE, it does not bar it. |
 
 ## 5. Standing rules
 
@@ -587,3 +622,4 @@ before the affected runner exists.
 | 2026-10-06 | §5: bar-per-representation rule added | A z threshold is meaningless across a change of scale. |
 | 2026-10-07 | §1: primary source swaps to pinned WordNet, pre-registered in `specs/encoding.md` §6 (IDs, gates E0–E3; ConceptNet deferred) | user asked for an ID encoding over WordNet/ConceptNet; WordNet alone is ≈10⁵ senses, so G-R1's RAM gate and goal.md §10's 10⁶ stay separate problems (encoding.md O4) |
 | 2026-10-08 | G-R1 runner: per-point crash checkpoint added *mid-gate* (the log-here-first rule inverted, disclosed) | First launch was hard-killed by an OS process teardown; results write only at the end, so ~40 min of scoring left zero artifact. Checkpoint = progress persistence only: points are deterministic (seeded vocab, CPU atoms frozen by E1), so a resumed run equals an uninterrupted one. No bar, seed, protocol or measurement changed; calibration reproduced bit-identical. |
+| 2026-10-08 | G-R5 harvest frozen in probe-space difference form `ΔV = role ⊗ (V_target − V_wrong)` on misvoting dims × (1−DCT), not the archive's literal product | Pre-runner synthetic check (`.artifacts/gr5_harvest_check.py`, 40 trials × D = 65,536): the bipolar product is signless on disagreement dims — target-wins 0.45–0.55, dim agreement capped at 0.78; the oriented difference reaches 1.00/1.00 within ≤5 loops. Decided before any gr5 runner existed; freezing the product form would have frozen a tilt that cannot orient the probe. |

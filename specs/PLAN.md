@@ -239,6 +239,10 @@ pts** against the +5.0 bar (R-DEF 97.35%, R-CTX 84.69%), **wrong =
 against G-R1's published K=1,024 points). R-CTX dropped, negative
 recorded, no bar moved. Numbers in `specs/TRAINING.md` §4, result
 `results/gr3_headrole.json`.
+**G-R5 + G-R6 pre-registered 2026-10-08** in TRAINING §4 — G-R5's
+battery, probe-space harvest (synthetic-checked pre-runner, §7 row),
+SEAL/purge rules; G-R6's 100 ms budget + 1.5× flatness and timing
+protocol. Neither runner is written yet.
 
 ---
 
