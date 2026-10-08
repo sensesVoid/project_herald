@@ -593,6 +593,39 @@ written.
 | record | per stage (shape reconstruction, bundling, binding, sparsification, resonance, reset) median and p95 ms at every (seed, K, N), plus total (sum and measured overhead, both published); the activated-shape curve per K; the vocabulary curve at N = 8 with the 100 ms crossing; G-R2's ≈32 ms/hop alongside (informational, never a bar). |
 | pass | activated-shape curve flat at every seed × K (≤ 1.5×); budget crossing published either way. The vocabulary curve is report-only: goal.md §12 and falsification #6 predict it breaks — this gate measures WHERE, it does not bar it. |
 
+**Result 2026-10-08 — ❌ FAIL as measured** (`experiments/gr6_latency.py`,
+`results/gr6_latency.json`, exit 1), run in 427 s wall under the §7-amended
+schedule (user-directed < 10 min per gate; bars unchanged), seeds 1-3,
+K = G-R1's K_POINTS, N ∈ {1, 8, 256}, cuda f16-resident readout.
+Flatness **failed at every one of the 15 (seed × K) points** — ratio of
+median total at N = 256 over N = 1:
+
+| seed | 1,024 | 2,048 | 4,096 | 8,192 | 15,360 |
+|---|---|---|---|---|---|
+| 1 | 128.4× | 144.9× | 130.8× | 106.6× | 72.7× |
+| 2 | 145.6× | 146.4× | 139.6× | 101.8× | 69.9× |
+| 3 | 151.5× | 162.8× | 148.2× | 116.7× | 67.1× |
+
+against the **1.5×** bar. N = 1 totals run 11.4–31.8 ms; N = 256 totals
+1,656–2,276 ms. The stage record shows why: reconstruction from
+generators (never cached, per the frozen table) is 39.9 of the 59.8 ms
+N = 8 total at K = 1,024 — ~67% — split reconstruct 39.9 / bundle 8.4 /
+bind 0.29 / sparsify 0.38 / resonance 4.0 / reset 5.6, and scales
+linearly at ≈6 ms per shape (atom + content + codebook gather), so once
+the no-cache clause was frozen the bar was unreachable by arithmetic.
+The **vocabulary curve did NOT break**: at N = 8, median totals run
+59.7 → 87.1 ms (seed 1), 59.7 → 78.6 (seed 2), 62.9 → 87.1 (seed 3)
+from K = 1,024 to 15,360 — **no crossing ≤ K = 15,360 on any seed**
+(published, never barred; goal.md §12's predicted break does not appear
+within the tested vocabulary). Audits: `atom_calls == cycles × N` at all
+45 points (no cache, counted from real calls); workspace zeros after
+warmups and after the timed loop at all 45 points; measured total ≥ sum
+of stage medians everywhere; parallel codebook build asserted
+byte-equal to the sequential builder in smoke. Disclosure: the schedule
+and N-grid amendment (§7 row) was logged BEFORE this run; the
+old-protocol partial was deleted; 7 old-protocol timing points were
+observed before the amendment, no verdict existed.
+
 ## 5. Standing rules
 
 - **Pre-register before code.** Bars above are frozen; amendments logged with
@@ -658,3 +691,4 @@ before the affected runner exists.
 | 2026-10-07 | §1: primary source swaps to pinned WordNet, pre-registered in `specs/encoding.md` §6 (IDs, gates E0–E3; ConceptNet deferred) | user asked for an ID encoding over WordNet/ConceptNet; WordNet alone is ≈10⁵ senses, so G-R1's RAM gate and goal.md §10's 10⁶ stay separate problems (encoding.md O4) |
 | 2026-10-08 | G-R1 runner: per-point crash checkpoint added *mid-gate* (the log-here-first rule inverted, disclosed) | First launch was hard-killed by an OS process teardown; results write only at the end, so ~40 min of scoring left zero artifact. Checkpoint = progress persistence only: points are deterministic (seeded vocab, CPU atoms frozen by E1), so a resumed run equals an uninterrupted one. No bar, seed, protocol or measurement changed; calibration reproduced bit-identical. |
 | 2026-10-08 | G-R5 harvest frozen in probe-space difference form `ΔV = role ⊗ (V_target − V_wrong)` on misvoting dims × (1−DCT), not the archive's literal product | Pre-runner synthetic check (`experiments/gr5_harvest_check.py`, 40 trials × D = 65,536): the bipolar product is signless on disagreement dims — target-wins 0.45–0.55, dim agreement capped at 0.78; the oriented difference reaches 1.00/1.00 within ≤5 loops. Decided before any gr5 runner existed; freezing the product form would have frozen a tilt that cannot orient the probe. |
+| 2026-10-08 | **G-R6 timing protocol amended**: per-N schedules (N=1: 4 warmups + 40 timed · N=8: 5 + 50 · N=256: 2 + 6) and N grid {1, 8, 256}, replacing uniform 50 + ≥500 over nine N values; the three codebooks pre-built in a parallel pool (per-atom generation identical, byte-equality asserted in smoke) | User-directed wall-clock budget **< 10 min per gate**; the frozen grid measured ≈8.5 h wall. Decided after 7 timing points had been observed under the old protocol (seed 1, K = 1,024, N ≤ 64) and before any verdict was written or any results artifact existed. The observed points already fix the flatness direction arithmetically — reconstruct ≈ 6 ms per shape uncached, so the ratio lands in the hundreds against a 1.5× bar — and effect sizes that large with observed p95/median ≤ 1.1 cannot be flipped by thinner sampling; the N = 8 schedule stays dense because the 100 ms crossing sits near the budget. **Bars unchanged**: flatness ≤ 1.5× at every seed × K; crossing published either way. The old-protocol partial was deleted so no mixed-protocol point can enter the record. |

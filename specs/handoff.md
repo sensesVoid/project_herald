@@ -167,7 +167,19 @@ never cite as a result):
    1,665 SYNONYM), 567 battery_empty excluded from the denominator
    per the frozen table; DCT = GC = 1.0 at the median; population
    paired with G-R4 exactly (442/383/587 words, 748/572/1,097
-   constituents). **G-R6's runner is not written.**
+   constituents).
+   **G-R6 ❌ 2026-10-08 FAIL as measured** (`experiments/gr6_latency.py`,
+   `results/gr6_latency.json`, exit 1, 427 s wall under the §7-amended
+   < 10 min schedule, bars unchanged): flatness failed at **every one
+   of the 15 (seed × K) points**, ratios **67.1–162.8×** against
+   the 1.5× bar (N=1 11.4–31.8 ms, N=256 1,656–2,276 ms;
+   reconstruct ≈6 ms/shape uncached = ~67% of every cycle — the
+   no-cache clause makes the bar unreachable by arithmetic).
+   Vocabulary curve at N = 8 did NOT break: **no crossing ≤ K = 15,360
+   on any seed** (59.7–87.1 ms, published never barred). Audits clean
+   at all 45 points (atom_calls == cycles × N; workspace zeros).
+   Schedule/N-grid amendment logged in §7 before the run; old-protocol
+   partial deleted.
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -197,8 +209,9 @@ never cite as a result):
 | **G-R3 head-role** | ❌ **FAIL as measured** | 2,417 probes/arm (3 seeds × full K=1,024 eligible population, z* = 5.0) · R-DEF **97.35%** (wrong 0; byte + integer cross-check vs G-R1 OK) vs R-CTX 84.69% with **363 wrong** · pooled Δ **-12.66** pts vs the +5.0 bar (per-seed -9.49 / -6.82 / -17.87) · R-CTX dropped, negative recorded · runner `experiments/gr3_headrole.py` |
 | **G-R4 composition** | ✅ **PASS** | 1,412 queries (3 seeds × every K=1,024 word with ≥1 in-vocab edge; 2,417 constituents) · main **95.75% exact, wrong 0** (60 honest refusals) · C1 shuffled-definition **0.00%** (+95.75 pts) · C2 unbound 70.61% w/ 415 control-wrongs (+25.14 pts) · bars ≥90% / wrong 0 / ≥+10 each · G-R1 probe integers matched 748/731, 572/558, 1,097/1,064 · runner `experiments/gr4_composition.py` |
 | **G-R5 DCT graduation** | ✅ **PASS** | full population, K = 1,024, seeds 1-3, z* = 5.0, 180 s · **829/845 graduated = 98.1%** (per-seed 98.2 / 97.8 / 98.2% vs ≥90% bar on every seed) · 16 sealed, published separately and asserted disjoint · battery 5,620 items (2,360 REORDER / 1,595 DROP / 1,665 SYNONYM, 752 synonym skips), 567 battery_empty excluded from the denominator per the frozen table · DCT = GC = 1.0 at the median · never-re-tilt byte check passed, purge audit clean (0 of 7,032 sequences in the artifact) · population paired with G-R4 exactly (442/383/587 words, 748/572/1,097 constituents) · runner `experiments/gr5_dct.py` |
+| **G-R6 regeneration and cost** | ❌ **FAIL as measured** | 45 points (3 seeds × 5 K × N ∈ {1, 8, 256}), §7-amended schedule, 427 s · flatness **15/15 FAIL**, ratios **67.1–162.8×** vs ≤ 1.5× (reconstruct ~67% of every cycle, ≈6 ms/shape uncached) · vocabulary curve N = 8: **no crossing ≤ K = 15,360 on any seed** (59.7–87.1 ms; published, never barred) · atom-call + zeros audits clean at all points · runner `experiments/gr6_latency.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 pre-registered 2026-10-08**, runner not written; T-3 answered (K = 1,024) |
+| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).

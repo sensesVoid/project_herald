@@ -249,8 +249,18 @@ protocol.
 disjoint, never-re-tilt byte check passed, purge audit clean;
 battery 5,620 items, 567 battery_empty excluded per the frozen
 table. Numbers in `specs/TRAINING.md` §4, result
-`results/gr5_dct.json`, runner `experiments/gr5_dct.py`. G-R6's
-runner is not written yet.
+`results/gr5_dct.json`, runner `experiments/gr5_dct.py`.
+**G-R6 ran 2026-10-08 — ❌ FAIL as measured:** full grid (3 seeds × 5 K
+× N ∈ {1, 8, 256}) under the §7-amended < 10 min schedule (427 s
+wall, bars unchanged). Flatness failed at all 15 (seed × K) points,
+ratios **67.1–162.8×** vs the 1.5× bar — reconstruction from
+generators, never cached, is ≈6 ms per shape and ~67% of every
+cycle, so the activated-shape curve cannot be flat under the
+no-cache clause. The vocabulary curve at N = 8 stayed within
+budget: **no crossing ≤ K = 15,360 on any seed** (59.7–87.1 ms
+median) — goal.md §12's predicted break does not appear within the
+tested vocabulary. Numbers in `specs/TRAINING.md` §4, result
+`results/gr6_latency.json`, runner `experiments/gr6_latency.py`.
 
 ---
 
