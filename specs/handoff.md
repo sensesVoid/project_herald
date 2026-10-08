@@ -180,6 +180,21 @@ never cite as a result):
    at all 45 points (atom_calls == cycles × N; workspace zeros).
    Schedule/N-grid amendment logged in §7 before the run; old-protocol
    partial deleted.
+   **G-R7 pre-registered 2026-10-08** in TRAINING §4, before any
+   runner: the bounded-reuse follow-up to G-R6's flatness failure.
+   Arm W — the workspace snapshot (bundled M, 131,072 bytes per
+   active set, RAM-only, never persisted) restored by copy —
+   carries both bars: warm flatness ≤ 1.5× at every seed × K
+   AND workspace ≤ 1 MiB per active set (goal.md §10's
+   active-memory claim made falsifiable). Arm R — reconstruction
+   LRU, capacity 512 = 288 MiB exactly — is diagnostic only
+   (expected to STILL fail flatness: write/erase ≈1.7 ms/shape
+   survive any reconstruction cache; the arm publishes the
+   reconstruction-vs-activation decomposition). The cold arm
+   reproduces G-R6's path as a per-point cross-check; reuse is
+   answered by endpoints plus the amortization formula, not a live
+   reuse-length curve. Run budget < 10 min (standing). **No runner
+   is written.**
 4. **D2 decision** (target payload: dictionary / facts / sentences) — picks
    the recipe format R0 and R1 need.
 5. *Landed 2026-10-07:* G1 PASS now reflected in PLAN §1 row 4 (was stale);
@@ -211,7 +226,7 @@ never cite as a result):
 | **G-R5 DCT graduation** | ✅ **PASS** | full population, K = 1,024, seeds 1-3, z* = 5.0, 180 s · **829/845 graduated = 98.1%** (per-seed 98.2 / 97.8 / 98.2% vs ≥90% bar on every seed) · 16 sealed, published separately and asserted disjoint · battery 5,620 items (2,360 REORDER / 1,595 DROP / 1,665 SYNONYM, 752 synonym skips), 567 battery_empty excluded from the denominator per the frozen table · DCT = GC = 1.0 at the median · never-re-tilt byte check passed, purge audit clean (0 of 7,032 sequences in the artifact) · population paired with G-R4 exactly (442/383/587 words, 748/572/1,097 constituents) · runner `experiments/gr5_dct.py` |
 | **G-R6 regeneration and cost** | ❌ **FAIL as measured** | 45 points (3 seeds × 5 K × N ∈ {1, 8, 256}), §7-amended schedule, 427 s · flatness **15/15 FAIL**, ratios **67.1–162.8×** vs ≤ 1.5× (reconstruct ~67% of every cycle, ≈6 ms/shape uncached) · vocabulary curve N = 8: **no crossing ≤ K = 15,360 on any seed** (59.7–87.1 ms; published, never barred) · atom-call + zeros audits clean at all points · runner `experiments/gr6_latency.py` |
 | Layer 2 (D-series) | not started | |
-| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); T-3 answered (K = 1,024) |
+| Training regime (G-R0…G-R6) | **G-R0 ✅, G-R1 ✅, G-R2 ❌ FAIL as measured** | **G-R2 record: wrong = 0 over 11,904 walks; uncapped 100% exact through depth 16; the FAIL is one z-margin refusal (−0.026) at depth 1** — bars frozen, no move after data. **Decision 2026-10-08: FAIL kept, no bar change; MAX_DEPTH stays 4; recalibration only via a future pre-registration (§5 vehicle).** **G-R4 ✅ PASS 2026-10-08** (95.75% exact, wrong 0, both controls cleared); **G-R3 ❌ FAIL 2026-10-08** (R-CTX dropped: Δ -12.66 vs +5.0, wrong 363); **G-R5 ✅ PASS 2026-10-08** (829/845 = 98.1% graduated, 16 sealed, purge clean); **G-R6 ❌ FAIL 2026-10-08** (flatness 15/15, ratios 67–163×; vocab curve no crossing ≤ K = 15,360); **G-R7 pre-registered 2026-10-08**, runner not written; T-3 answered (K = 1,024) |
 
 **T0, T1, T2 and T3 are recorded in `specs/clay.md` §5.2.** Next is T4 (exact
 undo against a full manifest) or G-R0 (data integrity, no clay).

@@ -626,6 +626,39 @@ and N-grid amendment (§7 row) was logged BEFORE this run; the
 old-protocol partial was deleted; 7 old-protocol timing points were
 observed before the amendment, no verdict existed.
 
+### G-R7. Bounded reuse: the workspace and its cost *(attacks G-R6's flatness failure; closes goal.md §10's active-memory claim)*
+
+G-R6 measured the cold path — every query rebuilds and re-superposes its
+N shapes from generators — and failed flatness at 67–163×, its stage
+record naming the split: reconstruction ≈67% of every cycle, write/erase
+(activation) the rest, both linear in N. This gate measures the project's
+actual operating thesis, goal.md §8's temporal reuse: a bounded
+workspace holds the active set, queries run against it. Two numbers come
+out — does the warm path go flat, and what the bounded memory costs in
+bytes. The two results must never be conflated: **G-R6 is the
+fiction-free worst case** (no reuse — the question §12 asked and
+answered: recompute is expensive), **G-R7 is the bounded-reuse mode**
+(the claim §10 makes: active working memory ~constant while the
+knowledge base grows). Both publish as measured.
+
+**Pre-registered 2026-10-08 — frozen before any runner exists.** No
+`experiments/gr7_*` file existed when this table was written. User
+choices, 2026-10-08: **both arms, the workspace carrying the bar**;
+**reuse endpoints + amortization formula**, not a live reuse-length
+curve. The table freezes the rest.
+
+| decision | frozen value |
+|---|---|
+| population | seeds 1-3; K = G-R1's K_POINTS (1,024…15,360); N ∈ {1, 8, 256}. Shape sets = SHA-256(`gr7\|{seed}\|{K}`) permutation prefixes of [0, K) — G-R6's construction under a new digest tag (disjoint sets), nested across N. Every (arm × seed × K × N) point timed; nothing sampled. |
+| cold arm (informational) | each timed query gets a FRESH seeded set and runs the full G-R6 pipeline (reconstruct N, bundle, bind, sparsify, resonance, erase). 2 warmups + **4** timed queries per point — its cost magnitude is G-R6's known record, so thin sampling suffices; **published as a cross-check against G-R6's totals per (seed, K, N)** (agreement expected within noise; divergence published, never tuned). Never barred: cold flatness already failed and is not re-judged here. |
+| warm arm, arm W — **bar arm** | one set built ONCE per point (the full G-R6 pipeline, untimed, published as set-build seconds), then timed queries run against the resident workspace: regenerate the ONE target key (CPU atom, E1), restore the workspace snapshot, bind, sparsify, resonance. **The workspace = the bundled clay state M for the active set — one int16 snapshot (131,072 bytes), restored by copy.** 10 warmups + 50 timed queries. Stages timed: keygen, restore, bind, sparsify, resonance (reset = drop transients; the snapshot stays resident — that is the reuse). |
+| memory bar | **≤ 1 MiB (1,048,576 bytes) per active set** for the whole workspace mechanism (snapshot + bookkeeping, published in exact bytes), independent of K and N — goal.md §10's "active memory ~constant while knowledge grows" made falsifiable. RAM-only, never persisted (§11: teardown drops every snapshot; audit asserts it). |
+| arm R — reconstruction cache (diagnostic, never barred) | name-keyed LRU of expanded shapes (key int8 + 8×D int8 fillers = 589,824 bytes/entry), capacity **512** entries = 288 MiB exactly (published), warm-arm timing only, at N ∈ {1, 256}; 2 warmups + **8** timed. Expected STILL to fail flatness — write/erase ≈ 1.7 ms/shape × 256 ≈ 450 ms ≫ 0.5 × total(N=1) — the arm exists to publish the reconstruction-vs-activation decomposition and to show why a reconstruction cache alone cannot restore flatness. Its ratio publishes; it never enters the verdict. |
+| answer / amortization | the arms are the reuse-length endpoints (R = 1 cold, R → ∞ warm). Per point publish the amortized formula `total(R) = cold/R + warm×(R−1)/R` beside both measured endpoints; formula arithmetic, never barred. |
+| audits | warm-arm restore is byte-exact: M must equal the snapshot after every restore (asserted after warmups and after the timed loop, outside timers); teardown must return M to zeros; atom calls counted from real calls (cold = cycles×N, warm = cycles — one target key per query); cold-vs-G-R6 comparison table published. |
+| timing | CUDA synchronized before/after every stage timer (G-R6's rule, unchanged); median AND p95 per stage and total; device, torch, python published. Whole run **< 10 min wall** (user-directed, standing budget). Harness reuse disclosed: G-R6's parallel byte-equality-asserted codebook build carries, as do the union codebook (1,024+K rows, f16-resident readout) and CPU atoms (E1). A-9.1 untouched — the snapshot is M, never a bind product. |
+| pass | **warm arm flat at every seed × K: median total(N=256) ≤ 1.5× median total(N=1), AND workspace ≤ 1 MiB per active set.** Cold arm, arm R, amortization: published, never barred. Fail ⇒ recorded as measured; the rule-extraction and fiction disclaimers of §4 stand either way. |
+
 ## 5. Standing rules
 
 - **Pre-register before code.** Bars above are frozen; amendments logged with

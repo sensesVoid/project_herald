@@ -261,6 +261,12 @@ budget: **no crossing ≤ K = 15,360 on any seed** (59.7–87.1 ms
 median) — goal.md §12's predicted break does not appear within the
 tested vocabulary. Numbers in `specs/TRAINING.md` §4, result
 `results/gr6_latency.json`, runner `experiments/gr6_latency.py`.
+**G-R7 pre-registered 2026-10-08** in TRAINING §4 — the
+bounded-reuse follow-up: workspace snapshot (≤ 1 MiB per active
+set) carries the warm-flatness bar; reconstruction LRU diagnostic
+(expected still failing, decomposition only); cold arm cross-checks
+G-R6; reuse answered as endpoints + amortization formula. No runner
+yet.
 
 ---
 
