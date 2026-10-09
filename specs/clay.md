@@ -230,9 +230,10 @@ Build notes from Phase 1:
 *`derivation.md` section 8 (2026-10-09), written before any R0/R1*
 *runner existed. Amend there, never here, and never after data.*
 
-- [ ] **R0. Depth.** 200 concepts at recipe depth 1, 2, 4, 8.
+- [x] **R0. Depth.** 200 concepts at recipe depth 1, 2, 4, 8. — **PASS, 3 seeds** (2026-10-09, `experiments/r0_depth.py`, `results/r0_depth.json`, exit 0, 268 s).
   - Pass: 100% exact at every depth; breaking one link makes dependents refuse (100% refused, 0 wrong).
   - Record: time per depth (expect about 37 ms per level).
+  - Result: **600/600 exact at every depth** (200 queried x 3 seeds at d = 1/2/4/8), refused 0, **wrong 0** at the verdict bar z* = 5.0 (derivation.md 8.1). Break-link erased one real link one level below the queried set: dependents refused **3/152/156/161 = 100%** with wrong 0 at d = 1/2/4/8, non-dependents exact 597/448/444/439, wrong 0. Restore returned M byte-identical to the pre-break digest with all queried exact again (R0.restore reported separately, derivation.md section 3). Storage 480/496/528/592 pairs against the 800-pair flat reference. 9,432 decodes at **24.2 ms/hop**; cold resolution 1/3/15/255 hops at d = 1/2/4/8 (PAIRS = 2 fan-out, disclosed in derivation.md 8.3), so per-level cost sits under clay.md's 37 ms reference. Diagnostics published, never the verdict: z 6.5 and z 4.5 both 600/600 exact, wrong 0.
 - [ ] **R1. Recipe size versus capacity.** Recipes of 2, 3, 4 pairs per concept in one file.
   - Pass: at least 300 concepts per file, all exact, at 3 pairs or fewer (flat 8-field baseline: 100).
   - Record: concepts per file against pairs per recipe. Check every concept.

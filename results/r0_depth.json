@@ -1,0 +1,1087 @@
+{
+ "gate": "R0",
+ "spec": "specs/clay.md section 6.1 (bar, verbatim) via specs/derivation.md section 8.3 (frozen 2026-10-09, before this runner existed)",
+ "bars": {
+  "exact_at_every_depth": true,
+  "break_dependents": "100% refused",
+  "wrong": 0,
+  "z_verdict": 5.0,
+  "z_diagnostics": [
+   6.5,
+   4.5
+  ],
+  "record": "ms per hop (clay.md's ~37 ms/level is a CPU-era reference, not a bar)"
+ },
+ "protocol": {
+  "depths": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "queried_per_depth": 200,
+  "pool_per_level": 8,
+  "distractors": 40,
+  "pairs_per_recipe": 2,
+  "ops_structure": [
+   "isa",
+   "part_of"
+  ],
+  "ops_distractor": [
+   "causes",
+   "isa"
+  ],
+  "primitives": 1024,
+  "population": "full, never sampled"
+ },
+ "env": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cu130",
+  "device": "cpu",
+  "atoms_generated_on": "cpu (E1 digest law)"
+ },
+ "storage": {
+  "pairs_by_depth": {
+   "1": 480,
+   "2": 496,
+   "4": 528,
+   "8": 592
+  },
+  "flat_pairs_reference": 800
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "depths": {
+    "1": {
+     "storage": {
+      "nodes": 240,
+      "pairs": 480,
+      "queried": 200,
+      "pool_concepts": 0,
+      "distractors": 40,
+      "codebook_rows": 1264,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      },
+      "6.5": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      },
+      "4.5": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      }
+     },
+     "cold_resolution": {
+      "hops": 1,
+      "ms_per_hop": 0.025
+     },
+     "break": {
+      "node": "r0-s1-Q-0",
+      "pair": 0,
+      "dependents_in_queried": 1,
+      "dependents_refused": 1,
+      "dependents_wrong": 0,
+      "non_dependents": 199,
+      "non_dependents_exact": 199,
+      "non_dependents_wrong": 0,
+      "phase_calls": 240,
+      "phase_ms_per_hop": 0.025
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "2": {
+     "storage": {
+      "nodes": 248,
+      "pairs": 496,
+      "queried": 200,
+      "pool_concepts": 8,
+      "distractors": 40,
+      "codebook_rows": 1272,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      },
+      "6.5": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      },
+      "4.5": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      }
+     },
+     "cold_resolution": {
+      "hops": 3,
+      "ms_per_hop": 0.027
+     },
+     "break": {
+      "node": "r0-s1-L1-0",
+      "pair": 0,
+      "dependents_in_queried": 46,
+      "dependents_refused": 46,
+      "dependents_wrong": 0,
+      "non_dependents": 154,
+      "non_dependents_exact": 154,
+      "non_dependents_wrong": 0,
+      "phase_calls": 248,
+      "phase_ms_per_hop": 0.026
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "4": {
+     "storage": {
+      "nodes": 264,
+      "pairs": 528,
+      "queried": 200,
+      "pool_concepts": 24,
+      "distractors": 40,
+      "codebook_rows": 1288,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      },
+      "6.5": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      },
+      "4.5": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      }
+     },
+     "cold_resolution": {
+      "hops": 15,
+      "ms_per_hop": 0.022
+     },
+     "break": {
+      "node": "r0-s1-L3-0",
+      "pair": 0,
+      "dependents_in_queried": 50,
+      "dependents_refused": 50,
+      "dependents_wrong": 0,
+      "non_dependents": 150,
+      "non_dependents_exact": 150,
+      "non_dependents_wrong": 0,
+      "phase_calls": 264,
+      "phase_ms_per_hop": 0.023
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "8": {
+     "storage": {
+      "nodes": 296,
+      "pairs": 592,
+      "queried": 200,
+      "pool_concepts": 56,
+      "distractors": 40,
+      "codebook_rows": 1320,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      },
+      "6.5": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      },
+      "4.5": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      }
+     },
+     "cold_resolution": {
+      "hops": 255,
+      "ms_per_hop": 0.023
+     },
+     "break": {
+      "node": "r0-s1-L7-0",
+      "pair": 0,
+      "dependents_in_queried": 59,
+      "dependents_refused": 59,
+      "dependents_wrong": 0,
+      "non_dependents": 141,
+      "non_dependents_exact": 141,
+      "non_dependents_wrong": 0,
+      "phase_calls": 296,
+      "phase_ms_per_hop": 0.022
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "depths": {
+    "1": {
+     "storage": {
+      "nodes": 240,
+      "pairs": 480,
+      "queried": 200,
+      "pool_concepts": 0,
+      "distractors": 40,
+      "codebook_rows": 1264,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      },
+      "6.5": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      },
+      "4.5": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      }
+     },
+     "cold_resolution": {
+      "hops": 1,
+      "ms_per_hop": 0.021
+     },
+     "break": {
+      "node": "r0-s2-Q-0",
+      "pair": 0,
+      "dependents_in_queried": 1,
+      "dependents_refused": 1,
+      "dependents_wrong": 0,
+      "non_dependents": 199,
+      "non_dependents_exact": 199,
+      "non_dependents_wrong": 0,
+      "phase_calls": 240,
+      "phase_ms_per_hop": 0.021
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "2": {
+     "storage": {
+      "nodes": 248,
+      "pairs": 496,
+      "queried": 200,
+      "pool_concepts": 8,
+      "distractors": 40,
+      "codebook_rows": 1272,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      },
+      "6.5": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      },
+      "4.5": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      }
+     },
+     "cold_resolution": {
+      "hops": 3,
+      "ms_per_hop": 0.021
+     },
+     "break": {
+      "node": "r0-s2-L1-0",
+      "pair": 0,
+      "dependents_in_queried": 54,
+      "dependents_refused": 54,
+      "dependents_wrong": 0,
+      "non_dependents": 146,
+      "non_dependents_exact": 146,
+      "non_dependents_wrong": 0,
+      "phase_calls": 248,
+      "phase_ms_per_hop": 0.021
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "4": {
+     "storage": {
+      "nodes": 264,
+      "pairs": 528,
+      "queried": 200,
+      "pool_concepts": 24,
+      "distractors": 40,
+      "codebook_rows": 1288,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      },
+      "6.5": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      },
+      "4.5": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      }
+     },
+     "cold_resolution": {
+      "hops": 15,
+      "ms_per_hop": 0.023
+     },
+     "break": {
+      "node": "r0-s2-L3-0",
+      "pair": 0,
+      "dependents_in_queried": 52,
+      "dependents_refused": 52,
+      "dependents_wrong": 0,
+      "non_dependents": 148,
+      "non_dependents_exact": 148,
+      "non_dependents_wrong": 0,
+      "phase_calls": 264,
+      "phase_ms_per_hop": 0.023
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "8": {
+     "storage": {
+      "nodes": 296,
+      "pairs": 592,
+      "queried": 200,
+      "pool_concepts": 56,
+      "distractors": 40,
+      "codebook_rows": 1320,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      },
+      "6.5": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      },
+      "4.5": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      }
+     },
+     "cold_resolution": {
+      "hops": 255,
+      "ms_per_hop": 0.022
+     },
+     "break": {
+      "node": "r0-s2-L7-0",
+      "pair": 0,
+      "dependents_in_queried": 47,
+      "dependents_refused": 47,
+      "dependents_wrong": 0,
+      "non_dependents": 153,
+      "non_dependents_exact": 153,
+      "non_dependents_wrong": 0,
+      "phase_calls": 296,
+      "phase_ms_per_hop": 0.022
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "depths": {
+    "1": {
+     "storage": {
+      "nodes": 240,
+      "pairs": 480,
+      "queried": 200,
+      "pool_concepts": 0,
+      "distractors": 40,
+      "codebook_rows": 1264,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      },
+      "6.5": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      },
+      "4.5": {
+       "exact": 240,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 240
+      }
+     },
+     "cold_resolution": {
+      "hops": 1,
+      "ms_per_hop": 0.029
+     },
+     "break": {
+      "node": "r0-s3-Q-0",
+      "pair": 0,
+      "dependents_in_queried": 1,
+      "dependents_refused": 1,
+      "dependents_wrong": 0,
+      "non_dependents": 199,
+      "non_dependents_exact": 199,
+      "non_dependents_wrong": 0,
+      "phase_calls": 240,
+      "phase_ms_per_hop": 0.024
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "2": {
+     "storage": {
+      "nodes": 248,
+      "pairs": 496,
+      "queried": 200,
+      "pool_concepts": 8,
+      "distractors": 40,
+      "codebook_rows": 1272,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      },
+      "6.5": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      },
+      "4.5": {
+       "exact": 248,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 248
+      }
+     },
+     "cold_resolution": {
+      "hops": 3,
+      "ms_per_hop": 0.022
+     },
+     "break": {
+      "node": "r0-s3-L1-0",
+      "pair": 0,
+      "dependents_in_queried": 52,
+      "dependents_refused": 52,
+      "dependents_wrong": 0,
+      "non_dependents": 148,
+      "non_dependents_exact": 148,
+      "non_dependents_wrong": 0,
+      "phase_calls": 248,
+      "phase_ms_per_hop": 0.021
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "4": {
+     "storage": {
+      "nodes": 264,
+      "pairs": 528,
+      "queried": 200,
+      "pool_concepts": 24,
+      "distractors": 40,
+      "codebook_rows": 1288,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      },
+      "6.5": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      },
+      "4.5": {
+       "exact": 264,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 264
+      }
+     },
+     "cold_resolution": {
+      "hops": 15,
+      "ms_per_hop": 0.027
+     },
+     "break": {
+      "node": "r0-s3-L3-0",
+      "pair": 0,
+      "dependents_in_queried": 54,
+      "dependents_refused": 54,
+      "dependents_wrong": 0,
+      "non_dependents": 146,
+      "non_dependents_exact": 146,
+      "non_dependents_wrong": 0,
+      "phase_calls": 264,
+      "phase_ms_per_hop": 0.027
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    },
+    "8": {
+     "storage": {
+      "nodes": 296,
+      "pairs": 592,
+      "queried": 200,
+      "pool_concepts": 56,
+      "distractors": 40,
+      "codebook_rows": 1320,
+      "flat_pairs_reference": 800
+     },
+     "verdicts": {
+      "5.0": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "6.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      },
+      "4.5": {
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 200
+      }
+     },
+     "diagnostics_all_nodes": {
+      "5.0": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      },
+      "6.5": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      },
+      "4.5": {
+       "exact": 296,
+       "refused": 0,
+       "wrong": 0,
+       "instance": 296
+      }
+     },
+     "cold_resolution": {
+      "hops": 255,
+      "ms_per_hop": 0.036
+     },
+     "break": {
+      "node": "r0-s3-L7-0",
+      "pair": 0,
+      "dependents_in_queried": 55,
+      "dependents_refused": 55,
+      "dependents_wrong": 0,
+      "non_dependents": 145,
+      "non_dependents_exact": 145,
+      "non_dependents_wrong": 0,
+      "phase_calls": 296,
+      "phase_ms_per_hop": 0.029
+     },
+     "restore": {
+      "digest_match": true,
+      "queried_exact": 200,
+      "queried_wrong": 0,
+      "queried_refused": 0
+     }
+    }
+   }
+  }
+ ],
+ "pooled": {
+  "1": {
+   "5.0": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "6.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "4.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   }
+  },
+  "2": {
+   "5.0": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "6.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "4.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   }
+  },
+  "4": {
+   "5.0": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "6.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "4.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   }
+  },
+  "8": {
+   "5.0": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "6.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   },
+   "4.5": {
+    "exact": 600,
+    "refused": 0,
+    "wrong": 0,
+    "instance": 600
+   }
+  }
+ },
+ "break_link": {
+  "1": {
+   "dependent": 3,
+   "refused": 3,
+   "wrong": 0,
+   "non_dependent": 597,
+   "non_dep_exact": 597,
+   "non_dep_wrong": 0
+  },
+  "2": {
+   "dependent": 152,
+   "refused": 152,
+   "wrong": 0,
+   "non_dependent": 448,
+   "non_dep_exact": 448,
+   "non_dep_wrong": 0
+  },
+  "4": {
+   "dependent": 156,
+   "refused": 156,
+   "wrong": 0,
+   "non_dependent": 444,
+   "non_dep_exact": 444,
+   "non_dep_wrong": 0
+  },
+  "8": {
+   "dependent": 161,
+   "refused": 161,
+   "wrong": 0,
+   "non_dependent": 439,
+   "non_dep_exact": 439,
+   "non_dep_wrong": 0
+  }
+ },
+ "restore_failures": [],
+ "timing": {
+  "decode_calls": 9432,
+  "decode_seconds": 228.341,
+  "ms_per_hop": 24.209,
+  "cold_hops_by_depth": {
+   "1": 1,
+   "2": 3,
+   "4": 15,
+   "8": 255
+  }
+ },
+ "checks": {
+  "exact_all_depths_at_z5": true,
+  "break_dependents_refused_wrong_zero": true,
+  "wrong_zero_everywhere": true,
+  "restore_digest_and_exact": true
+ },
+ "PASS": true,
+ "elapsed_s": 268.4
+}
