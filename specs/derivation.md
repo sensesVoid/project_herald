@@ -322,3 +322,4 @@ recipe. Check every concept."*
 | date | change | why |
 |---|---|---|
 | 2026-10-09 | section created; z\* = 5.0, relations {isa, part_of, causes}, handle reading, grids and bars frozen | pre-registration, no runner exists yet |
+| 2026-10-09 | **R1 runner fix, disclosed here (log-here-first inverted, as TRAINING section 7 did for G-R1):** `targets_for` originally drew its pool sized by `n`, so the writer and the evaluator disagreed on ground truth at every N below the maximum - a grid-wide fabricated FAIL. Caught by `--smoke` **before any verdict run**; fixed to a pool of primitives plus concepts `0..i-1`, independent of `n` and never referencing a row before it exists in the codebook. | bars, grids, seeds, z, thresholds and population all unchanged; only the runner's ground-truth derivation moved, and no data had been collected when it moved. R0's runner needed no such fix. |

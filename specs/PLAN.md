@@ -292,6 +292,8 @@ per-representation: headline 6.5 untouched. Numbers in
 `specs/TRAINING.md` §4, result `results/gr8_hopz.json`, runner
 `experiments/gr8_hopz.py`.
 
+**R0 + R1 ran 2026-10-09 — ✅ PASS both** (clay.md §6.1's derivation gates; bars frozen in `specs/derivation.md` §8 before either runner existed). R0 `experiments/r0_depth.py` (268 s): **600/600 exact at depths 1/2/4/8** (200 queried x 3 seeds) at z\* = 5.0, refused 0, wrong 0, break-link 100% refused, restore M byte-identical, 24.2 ms/hop. R1 `experiments/r1_recipe_size.py` (1,121 s): cap **400/400/500 at p=2 and 300/300/300 at p=3** clears the 300-concept bar on every seed (p=4 200/200/200, curve only), and the measured flat 8-field control **100/100/100** reproduces clay.md's reference baseline. Results: `results/results.json :: goal_gates.{R0,R1}`; boxes ticked in clay.md §6.1. Next in clay.md §7's order: **M0–M2**.
+
 ---
 
 ## 4. Standing rules
