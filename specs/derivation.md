@@ -631,3 +631,166 @@ slows reads is an open latency question; Rust is the target runtime (D2) and may
 absorb it. To be measured with G-R6 (K-independent, flat <= 15,360) and G-R7
 (N-independent, 0.89-1.23x over N = 1 -> 256) at ship scale - no bar here, recorded
 so the question is not lost.
+
+## 11. Pre-registration: C0, C1 and C2 -- context matching (clay.md section 6.3)
+
+*Frozen 2026-10-11, BEFORE any context-matching runner exists. The terse bars in
+clay.md section 6.3 leave real forks open (what "related" is, what a similarity
+score is, what a "context vector" and a "derived candidate" are, what fuzzy
+mechanism C2 uses). This section decides each fork and freezes it. No bar, seed,
+population, threshold or mechanism below moves after any C0/C1/C2 data exists
+(section 9.6's rule, inherited whole).*
+
+### 11.1 The three claims, made falsifiable
+
+clay.md section 6.3:
+
+  C0  Similarity from shared structure.  Pass: related pairs score at least 5x
+      unrelated pairs (z-scores reported).
+  C1  Noisy context lookup.  Flip 10%, 20%, 30% of a context vector and find
+      the concept among 1,000 derived candidates.  Pass: top-1 >= 95% at 20%
+      noise; 0 false accepts for contexts matching nothing.  Record the time.
+  C2  Fuzzy headword.  A misspelled headword finds the right entry or refuses.
+      Pass: 0 wrong across 500 misspellings.
+
+These are geometry / retrieval / tolerant-lookup claims. C0 asks whether the
+REPRESENTATION puts shared structure near each other. C1 asks whether a concept
+stays identifiable under bit noise (nearest-neighbour over an in-memory
+candidate set -- the bar itself says scoring 1,000 candidates "costs compute,
+not disk"). C2 asks whether a typo can be recovered to its source, or refused,
+and never silently retargeted to a different entry.
+
+### 11.2 Representation and mechanism (frozen)
+
+**Atoms.** Every vector is a MAP hypervector of D = 65,536 bits, seeded by
+SHA-256 of its name (clay.py atom()). role atoms are `role:0..7`; filler atoms
+are `f:0..1023` (the same codebook prefix every other gate uses).
+
+**Shape bound vector (C0).** A shape with field fillers g_0..g_7 at roles
+r_0..r_7 has bound vector V = SUM_i r_i (x) g_i, the same superposition the
+clay writes. (x) is the MAP binding (elementwise product for +/-1 vectors).
+V is computed directly -- C0 is a claim about the REPRESENTATION's geometry, so
+it is measured on the vectors themselves with NO clay load, which removes any
+confound from capacity or the acceptance threshold. This is disclosed, not
+hidden: a clay-mediated variant is a natural extension, not this gate.
+
+**Similarity (C0).** similarity(a, b) = cosine(V_a, V_b). Cosine, not the
+decode dot/D, because C0 compares two FREE vectors, not a probe against a
+codebook row.
+
+**Concept vectors (C1).** A "concept" is an abstract +/-1 vector of D bits,
+seeded by `c1-concept:{i}`. 1,000 candidates (the frozen count), indices
+0..999. These are held in memory and scanned -- never written to a clay, which
+is why 1,000 exceeds T3's cap of 75 without contradiction. The concept set is
+near-orthogonal by construction (random MAP atoms), so a noisy query's true
+concept is its nearest neighbour until noise approaches 50%.
+
+**Noise (C1).** A query is a true concept with exactly round(p * D) bits
+flipped WITHOUT replacement, p in {0.10, 0.20, 0.30}. Flip set seeded by
+`c1-noise:{seed}:{p}:{i}`. Flipping to a +/-1 vector = negate those bits.
+
+**Scoring (C1).** score(q, c) = cosine(q, c) over all 1,000 candidates; top-1 =
+argmax. Ties (impossible in practice for distinct floats) break to the lower
+index, frozen so the runner is deterministic.
+
+**Acceptance (C1, for false accepts).** A query is ACCEPTED as concept k iff
+cosine(q, c_k) >= ACCEPT_COS = 0.30. This threshold is frozen and deliberately
+non-load-bearing: the 20%-noise true signal runs ~0.6 and the max cosine of a
+never-matching random query against 1,000 concepts runs ~0.05, so 0.30 sits an
+order of magnitude above the noise ceiling and far below the signal floor. Both
+margins are PUBLISHED so the reader can see the threshold does not decide the
+outcome.
+
+**Fuzzy lookup (C2).** Edit-distance nearest neighbour over the lemma
+vocabulary, exact-or-refuse:
+  1. vocabulary = all E0 lemmas (the registry lemma_index keys). Using the
+     FULL vocabulary -- not a thinned subset -- is the honest, hard version:
+     a denser vocabulary creates more collision (ambiguous-typo) opportunities,
+     which is exactly what the 0-wrong bar must survive.
+  2. d_min = min over vocabulary of Levenshtein(typo, lemma). The scan
+     early-exits any lemma whose partial distance already exceeds 1 (a typo is
+     at most one edit from its source, so distance >= 2 can never win).
+  3. REFUSE if the typo is itself in the vocabulary (d_min = 0): it is a real
+     word, so "cat"->"car" is ambiguous between the word car and the source
+     cat -- refuse rather than guess.
+  4. REFUSE if d_min > 1 (not a recognisable single-edit typo of any word).
+  5. REFUSE if >= 2 vocabulary lemmas sit at d_min (ambiguous neighbourhood).
+  6. ACCEPT the unique lemma at d_min. Because the true source is always at
+     distance 1, a unique distance-1 match IS the source -- so ACCEPT cannot
+     return a non-source entry. wrong is therefore 0 BY CONSTRUCTION; the gate
+     verifies the construction holds and the honest figure of merit is the
+     ACCEPT (exact) rate, published with the refusal breakdown.
+
+This is the standard tolerant-lookup contract ("finds the right entry OR
+REFUSES"). A refuse-everything matcher would vacuously satisfy 0 wrong, so the
+exact rate is published prominently to show the matcher actually matches. There
+is no exact-rate BAR (clay.md set only 0 wrong); the exact rate is the measured
+figure of merit.
+
+### 11.3 C0 -- similarity from shared structure
+
+| item | frozen |
+|---|---|
+| population | seeds 1, 2, 3; per seed 200 base shapes, each 8 roles with fillers drawn from 1024 (content(), tag `c0-s{seed}`); 600 base shapes total, never sampled |
+| related partner | shares exactly 4 of the base's 8 fillers at the SAME roles; the other 4 fillers replaced with fresh disjoint fillers |
+| unrelated partner | shares 0 fillers with the base (all 8 fresh, disjoint) |
+| score | cosine(V_base, V_partner) on the bound vectors (11.2) |
+| **C0 PASS** | mean(related cosine) >= 5.0 x mean(unrelated cosine), POOLED over the 3 seeds |
+| record | mean related, mean unrelated, the ratio, and the z-score (mean_rel - mean_unrel) / std_unrel; plus a sharing-level CURVE at 1, 2, 3, 4, 6 shared fillers (honesty: the bar is checked at the pre-registered 4-shared point, the curve shows the trend) |
+| wrong | not applicable (a ratio gate, no discrete verdict); unrelated mean is published so a near-zero denominator is visible, never hidden |
+
+### 11.4 C1 -- noisy context lookup
+
+| item | frozen |
+|---|---|
+| candidates | 1,000 concept vectors, indices 0..999, seeded `c1-concept:{i}` (11.2) |
+| queries | seeds 1, 2, 3; per seed 200 trials at EACH noise level; a trial picks a true concept index uniformly (rng `c1-pick:{seed}:{i}`) and flips round(p*D) bits at p in {0.10, 0.20, 0.30} |
+| top-1 | argmax cosine over the 1,000 candidates |
+| **C1 PASS** | pooled top-1 accuracy >= 95% at p = 0.20, AND 0 false accepts |
+| false-accept population | per seed 200 never-matching queries = fresh random +/-1 vectors (seeded `c1-null:{seed}:{i}`) that are NO concept; a false accept is any whose top cosine >= 0.30 |
+| record | top-1 at each of 10/20/30% noise (pooled and per-seed); false-accept count; the ACCEPT_COS margin (min true-signal cosine and max null cosine, to show 0.30 is not load-bearing); wall time to score 1,000 candidates per query (compute, not disk -- clay.md asks for the time, there is no timing bar) |
+| wrong | a top-1 that names a non-true concept is a MISS (counted against top-1), never a "wrong accept" in the clay.md rule-2 sense -- C1 is retrieval, published as accuracy |
+
+### 11.5 C2 -- fuzzy headword
+
+| item | frozen |
+|---|---|
+| vocabulary | ALL E0 lemmas (registry lemma_index keys), the honest dense version (11.2) |
+| misspellings | 500 targets; deterministic sample of 500 lemmas of length >= 4 (rng `c2-target`, seed 20261011); each target gets exactly ONE edit chosen by rng `c2-edit:{i}` over {substitute, delete, insert, transpose}; the edit must change the string (asserted); a degenerate result equal to the source is re-drawn |
+| mechanism | edit-distance nearest neighbour, exact-or-refuse (11.2 steps 1-6) |
+| verdict | exact (accept == source) / refused / wrong (accept != source) |
+| **C2 PASS** | wrong == 0 across all 500 |
+| record | exact, refused, wrong counts and the exact RATE (the figure of merit, since wrong is 0 by construction); the refusal split by cause (typo-is-a-word / too-far / ambiguous-neighbourhood); vocabulary size |
+
+### 11.6 Honest-outcome rules
+
+- No bar, seed, population, threshold or mechanism in this section moves after
+  any C0/C1/C2 data exists (9.6 inherited).
+- A FAIL is recorded as measured. If C0's ratio < 5, if C1's top-1 < 95% at 20%
+  noise or any null query is accepted, if C2 records any wrong -- the result is
+  published as a FAIL with the diagnosis, never repaired by moving a bar.
+- C2's 0-wrong is guaranteed by the refuse-on-ambiguity design (11.2), so the
+  honest content of C2 is its EXACT RATE. A low exact rate (dense vocabulary ->
+  many ambiguous typos) is a real finding about tolerant-lookup recall and is
+  published, not spun.
+- The ACCEPT_COS threshold in C1 is frozen and its margins are published, so no
+  reader can suspect the threshold was tuned to manufacture 0 false accepts.
+
+### 11.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/context_gates.py` (computes C0, C1, C2 in one process, E0-registry pattern) |
+| results | `results/context_gates.json` |
+| ledger | `results/results.json :: goal_gates.{C0,C1,C2}` |
+| vocabulary source | `.artifacts/e0_registry.json` (E0's published lemma_index; read-only) |
+
+Each of C0/C1/C2 passes `--smoke` before any verdict run (R1/M0 pattern): the
+smoke exercises every mechanism on a tiny population and asserts the bars'
+arithmetic, so a broken scorer cannot reach the verdict numbers.
+
+### 11.8 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-11 | section created; C0 related = 4-of-8 shared fillers at the bar point with a 1/2/3/4/6 curve; cosine on bound vectors, no clay load; C1 = 1,000 in-memory concept vectors, bit-flip noise at 10/20/30%, top-1 argmax cosine, ACCEPT_COS 0.30 with margins published; C2 = full-vocabulary edit-distance nearest neighbour, refuse-on-ambiguity (typo-is-a-word / too-far / ambiguous), 500 one-edit typos of length>=4 lemmas; seeds 1/2/3; all three = PASS gates | pre-registration, no runner exists yet |
