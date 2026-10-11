@@ -247,12 +247,15 @@ Build notes from Phase 1:
 
 ### 6.2 Rules plus exceptions (the large-gain hypothesis)
 
-- [ ] **M0. Toy morphology.** 20 stems and 10 affix rules give 200 derived words; 10% are exceptions. Store the rules once, the stems, and only the exceptions.
+- [x] **M0. Toy morphology.** 20 stems and 10 affix rules give 200 derived words; 10% are exceptions. Store the rules once, the stems, and only the exceptions. — **PASS, 3 seeds** (2026-10-11, `experiments/m0_morphology.py`, `results/m0_morphology.json`, exit 0, 146.7 s).
   - Pass: all 200 exact; stored pairs at most 25% of flat storage.
-- [ ] **M1. Unwritten-by-rule boundary.** Ask for a combination the rule allows but nobody wrote.
+  - Result: **200/200 exact, refused 0, wrong 0 on every seed** at z\* = 5.0 (derivation.md 9.3), splits exception 20/20 and derived 180/180 per seed; stored **330 pairs = 20.625% of the 1600-pair flat reference** (bar 400), the frozen 170 + 8E build prediction at E = 20. Diagnostics z 6.5 and 4.5 also 200/200 with wrong 0. 5.2 / 5.4 / 5.9 ms per word; 3 distinct clay digests (seed-blindness guard). Run-1 runner bug disclosed in derivation.md 9.8 before the fix.
+- [x] **M1. Unwritten-by-rule boundary.** Ask for a combination the rule allows but nobody wrote.
   - Record: whether it is evoked and whether the system labels it as derived, not remembered. This tests D1.
-- [ ] **M2. Exception drift.** Add exceptions until the saving falls below 2× flat.
+  - Result: **RECORD: evoked 180/180 per seed** from the excluded combinations - rule and stem present, word never written (vacuity guard held, 180 non-empty per seed), refused 0, **wrong 0**; provenance labels **{derived: 180, remembered: 0} on all 3 seeds**, read from the entry's own address flag with no shape_id (D1 as amended 2026-10-11). D1's label test is clean.
+- [x] **M2. Exception drift.** Add exceptions until the saving falls below 2× flat. — **RECORD, 3 seeds** (2026-10-11, same run).
   - Record: the exception rate where the rule stops paying.
+  - Result: **break at E = 79 on every seed** - 802 pairs, saving 1.995, exception rate 0.395 - exactly the pre-registered prediction (derivation.md 9.5), resolved on the grid rather than bracketed. Stored pairs matched 170 + 8E at every E on every seed; **wrong 0 across all 16 E x 3 seeds**. Past the break accuracy degrades by refusal, never wrong: first refusal at E = 100 (970 pairs; exact 199/193/198), at E = 200 exact 62/65/69 with 131-138 refused - the onset sits just above the flat reference's own measured capacity (800 pairs = 100 shapes at z\* 5.0, R1's flat control). Published, never a bar.
 
 ### 6.3 Context matching
 
