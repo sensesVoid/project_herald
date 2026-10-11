@@ -1,0 +1,73 @@
+{
+ "gate": "D4-0",
+ "namespace": "goal_gates",
+ "spec": "derivation.md section 10.4 (ADOPTED 2026-10-11)",
+ "question": "can every registry entry be addressed by a signature recomputed from its canonical payload (the pointer), with the packed artifact storing zero address strings and clearing the byte bar, and every address regenerating byte-identically in a fresh process?",
+ "protocol": {
+  "population": "all 117659 E0 entries, no sampling",
+  "canonical_payload": "payload-source pointer 'pos:offset' (unique; a lemma-only payload collides)",
+  "sig": "hex(SHA-256(canonical payload))",
+  "address": "atom('sig:' + sig); atom determinism is E1's result",
+  "fresh_process": "child rebuilds corpus -> registry -> sigs -> atoms"
+ },
+ "bars": {
+  "regen_addresses_byte_identical": "100% (all 117,659, parent vs fresh child)",
+  "zero_address_strings": "0 EN- id bytes in the packed artifact",
+  "total_bytes_max": 2800000,
+  "frozen_components": {
+   "lemma_floor": 1706955,
+   "provenance": 14708,
+   "payload_pointers": 941272,
+   "sum": 2662935,
+   "one_point_oh_five_x": 2796081
+  }
+ },
+ "measurements": {
+  "n_entries": 117659,
+  "n_distinct_sigs": 117659,
+  "collision_guard_holds": true,
+  "sig_sha256_parent": "9228dcf4e081f8953842a624d735049fe508663737bf207cc3e1edcdc3b6a171",
+  "atom_sha256_parent": "39d66a195f9ac25bd24bd4bbc85aabd144eb7f2d5fa4b3f4d76d6db6d8ddacad",
+  "parent_atom_seconds": 455.0,
+  "child": {
+   "pid": 11180,
+   "n": 117659,
+   "sig_sha256": "9228dcf4e081f8953842a624d735049fe508663737bf207cc3e1edcdc3b6a171",
+   "atom_sha256": "39d66a195f9ac25bd24bd4bbc85aabd144eb7f2d5fa4b3f4d76d6db6d8ddacad",
+   "digest_seconds": 448.1,
+   "smoke": false,
+   "seconds": 460.5
+  },
+  "child_error": null,
+  "artifact_accounting": {
+   "header_bytes": 24,
+   "lemma_floor_bytes": 1706955,
+   "n_lemmas": 149229,
+   "payload_pointer_bytes": 941272,
+   "provenance_bytes": 14708,
+   "total_bytes": 2662959,
+   "n_entries": 117659
+  },
+  "artifact_address_scan": {
+   "needles": {
+    "EN-W-": 0,
+    "EN-P-": 0,
+    "EN-D-": 0,
+    "EN-#-": 0
+   },
+   "total_id_hits": 0,
+   "zero_address_strings": true,
+   "artifact_bytes_scanned": 2662959
+  },
+  "registry_bytes_today": 11412636,
+  "byte_reduction_vs_registry": 8749677
+ },
+ "checks": {
+  "collision_guard_unique_sigs": true,
+  "regen_byte_identical": true,
+  "zero_address_strings": true,
+  "bytes_within_bar": true,
+  "wrong_zero": true
+ },
+ "elapsed_s": 927.5
+}
