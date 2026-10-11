@@ -323,3 +323,144 @@ recipe. Check every concept."*
 |---|---|---|
 | 2026-10-09 | section created; z\* = 5.0, relations {isa, part_of, causes}, handle reading, grids and bars frozen | pre-registration, no runner exists yet |
 | 2026-10-09 | **R1 runner fix, disclosed here (log-here-first inverted, as TRAINING section 7 did for G-R1):** `targets_for` originally drew its pool sized by `n`, so the writer and the evaluator disagreed on ground truth at every N below the maximum - a grid-wide fabricated FAIL. Caught by `--smoke` **before any verdict run**; fixed to a pool of primitives plus concepts `0..i-1`, independent of `n` and never referencing a row before it exists in the codebook. | bars, grids, seeds, z, thresholds and population all unchanged; only the runner's ground-truth derivation moved, and no data had been collected when it moved. R0's runner needed no such fix. |
+
+---
+
+## 9. Pre-registration: M0, M1 and M2 (clay.md section 6.2)
+
+*Frozen 2026-10-11, before any `experiments/m0_*`, `experiments/m1_*` or
+`experiments/m2_*` file exists. clay.md section 6.2 owns the bars (quoted
+verbatim below); this section freezes everything clay.md leaves unspecified.
+Once data exists, nothing here changes - amendments go in the log at the
+bottom, before any runner is written.*
+
+### 9.1 The forks, decided before writing
+
+| open item | decision | who / when |
+|---|---|---|
+| z bar for M0-M2 | **z\* = 5.0** - intra-representation carry from section 8.1: compiled ternary probe, role-bound filler decode, union codebook, `dot/D`. The read path M0/M1/M2 use is R0/R1's own decode, so TRAINING section 5's bar-per-representation law permits the carry only because the representation is unchanged. 6.5 (layer-1 headline) and 4.5 (G-R8 hop-z) published as **diagnostics only**, never as the verdict. | carried from 8.1, 2026-10-11 |
+| what counts as one "pair" | **one role-filler binding written into the clay.** A stem stored flat at 8 fields = 8 pairs. A rule stored as one relation pair = 1 pair. A derived word stored as an exception = its own 8 field-pairs. This is the unit clay.md's 800-pair flat reference already uses. | decided here |
+| flat reference for M0's 25% | 200 derived words x 8 fields = **1600 pairs**, the same flat 8-field accounting R1 measured (100 words = 800 pairs). M0's bar: stored pairs <= 400. | decided here |
+| how a stem is stored | **flat, 8 fields**, exactly as layer-1 shapes: `shape_key`-style key over the stem's own 8 fields, addressed by name per section 2 (never a shape_id - clay.md D1 amended and encoding.md 12 landed this 2026-10-11, commit dbb6229). | decided here |
+| how a rule is stored | **one relation pair**, section 2's own unit: `store(rule_name, "applies_to", slot(stem_class))` - no, frozen precisely: `store(rule_name, "produces", slot(derived_class))`, i.e. the rule binds its affix to the field-slot pattern it writes. The rule itself is a **name atom**; its transform lives in the codebook, not in extra pairs. | decided here |
+| what a derived word is | 8 fields, **computed** from (stem fields, rule transform) by a deterministic `apply_rule(stem, rule)`. It is written **only** when it is an exception. Non-exceptions are never written - that is what M0 is measuring. | decided here |
+| exception selection | 10% of the 200 = **20 exceptions**, chosen by `default_rng(clay._seed_of(f"m0|{seed}|exception"))`, fixed **before** the build. Exceptions are stored flat at 8 pairs each. | decided here |
+| seeds | 1, 2, 3 - one clay file per seed (law: a reused file holds the last seed's content) | inherited from 8.3 |
+| provenance label for M1 | a flag on the entry keyed by its own address (word/frame), per clay.md D1 as amended 2026-10-11. **Not an allocated shape_id.** | landed dbb6229 |
+
+### 9.2 Representation and mechanism (frozen)
+
+- **Vocabulary**: 20 stems, 10 affix rules, fixed strings for seeds 1/2/3
+  (stem `s00..s19`, rule `r00..r09`), so all three seeds share one morphology
+  and differ only in field content and exception choice.
+- **`apply_rule(fields, rule)`** is pure and seeded: `fields[i]` for
+  `i in 0..7`, with rule `r` rewriting the single field at `pos(r)` to
+  `affix_value(r, seed)`. One field changes per rule - the minimal shape that
+  still makes a rule *do* something measurable.
+- **Store**: stems (8 pairs each) + rules (1 pair each) + exceptions (8 pairs
+  each). **Do not store non-exception derived words at all.**
+- **Evocation of a derived word `w = apply_rule(stem, rule)`** - the answer is
+  computed, and the clay's job is to serve the two ingredients:
+  1. **decode the stem's 8 fields** from the clay (one z-verdicted read);
+  2. **decode the rule's relation pair** - which affix slot it writes (one
+     z-verdicted read);
+  3. `apply_rule(stem_fields, rule)` offline -> the word's 8 fields.
+  There is **no** read of `w`'s own cue: `w` was never written, so `w` has no
+  cue to read. Its exactness is judged by comparing step 3's output against
+  ground truth, and by the two z-verdicts feeding it.
+  **Refusal is structural** (section 2): a refusing stem read or a missing
+  rule pair refuses the whole word; never a partially-supported answer. A word
+  that resolves but does not match ground truth is **wrong** (rule 2: worse
+  than a refusal).
+- **M1's unwritten combination**: a `(stem, rule)` pair deliberately excluded
+  from the build (the rule exists, the stem exists, that exact word was never
+  written and is not an exception). The cue must still resolve **through the
+  rule**, and the provenance label must read **derived, not remembered**.
+- **Verdict classes** per word: exact / refused / wrong. **wrong must be 0**
+  (standing rule 2).
+- **Timing** published as ms per word; no reference number exists for M0, so
+  timing is recorded, never a bar.
+- **Disclosure**: M0's saving comes from *not writing* 180 of the 200 words.
+  If a runner writes them anyway and reports a low pair count, that is a
+  fabricated pass - the runner must assert `pairs_written <= 400` from the
+  actual write count, not from a formula.
+
+### 9.3 M0 - Toy morphology
+
+Verbatim bar (clay.md section 6.2): *"20 stems and 10 affix rules give 200
+derived words; 10% are exceptions. Store the rules once, the stems, and only
+the exceptions. Pass: all 200 exact; stored pairs at most 25% of flat
+storage."*
+
+| what | frozen |
+|---|---|
+| population | all 200 derived words (20 stems x 10 rules), **every one checked**, never sampled |
+| build | 20 stems flat (8 pairs each = 160) + 10 rules (1 pair each = 10) + 20 exceptions flat (8 pairs each = 160) = **330 pairs** predicted; any other count is the measurement's to report |
+| flat reference | 200 x 8 = **1600 pairs**; bar = stored <= 400 (25%) |
+| seeds | 1, 2, 3, one clay file per seed |
+| z | verdict at z\* = 5.0; raw z collected once, 6.5 and 4.5 published offline as diagnostics only |
+| population split | publish exact/refused/wrong for **exceptions** and **non-exceptions** separately, and pooled - a pass driven only by exceptions is not a pass |
+| **M0.pass** | all 200 exact AND stored pairs <= 400, on **every** seed |
+| record | exact / refused / wrong per seed per split; stored pairs vs 1600; ms per word |
+
+### 9.4 M1 - Unwritten-by-rule boundary
+
+Verbatim bar (clay.md section 6.2): *"Ask for a combination the rule allows
+but nobody wrote. Record: whether it is evoked and whether the system labels
+it as derived, not remembered. This tests D1."*
+
+| what | frozen |
+|---|---|
+| probe set | the excluded `(stem, rule)` combinations - rule present, stem present, word never written - full set per seed, never sampled |
+| record | per seed: evoked count, refused count, wrong count, and the provenance label split (**derived** vs **remembered**) on every evoked answer |
+| label source | the entry's own address flag (word/frame), clay.md D1 as amended 2026-10-11 - **no shape_id** |
+| wrong | must be 0 (standing rule 2) - a wrong on an unwritten word is the D1 claim failing |
+| **M1** | **RECORD gate, not PASS/FAIL** - clay.md asks to *record* two things. Both are published; nothing is ticked on partial data. |
+| vacuity guard | if the excluded set is empty, the runner refuses to report (standing rule 9: a gate with zero instances is not evidence) |
+
+### 9.5 M2 - Exception drift
+
+Verbatim bar (clay.md section 6.2): *"Add exceptions until the saving falls
+below 2x flat. Record: the exception rate where the rule stops paying."*
+
+| what | frozen |
+|---|---|
+| sweep | exception count E in {0, 10, 20, 40, 60, 70, 75, **79**, 80, 90, 100, 120, 140, 160, 180, 200}, nested prefixes of one seeded permutation so E=20 is exactly M0's build. The cluster {75, 79, 80} sits where 9.5 predicts the break - **a prediction-driven grid, disclosed here**, not a post-hoc refinement; the amendment log records that the cluster existed before data. |
+| storage at E | 160 (stems) + 10 (rules) + 8E (exceptions) = **170 + 8E** pairs |
+| flat reference | 1600 pairs; saving(E) = 1600 / (170 + 8E) |
+| predicted break | saving < 2x iff 170 + 8E > 800, i.e. **E > 78.75, so the true threshold is E = 79** (saving 1600/802 = **1.995**). Neighbours: E = 78 -> 794 pairs -> 2.015 (still above), E = 80 -> 810 -> 1.975. The grid contains 79, so the threshold is **resolved exactly, not bracketed**; if the measurement lands elsewhere the measured point is what is published. |
+| z | verdict at z\* = 5.0, diagnostics 6.5 and 4.5, one collection |
+| record | saving per E per seed; **the measured exception rate where saving first drops below 2x**; exact/refused/wrong at every E |
+| wrong | must be 0 at every E |
+| **M2** | **RECORD gate** - clay.md asks for the rate, not a pass |
+
+### 9.6 Honest-outcome rules
+
+- M0 fails as measured if any word is wrong, any word refuses, or stored
+  pairs exceed 400 - on any seed. No bar, grid or seed moves after data.
+- M1 and M2 are records: their numbers are published whichever way they land,
+  and neither can be "passed" by choosing a favourable threshold afterwards.
+- The 330-pair build prediction in 9.3 is a **prediction**. If the measured
+  count differs, the measurement is reported and 9.2's disclosure (did the
+  runner write non-exceptions?) is re-checked before any claim is made.
+- A sampled check never closes any of the three.
+- Ledger: `results/results.json :: goal_gates.{M0,M1,M2}` - goal namespace,
+  per handoff section 3's two-namespace rule.
+
+### 9.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| M0/M1/M2 runner (one file, three records) | `experiments/m0_morphology.py` |
+| M0 result | `results/m0_morphology.json` |
+| ledger | `results/results.json :: goal_gates.{M0,M1,M2}` |
+
+Each runner must pass `--smoke` before any verdict run, as R0 and R1 did;
+a smoke that catches a ground-truth bug is the pattern these gates inherited
+from R1 (section 8.7).
+
+### 9.8 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-11 | section created; z\* = 5.0 carried from 8.1, pair accounting (stem 8, rule 1, exception 8), flat reference 1600, exception count 20, seeds 1/2/3, M2 sweep grid (with a {75, 79, 80} cluster placed on the predicted break **before any data**) and the true break prediction E = 79 all frozen; M0 = PASS gate, M1/M2 = RECORD gates | pre-registration, no runner exists yet |
