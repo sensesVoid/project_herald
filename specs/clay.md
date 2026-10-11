@@ -259,13 +259,16 @@ Build notes from Phase 1:
 
 ### 6.3 Context matching
 
-- [ ] **C0. Similarity from shared structure.**
+- [x] **C0. Similarity from shared structure.** — **PASS, 3 seeds** (2026-10-11, `context_gates.py C0`).
   - Pass: related pairs score at least 5× unrelated pairs (z-scores reported).
-- [ ] **C1. Noisy context lookup.** Flip 10%, 20%, 30% of a context vector and find the concept among 1,000 derived candidates.
+  - Result: related cosine **0.4999** (n 600) against unrelated **-0.0002** (denominator published, std 0.0039) – ratio far above 5· **z-separation 148**; sharing curve linear in k/8: k = 0 → 0.00, 1 → 0.125, 2 → 0.250, 3 → 0.375, 4 → 0.500, 6 → 0.750.
+- [x] **C1. Noisy context lookup.** Flip 10%, 20%, 30% of a context vector and find the concept among 1,000 derived candidates. — **PASS, 3 seeds** (2026-10-11, `context_gates.py C1`).
   - Pass: top-1 at least 95% at 20% noise; 0 false accepts for contexts matching nothing.
+  - Result: top-1 **1.000** at 10 / 20 / 30% noise, **0 false accepts** / 600 nulls; margin min-signal **0.600** – threshold 0.30 – max-null **0.018** (threshold not load-bearing); **1.27 ms/query** to score 1,000 candidates.
   - Note: scoring 1,000 candidates costs compute, not disk. Record the time.
-- [ ] **C2. Fuzzy headword.** A misspelled headword finds the right entry or refuses.
+- [x] **C2. Fuzzy headword.** A misspelled headword finds the right entry or refuses. — **PASS** (2026-10-11, `context_gates.py C2`).
   - Pass: 0 wrong across 500 misspellings.
+  - Result: exact **460/500** (92%), refused **40** (37 ambiguous, 3 typo-is-a-word, 0 too-far), **wrong 0**; edit alphabet = the vocabulary's own 69-char inventory (WordNet lemmas carry `-`, `_`, `'`, digits, uppercase), so every drawn target stays one edit away – an a-z-only alphabet gave 1 spurious wrong (target `November_2`), disclosed and fixed before the verdict.
 
 ### 6.4 Supporting gates
 

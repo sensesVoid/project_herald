@@ -37614,6 +37614,112 @@
         "torch": "2.14.1+cu130",
         "D": 65536
       }
+    },
+    "C0": {
+      "gate": "C0",
+      "question": "related pairs (sharing 4 of 8 fillers at the same roles) score at least 5x unrelated pairs (sharing none)?",
+      "population": "seeds [1, 2, 3] x 200 shapes, 8 roles, fillers from 1024",
+      "related": {
+        "n": 600,
+        "mean": 0.49985567674040793,
+        "std": 0.0026970952644724713,
+        "min": 0.49120745062828064,
+        "max": 0.5079463124275208
+      },
+      "unrelated": {
+        "n": 600,
+        "mean": -0.00016246509239560206,
+        "std": 0.003941024041240087,
+        "min": -0.009946614503860474,
+        "max": 0.01243507768958807
+      },
+      "ratio": Infinity,
+      "z_separation": 148.07313212274798,
+      "sharing_curve_mean": {
+        "0": -0.00016246509239560206,
+        "1": 0.12482789261887471,
+        "2": 0.25012855691214403,
+        "3": 0.37476774806777635,
+        "4": 0.49985567674040793,
+        "6": 0.7499826877315839
+      },
+      "per_seed": [
+        {
+          "seed": 1,
+          "related_mean": 0.4998576436936855,
+          "unrelated_mean": 0.00012985224061594635,
+          "ratio": 3849.4341054312245
+        },
+        {
+          "seed": 2,
+          "related_mean": 0.5001120820641518,
+          "unrelated_mean": -0.00019985604891189723,
+          "ratio": Infinity
+        },
+        {
+          "seed": 3,
+          "related_mean": 0.4995973044633865,
+          "unrelated_mean": -0.0004173914688908553,
+          "ratio": Infinity
+        }
+      ],
+      "bars": {
+        "ratio_min": 5.0
+      },
+      "checks": {
+        "ratio_at_least_5x": true
+      },
+      "PASS": true
+    },
+    "C1": {
+      "gate": "C1",
+      "question": "does a concept remain findable among 1,000 candidates when 20% of its context vector is flipped, and are never-matching contexts never falsely accepted?",
+      "population": "1000 concepts; seeds [1, 2, 3] x 200 trials/noise; 200 nulls/seed",
+      "top1_by_noise": {
+        "0.1": 1.0,
+        "0.2": 1.0,
+        "0.3": 1.0
+      },
+      "top1_at_20pct": 1.0,
+      "false_accepts": 0,
+      "null_queries_total": 600,
+      "accept_cos_threshold": 0.3,
+      "margin": {
+        "min_true_signal_cos_at_20pct": 0.600006103515625,
+        "max_null_cos": 0.018218994140625
+      },
+      "score_time_ms_per_query": 1.268988000004659,
+      "score_seconds_total": 3.046,
+      "bars": {
+        "top1_20_min": 0.95,
+        "false_accepts_max": 0
+      },
+      "checks": {
+        "top1_20_at_least_95pct": true,
+        "zero_false_accepts": true
+      },
+      "PASS": true
+    },
+    "C2": {
+      "gate": "C2",
+      "question": "does a misspelled headword find the right entry or refuse, with 0 wrong across 500 misspellings?",
+      "population": "vocabulary 149229 E0 lemmas; 500 misspellings (1 edit each)",
+      "exact": 460,
+      "refused": 40,
+      "wrong": 0,
+      "exact_rate": 0.92,
+      "refusal_causes": {
+        "typo-is-a-word": 3,
+        "too-far": 0,
+        "ambiguous": 37
+      },
+      "bars": {
+        "wrong_max": 0
+      },
+      "checks": {
+        "wrong_zero": true
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,
