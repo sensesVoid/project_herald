@@ -466,13 +466,17 @@ from R1 (section 8.7).
 | 2026-10-11 | section created; z\* = 5.0 carried from 8.1, pair accounting (stem 8, rule 1, exception 8), flat reference 1600, exception count 20, seeds 1/2/3, M2 sweep grid (with a {75, 79, 80} cluster placed on the predicted break **before any data**) and the true break prediction E = 79 all frozen; M0 = PASS gate, M1/M2 = RECORD gates | pre-registration, no runner exists yet |
 | 2026-10-11 | **M0 run-1 runner bug, disclosed before the fix** (log-first inversion, as TRAINING section 7 did for G-R1 and section 8.7 did for R1 - but here data DOES exist, so this row is written first and the fix second). `experiments/m0_morphology.py` ran its verdict pass and reported **M0 FAIL as measured: 60/600 exact, wrong 540, refused 0, pairs 330/400 on all 3 seeds, exit 1, 153.7 s** - exceptions 20/20 exact but non-exceptions 0/180. Diagnosis on the same data shows the clay was correct the whole way: **stems decoded exactly 180/180, the rule's stored index equalled `rule_pos` 180/180, rule z 12.27-15.90** (bar 5.0). The bug is in `verdict()` alone: it wrote `answer[pos] = rule_decoded_index`, using the rule pair's decoded **position** as though it were the **affix value**. Per 9.1 the rule's transform lives outside the pairs, so the pair carries only which slot is written and the affix value must come from `rule_affix(rule, seed)`. Re-scoring the SAME collected records with `answer[rule_decoded_index] = affix` gives **180/180 exact**. Raw run-1 output preserved at `.artifacts/m0_run1_failed_raw.json`. **What moves:** `verdict()`'s answer construction, nothing else. **What does not move:** z\* = 5.0, seeds, population, pair accounting, the 400-pair bar, the M2 grid, the exception permutation, or any build code - bars and grids are frozen after data exists (9.6) and none of them is touched. | runner bug found by running it; diagnosis measured on the frozen data before any re-run |
 | 2026-10-11 | **M2 refusal-onset diagnostic** (`experiments/diag_m2_onset.py`, non-binding, 111.2 s, exit 0; hypotheses stated in the docstring before the run; artifact `.artifacts/diag_m2_onset.json`). Re-cut the landed builds at 10 E-points x 3 seeds: **all 30 (seed, E) tallies reproduce the landed M2 rows exactly** (H1 determinism check, asserted in-code), every refusal in all 30 points is accounted for by an ingredient read below bar, wrong 0 everywhere. Findings: (i) **the landing prose "first refusal at E = 100" was seed-1/2-only - seed 3's first refusal is at E = 79 (802 pairs, exception min-z 4.99)**; per-seed onsets are {100, 100, 79} (correction landed in clay.md 6.2, handoff and PLAN - prose only, no landed number moves, the landed rows always carried seed 3's 199/1/0 at E = 79); (ii) no single bottleneck ingredient - the first class to fall below the bar differs per seed (exception reads first on seeds 1 and 3, stem reads first on seed 2); (iii) past onset the derived-refusal mass is **stem-dominated** (e.g. seed 1 at E = 160: 10 of 10 derived refusals stem-only) while **rule reads are the robust class** - min rule z never dips below the bar on seed 3 across the whole grid and dips only at E >= 140 on seeds 1/2; (iv) **exception reads degrade first and hardest** - their min-z is the lowest class at every point past E = 100 (2.91-3.02 at E = 200). Mechanism-level reading: past the break the degradation is a plain substrate load wall (margins decay monotonically with pairs, crossing the bar in seed-dependent order), NOT a morphology-mechanism failure - the derived machinery contributes refusals only when an ingredient read refuses. | landed record stood; the probe localized the degradation and found one prose error in the landing, corrected with the probe named |
+| 2026-10-11 | **D4 ADOPTED (user)** - signature addressing (section 10) chosen over shape_id. Rationale weighed in a comparison brief: an id-table that grows with knowledge (~24 B/shape, 24 MB at 10^6) is the same parameter-scaling bottleneck current LLMs have, whereas signature addressing is zero-byte learning - knowledge grows, addressing does not. The erase == recall limitation was judged **non-blocking under sequential-reuse discipline**: full-scale operation keeps the live set within working capacity (decode always succeeds there, so erase always works), and the overload band where decode refuses is a defensive regime the system structurally refuses to enter (refuse-don't-saturate, 257th write refused); new-version writes are never blocked past load (different payload -> different sig), only cleanup of a stuck old version defers. Adoption un-freezes D4-0 / D4-1 (frozen in section 10 before any runner existed); runners `experiments/d4_registry.py` / `d4_erase.py` are next. Open, noted at adoption: D expansion is a ship-time action (post-PoC) - whether bigger D slows reads is an open latency question (Rust is the target runtime, D2, may absorb it), to be measured with G-R6 / G-R7 at ship scale. | user decision after the section-10 shape_id-vs-D4 comparison brief (knowledge growth + updatable-past-load) |
 
 ## 10. Design + pre-registration: D4, signature addressing (clay.md section 8, D4)
 
 *Design filed 2026-10-11 at the user's request, BEFORE any D4 runner exists
 anywhere. This section freezes the design's gates so no D4 bar can be chosen
-after data. Nothing here has been run. Adoption of the design and the run
-order are the user's call - D4 stays OPEN in clay.md section 8 until then.*
+after data. **ADOPTED 2026-10-11 (user)** - better trade than a growing id-table
+(the LLM parameter-scaling bottleneck); the erase == recall limitation is
+non-blocking under sequential-reuse discipline (full-scale operation never enters
+the overload band; refusal-only if it ever did). D4-0 / D4-1 un-frozen; runners
+next. See 10.7 for the D-expansion / speed open note.*
 
 ### 10.1 The claim, made falsifiable
 
@@ -596,8 +600,8 @@ and D2 as amended stand unchanged.
   and D4-1's smoke must carry a verdict-level mutation check: an erase
   that subtracts the WRONG fields must fail the digest check, never pass
   it.
-- D4 stays OPEN in clay.md section 8 until the user adopts this design;
-  nothing in this section runs before adoption.
+- ADOPTED 2026-10-11 (user): D4-0 / D4-1 are un-frozen and next to run; the
+  runners below are named and none had been written at adoption time.
 
 ### 10.6 File map
 
@@ -607,3 +611,23 @@ and D2 as amended stand unchanged.
 | D4-1 runner | `experiments/d4_erase.py` |
 | results | `results/d4_registry.json`, `results/d4_erase.json` |
 | ledger | `results/results.json :: goal_gates.{D4-0,D4-1}` |
+
+### 10.7 Adoption note + D-expansion / speed open item (2026-10-11)
+
+**Adopted 2026-10-11 (user).** Rationale weighed against shape_id in a comparison
+brief: an id-table that grows with knowledge (~24 B/shape, 24 MB at 10^6) is the same
+parameter-scaling bottleneck current LLMs have, whereas signature addressing is
+zero-byte learning - knowledge grows, addressing does not. The erase == recall
+limitation was judged **non-blocking under sequential-reuse discipline**: full-scale
+operation keeps the live set within working capacity (decode always succeeds there,
+so erase always works), and the overload band where decode refuses is a defensive
+regime the system structurally refuses to enter (refuse-don't-saturate: the 257th
+write is refused). New-version writes are never blocked past load either (different
+payload -> different sig); only cleanup of a stuck old version defers.
+
+**Open, noted at adoption (not a gate): D expansion vs speed.** D expansion is a
+ship-time action, taken once the proof of concept is finished. Whether a bigger D
+slows reads is an open latency question; Rust is the target runtime (D2) and may
+absorb it. To be measured with G-R6 (K-independent, flat <= 15,360) and G-R7
+(N-independent, 0.89-1.23x over N = 1 -> 256) at ship scale - no bar here, recorded
+so the question is not lost.
