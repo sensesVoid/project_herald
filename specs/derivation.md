@@ -465,3 +465,145 @@ from R1 (section 8.7).
 |---|---|---|
 | 2026-10-11 | section created; z\* = 5.0 carried from 8.1, pair accounting (stem 8, rule 1, exception 8), flat reference 1600, exception count 20, seeds 1/2/3, M2 sweep grid (with a {75, 79, 80} cluster placed on the predicted break **before any data**) and the true break prediction E = 79 all frozen; M0 = PASS gate, M1/M2 = RECORD gates | pre-registration, no runner exists yet |
 | 2026-10-11 | **M0 run-1 runner bug, disclosed before the fix** (log-first inversion, as TRAINING section 7 did for G-R1 and section 8.7 did for R1 - but here data DOES exist, so this row is written first and the fix second). `experiments/m0_morphology.py` ran its verdict pass and reported **M0 FAIL as measured: 60/600 exact, wrong 540, refused 0, pairs 330/400 on all 3 seeds, exit 1, 153.7 s** - exceptions 20/20 exact but non-exceptions 0/180. Diagnosis on the same data shows the clay was correct the whole way: **stems decoded exactly 180/180, the rule's stored index equalled `rule_pos` 180/180, rule z 12.27-15.90** (bar 5.0). The bug is in `verdict()` alone: it wrote `answer[pos] = rule_decoded_index`, using the rule pair's decoded **position** as though it were the **affix value**. Per 9.1 the rule's transform lives outside the pairs, so the pair carries only which slot is written and the affix value must come from `rule_affix(rule, seed)`. Re-scoring the SAME collected records with `answer[rule_decoded_index] = affix` gives **180/180 exact**. Raw run-1 output preserved at `.artifacts/m0_run1_failed_raw.json`. **What moves:** `verdict()`'s answer construction, nothing else. **What does not move:** z\* = 5.0, seeds, population, pair accounting, the 400-pair bar, the M2 grid, the exception permutation, or any build code - bars and grids are frozen after data exists (9.6) and none of them is touched. | runner bug found by running it; diagnosis measured on the frozen data before any re-run |
+| 2026-10-11 | **M2 refusal-onset diagnostic** (`experiments/diag_m2_onset.py`, non-binding, 111.2 s, exit 0; hypotheses stated in the docstring before the run; artifact `.artifacts/diag_m2_onset.json`). Re-cut the landed builds at 10 E-points x 3 seeds: **all 30 (seed, E) tallies reproduce the landed M2 rows exactly** (H1 determinism check, asserted in-code), every refusal in all 30 points is accounted for by an ingredient read below bar, wrong 0 everywhere. Findings: (i) **the landing prose "first refusal at E = 100" was seed-1/2-only - seed 3's first refusal is at E = 79 (802 pairs, exception min-z 4.99)**; per-seed onsets are {100, 100, 79} (correction landed in clay.md 6.2, handoff and PLAN - prose only, no landed number moves, the landed rows always carried seed 3's 199/1/0 at E = 79); (ii) no single bottleneck ingredient - the first class to fall below the bar differs per seed (exception reads first on seeds 1 and 3, stem reads first on seed 2); (iii) past onset the derived-refusal mass is **stem-dominated** (e.g. seed 1 at E = 160: 10 of 10 derived refusals stem-only) while **rule reads are the robust class** - min rule z never dips below the bar on seed 3 across the whole grid and dips only at E >= 140 on seeds 1/2; (iv) **exception reads degrade first and hardest** - their min-z is the lowest class at every point past E = 100 (2.91-3.02 at E = 200). Mechanism-level reading: past the break the degradation is a plain substrate load wall (margins decay monotonically with pairs, crossing the bar in seed-dependent order), NOT a morphology-mechanism failure - the derived machinery contributes refusals only when an ingredient read refuses. | landed record stood; the probe localized the degradation and found one prose error in the landing, corrected with the probe named |
+
+## 10. Design + pre-registration: D4, signature addressing (clay.md section 8, D4)
+
+*Design filed 2026-10-11 at the user's request, BEFORE any D4 runner exists
+anywhere. This section freezes the design's gates so no D4 bar can be chosen
+after data. Nothing here has been run. Adoption of the design and the run
+order are the user's call - D4 stays OPEN in clay.md section 8 until then.*
+
+### 10.1 The claim, made falsifiable
+
+D4 (clay.md section 8): the flat adaptive model - "learning with 0 bytes,
+aside from its vocabulary" - with the user's proposal: a clay-like layer
+that holds a shape's SIGNATURE instead of a shape_id token ("a clay for
+shape_ids"). Three measured facts constrain the design (all 2026-10-11,
+byte audit + `experiments/diag_cue_address.py`):
+
+- the address string is free: the key atom is SHA-256 of the string, so
+  counters cannot tell address strings apart (450/450 count-identical per
+  arm at every (seed, z));
+- an address must be unique per shape (arm D: 8 shapes under one shared
+  word read confident WRONG at z 6.5);
+- the byte budget motivating D4 is the registry: 11,412,636 B for 117,659
+  entries, ~74% JSON encoding overhead, ID strings 1,529,567 B and 100%
+  derivable from array position, lemma floor 1,706,955 B (irreducible
+  vocabulary), clay fixed 131,072 B.
+
+The design's falsifiable form: **address every entry by a digest of its own
+canonical payload instead of an allocated id string.** Then no per-shape
+address bytes exist to store - the address is recomputed from what the
+caller already holds - and the registry byte floor becomes exactly:
+vocabulary (lemma floor) + payload-source pointers (as today) + 1
+provenance bit per entry. Learning a shape adds: clay bindings inside the
+fixed 131,072 B, one provenance bit, and nothing address-shaped.
+
+### 10.2 Mechanism (the design)
+
+**Signature.** `sig(entry) = hex(SHA-256(canonical(payload)))`, where
+canonical(payload) is the entry's own framing the specs already fix: the
+`EN[word_id word_id ...]` id sequence, in order, for sentences (encoding
+section 3); the SORTED word-id list for order-free definition sets (BAG
+law). The clay address is `atom("sig:" + sig)`.
+
+**Uniqueness (answers D4-a, first half).** Two identical canonical payloads
+yield the same signature - they ARE one shape, so the write path refuses a
+second write of a live signature (T6's manifest law, now structural: there
+is no second id to allocate). Two different payloads can collide only via
+SHA-256; the write path refuses on detection: decode at the sig address
+before writing and compare against the payload being written (T6's
+full-manifest verification, applied per write); on mismatch the write is
+refused and the clay is untouched. Refuse, never overwrite.
+
+**Erase-invertibility (answers D4-c).** Encoding section 11 point 1 rejected
+pure content addressing because SHA-256(payload) cannot be INVERTED, and
+listed two legal generators of id -> fields (seed-derived,
+dataset-referenced). D4 does not invert the digest: the payload is
+RECALLED. The signature addresses a clay that still holds the payload, so
+the generator is: decode at `atom("sig:" + sig)` (exact-or-refuse) ->
+verified fields -> `erase(key, roles, fields)`. This third generator is
+**decode-derived**, and it is legal only because T4 (50/50 digest-identical
+undo by erase-from-decode) and K0 (15,000 write-and-forget cycles, drift 0)
+already measured that path on this substrate. **Stated limitation: erase
+capacity == recall capacity** - past operating load the decode refuses and
+erase must refuse with it (refuse-don't-saturate; never subtract guessed
+fields). The 2026-10-11 onset diagnostic (9.8) shows degradation past
+capacity is refusal-only with wrong 0 everywhere, so this limitation
+degrades safely: an erase that cannot verify its own fields does not
+happen.
+
+**Provenance (answers D4-b).** M1's derived/remembered label is one bit per
+entry, set at harvest (D1), stored in a packed bitset indexed by array
+position - the same position-derivability the byte audit verified for ID
+strings. No id string exists to hang it on; the bitset is counted:
+ceil(n/8) bytes (14,708 B at E0's 117,659 entries; 125,000 B at goal.md's
+10^6).
+
+**Handles (answers D4-d).** Two-level addressing (encoding section 11
+point 4) is kept WHOLE: the 1-byte live handle stays the clay's cue
+fast-path - 256 live shapes per scope, RAM-only while live (G-R7's
+133,120 B workspace precedent) - and the signature is the durable
+identity. The live table maps handle -> sig (32 B per live slot) instead of
+handle -> global name; erase frees the handle and the signature returns to
+being a pure digest of a frame the caller holds. Replace? No - ride:
+handle = ephemeral speed, sig = durable name.
+
+**What the caller holds.** The system stores no address bytes; re-evoking a
+shape later requires holding its payload frame - the caller's own
+vocabulary plus order - to recompute the digest. This is D1's semantics
+with the token removed: the clay remembers how to become the shape; the
+caller holds a name it computes for free.
+
+**Rejected variant, disclosed.** A hypervector signature (a bound frame
+vector used AS the address) was considered, per the user's "clay-like
+hypervector" phrasing. It adds nothing for addressing - diag_cue_address
+shows the counter cannot tell address strings apart - and
+similarity-addressing would break exact-or-refuse. Similarity is C0-C2's
+problem and stays out of D4.
+
+### 10.3 What this design does not change
+
+z bars, the substrate, capacity, the 256-handle cap, T6's manifest law, and
+goal.md section 11's accounting: D4 displaces registry ADDRESS bytes only,
+so the >= 10x claim stays G6's and W0's verdict, never this section's. D1
+and D2 as amended stand unchanged.
+
+### 10.4 Gates (frozen here, before any D4 runner exists)
+
+| item | frozen |
+|---|---|
+| population D4-0 | all 117,659 E0 entries, signature-addressed; deterministic corpus, one build plus one fresh-process rebuild |
+| **D4-0 PASS** | (i) every one of the 117,659 addresses regenerates byte-identical in a fresh process from corpus + canonical payload ALONE (E1's pattern); (ii) the packed artifact stores 0 address strings - structurally: remove the lemma floor, the payload-source pointers and the provenance bitset and nothing address-shaped remains; (iii) total artifact bytes <= 1.05 x (lemma floor 1,706,955 + ceil(n/8) = 14,708 + 8n = 941,272), i.e. **<= 2,800,000 B**, against today's 11,412,636 B |
+| D4-0 record | total bytes and bytes per component; fresh-process agreement count; any entry that cannot regenerate its address is published and fails the gate |
+| population D4-1 | seeds 1-3; load N = 75 shapes by sig (T3's unanimous headline cap); 50 trials per seed (T4's number) |
+| z D4-1 | verdict at the layer-1 headline **6.5** - write/erase/decode is a layer-1 operation, so T4's own bar carries; 5.5 and 5.0 published as diagnostics only, one collection |
+| **D4-1 PASS** | every trial: sig-write a new shape, decode by sig, erase by the DECODED fields, M byte-identical to the pre-load digest H0; **wrong 0**; duplicate-sig write refused 100% (full manifest, never sampled); a synthetic collision-guard case (decode-and-compare mismatch) refused with the clay byte-identical |
+| ledger | `results/results.json :: goal_gates.{D4-0,D4-1}` |
+| runners (named now) | `experiments/d4_registry.py` (D4-0), `experiments/d4_erase.py` (D4-1) |
+| results | `results/d4_registry.json`, `results/d4_erase.json` |
+
+### 10.5 Honest rules
+
+- No bar, grid, seed or threshold in this section moves after any D4 data
+  exists (9.6's rule, inherited whole).
+- A D4 FAIL is recorded as measured: if the artifact cannot reach the
+  2,800,000 B bar or a fresh process cannot regenerate an address, the
+  0-address-bytes claim is falsified in its first form and the measurement
+  says so.
+- Both runners must pass `--smoke` before any verdict run (R1/M0 pattern),
+  and D4-1's smoke must carry a verdict-level mutation check: an erase
+  that subtracts the WRONG fields must fail the digest check, never pass
+  it.
+- D4 stays OPEN in clay.md section 8 until the user adopts this design;
+  nothing in this section runs before adoption.
+
+### 10.6 File map
+
+| item | path |
+|---|---|
+| D4-0 runner | `experiments/d4_registry.py` |
+| D4-1 runner | `experiments/d4_erase.py` |
+| results | `results/d4_registry.json`, `results/d4_erase.json` |
+| ledger | `results/results.json :: goal_gates.{D4-0,D4-1}` |
