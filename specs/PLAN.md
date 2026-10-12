@@ -306,6 +306,8 @@ per-representation: headline 6.5 untouched. Numbers in
 
 **S0R PASSED 2026-10-12** — the user-directed revision (`derivation.md` §14: 16 shards, everything else unchanged) clears the cap: exact **800/800 on every seed (2,400/2,400)** at z 6.5, refused 0, **wrong 0**; one file touched per recall **2,400/2,400 (0 violations)**; bytes **16 × 131,072 = 2,097,152 per seed**, per-shard loads 38–63, all under the 75-shape cap (`experiments/s0_shard.py --shards 16`, 121.8 s, exit 0; result `results/s0_shard_r16.json`; ledger `substrate_gates.S0` carries the revision with a pointer to the 8-shard FAIL). **S0 closed: box ticked**, both records visible. **Next in clay.md §7's order: B0** (derivation §13 pre-registered).
 
+**B0 FAILED as measured 2026-10-12 — scheme dropped per the bar’s own instruction** (`experiments/b0_blockcode.py`, 148.4 s, exit 1; ledger `substrate_gates.B0`, result `results/b0_blockcode.json`): 3 seeds × 9 grid points (N ∈ 50…400), full population — **cap dense 75 → cap block 50 on every seed** (ratio 0.667 against the ≥1.3× bar), **wrong 0 at all 54 grid points**; the dense arm reproduces T3’s exact cap of 75 on all 3 seeds (machinery cross-check). Fixed-block shift binding is worse than dense binding at the same D; the section-13 prediction (equal capacity under ideal noise) was optimistic. No bar moved, nothing tuned. **Next in clay.md §7's order: D0** (K1, K2 follow; W0 last).
+
 ---
 
 ## 4. Standing rules

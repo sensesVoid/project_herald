@@ -1,0 +1,495 @@
+{
+ "gate": "B0",
+ "namespace": "substrate_gates",
+ "question": "does fixed-block shift binding raise capacity at least 1.3x over dense binding at the same D?",
+ "bar": "cap_block >= 1.3 x cap_dense at the same D, every seed (clay.md section 6.4); wrong 0 at every grid point",
+ "spec": "clay.md section 6.4 (bar) + derivation.md section 13 (design, frozen 2026-10-12 before this runner existed)",
+ "date": "2026-10-12",
+ "design": {
+  "grid": [
+   50,
+   75,
+   100,
+   125,
+   150,
+   200,
+   256,
+   300,
+   400
+  ],
+  "blocks": 64,
+  "block_dims": 1024,
+  "z_verdict": 6.5,
+  "note": "both arms score through the same chunked scorer; only the binding differs (section 13)"
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 50,
+   "refused": 0,
+   "wrong": 0,
+   "N": 50
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 50,
+   "refused": 0,
+   "wrong": 0,
+   "N": 50
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 75,
+   "refused": 0,
+   "wrong": 0,
+   "N": 75
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 67,
+   "refused": 8,
+   "wrong": 0,
+   "N": 75
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 96,
+   "refused": 4,
+   "wrong": 0,
+   "N": 100
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 69,
+   "refused": 31,
+   "wrong": 0,
+   "N": 100
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 68,
+   "refused": 57,
+   "wrong": 0,
+   "N": 125
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 78,
+   "refused": 47,
+   "wrong": 0,
+   "N": 125
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 28,
+   "refused": 122,
+   "wrong": 0,
+   "N": 150
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 53,
+   "refused": 97,
+   "wrong": 0,
+   "N": 150
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 200,
+   "wrong": 0,
+   "N": 200
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 1,
+   "refused": 199,
+   "wrong": 0,
+   "N": 200
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 256,
+   "wrong": 0,
+   "N": 256
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 0,
+   "refused": 256,
+   "wrong": 0,
+   "N": 256
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 300,
+   "wrong": 0,
+   "N": 300
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 0,
+   "refused": 300,
+   "wrong": 0,
+   "N": 300
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 400,
+   "wrong": 0,
+   "N": 400
+  },
+  {
+   "seed": 1,
+   "arm": "block",
+   "exact": 0,
+   "refused": 400,
+   "wrong": 0,
+   "N": 400
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 50,
+   "refused": 0,
+   "wrong": 0,
+   "N": 50
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 50,
+   "refused": 0,
+   "wrong": 0,
+   "N": 50
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 75,
+   "refused": 0,
+   "wrong": 0,
+   "N": 75
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 68,
+   "refused": 7,
+   "wrong": 0,
+   "N": 75
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 96,
+   "refused": 4,
+   "wrong": 0,
+   "N": 100
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 74,
+   "refused": 26,
+   "wrong": 0,
+   "N": 100
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 75,
+   "refused": 50,
+   "wrong": 0,
+   "N": 125
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 76,
+   "refused": 49,
+   "wrong": 0,
+   "N": 125
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 29,
+   "refused": 121,
+   "wrong": 0,
+   "N": 150
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 49,
+   "refused": 101,
+   "wrong": 0,
+   "N": 150
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 200,
+   "wrong": 0,
+   "N": 200
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 3,
+   "refused": 197,
+   "wrong": 0,
+   "N": 200
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 256,
+   "wrong": 0,
+   "N": 256
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 0,
+   "refused": 256,
+   "wrong": 0,
+   "N": 256
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 300,
+   "wrong": 0,
+   "N": 300
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 0,
+   "refused": 300,
+   "wrong": 0,
+   "N": 300
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 400,
+   "wrong": 0,
+   "N": 400
+  },
+  {
+   "seed": 2,
+   "arm": "block",
+   "exact": 0,
+   "refused": 400,
+   "wrong": 0,
+   "N": 400
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 50,
+   "refused": 0,
+   "wrong": 0,
+   "N": 50
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 50,
+   "refused": 0,
+   "wrong": 0,
+   "N": 50
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 75,
+   "refused": 0,
+   "wrong": 0,
+   "N": 75
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 70,
+   "refused": 5,
+   "wrong": 0,
+   "N": 75
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 99,
+   "refused": 1,
+   "wrong": 0,
+   "N": 100
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 75,
+   "refused": 25,
+   "wrong": 0,
+   "N": 100
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 78,
+   "refused": 47,
+   "wrong": 0,
+   "N": 125
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 84,
+   "refused": 41,
+   "wrong": 0,
+   "N": 125
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 28,
+   "refused": 122,
+   "wrong": 0,
+   "N": 150
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 53,
+   "refused": 97,
+   "wrong": 0,
+   "N": 150
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 1,
+   "refused": 199,
+   "wrong": 0,
+   "N": 200
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 0,
+   "refused": 200,
+   "wrong": 0,
+   "N": 200
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 256,
+   "wrong": 0,
+   "N": 256
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 0,
+   "refused": 256,
+   "wrong": 0,
+   "N": 256
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 300,
+   "wrong": 0,
+   "N": 300
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 0,
+   "refused": 300,
+   "wrong": 0,
+   "N": 300
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "exact": 0,
+   "refused": 400,
+   "wrong": 0,
+   "N": 400
+  },
+  {
+   "seed": 3,
+   "arm": "block",
+   "exact": 0,
+   "refused": 400,
+   "wrong": 0,
+   "N": 400
+  }
+ ],
+ "seeds": [
+  {
+   "seed": 1,
+   "cap_dense": 75,
+   "cap_block": 50,
+   "needed_block": 98,
+   "ratio": 0.667,
+   "wrong_any_grid_point": 0,
+   "PASS": false
+  },
+  {
+   "seed": 2,
+   "cap_dense": 75,
+   "cap_block": 50,
+   "needed_block": 98,
+   "ratio": 0.667,
+   "wrong_any_grid_point": 0,
+   "PASS": false
+  },
+  {
+   "seed": 3,
+   "cap_dense": 75,
+   "cap_block": 50,
+   "needed_block": 98,
+   "ratio": 0.667,
+   "wrong_any_grid_point": 0,
+   "PASS": false
+  }
+ ],
+ "PASS": false,
+ "elapsed_s": 148.4,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130",
+  "D": 65536
+ }
+}
