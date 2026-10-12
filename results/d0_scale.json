@@ -1,0 +1,369 @@
+{
+ "gate": "D0",
+ "namespace": "substrate_gates",
+ "question": "does capacity scale linearly with D (2x and 4x at 131,072 and 262,144)?",
+ "bar": "cap_131k >= 128 and cap_262k >= 255 (within 15% of linear from T3 cap 75 at D=65,536), every seed; wrong 0 at every grid point (clay.md section 6.4)",
+ "spec": "clay.md section 6.4 (bar) + derivation.md section 15 (design, frozen 2026-10-12 before this runner existed)",
+ "date": "2026-10-12",
+ "design": {
+  "grids": {
+   "131072": [
+    100,
+    125,
+    150,
+    175,
+    200
+   ],
+   "262144": [
+    200,
+    250,
+    275,
+    300,
+    325,
+    350
+   ]
+  },
+  "reference_cap_d65k": 75,
+  "z_verdict": 6.5
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "D": 131072,
+   "N": 100,
+   "exact": 100,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.11
+  },
+  {
+   "seed": 1,
+   "D": 131072,
+   "N": 125,
+   "exact": 125,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.77
+  },
+  {
+   "seed": 1,
+   "D": 131072,
+   "N": 150,
+   "exact": 150,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.81
+  },
+  {
+   "seed": 1,
+   "D": 131072,
+   "N": 175,
+   "exact": 174,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.06
+  },
+  {
+   "seed": 1,
+   "D": 131072,
+   "N": 200,
+   "exact": 191,
+   "refused": 9,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.28
+  },
+  {
+   "seed": 1,
+   "D": 262144,
+   "N": 200,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 29.13
+  },
+  {
+   "seed": 1,
+   "D": 262144,
+   "N": 250,
+   "exact": 250,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 28.61
+  },
+  {
+   "seed": 1,
+   "D": 262144,
+   "N": 275,
+   "exact": 275,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 29.05
+  },
+  {
+   "seed": 1,
+   "D": 262144,
+   "N": 300,
+   "exact": 300,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.84
+  },
+  {
+   "seed": 1,
+   "D": 262144,
+   "N": 325,
+   "exact": 324,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.8
+  },
+  {
+   "seed": 1,
+   "D": 262144,
+   "N": 350,
+   "exact": 347,
+   "refused": 3,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.9
+  },
+  {
+   "seed": 2,
+   "D": 131072,
+   "N": 100,
+   "exact": 100,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.91
+  },
+  {
+   "seed": 2,
+   "D": 131072,
+   "N": 125,
+   "exact": 125,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.44
+  },
+  {
+   "seed": 2,
+   "D": 131072,
+   "N": 150,
+   "exact": 149,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 18.35
+  },
+  {
+   "seed": 2,
+   "D": 131072,
+   "N": 175,
+   "exact": 174,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 18.25
+  },
+  {
+   "seed": 2,
+   "D": 131072,
+   "N": 200,
+   "exact": 188,
+   "refused": 12,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 18.27
+  },
+  {
+   "seed": 2,
+   "D": 262144,
+   "N": 200,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.54
+  },
+  {
+   "seed": 2,
+   "D": 262144,
+   "N": 250,
+   "exact": 250,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 34.22
+  },
+  {
+   "seed": 2,
+   "D": 262144,
+   "N": 275,
+   "exact": 275,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.71
+  },
+  {
+   "seed": 2,
+   "D": 262144,
+   "N": 300,
+   "exact": 300,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 32.54
+  },
+  {
+   "seed": 2,
+   "D": 262144,
+   "N": 325,
+   "exact": 325,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 33.1
+  },
+  {
+   "seed": 2,
+   "D": 262144,
+   "N": 350,
+   "exact": 349,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.4
+  },
+  {
+   "seed": 3,
+   "D": 131072,
+   "N": 100,
+   "exact": 100,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.48
+  },
+  {
+   "seed": 3,
+   "D": 131072,
+   "N": 125,
+   "exact": 125,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 18.14
+  },
+  {
+   "seed": 3,
+   "D": 131072,
+   "N": 150,
+   "exact": 150,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.93
+  },
+  {
+   "seed": 3,
+   "D": 131072,
+   "N": 175,
+   "exact": 173,
+   "refused": 2,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 19.56
+  },
+  {
+   "seed": 3,
+   "D": 131072,
+   "N": 200,
+   "exact": 186,
+   "refused": 14,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 17.89
+  },
+  {
+   "seed": 3,
+   "D": 262144,
+   "N": 200,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.98
+  },
+  {
+   "seed": 3,
+   "D": 262144,
+   "N": 250,
+   "exact": 250,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 34.04
+  },
+  {
+   "seed": 3,
+   "D": 262144,
+   "N": 275,
+   "exact": 275,
+   "refused": 0,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 32.28
+  },
+  {
+   "seed": 3,
+   "D": 262144,
+   "N": 300,
+   "exact": 299,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 32.67
+  },
+  {
+   "seed": 3,
+   "D": 262144,
+   "N": 325,
+   "exact": 324,
+   "refused": 1,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 31.79
+  },
+  {
+   "seed": 3,
+   "D": 262144,
+   "N": 350,
+   "exact": 346,
+   "refused": 4,
+   "wrong": 0,
+   "median_decode_ms_per_shape": 32.13
+  }
+ ],
+ "seeds": [
+  {
+   "seed": 1,
+   "cap_131k": 150,
+   "cap_262k": 300,
+   "bar_131k": 128,
+   "bar_262k": 255,
+   "ratio_131k_vs_ref": 2.0,
+   "ratio_262k_vs_ref": 4.0,
+   "wrong_any_grid_point": 0,
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "cap_131k": 125,
+   "cap_262k": 325,
+   "bar_131k": 128,
+   "bar_262k": 255,
+   "ratio_131k_vs_ref": 1.667,
+   "ratio_262k_vs_ref": 4.333,
+   "wrong_any_grid_point": 0,
+   "PASS": false
+  },
+  {
+   "seed": 3,
+   "cap_131k": 150,
+   "cap_262k": 275,
+   "bar_131k": 128,
+   "bar_262k": 255,
+   "ratio_131k_vs_ref": 2.0,
+   "ratio_262k_vs_ref": 3.667,
+   "wrong_any_grid_point": 0,
+   "PASS": true
+  }
+ ],
+ "PASS": false,
+ "elapsed_s": 503.4,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

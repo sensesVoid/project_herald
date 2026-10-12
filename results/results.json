@@ -5506,6 +5506,30 @@
       ],
       "wrong_total": 0,
       "PASS": false
+    },
+    "D0": {
+      "gate": "D0",
+      "namespace": "substrate_gates",
+      "question": "does capacity scale linearly with D (2x and 4x at 131,072 and 262,144)?",
+      "bar": "cap_131k >= 128 and cap_262k >= 255 (within 15% of linear from T3 cap 75 at D=65,536), every seed; wrong 0 at every grid point (clay.md section 6.4)",
+      "seeds": 3,
+      "caps_131k": [
+        150,
+        125,
+        150
+      ],
+      "caps_262k": [
+        300,
+        325,
+        275
+      ],
+      "ratios_vs_ref": [
+        4.0,
+        4.333,
+        3.667
+      ],
+      "wrong_total": 0,
+      "PASS": false
     }
   },
   "_migration": "legacy flat 'gates' key folded into substrate_gates / goal_gates on 2026-10-06. T-series = is the box sound. G-series = is the goal met.",

@@ -308,6 +308,8 @@ per-representation: headline 6.5 untouched. Numbers in
 
 **B0 FAILED as measured 2026-10-12 — scheme dropped per the bar’s own instruction** (`experiments/b0_blockcode.py`, 148.4 s, exit 1; ledger `substrate_gates.B0`, result `results/b0_blockcode.json`): 3 seeds × 9 grid points (N ∈ 50…400), full population — **cap dense 75 → cap block 50 on every seed** (ratio 0.667 against the ≥1.3× bar), **wrong 0 at all 54 grid points**; the dense arm reproduces T3’s exact cap of 75 on all 3 seeds (machinery cross-check). Fixed-block shift binding is worse than dense binding at the same D; the section-13 prediction (equal capacity under ideal noise) was optimistic. No bar moved, nothing tuned. **Next in clay.md §7's order: D0** (K1, K2 follow; W0 last).
 
+**D0 FAILED as measured 2026-10-12** (`experiments/d0_scale.py`, 503.4 s, exit 1; ledger `substrate_gates.D0`, result `results/d0_scale.json`): caps **150/125/150** at D = 131,072 (bar 128) and **300/325/275** at D = 262,144 (bar 255) — seed 2 missed the 131k bar by one refused field (149/150 exact at N = 150); **wrong 0 at all 39 grid points**; the 262k caps average exactly the linear prediction (300). Reading: capacity is linear in D within boundary noise, but the bar is per-seed — published as measured, nothing tuned, box unticked. Decode cost published, not barred: 17–18 ms/shape at 131k, 29–34 at 262k (~1.8× for 2× D) — first data point on derivation §10.7's bigger-D speed question. **Next in clay.md §7's order: K1, K2** (W0 last).
+
 ---
 
 ## 4. Standing rules

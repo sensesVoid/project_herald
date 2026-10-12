@@ -935,3 +935,49 @@ ledger `substrate_gates.S0` is replaced by the revision outcome, which
 carries a pointer to the original 8-shard record. Honest scope: hash
 imbalance is stochastic - if any of the 16 files still exceeds the cap
 on the draw, the revision FAILs again and that is published, not tuned.
+
+## 15. Pre-registration: D0 -- scale with D (clay.md section 6.4)
+
+Frozen 2026-10-12, BEFORE `experiments/d0_scale.py` exists (K0/S0/B0
+precedent: the bar lives in clay.md section 6.4; the design choices it
+leaves open are frozen here).
+
+**Bar (copied verbatim, clay.md section 6.4):** Repeat T3 at
+D = 131,072 and 262,144. Pass: cap within 15% of linear (about 2x and
+4x). House rules on top: wrong must be 0 at every grid point; caps are
+measured on the full population at each N; no bar moves after data.
+
+**Design frozen here:**
+
+1. reference   T3 exact-or-refuse cap at D = 65,536 is 75 at the
+   headline z 6.5 (24-seed stable, handoff threshold table). Linear
+   expectations: 150 at 131,072 and 300 at 262,144. Bars: cap_131k >=
+   ceil(0.85 x 150) = 128 and cap_262k >= ceil(0.85 x 300) = 255, on
+   EVERY seed.
+2. machinery   clay.py dimensions parameter end to end (atom,
+   codebook, roles_vector, Clay). A name still yields the same leading
+   coordinates at every D by construction (atom docstring), so the
+   seed derivation is untouched. Same 8-field shapes:
+   content(i, 8, 1024, tag="d0-s{seed}"), roles role:0..7, codebook
+   f:0..1023 generated at the gate D.
+3. grids       D = 131,072: N in {100, 125, 150, 175, 200};
+   D = 262,144: N in {200, 250, 275, 300, 325, 350}. Both grids bracket
+   the linear expectation so the cap lands inside the grid.
+4. cap         largest grid N with all N shapes EXACT at z 6.5 and
+   wrong 0; full population at every point.
+5. seeds       1, 2, 3 (payload stream only).
+6. z           verdict at the headline 6.5, applied offline from one
+   raw decode per grid point (z_thr=0 collection; house pattern).
+   Scoring uses the contiguous (D, n_entries) codebook path (clay.md
+   5.3 item 2), chunked to bound RAM (peak ~2.4 GB at D = 262,144 on
+   the 15.3 GB host, measured before the run).
+7. PASS        both bars on every seed. A FAIL is published as
+   measured; nothing is tuned.
+
+**Published, not barred:** per-shape decode median at each D. This is
+the first data point on the bigger-D speed question left open in
+section 10.7 (Rust is the target runtime); it does not gate D0.
+
+**Runner:** `experiments/d0_scale.py`, written after this section.
+Result `results/d0_scale.json`, ledger `substrate_gates.D0`, box in
+clay.md section 6.4.
