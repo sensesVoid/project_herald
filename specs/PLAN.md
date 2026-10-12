@@ -329,3 +329,89 @@ Inherited from layer 1 and tightened by the 24-seed run:
   that matters — whether the clay adds anything *beyond* what the cue encodes,
   via a cue-only control at matched correlation.
 - **Infinite memory.** Explicitly not the target, per goal.md.
+
+---
+
+## 6. DRAFT — Clay-as-a-Compute-Engine (CACE), future work (2026-10-12)
+
+**Status: DRAFT ONLY — user directive 2026-10-12; to be done at a later
+time.** No code, no runner, no bars frozen in `derivation.md`, nothing
+ticked in `clay.md` §7, nothing in the ledger, no sqac facts. Written
+down now so the design is not lost. It does not displace the current
+order: clay.md §7's next gates (S0, B0, D0, K1, K2) come first.
+
+**What it is.** CACE = Clay-as-a-Compute-Engine: a calculator for
+arithmetic and symbolic math (algebra, calculus, etc.) that works
+hand-in-hand with the Clay, in preparation for the Math capability.
+
+### 6.1 Hand-in-hand division of labor (open decision — decided first)
+
+The Clay already runs generate → activate → superpose/bind → resonate →
+reset over reconstructable shapes with exact-or-refuse reads. Math is
+exact by nature; the Clay is noisy by nature. Three candidate postures,
+to be chosen with evidence rather than conviction:
+
+- **A. Clay orchestrates, exact core computes.** Expressions and symbols
+  are Clay concepts (addressed, recalled, composed by cue); a conventional
+  exact kernel (integer/rational arithmetic in canonical form) returns the
+  answer. The Clay supplies addressing, prior-result recall, and the
+  refuse path.
+- **B. Clay computes.** Arithmetic as VSA operations on digit/position
+  atoms (binding for place value, permutation for shift/carry), decoded
+  exact-or-refuse. Highest novelty, highest risk: carries and depth are
+  where G-R2 (one z-margin refusal at depth 16) and clay.md §5.3 item 9
+  (confident wrong past the cap) already bit.
+- **C. Hybrid.** The exact core computes; the Clay independently
+  re-derives and cross-checks, disagreement refuses. Cheap, and it keeps
+  the Clay load-bearing as verifier rather than as wrapper.
+
+All three share one non-negotiable: **wrong = 0 must be structural**
+(refuse-don't-saturate), the layer-1 rule applied unchanged.
+
+### 6.2 v0 scope (draft)
+
+- **Arithmetic:** integers, + − × ÷, exact rational results,
+  multi-digit carry chains.
+- **Algebra:** expand/simplify, solve linear and quadratic equations,
+  2×2 systems.
+- **Calculus:** differentiate polynomials and elementary functions;
+  definite integrals of polynomials; limits at a point.
+- **Out of v0:** floating point as truth, matrices, ODEs, proof search,
+  numeric approximation claims.
+- **Addressing:** an expression is a canonical DAG, serialized → SHA-256
+  signature under D4's rule (with the `pos:offset` payload lesson), so
+  every expression is addressed and erased exactly like any other concept.
+
+### 6.3 Proposed gates (names only — bars get pre-registered later)
+
+- **A0. Symbol grounding** — digits, operators and variables decode
+  exact-or-refuse from their cues. Fails fastest; gates the rest.
+- **A1. Arithmetic exactness** — generated expression set; exact, refused,
+  wrong (bar: wrong = 0), all three published.
+- **A2. Algebra** — expand/solve set, same three counts.
+- **A3. Calculus** — derivative/integral set, same three counts.
+- **A4. Hand-in-hand value** — CACE+Clay vs exact-core-only control on the
+  same expressions: what does the Clay actually add (cue recomposition,
+  prior-result recall, error flagging)? goal.md §11's spirit applied to
+  compute — a wrapper that adds nothing is a displacement cheat, and it
+  is measured, not asserted.
+- **A5. Cost** — latency and bytes per expression (goal.md §12/§11 analogues).
+
+### 6.4 Honest unknowns
+
+- **Exactness vs noise is the whole game.** If wrong can ever be non-zero,
+  the design is wrong — not the bar.
+- **Depth:** expression trees are deep and G-R2 failed on a single z-margin
+  refusal; M0's rules-plus-exceptions recipe is the existing tool.
+- **Latency:** G-R6 failed flatness on cold reconstruction; a symbolic
+  pipeline is deeper still. Measure before promising.
+- **Sparsity** (goal.md §5, FAIL as measured) may bind early — do not plan
+  CACE around a K that G2 could not hold.
+- **Math-capability interface** — how a math query enters the Clay and
+  where the answer leaves it — is TBD with the capability itself.
+
+### 6.5 Non-actions now
+
+No `src/` or `experiments/` files, no derivation.md bars, no clay.md §7
+rows, no ledger entries. When the time comes, resume by pre-registering
+A0's bar in derivation.md, then writing its runner.
