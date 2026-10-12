@@ -37881,6 +37881,17 @@
       "forgetting_ratio_max": 0.34595,
       "wrong_total": 0,
       "PASS": false
+    },
+    "G6": {
+      "gate": "G6",
+      "namespace": "goal_gates",
+      "question": "is the persistent representation >= 10x smaller than stored expanded vectors for the same concept sets?",
+      "bar": "baseline / persistent >= 10x on both concept sets, accuracy preserved, section 0.2 caveat stated (goal.md section 11)",
+      "ratio_a": 49.76,
+      "ratio_b": 5519.55,
+      "persistent_a_bytes": 2107394,
+      "baseline_a_bytes": 104857600,
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

@@ -1,0 +1,37 @@
+{
+ "gate": "G6",
+ "namespace": "goal_gates",
+ "question": "is the persistent representation >= 10x smaller than stored expanded vectors for the same concept sets?",
+ "bar": "baseline / persistent >= 10x on both concept sets, accuracy preserved, section 0.2 caveat stated (goal.md section 11)",
+ "spec": "goal.md section 11 (bar) + derivation.md section 19 (accounting, frozen 2026-10-12 before this runner)",
+ "date": "2026-10-12",
+ "caveat_0_2": "the generator is a NAME: this measures that the REPRESENTATION is compact, not that the SEMANTICS are captured (PLAN section 0.2) - stated, not hidden",
+ "baseline_definition": "dense int16[D] contribution per written shape = 131072 B (the substrate's own width)",
+ "set_a_w0_dictionary": {
+  "concepts": 800,
+  "generator_bytes": 10242,
+  "metadata_bytes": 0,
+  "clay_bytes": 2097152,
+  "index_bytes": 0,
+  "decoder_stored_bytes": 0,
+  "decoder_ram_bytes_published": 134217728,
+  "persistent_total_bytes": 2107394,
+  "baseline_expanded_int16_bytes": 104857600,
+  "ratio": 49.76,
+  "accuracy_anchor": "None/2400 exact, wrong 0 (W0)"
+ },
+ "set_b_e0_registry": {
+  "concepts": 117659,
+  "generator_bytes": 2662959,
+  "metadata_bytes": 0,
+  "clay_bytes": 131072,
+  "index_bytes": 0,
+  "persistent_total_bytes": 2794031,
+  "baseline_expanded_int16_bytes": 15421800448,
+  "ratio": 5519.55,
+  "accuracy_anchor": "D4-0: 117,659/117,659 unique signatures, fresh process byte-identical",
+  "registry_lemma_count_measured": 149229
+ },
+ "PASS": true,
+ "elapsed_s": 0.8
+}

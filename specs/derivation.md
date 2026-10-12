@@ -1133,3 +1133,48 @@ no bar moves after data.
 Result `results/g5_forget.json`, ledger `substrate_gates.G5`.
 This gate closes goal.md criterion 7 (PLAN section 1: substrate
 ready, gate absent).
+
+## 19. Pre-registration: G6 -- storage accounting (goal.md 11)
+
+Frozen 2026-10-12, BEFORE `experiments/g6_accounting.py` exists.
+The bar lives in goal.md section 11 and PLAN section 3; the
+accounting rules are frozen here.
+
+**Bar (goal.md section 11 / PLAN section 3):** report generator,
+metadata, expanded-vector, clay, index and decoder bytes for this
+build and for the expanded-vector baseline; PASS = >= 10x lower
+persistent representation for the same concept set, with the
+section 0.2 caveat stated (the generator is a name: this measures
+that the REPRESENTATION is compact, not that the SEMANTICS are
+captured).
+
+**Accounting frozen here:**
+
+1. concept    two sets, both measured: (a) the W0 dictionary (800
+   headwords, the accuracy anchor: 800/800 exact per seed already
+   measured, 2026-10-12); (b) the full E0 registry (117,659 words,
+   D4-0 packed artifact as the generator).
+2. generator  (a) the sorted headword list, its exact byte size;
+   (b) D4-0 packed artifact size as measured (2,662,959 B). Seeds
+   and atoms are SHA-256 derivations: 0 stored bytes.
+3. metadata   shard assignment = sha256 mod 16 (derivable: 0 B);
+   recipe fields = deterministic content stream (derivable: 0 B);
+   provenance bitsets counted where they exist (D4: 14,708 B).
+4. clay       fixed 131,072 B per file; live set 16 files =
+   2,097,152 B (W0); single-clay demo 131,072 B.
+5. index      none stored - the signature IS the address (D4);
+   0 B, stated explicitly.
+6. decoder    codebook + roles are regenerated from names: 0 stored
+   bytes (in-RAM cost published separately: 1024 x D x 2 B).
+7. baseline   expanded-vector storage of the same concept set: one
+   written shape = a dense int16[D] contribution = 131,072 B per
+   concept (the substrate own width, no strawman float). Baseline =
+   n_concepts x 131,072 B, both sets.
+8. PASS       ratio baseline / (generator + metadata + clay + index)
+   >= 10x on BOTH sets, with accuracy preserved (set a: 800/800 per
+   seed, W0-measured; set b: registry round-trip, D4-0-measured).
+   Every component published even where it is 0.
+
+**Runner:** `experiments/g6_accounting.py`, written after this
+section. Result `results/g6_accounting.json`, ledger
+`goal_gates.G6`. This gate closes goal.md criterion 11.
