@@ -37929,6 +37929,34 @@
       ],
       "wrong_total": 0,
       "PASS": true
+    },
+    "G8": {
+      "gate": "G8",
+      "namespace": "goal_gates",
+      "question": "does the operating cycle (generate -> write -> use -> erase -> regenerate) stay fast and constant-active-memory as the KB grows to 10^6 concepts?",
+      "bar": "wrong 0 at every (seed, scale) \u00b7 flatness max/min median across scales <= 1.5x per seed \u00b7 median <= 100 ms at every scale \u00b7 substrate bytes identical 131,072 at every K (derivation section 21)",
+      "seeds": 3,
+      "scales": [
+        100,
+        1000,
+        10000,
+        100000,
+        1000000
+      ],
+      "flat_ratios_per_seed": [
+        1.022,
+        1.033,
+        1.027
+      ],
+      "budget_ms": 100.0,
+      "p50_at_1e6_ms": [
+        55.96,
+        56.708,
+        55.866
+      ],
+      "wrong_total": 0,
+      "substrate_constant": true,
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

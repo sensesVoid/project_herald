@@ -1224,3 +1224,62 @@ decides whether the workspace thesis survives contact with section
 Result `results/g7_latency.json`, ledger `goal_gates.G7`. Closes
 goal.md criterion 12 (currently PARTIAL) and answers
 falsification item 6.
+
+## 21. Pre-registration: G8 -- KB scaling to 10^6 (goal.md 10, scale half)
+
+Frozen 2026-10-12, BEFORE `experiments/g8_kb_scale.py` exists.
+goal.md section 10 asks for the ladder 10^2 -> 10^3 -> 10^4 -> 10^5 ->
+10^6 concepts in the fixed 64K clay. G-R7 closed the active-memory half
+at K <= 15,360 (133,120 B, flat warm latency); the 10^6 scale half is
+the last unattempted piece of the criteria table. PLAN section 0.3
+predicted latency failure BY SUPERPOSITION (~10^4 simultaneous
+activations per query, hundreds of seconds); PLAN section 0.4 named the
+design answer: sequential reuse -- the generator is the durable memory,
+the clay the temporary medium, and the cycle is generate -> write ->
+use -> erase -> regenerate. This gate measures THAT cycle at scale.
+
+**Bars (goal.md section 10 pass conditions + house bars, frozen):**
+
+1. wrong = 0 at every (seed, scale) over every queried trial; exact and
+   refused published alongside. (Queries are a disclosed deterministic
+   sample of 200 per (seed, scale) -- the K1/G7 latency-statistic
+   precedent: a per-query latency distribution, not a full-population
+   accuracy close; full-population exactness at the operating load is
+   the carried W0/T3 anchor.)
+2. flatness: max/min median per-query latency across the five scales
+   <= 1.5x, per seed (the G-R6/G-R7/G7 house bar).
+3. budget: median per-query latency <= 100 ms at every scale on every
+   seed (G7 budget).
+4. active memory: substrate bytes IDENTICAL (131,072) at every K; no
+   per-K structure held in RAM -- verified by construction and
+   reported (clay, codebook, generator, query-bookkeeping bytes).
+PASS = bars 1-4. The generator-storage ratio (criterion 10 third pass
+condition) is REPORTED with the section 0.2 caveat, not barred (G6
+precedent: it passes by construction and must say so out loud).
+
+**Design frozen here:**
+
+- scales   K in {100, 1,000, 10,000, 100,000, 1,000,000}. Concepts are
+  synthetic deterministic names `concept-%07d` (the real 117,659-lemma
+  corpus is D4-0's anchor, 2,662,959 B = 22.6 B/concept, cited not
+  rebuilt); content = 9-field recipe (W0 profile), fields regenerated
+  from content(j, 9, 1024, tag "s10-s{seed}"), key = atom("key:"+name).
+- cycle    per query: draw j in [0, K) from a deterministic RNG
+  (seed_of "s10-q:{seed}:{K}"); regenerate key + fields (O(1)); write
+  into the clay (resident working set 50 + 1 = 51 shapes = 459 pairs,
+  under the 600-pair z-6.5 cap, the W0 operating load); decode at
+  z_thr 0.0; classify offline at 6.5; erase by name (exact
+  subtraction, T4/K0-proven). Timed: the whole cycle -- regen + write +
+  decode + erase -- one clay per (seed, scale), resident set seeded
+  from the same population.
+- resident 50 shapes per (seed, scale), deterministic seeded sample
+  (seed_of "s10-res:{seed}:{K}"), written once before timing.
+- seeds    1, 2, 3 (payload streams). 200 queries per (seed, scale).
+- checked  the superposition route is NOT run (design-rejected, section
+  0.3 applies to it); its cost is published as arithmetic from the
+  measured per-write and per-decode times at the working set times
+  10^6, so the prediction is checked, not ignored.
+
+**Runner:** `experiments/g8_kb_scale.py`, written after this section.
+Result `results/g8_kb_scale.json`, ledger `goal_gates.G8`. Closes
+goal.md criterion 10 (the scale half; currently HALF MEASURED).
