@@ -1039,3 +1039,52 @@ Runners: `experiments/k1_margin.py` (offline, seconds) and
 `experiments/k2_ternary.py` (minutes), both written after this
 section. Results `results/k1_margin.json`, `results/k2_ternary.json`;
 ledgers `substrate_gates.{K1,K2}`; boxes in clay.md section 6.4.
+
+## 17. Pre-registration: W0 -- end-to-end dictionary (clay.md 6.5)
+
+Frozen 2026-10-12, BEFORE `experiments/w0_dictionary.py` exists.
+The bar lives in clay.md section 6.5; the design choices it leaves
+open are frozen here.
+
+**Bar (clay.md section 6.5, verbatim):** Report: entries evoked
+exactly, file count, total bytes, recall time, refusals, and the same
+dictionary compressed as plain text for comparison. Pass: stated
+honestly even if the clay is bigger than plain text. The claim is
+fixed size, exact undo and refusal, not compression.
+
+**Design frozen here:**
+
+1. population  800 headwords (the S0R-proven envelope), evenly spaced
+   over the SORTED keys of `.artifacts/e0_registry.json ::
+   lemma_index`, exactly the S0 rule. Seeds 1, 2, 3 vary only the
+   payload stream (tag "w0-s{seed}"), never the headwords.
+2. entry       key atom = atom("key:" + headword); definition = a
+   RECIPE of 3 pairs (OP, ARG1, ARG2) = 9 fields under roles
+   role:0..8 against codebook f:0..1023, fields drawn from the
+   deterministic content stream (the flat R1 p=3 format; rule-form
+   definitions on the M0 machinery are a declared future extension,
+   not this gate).
+3. sharding    16 files by int(sha256(headword).hexdigest(),16) % 16
+   (the S0R-revised design, user decision 2026-10-12); seed-scoped
+   files .artifacts/w0_s{seed}_shard{k}.bin, each exactly 131,072
+   bytes, total 2,097,152 per seed. Load envelope per shard: mean 50
+   entries = 450 pairs, under the 600-pair exact cap at z 6.5 (T3).
+4. z           verdict at the headline 6.5, offline from one raw
+   decode per entry (house pattern); file-touch instrumentation
+   identical to S0 (exactly one Clay.load per recall).
+5. PASS        wrong = 0 AND exact 800/800 on every seed AND every
+   report published (files, bytes, recall time, refusals, plain-text
+   comparison). If exact < 800 anywhere it is FAIL as measured, and
+   the honest report is published regardless, per the box.
+6. reports     (a) entries evoked exactly / refused / wrong per seed;
+   (b) file count and total bytes on disk; (c) median recall wall
+   time (load + decode); (d) the same dictionary as plain text:
+   TSV headword + serialized recipe, its exact byte size, and the
+   headword-list-only bytes (the true generator storage). Expected
+   and embraced: the clay is tens of times BIGGER than the text -
+   the box says so - and the claim being demonstrated is fixed size,
+   exact undo and refusal, not compression.
+
+**Runner:** `experiments/w0_dictionary.py`, written after this
+section. Result `results/w0_dictionary.json`, ledger
+`substrate_gates.W0`, box in clay.md section 6.5.

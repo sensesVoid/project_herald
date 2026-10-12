@@ -1,0 +1,93 @@
+{
+ "gate": "W0",
+ "namespace": "substrate_gates",
+ "question": "does the end-to-end dictionary work: headwords as keys, definitions as recipes, sharded across files?",
+ "bar": "wrong = 0 AND exact 800/800 per seed at z 6.5, 16 shard files, 2,097,152 B per seed, all reports published incl. the plain-text comparison (clay.md section 6.5)",
+ "spec": "clay.md section 6.5 (bar) + derivation.md section 17 (design, frozen 2026-10-12 before this runner existed)",
+ "date": "2026-10-12",
+ "reports": {
+  "entries_per_seed": 800,
+  "files": 16,
+  "bytes_per_seed": 2097152,
+  "tsv_bytes_per_seed": [
+   38496,
+   38417,
+   38448
+  ],
+  "headword_list_bytes": 10242,
+  "clay_vs_tsv_ratio": 54.48,
+  "note": "the clay is tens of times BIGGER than the plain text; per clay.md 6.5 the claim is fixed size, exact undo and refusal, not compression - published, not hidden"
+ },
+ "shard_loads": [
+  43,
+  59,
+  47,
+  48,
+  55,
+  40,
+  48,
+  42,
+  51,
+  54,
+  63,
+  38,
+  50,
+  57,
+  49,
+  56
+ ],
+ "seeds": [
+  {
+   "seed": 1,
+   "exact": 800,
+   "refused": 0,
+   "wrong": 0,
+   "write_refused": 0,
+   "loads_total": 800,
+   "touch_violations": 0,
+   "files": 16,
+   "bytes_total": 2097152,
+   "files_ok": true,
+   "median_recall_ms": 43.218,
+   "tsv_bytes": 38496,
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "exact": 800,
+   "refused": 0,
+   "wrong": 0,
+   "write_refused": 0,
+   "loads_total": 800,
+   "touch_violations": 0,
+   "files": 16,
+   "bytes_total": 2097152,
+   "files_ok": true,
+   "median_recall_ms": 42.366,
+   "tsv_bytes": 38417,
+   "PASS": true
+  },
+  {
+   "seed": 3,
+   "exact": 800,
+   "refused": 0,
+   "wrong": 0,
+   "write_refused": 0,
+   "loads_total": 800,
+   "touch_violations": 0,
+   "files": 16,
+   "bytes_total": 2097152,
+   "files_ok": true,
+   "median_recall_ms": 42.027,
+   "tsv_bytes": 38448,
+   "PASS": true
+  }
+ ],
+ "PASS": true,
+ "elapsed_s": 133.2,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130",
+  "D": 65536
+ }
+}

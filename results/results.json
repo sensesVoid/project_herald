@@ -5587,6 +5587,23 @@
       "wrong_total": 0,
       "integer_cap_reference": 75,
       "PASS": true
+    },
+    "W0": {
+      "gate": "W0",
+      "namespace": "substrate_gates",
+      "question": "does the end-to-end dictionary work: headwords as keys, definitions as recipes, sharded across files?",
+      "bar": "wrong = 0 AND exact 800/800 per seed at z 6.5, 16 shard files, 2,097,152 B per seed, all reports published incl. the plain-text comparison (clay.md section 6.5)",
+      "seeds": 3,
+      "exact_total": 2400,
+      "refused_total": 0,
+      "wrong_total": 0,
+      "bytes_per_seed": 2097152,
+      "tsv_bytes_per_seed": [
+        38496,
+        38417,
+        38448
+      ],
+      "PASS": true
     }
   },
   "_migration": "legacy flat 'gates' key folded into substrate_gates / goal_gates on 2026-10-06. T-series = is the box sound. G-series = is the goal met.",

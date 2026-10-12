@@ -298,9 +298,10 @@ Build notes from Phase 1:
 
 ### 6.5 Dictionary demonstration (final)
 
-- [ ] **W0. End to end.** Headwords as keys, definitions as recipes or rules, sharded across files.
+- [x] **W0. End to end.** Headwords as keys, definitions as recipes or rules, sharded across files.
   - Report: entries evoked exactly, file count, total bytes, recall time, refusals, and the same dictionary compressed as plain text for comparison.
   - Pass: stated honestly even if the clay is bigger than plain text. The claim is fixed size, exact undo and refusal, not compression.
+  - Result: **PASS 2026-10-12** (`experiments/w0_dictionary.py`, 133.2 s, exit 0; `results/w0_dictionary.json`, ledger `substrate_gates.W0`), 3 seeds, full population: **800/800 exact every seed (2,400/2,400)**, refused 0, **wrong 0**; 16 shard files × 131,072 = **2,097,152 B per seed**, exactly one file touched per recall (2,400/2,400, 0 violations); median recall **42–43 ms/entry**. Plain-text comparison, published as the box demands: the same dictionary as TSV = **38,496 B** — the clay is **~54× BIGGER** than the text (generator storage = the 800-headword list, ~10 KB). Fixed size, exact undo and refusal — not compression, exactly as this section states. Headwords from the E0 lemma list; definitions = flat 3-pair recipes (R1 p=3 format) at the headline z 6.5. **The final gate of §7’s order: ticked.**
 
 ## 7. Order of work
 
