@@ -304,6 +304,8 @@ per-representation: headline 6.5 untouched. Numbers in
 
 **S0 FAILED as measured 2026-10-12** (`experiments/s0_shard.py`, 105.1 s, exit 1; ledger `substrate_gates.S0`, result `results/s0_shard.json`): 800 headwords hash-sharded over 8 files, 3 seeds, full population — exact **743/746/745 of 800** at the headline z 6.5, refused 57/54/55, **wrong 0**; both structural bars held (one file touched per recall **2,400/2,400**, 0 violations; bytes **8 × 131,072 = 1,048,576 per seed**); refusals track per-shard load (86–113 entries/file = 688–904 pairs vs T3's 600-pair exact cap at 6.5) — a load wall, not a sharding defect; diagnostic z 5.5: 796–797/800. Design frozen in `derivation.md` §12 before the runner; bar unchanged, box unticked; any change (shard count, payload, per-rep z) is a user decision. **Next in clay.md §7's order: B0** (D0, K1, K2 follow; W0 last).
 
+**S0R PASSED 2026-10-12** — the user-directed revision (`derivation.md` §14: 16 shards, everything else unchanged) clears the cap: exact **800/800 on every seed (2,400/2,400)** at z 6.5, refused 0, **wrong 0**; one file touched per recall **2,400/2,400 (0 violations)**; bytes **16 × 131,072 = 2,097,152 per seed**, per-shard loads 38–63, all under the 75-shape cap (`experiments/s0_shard.py --shards 16`, 121.8 s, exit 0; result `results/s0_shard_r16.json`; ledger `substrate_gates.S0` carries the revision with a pointer to the 8-shard FAIL). **S0 closed: box ticked**, both records visible. **Next in clay.md §7's order: B0** (derivation §13 pre-registered).
+
 ---
 
 ## 4. Standing rules

@@ -82,15 +82,18 @@ REGISTRY_PATH = os.path.join(ARTIFACTS, "e0_registry.json")
 
 # -- frozen constants (derivation.md section 12, copied verbatim) ------------
 N_ENTRIES = 800
-N_SHARDS = 8
+N_SHARDS = 8          # default = the section-12 design; --shards K overrides
+                      # (section-14 revision, user decision 2026-10-12)
 SEEDS = (1, 2, 3)
 Z_VERDICT = 6.5          # headline (PLAN section 4 standing rule; D3)
 Z_DIAG = 5.5             # diagnostic arm only, cannot pass or fail S0
 KEY_PREFIX = "key:"
 SMOKE_ENTRIES = 64
 
-BAR_TEXT = ("800 of 800 exact; one file touched per recall; "
-            "total 8 x 128 KB (clay.md section 6.4); wrong 0")
+def bar_text() -> str:
+    """The byte-total clause follows the shard count (section 14)."""
+    return (f"800 of 800 exact; one file touched per recall; "
+            f"total {N_SHARDS} x 128 KB (clay.md section 6.4); wrong 0")
 
 # -- shared, seed-independent setup (built once) ------------------------------
 _roles = None
@@ -259,6 +262,8 @@ def run(*, entries: int = N_ENTRIES) -> dict:
     t_start = time.perf_counter()
     print(f"== S0 sharded dictionary ({entries} entries, {N_SHARDS} shards) ==",
           flush=True)
+    result_path = (RESULT_PATH if N_SHARDS == 8 else
+                   os.path.join(RESULTS, f"s0_shard_r{N_SHARDS}.json"))
 
     hws = population(entries)
     shards = [shard_of(h) for h in hws]
@@ -287,11 +292,15 @@ def run(*, entries: int = N_ENTRIES) -> dict:
     result = {
         "gate": "S0",
         "namespace": "substrate_gates",
-        "question": "can a dictionary be hash-sharded across 8 files with "
-                    "exact recall and one file touched per recall?",
-        "bar": BAR_TEXT,
-        "spec": "clay.md section 6.4 (bar) + derivation.md section 12 "
-                "(design, frozen 2026-10-12 before this runner existed)",
+        "question": f"can a dictionary be hash-sharded across {N_SHARDS} files "
+                    "with exact recall and one file touched per recall?",
+        "bar": bar_text(),
+        "spec": ("clay.md section 6.4 (bar) + derivation.md section 12 "
+                 "(design) + section 14 (16-shard revision, user decision)"
+                 if N_SHARDS != 8 else
+                 "clay.md section 6.4 (bar) + derivation.md section 12 "
+                 "(design, frozen 2026-10-12 before this runner existed)"),
+        "shards": N_SHARDS,
         "date": "2026-10-12",
         "design": {
             "population": f"evenly spaced indices i*N//{entries} over sorted "
@@ -319,17 +328,17 @@ def run(*, entries: int = N_ENTRIES) -> dict:
         },
     }
 
-    with open(RESULT_PATH, "w", encoding="utf-8") as fh:
+    with open(result_path, "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=1, ensure_ascii=False)
 
     with open(LEDGER, encoding="utf-8") as fh:
         led = json.load(fh)
     led.setdefault("substrate_gates", {})
-    led["substrate_gates"]["S0"] = {
+    s0_ledger = {
         "gate": "S0",
         "namespace": "substrate_gates",
         "question": result["question"],
-        "bar": BAR_TEXT,
+        "bar": bar_text(),
         "seeds": len(SEEDS),
         "entries_per_seed": entries,
         "exact_total_65": exact_total,
@@ -338,8 +347,13 @@ def run(*, entries: int = N_ENTRIES) -> dict:
         "touch_violations_total": sum(r["touch_violations"]
                                       for r in seed_results),
         "bytes_per_seed": N_SHARDS * CLAY_BYTES,
+        "shards": N_SHARDS,
         "PASS": overall,
     }
+    if N_SHARDS != 8:
+        s0_ledger["revises"] = ("8-shard run 2026-10-12 FAIL ("
+                                "results/s0_shard.json; derivation 12)")
+    led["substrate_gates"]["S0"] = s0_ledger
     with open(LEDGER, "w", encoding="utf-8") as fh:
         json.dump(led, fh, indent=2)
 
@@ -347,7 +361,7 @@ def run(*, entries: int = N_ENTRIES) -> dict:
           f"{exact_total}/{entries * len(SEEDS)} @z{Z_VERDICT}, "
           f"refused {refused_total}, wrong {wrong_total}, "
           f"touch violations {sum(r['touch_violations'] for r in seed_results)}")
-    print(f"wrote {RESULT_PATH} and ledger substrate_gates.S0 "
+    print(f"wrote {result_path} and ledger substrate_gates.S0 "
           f"in {elapsed:.1f}s")
     return 0 if overall else 1
 
@@ -377,6 +391,10 @@ def smoke() -> int:
 
 
 def main() -> int:
+    global N_SHARDS
+    if "--shards" in sys.argv:
+        i = sys.argv.index("--shards")
+        N_SHARDS = int(sys.argv[i + 1])
     if "--smoke" in sys.argv:
         return smoke()
     return run()

@@ -849,3 +849,89 @@ decision taken after the data, never here.
 **Runner:** `experiments/s0_shard.py`, written after this section.
 Result `results/s0_shard.json`, ledger `substrate_gates.S0`, box in
 clay.md section 6.4.
+
+## 13. Pre-registration: B0 -- block-code sparsity (clay.md section 6.4)
+
+Frozen 2026-10-12, BEFORE `experiments/b0_blockcode.py` exists (K0/S0
+precedent: the bar lives in clay.md section 6.4; the design choices it
+leaves open are frozen here).
+
+**Bar (copied verbatim, clay.md section 6.4):** capacity at least 1.3x
+dense at the same D. Otherwise drop it and record the negative result.
+House rules on top: wrong must be 0 at every grid point; the
+exact-or-refuse cap is measured on the full population at each N, never
+sampled; no bar moves after data.
+
+**Ambiguity disclosed up front:** "fixed blocks, binding by shift inside
+a block" is the entire spec. The mechanism below is frozen as the most
+literal reading, and the null prediction is stated BEFORE the data.
+
+**Design frozen here:**
+
+1. shapes      standard 8-field shapes: content(i, 8, 1024,
+   tag="b0-s{seed}"), roles role:0..7, codebook f:0..1023, D = 65,536.
+   Grid (both arms, same shape prefixes): N in
+   {50, 75, 100, 125, 150, 200, 256, 300, 400}.
+2. cap         largest grid N with all N shapes EXACT at z 6.5 and wrong
+   0; every grid point is checked on the full population (all N shapes).
+3. seeds       1, 2, 3 (payload stream only; block layout is
+   seed-independent except the per-shape shift draw).
+4. dense arm   the standard write M += key (x) sum_i role_i (x)
+   filler_i with key = atom("b0-key:"+i); standard clay decode.
+5. block arm   D partitioned into B = 64 fixed blocks of d = 1,024
+   coordinates (d = N_FILLERS by choice; 64 x 1024 = 65,536). Shape i is
+   written ONLY into block b_i = i mod 64 (sparse write) and bound by a
+   nonzero cyclic shift s_i inside that block, s_i drawn
+   deterministically from the shape name. Decode reads back that block
+   only, unshifts by -s_i, and scores the 8 fields against the SAME
+   codebook over the full D (other blocks contribute 0 to every dot).
+6. z           verdict at the headline 6.5, applied offline from one raw
+   decode per grid point (z_thr=0 collection; D4-1/S0 pattern).
+7. PASS        cap_block >= 1.3 x cap_dense on EVERY seed (ceil to whole
+   shapes). A FAIL is recorded as the negative result the bar invites:
+   the block scheme is dropped, clay.md box annotated, no bar changes.
+
+**Prediction stated before data (honest scope):** under ideal crosstalk
+noise the block scheme preserves the pairs-per-coordinate budget exactly
+(block: signal d, noise sqrt((N/64) d); dense: signal D, noise
+sqrt(N D) -- both reduce to S/N = sqrt(D/N)). The null is therefore
+EQUAL capacity and the 1.3x bar can only come from second-order
+structure. The gate runs because the measurement, not the algebra,
+decides; if the bar is missed the scheme is dropped and the negative is
+recorded, exactly as clay.md section 6.4 instructs.
+
+**Runner:** `experiments/b0_blockcode.py`, written after this section.
+Result `results/b0_blockcode.json`, ledger `substrate_gates.B0`, box in
+clay.md section 6.4.
+
+## 14. Revision + re-registration: S0 at 16 shards (user decision 2026-10-12)
+
+The S0 verdict of 2026-10-12 (section 12 runner) FAILED as measured at
+8 shards: exact 743/746/745 of 800 at z 6.5, wrong 0, both structural
+bars held, refusals tracking per-shard load (86-113 entries/file
+against the 75-shape exact cap). Per section 12 the remedy is a USER
+decision, taken the same day (user, 2026-10-12): re-register S0 with
+enough shards to clear the cap and re-run. The original 8-shard FAIL
+stays on the record (git history, results/s0_shard.json, the ledger
+entry it wrote); nothing about it is edited or reinterpreted.
+
+**Revised design (the only changes from section 12):**
+
+1. shards      16 instead of 8 (mean load 50, ~33% headroom under the
+   75-shape exact cap at z 6.5; expected worst Poisson draw ~68). Shard
+   rule unchanged: int(sha256(headword).hexdigest(),16) % 16. Files
+   seed-scoped as before, now .artifacts/s0_s{seed}_shard{k}.bin with
+   k < 16, each exactly 131,072 bytes, total 2,097,152 per seed.
+2. bar         unchanged except the byte-total clause, which follows
+   the sharding: 800 of 800 exact; one file touched per recall; total
+   16 x 128 KB = 2,097,152 bytes; wrong 0.
+3. unchanged   population, entry payload, keys, seeds 1/2/3, verdict
+   z 6.5, the 5.5 diagnostic arm, and the file-touch instrumentation
+   are all exactly section 12.
+
+**Runner:** the same `experiments/s0_shard.py`, parameterized with
+--shards 16; the revision writes `results/s0_shard_r16.json` and the
+ledger `substrate_gates.S0` is replaced by the revision outcome, which
+carries a pointer to the original 8-shard record. Honest scope: hash
+imbalance is stochastic - if any of the 16 files still exceeds the cap
+on the draw, the revision FAILs again and that is published, not tuned.
