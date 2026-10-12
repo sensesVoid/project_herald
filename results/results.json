@@ -37858,6 +37858,29 @@
         "wrong_zero": true
       },
       "PASS": true
+    },
+    "G5": {
+      "gate": "G5",
+      "namespace": "goal_gates",
+      "question": "can a concept be removed from the active clay by exact subtraction without harming the rest?",
+      "bar": "retained (A+C) >= 95% exact, B below the FP threshold, forgetting_ratio <= 0.10 (>= 90% reduction), wrong 0, digest bit-identical after erase (goal.md section 7)",
+      "seeds": 3,
+      "trials_per_seed": 50,
+      "retained_exact_rate": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "b_refused": 150,
+      "digest_identical": 150,
+      "forgetting_ratio_mean": [
+        0.3093,
+        0.30895,
+        0.30757
+      ],
+      "forgetting_ratio_max": 0.34595,
+      "wrong_total": 0,
+      "PASS": false
     }
   },
   "headline_z_bar": 6.5,

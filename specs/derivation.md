@@ -1088,3 +1088,48 @@ fixed size, exact undo and refusal, not compression.
 **Runner:** `experiments/w0_dictionary.py`, written after this
 section. Result `results/w0_dictionary.json`, ledger
 `substrate_gates.W0`, box in clay.md section 6.5.
+
+## 18. Pre-registration: G5 -- selective forgetting (goal.md 7)
+
+Frozen 2026-10-12, BEFORE `experiments/g5_forget.py` exists. The bar
+lives in goal.md section 7 and PLAN section 3; the design choices it
+leaves open are frozen here.
+
+**Bar (goal.md section 7, verbatim targets):** after removing B:
+A remains retrievable >= 95%, C remains >= 95%, B falls below the
+false-positive threshold; forgetting_ratio = similarity(B_before) /
+similarity(B_after), target >= 90% reduction (ratio <= 0.10).
+House rules on top: wrong must be 0; full population, never sampled;
+no bar moves after data.
+
+**Design frozen here:**
+
+1. population  the operating point: 75 shapes (the exact-or-refuse
+   cap at the headline z 6.5, T3/K1-measured) written into one clay,
+   standard 8-field shapes, tag "g5-s{seed}", seeds 1, 2, 3.
+2. trials      50 per seed. Each trial picks a distinct B = one shape
+   index (trial t erases shape t mod 75 -- a spread across the
+   population, not a corner case), A + C = the other 74.
+3. procedure   fresh clay per trial: write all 75; decode B (before);
+   clay.erase(B) by exact subtraction; decode B (after); decode all
+   74 retained shapes (after); digest-compare the post-erase clay
+   against a reference clay that never had B written (the T4/D4-1
+   bit-identity witness, structural exactness of undo).
+4. similarity  mean raw field score dot/D over B's 8 fields (the
+   substrate's own similarity, clay.md 5.1: score ~1.0 means
+   present). forgetting_ratio = mean-score-after / mean-score-before,
+   per trial; target <= 0.10. The z values are published alongside
+   but the RATIO bar is scored on scores (z is a ratio to row
+   spread, not a similarity).
+5. verdicts    z 6.5 offline from one raw decode per key; B "below
+   the false-positive threshold" = B refuses after erase (>= 1 field
+   z < 6.5), measured as refusal and published as counts.
+6. PASS        every trial on every seed: retained (A+C) >= 95%
+   exact, B refused, wrong 0, digest bit-identical to the
+   never-had-B reference, and forgetting_ratio <= 0.10. The gate
+   reports the ratio distribution (mean/max) as goal.md asks.
+
+**Runner:** `experiments/g5_forget.py`, written after this section.
+Result `results/g5_forget.json`, ledger `substrate_gates.G5`.
+This gate closes goal.md criterion 7 (PLAN section 1: substrate
+ready, gate absent).
