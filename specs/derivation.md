@@ -1178,3 +1178,49 @@ captured).
 **Runner:** `experiments/g6_accounting.py`, written after this
 section. Result `results/g6_accounting.json`, ledger
 `goal_gates.G6`. This gate closes goal.md criterion 11.
+
+## 20. Pre-registration: G7 -- latency vs knowledge (goal.md 12)
+
+Frozen 2026-10-12, BEFORE `experiments/g7_latency.py` exists.
+The bar lives in goal.md section 12 / PLAN section 3; the design
+choices are frozen here.
+
+**Bar (goal.md section 12 / PLAN section 3, verbatim intent):**
+median end-to-end query latency within the predefined application
+budget; report latency vs number of ACTIVATED shapes rather than vs
+total knowledge; the activated-shape curve flat; report where the
+total-knowledge curve breaks the budget. This is the gate that
+decides whether the workspace thesis survives contact with section
+10.
+
+**Design frozen here:**
+
+1. query      one headword recall (the W0 unit): load exactly one
+   shard file + one 8-field decode at the headline z 6.5.
+2. budget     100 ms median per query (the budget G-R6 used,
+   TRAINING section 7). Flatness bar: max/min median <= 1.5x (the
+   G-R6/G-R7 bar), both from the warm path.
+3. arm A      activated-shape curve: one clay at loads N_act in
+   {1, 8, 32, 75}; per-shape decode latency measured; bar: per-shape
+   median at N_act = 75 <= 1.5x per-shape at N_act = 1 (batching
+   must not degrade the per-shape cost beyond the bar).
+4. arm B      total-knowledge curve: sharded dictionaries at three
+   scales, same per-shard load (~50 entries), same machinery as W0
+   (16/32/64 files for 800/1,600/3,200 entries; sha256 mod
+   n_shards; tag "g7-s{seed}"): scale 800 measured on the FULL
+   population, scales 1,600 and 3,200 on a deterministic sample of
+   200 queries per seed (published as sampled, per the sampled-check
+   law this is a latency statistic, not a gate-close). Bar: median
+   <= 100 ms at every scale on every seed AND max/min median across
+   scales <= 1.5x.
+5. seeds      1, 2, 3 (payload stream only). wrong must be 0 in both
+   arms; exact/refused/wrong counts published alongside every
+   latency.
+6. PASS       arm A bar AND arm B bar AND wrong 0. The budget and
+   flatness numbers are published in full either way, including any
+   break point, per the box.
+
+**Runner:** `experiments/g7_latency.py`, written after this section.
+Result `results/g7_latency.json`, ledger `goal_gates.G7`. Closes
+goal.md criterion 12 (currently PARTIAL) and answers
+falsification item 6.

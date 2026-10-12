@@ -37892,6 +37892,43 @@
       "persistent_a_bytes": 2107394,
       "baseline_a_bytes": 104857600,
       "PASS": true
+    },
+    "G7": {
+      "gate": "G7",
+      "namespace": "goal_gates",
+      "question": "does latency stay within budget as knowledge grows, given that a query only touches one shard?",
+      "bar": "arm A: per-shape decode median at N_act 75 <= 1.5x per-shape at N_act 1, every seed (derivation section 20); arm B: median end-to-end recall <= 100 ms at every scale AND max/min median across scales <= 1.5x, every seed, wrong 0 (derivation section 20); wrong 0 in both arms",
+      "seeds": 3,
+      "budget_ms": 100.0,
+      "arm_a_ratios": [
+        0.295,
+        0.295,
+        0.295
+      ],
+      "arm_b_flat_ratios": [
+        1.272,
+        1.083,
+        1.045
+      ],
+      "arm_b_p50_ms": [
+        [
+          40.611,
+          36.047,
+          45.853
+        ],
+        [
+          43.642,
+          41.781,
+          45.24
+        ],
+        [
+          44.132,
+          45.521,
+          43.542
+        ]
+      ],
+      "wrong_total": 0,
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

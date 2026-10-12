@@ -1,0 +1,330 @@
+{
+ "gate": "G7",
+ "namespace": "goal_gates",
+ "question": "does latency stay within budget as knowledge grows, given that a query only touches one shard?",
+ "bar": "arm A: per-shape decode median at N_act 75 <= 1.5x per-shape at N_act 1, every seed (derivation section 20); arm B: median end-to-end recall <= 100 ms at every scale AND max/min median across scales <= 1.5x, every seed, wrong 0 (derivation section 20); wrong 0 in both arms",
+ "spec": "goal.md section 12 / PLAN section 3 (bar) + derivation.md section 20 (design, frozen 2026-10-12 before this runner existed)",
+ "date": "2026-10-12",
+ "budget_ms": 100.0,
+ "flat_bar": 1.5,
+ "z_verdict": 6.5,
+ "arm_a": [
+  {
+   "seed": 1,
+   "fields_per_shape": 8,
+   "curve": [
+    {
+     "n_act": 1,
+     "total_ms": 38.626,
+     "per_shape_ms": 38.626,
+     "exact": 1,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 8,
+     "total_ms": 103.042,
+     "per_shape_ms": 12.88,
+     "exact": 8,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 32,
+     "total_ms": 345.484,
+     "per_shape_ms": 10.796,
+     "exact": 32,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 75,
+     "total_ms": 854.361,
+     "per_shape_ms": 11.391,
+     "exact": 75,
+     "refused": 0,
+     "wrong": 0
+    }
+   ],
+   "ratio_75_over_1": 0.295,
+   "wrong_total": 0,
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "fields_per_shape": 8,
+   "curve": [
+    {
+     "n_act": 1,
+     "total_ms": 37.945,
+     "per_shape_ms": 37.945,
+     "exact": 1,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 8,
+     "total_ms": 107.278,
+     "per_shape_ms": 13.41,
+     "exact": 8,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 32,
+     "total_ms": 363.262,
+     "per_shape_ms": 11.352,
+     "exact": 32,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 75,
+     "total_ms": 838.979,
+     "per_shape_ms": 11.186,
+     "exact": 75,
+     "refused": 0,
+     "wrong": 0
+    }
+   ],
+   "ratio_75_over_1": 0.295,
+   "wrong_total": 0,
+   "PASS": true
+  },
+  {
+   "seed": 3,
+   "fields_per_shape": 8,
+   "curve": [
+    {
+     "n_act": 1,
+     "total_ms": 36.974,
+     "per_shape_ms": 36.974,
+     "exact": 1,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 8,
+     "total_ms": 96.673,
+     "per_shape_ms": 12.084,
+     "exact": 8,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 32,
+     "total_ms": 357.308,
+     "per_shape_ms": 11.166,
+     "exact": 32,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "n_act": 75,
+     "total_ms": 817.772,
+     "per_shape_ms": 10.904,
+     "exact": 75,
+     "refused": 0,
+     "wrong": 0
+    }
+   ],
+   "ratio_75_over_1": 0.295,
+   "wrong_total": 0,
+   "PASS": true
+  }
+ ],
+ "arm_b": [
+  {
+   "seed": 1,
+   "scales": [
+    {
+     "entries": 800,
+     "shards": 16,
+     "shard_load_min": 38,
+     "shard_load_max": 63,
+     "queries": 800,
+     "sampled": false,
+     "exact": 800,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 40.611,
+     "p90_ms": 48.426,
+     "max_ms": 84.448
+    },
+    {
+     "entries": 1600,
+     "shards": 32,
+     "shard_load_min": 37,
+     "shard_load_max": 64,
+     "queries": 200,
+     "sampled": true,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 36.047,
+     "p90_ms": 48.521,
+     "max_ms": 184.434
+    },
+    {
+     "entries": 3200,
+     "shards": 64,
+     "shard_load_min": 37,
+     "shard_load_max": 65,
+     "queries": 200,
+     "sampled": true,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 45.853,
+     "p90_ms": 64.214,
+     "max_ms": 99.627
+    }
+   ],
+   "flat_ratio": 1.272,
+   "budget_ms": 100.0,
+   "budget_ok": true,
+   "wrong_total": 0,
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "scales": [
+    {
+     "entries": 800,
+     "shards": 16,
+     "shard_load_min": 38,
+     "shard_load_max": 63,
+     "queries": 800,
+     "sampled": false,
+     "exact": 800,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 43.642,
+     "p90_ms": 47.855,
+     "max_ms": 68.538
+    },
+    {
+     "entries": 1600,
+     "shards": 32,
+     "shard_load_min": 37,
+     "shard_load_max": 64,
+     "queries": 200,
+     "sampled": true,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 41.781,
+     "p90_ms": 55.172,
+     "max_ms": 69.043
+    },
+    {
+     "entries": 3200,
+     "shards": 64,
+     "shard_load_min": 37,
+     "shard_load_max": 65,
+     "queries": 200,
+     "sampled": true,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 45.24,
+     "p90_ms": 59.068,
+     "max_ms": 73.441
+    }
+   ],
+   "flat_ratio": 1.083,
+   "budget_ms": 100.0,
+   "budget_ok": true,
+   "wrong_total": 0,
+   "PASS": true
+  },
+  {
+   "seed": 3,
+   "scales": [
+    {
+     "entries": 800,
+     "shards": 16,
+     "shard_load_min": 38,
+     "shard_load_max": 63,
+     "queries": 800,
+     "sampled": false,
+     "exact": 800,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 44.132,
+     "p90_ms": 52.489,
+     "max_ms": 81.669
+    },
+    {
+     "entries": 1600,
+     "shards": 32,
+     "shard_load_min": 37,
+     "shard_load_max": 64,
+     "queries": 200,
+     "sampled": true,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 45.521,
+     "p90_ms": 57.0,
+     "max_ms": 452.244
+    },
+    {
+     "entries": 3200,
+     "shards": 64,
+     "shard_load_min": 37,
+     "shard_load_max": 65,
+     "queries": 200,
+     "sampled": true,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "write_refused": 0,
+     "touch_violations": 0,
+     "files_ok": true,
+     "p50_ms": 43.542,
+     "p90_ms": 57.826,
+     "max_ms": 79.084
+    }
+   ],
+   "flat_ratio": 1.045,
+   "budget_ms": 100.0,
+   "budget_ok": true,
+   "wrong_total": 0,
+   "PASS": true
+  }
+ ],
+ "budget_break": "not reached within the tested range 800-3,200 entries",
+ "wrong_total": 0,
+ "PASS": true,
+ "elapsed_s": 404.1,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130",
+  "D": 65536
+ }
+}

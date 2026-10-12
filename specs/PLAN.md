@@ -75,12 +75,12 @@ specified but no gate exists yet — not that it failed.
 | 9 | temporal reuse, 10,000 cycles | ≤1% degradation | ✅ **PASS (G4, 3 seeds × 10,000 query→reset episodes)** — accuracy delta 0.0 / 0.0 / +0.001 (bar ±1%), wrong 0, drift 0 after every reset, accuracy-vs-query-number curve published as goal.md §9 asks |
 | 10 | KB scaling to 10⁶ | constant active memory | ⚠️ **HALF MEASURED (G-R7, 2026-10-08); scale half NOT ATTEMPTED** — active memory **133,120 B** per set (≤ 1 MiB bar) with warm latency flat 15/15 across N ∈ {1, 8, 256} at K ≤ 15,360; the 10⁶-concept scaling half is still untested and §0.3 still predicts latency failure there |
 | 11 | no storage displacement | ≥10× | ✅ **PASS (G6, 2026-10-12)** — explicit accounting, both sets: W0 dictionary persistent 2,107,394 B vs expanded-int16 baseline 104,857,600 B = **49.8×**; full registry 2,794,031 B vs 15,421,800,448 B = **5,519.6×**; accuracy anchors carried (W0 2,400/2,400; D4-0 round-trip); §0.2 caveat stated in the artifact (the generator is a NAME: representation compactness, not captured semantics) |
-| 12 | reconstruction cost | practical | ⚠️ **PARTIAL** — measured per-stage, not per-query |
+| 12 | reconstruction cost | practical | ✅ **PASS (G7, 2026-10-12)** — per-query measured end-to-end: p50 36–46 ms ≤ the 100 ms budget at 800/1,600/3,200 entries (one shard file per query), flatness 1.05–1.27× ≤ 1.5×, activated-shape per-shape cost 38→11 ms (0.30× with batching), wrong 0; warm path — G-R6’s cold-reconstruction FAIL stands and is part of the record |
 
-**Seven criteria pass (1, 2, 3, 4, 6, 8, 9), two are substrate-ready but
-ungated (7, 11), one fails as measured (5), and two are half-measured
-(10, 12).** The project's actual risk lives in 5's mechanism, the
-untouched scale half of 10, and the per-query half of 12.
+**Nine criteria pass (1, 2, 3, 4, 6, 8, 9, 11, 12), one fails as measured (5),
+one is gated-FAIL with a measure question pending (7), and one is
+half-measured (10).** The project's actual risk lives in 5's mechanism and
+the untouched scale half of 10.
 
 ---
 
@@ -317,6 +317,8 @@ per-representation: headline 6.5 untouched. Numbers in
 **G5 FAILED as measured 2026-10-12** (`experiments/g5_forget.py`, 307.1 s, exit 1; ledger `goal_gates.G5`, result `results/g5_forget.json`; design frozen in `derivation.md` §18 first): 150 trials (50 × 3 seeds) at the operating load 75 — every structural property perfect: retained (A+C) exact **1.000**, B refused **150/150**, post-erase digest **bit-identical to a never-had-B reference 150/150**, wrong 0. The pre-registered ratio bar FAILS: forgetting_ratio (argmax-score after/before) mean **0.307–0.309**, max 0.35, against ≤ 0.10. Post-verdict diagnostic attributes it: after exact erase B's TRUE-filler row score is ~0.01–0.07 while the argmax row (0.27–0.33) equals a never-written key's argmax (0.288) — the ratio bar's measure has a structural max-over-1024 noise floor (~3 sigma) ABOVE its own bar. goal.md §7’s alternative clause (predefined statistical separation) is satisfied (B refuses at the headline z; retained z ~12) — whether to amend the measure (true-row score or whole-shape similarity) is a user decision, made after the data, never here. **Next: G6 storage accounting.**
 
 **G6 PASSED 2026-10-12 — criterion 11 closed** (`experiments/g6_accounting.py`, 0.8 s, exit 0; ledger `goal_gates.G6`, result `results/g6_accounting.json`; accounting frozen in `derivation.md` §19 first): set A (W0 dictionary, 800 headwords) persistent **2,107,394 B** (generator 10,242 + clay 2,097,152 + 0 metadata/index/decoder) vs expanded-int16 baseline **104,857,600 B** = **49.8×**; set B (full E0 registry, 117,659 words) persistent **2,794,031 B** (D4 packed generator 2,662,959 + one clay) vs **15,421,800,448 B** = **5,519.6×**; both ≥ 10×, accuracy anchors carried (W0 2,400/2,400 exact; D4-0 byte-identical round-trip), §0.2 caveat stated in the artifact, every component published even where it is 0. **Next: G7 latency vs knowledge size (the falsification §6 gate).**
+
+**G7 PASSED 2026-10-12 — criterion 12 closed, the goal-closing chain complete** (`experiments/g7_latency.py`, 404.1 s, exit 0; ledger `goal_gates.G7`, result `results/g7_latency.json`; design frozen in `derivation.md` §20 first): arm A (activated shapes, N_act 1→75) per-shape decode 38.6→11.4 ms, ratio **0.295** on every seed (bar ≤ 1.5 — batching *improves* per-shape cost); arm B (total knowledge, 800/16, 1,600/32, 3,200/64 files, ~50 entries/shard, exactly one file per query) p50 **36–46 ms** at every scale on every seed (budget 100 ms), flatness **1.05–1.27×** (bar ≤ 1.5×), exact 3,600/3,600, wrong 0, touch violations 0; budget break: **not reached within the tested range 800–3,200 entries** — published, not claimed absent. Cross-check: p50 reproduces W0’s 42–43 ms/entry independently. Honest boundary: this PASS is the warm sharded path; G-R6’s cold-reconstruction flatness FAIL (≈6 ms/shape uncached, ratios 67–163×) stands unchanged — the two together delimit where the budget holds. **The goal-closing chain (G5/G6/G7) is now complete; remaining open: criterion 10’s 10⁶ scale half, §5.4 side results, R2–R4.**
 
 ---
 
