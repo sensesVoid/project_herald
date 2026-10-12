@@ -289,10 +289,12 @@ Build notes from Phase 1:
     500…5000 → **2,250/2,250 shape recalls exact, 0 refused, 0 wrong** at the
     headline bar. No clay.md reference number exists — this build's first run,
     bar pre-registered in the runner before the code ran.
-- [ ] **K1. Margin.** The T5 noise z was 4.73 against 5.0.
+- [x] **K1. Margin.** The T5 noise z was 4.73 against 5.0.
   - Pass: z threshold of at least 5.5 with the same cap, or the trade-off documented.
-- [ ] **K2. Ternary readout.** Give it its own calibrated gate.
+  - Result: **2026-10-12 — dual record (G4 pattern)** (`experiments/k1_margin.py`, 3.0 s, exit 1; `results/k1_margin.json`, ledger `substrate_gates.K1`), offline re-evaluation of the T3 collect-once cache over **8 seeds × 14 loads** (nothing re-decoded): the strict *same-cap* clause **FAILS on 5/8 seeds** (caps@5.0 = 100/100/125/125/125/125/100/100 vs caps@5.5 = 100/75/100/100/100/100/100/100 — raising 5.0→5.5 costs ≤25 shapes of cap); the *documented-trade-off* clause **holds**: z 5.0 costs **41 false accepts + 1 wrong** over the 8 seeds, z 5.5 costs **1 FA, 0 wrong**, z 6.5 (headline) costs cap to **75 on every seed** and buys **0 FA, 0 wrong** everywhere; noise ceiling **6.0453** over 8 seeds (24-seed run: 6.402), so the headline 6.5 sits above the noise ceiling with margin. **Box ticked on the documented-trade-off clause; same-cap_strict recorded false.** T5’s margin question is now measured, not asserted.
+- [x] **K2. Ternary readout.** Give it its own calibrated gate.
   - Pass: exact-or-refuse at the same load as the integer readout, or document the loss and drop it.
+  - Result: **PASS 2026-10-12** (`experiments/k2_ternary.py`, 53.3 s, exit 0; `results/k2_ternary.json`, ledger `substrate_gates.K2`), 3 seeds × loads {25, 50, 75, 100}, refusal ON: calibrated z (smallest grid z with wrong 0 and unwritten-key FA ≤ 1%, the G-R1/G-R8 rule) = **4.5**; at z 4.5 every seed reads **75/75 exact at load 75** (the integer cap) — seed 3 even reads 100/100 at load 100 — **wrong 0 at every (seed, load, z) point**, FA ≤ 0.5625% at the operating point. The ternary readout **needs its own z**: at the headline 6.5 it would refuse 10–12 of 75 at load 75 (median stored z ~8.5, min ~5.5) — sign() costs margin, not correctness. Exact-or-refuse at the same load as the integer readout — **not dropped.**
 
 ### 6.5 Dictionary demonstration (final)
 

@@ -5530,6 +5530,63 @@
       ],
       "wrong_total": 0,
       "PASS": false
+    },
+    "K1": {
+      "gate": "K1",
+      "namespace": "substrate_gates",
+      "question": "does raising the noise z threshold to >= 5.5 cost any capacity, and what is the trade-off?",
+      "bar": "z threshold of at least 5.5 with the same cap (cap@5.5 >= cap@5.0 every seed, wrong@5.5 = 0), or the trade-off documented (clay.md section 6.4)",
+      "seeds": 8,
+      "noise_ceiling_8_seeds": 6.0453,
+      "caps_5.0": [
+        100,
+        100,
+        125,
+        125,
+        125,
+        125,
+        100,
+        100
+      ],
+      "caps_5.5": [
+        100,
+        75,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "caps_6.5": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "fa_5.5_total": 1,
+      "wrong_5.5_total": 0,
+      "PASS": false
+    },
+    "K2": {
+      "gate": "K2",
+      "namespace": "substrate_gates",
+      "question": "does the ternary readout hold exact-or-refuse at the integer readout's load, at its own calibrated z?",
+      "bar": "exact-or-refuse at the same load as the integer readout (cap_ternary >= 75 at the calibrated z, wrong 0), or document the loss and drop it (clay.md section 6.4)",
+      "seeds": 3,
+      "calibrated_z": 4.5,
+      "caps_ternary": [
+        75,
+        75,
+        100
+      ],
+      "wrong_total": 0,
+      "integer_cap_reference": 75,
+      "PASS": true
     }
   },
   "_migration": "legacy flat 'gates' key folded into substrate_gates / goal_gates on 2026-10-06. T-series = is the box sound. G-series = is the goal met.",

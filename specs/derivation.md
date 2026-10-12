@@ -981,3 +981,61 @@ section 10.7 (Rust is the target runtime); it does not gate D0.
 **Runner:** `experiments/d0_scale.py`, written after this section.
 Result `results/d0_scale.json`, ledger `substrate_gates.D0`, box in
 clay.md section 6.4.
+
+## 16. Pre-registration: K1 and K2 -- margin and ternary readout
+   (clay.md section 6.4)
+
+Frozen 2026-10-12, BEFORE either runner exists. The bars live in
+clay.md section 6.4; the design choices they leave open are frozen
+here.
+
+**K1 bar (verbatim):** The T5 noise z was 4.73 against 5.0. Pass: z
+threshold of at least 5.5 with the same cap, or the trade-off
+documented.
+
+K1 design frozen here:
+
+1. data        the T3 collect-once cache `.artifacts/t3_stats_s{1..8}
+   .json` (8 seeds x 14 loads, stored-field and unwritten-key field z
+   records, collected 2026-10-06 for the 24-seed-era T3 work). Offline
+   re-evaluation only: nothing is re-decoded (the collect-once law).
+2. evaluation  thresholds {5.0, 5.5, 6.5}; per seed and threshold:
+   max unwritten z (noise ceiling), false accepts (unwritten fields
+   with z >= threshold, over all loads), wrong (stored fields accepted
+   with a wrong argmax), and cap = the largest load whose stored
+   shapes are all exact. Ground truth reconstructed from
+   content(index, 8, 1024) exactly as T3 did.
+3. PASS        at z 5.5, cap >= cap at 5.0 on EVERY seed (no capacity
+   cost) AND wrong at 5.5 = 0; the full trade-off table is published
+   either way, and the headline 6.5 row is included for the record.
+4. seeds       8 (satisfies the PLAN section 4 rule: 8+ seeds for any
+   max-of-noise statistic).
+
+**K2 bar (verbatim):** Ternary readout. Give it its own calibrated
+gate. Pass: exact-or-refuse at the same load as the integer readout,
+or document the loss and drop it.
+
+K2 design frozen here:
+
+1. readout     M3 = sign(M) elementwise (-1/0/+1, ties -> 0) replacing
+   M before activation; everything else identical (key atoms, roles,
+   codebook, z-only verdicts). This is clay.md 5.3 item 9 with
+   refusal switched ON, which is what that item says was missing.
+2. population  standard shapes tag "k2-s{seed}", seeds 1, 2, 3; loads
+   {25, 50, 75, 100} bracketing the integer-readout cap 75 at the
+   headline z.
+3. calibration its own gate, per the box: z grid {4.5, 5.0, 5.5, 6.0,
+   6.5}; the operating point is the smallest grid z with wrong = 0
+   AND unwritten-key false accepts <= 1% (the G-R1 / G-R8
+   calibration rule), evaluated offline from one raw decode per
+   (seed, load) plus 200 never-written key probes per seed.
+4. PASS        at the calibrated z, cap_ternary >= 75 (the integer
+   readout cap) with wrong = 0 on every seed; else the loss (cap and
+   z) is documented and the scheme is dropped per the box.
+5. published, not barred: per-load stored-field z distributions so the
+   ternary vs integer signal cost is visible.
+
+Runners: `experiments/k1_margin.py` (offline, seconds) and
+`experiments/k2_ternary.py` (minutes), both written after this
+section. Results `results/k1_margin.json`, `results/k2_ternary.json`;
+ledgers `substrate_gates.{K1,K2}`; boxes in clay.md section 6.4.
