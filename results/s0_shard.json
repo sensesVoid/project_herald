@@ -1,0 +1,268 @@
+{
+ "gate": "S0",
+ "namespace": "substrate_gates",
+ "question": "can a dictionary be hash-sharded across 8 files with exact recall and one file touched per recall?",
+ "bar": "800 of 800 exact; one file touched per recall; total 8 x 128 KB (clay.md section 6.4); wrong 0",
+ "spec": "clay.md section 6.4 (bar) + derivation.md section 12 (design, frozen 2026-10-12 before this runner existed)",
+ "date": "2026-10-12",
+ "design": {
+  "population": "evenly spaced indices i*N//800 over sorted lemma_index keys",
+  "shard_rule": "int(sha256(headword).hexdigest(),16) % 8",
+  "entry": "atom(\"key:\"+headword) -> 8 fields, tag \"s0-s{seed}\"",
+  "z_verdict": 6.5,
+  "z_diagnostic": 5.5,
+  "diagnostic_note": "the 5.5 arm is diagnostic only and cannot pass or fail S0 (D4-1 precedent)"
+ },
+ "shard_loads": [
+  94,
+  113,
+  110,
+  86,
+  105,
+  97,
+  97,
+  98
+ ],
+ "seeds": [
+  {
+   "seed": 1,
+   "exact_65": 743,
+   "refused_65": 57,
+   "wrong_65": 0,
+   "exact_55_diag": 796,
+   "refused_55_diag": 4,
+   "wrong_55_diag": 0,
+   "write_refused": 0,
+   "loads_total": 800,
+   "touch_violations": 0,
+   "files": 8,
+   "bytes_total": 1048576,
+   "files_ok": true,
+   "median_recall_ms": 35.799,
+   "min_field_z": 5.1247,
+   "per_shard": [
+    {
+     "shard": 0,
+     "load": 94,
+     "exact": 92,
+     "refused": 2,
+     "wrong": 0
+    },
+    {
+     "shard": 1,
+     "load": 113,
+     "exact": 95,
+     "refused": 18,
+     "wrong": 0
+    },
+    {
+     "shard": 2,
+     "load": 110,
+     "exact": 95,
+     "refused": 15,
+     "wrong": 0
+    },
+    {
+     "shard": 3,
+     "load": 86,
+     "exact": 85,
+     "refused": 1,
+     "wrong": 0
+    },
+    {
+     "shard": 4,
+     "load": 105,
+     "exact": 96,
+     "refused": 9,
+     "wrong": 0
+    },
+    {
+     "shard": 5,
+     "load": 97,
+     "exact": 93,
+     "refused": 4,
+     "wrong": 0
+    },
+    {
+     "shard": 6,
+     "load": 97,
+     "exact": 94,
+     "refused": 3,
+     "wrong": 0
+    },
+    {
+     "shard": 7,
+     "load": 98,
+     "exact": 93,
+     "refused": 5,
+     "wrong": 0
+    }
+   ],
+   "PASS": false
+  },
+  {
+   "seed": 2,
+   "exact_65": 746,
+   "refused_65": 54,
+   "wrong_65": 0,
+   "exact_55_diag": 797,
+   "refused_55_diag": 3,
+   "wrong_55_diag": 0,
+   "write_refused": 0,
+   "loads_total": 800,
+   "touch_violations": 0,
+   "files": 8,
+   "bytes_total": 1048576,
+   "files_ok": true,
+   "median_recall_ms": 34.384,
+   "min_field_z": 4.7076,
+   "per_shard": [
+    {
+     "shard": 0,
+     "load": 94,
+     "exact": 91,
+     "refused": 3,
+     "wrong": 0
+    },
+    {
+     "shard": 1,
+     "load": 113,
+     "exact": 96,
+     "refused": 17,
+     "wrong": 0
+    },
+    {
+     "shard": 2,
+     "load": 110,
+     "exact": 97,
+     "refused": 13,
+     "wrong": 0
+    },
+    {
+     "shard": 3,
+     "load": 86,
+     "exact": 86,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "shard": 4,
+     "load": 105,
+     "exact": 95,
+     "refused": 10,
+     "wrong": 0
+    },
+    {
+     "shard": 5,
+     "load": 97,
+     "exact": 91,
+     "refused": 6,
+     "wrong": 0
+    },
+    {
+     "shard": 6,
+     "load": 97,
+     "exact": 96,
+     "refused": 1,
+     "wrong": 0
+    },
+    {
+     "shard": 7,
+     "load": 98,
+     "exact": 94,
+     "refused": 4,
+     "wrong": 0
+    }
+   ],
+   "PASS": false
+  },
+  {
+   "seed": 3,
+   "exact_65": 745,
+   "refused_65": 55,
+   "wrong_65": 0,
+   "exact_55_diag": 796,
+   "refused_55_diag": 4,
+   "wrong_55_diag": 0,
+   "write_refused": 0,
+   "loads_total": 800,
+   "touch_violations": 0,
+   "files": 8,
+   "bytes_total": 1048576,
+   "files_ok": true,
+   "median_recall_ms": 36.511,
+   "min_field_z": 5.0505,
+   "per_shard": [
+    {
+     "shard": 0,
+     "load": 94,
+     "exact": 91,
+     "refused": 3,
+     "wrong": 0
+    },
+    {
+     "shard": 1,
+     "load": 113,
+     "exact": 90,
+     "refused": 23,
+     "wrong": 0
+    },
+    {
+     "shard": 2,
+     "load": 110,
+     "exact": 97,
+     "refused": 13,
+     "wrong": 0
+    },
+    {
+     "shard": 3,
+     "load": 86,
+     "exact": 86,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "shard": 4,
+     "load": 105,
+     "exact": 96,
+     "refused": 9,
+     "wrong": 0
+    },
+    {
+     "shard": 5,
+     "load": 97,
+     "exact": 97,
+     "refused": 0,
+     "wrong": 0
+    },
+    {
+     "shard": 6,
+     "load": 97,
+     "exact": 92,
+     "refused": 5,
+     "wrong": 0
+    },
+    {
+     "shard": 7,
+     "load": 98,
+     "exact": 96,
+     "refused": 2,
+     "wrong": 0
+    }
+   ],
+   "PASS": false
+  }
+ ],
+ "entries_per_seed": 800,
+ "exact_total_65": 2234,
+ "refused_total_65": 166,
+ "wrong_total_65": 0,
+ "seeds_expected": 3,
+ "PASS": false,
+ "elapsed_s": 105.1,
+ "env": {
+  "python": "3.11.9",
+  "D": 65536,
+  "clay_bytes": 131072
+ }
+}

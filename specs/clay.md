@@ -274,6 +274,7 @@ Build notes from Phase 1:
 
 - [ ] **S0. Sharded dictionary.** Hash the headword to one of 8 files, 800 entries.
   - Pass: 800 of 800 exact; one file touched per recall; total 8 × 128 KB.
+  - Result: **FAIL as measured 2026-10-12** (`experiments/s0_shard.py`, 105.1 s, exit 1; `results/s0_shard.json`, ledger `substrate_gates.S0`), 3 seeds, full population: exact **743 / 746 / 745 of 800** at the headline z 6.5 (2,234/2,400), refused 57/54/55, **wrong 0**. Both structural bars **held** — one file touched per recall **2,400/2,400, 0 violations**; bytes **8 × 131,072 = 1,048,576 per seed**. Refusals track per-shard load exactly (loads 94/113/110/86/105/97/97/98 → refused 2/18/15/1/9/4/3/5, seed 1): 86–113 entries per file = 688–904 pairs exceeds the measured exact cap (T3: 75 shapes = 600 pairs at 6.5), so this is a load wall, not a sharding defect. Diagnostic z 5.5 (cannot pass/fail): 796/797/796. Box stays unticked, bar unchanged; the shortfall was disclosed pre-run in `derivation.md` §12, and any change (shard count, payload, per-representation z) is a user decision.
 - [ ] **B0. Block-code sparsity.** Fixed blocks, binding by shift inside a block.
   - Pass: capacity at least 1.3× dense at the same D. Otherwise drop it and record the negative result.
 - [ ] **D0. Scale with D.** Repeat T3 at D = 131,072 and 262,144.

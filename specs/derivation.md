@@ -794,3 +794,58 @@ arithmetic, so a broken scorer cannot reach the verdict numbers.
 | date | change | why |
 |---|---|---|
 | 2026-10-11 | section created; C0 related = 4-of-8 shared fillers at the bar point with a 1/2/3/4/6 curve; cosine on bound vectors, no clay load; C1 = 1,000 in-memory concept vectors, bit-flip noise at 10/20/30%, top-1 argmax cosine, ACCEPT_COS 0.30 with margins published; C2 = full-vocabulary edit-distance nearest neighbour, refuse-on-ambiguity (typo-is-a-word / too-far / ambiguous), 500 one-edit typos of length>=4 lemmas; seeds 1/2/3; all three = PASS gates | pre-registration, no runner exists yet |
+
+## 12. Pre-registration: S0 -- sharded dictionary (clay.md section 6.4)
+
+Frozen 2026-10-12, BEFORE `experiments/s0_shard.py` exists (K0 precedent:
+the bar itself lives in clay.md section 6.4 and was written long before any
+runner; the design choices that bar leaves open are frozen here).
+
+**Bar (copied verbatim from clay.md section 6.4, non-negotiable):**
+800 of 800 exact; one file touched per recall; total 8 x 128 KB.
+House rules on top: wrong must be 0 (a wrong fails the gate outright), a
+sampled check never closes it (full population), and no bar moves after
+data.
+
+**Design choices frozen here:**
+
+1. population  800 headwords = evenly spaced indices `i * N // 800` over
+   the SORTED keys of `.artifacts/e0_registry.json :: lemma_index`
+   (N = 149,229). Deterministic, no sampling, seed-independent.
+2. shard       `int(sha256(headword).hexdigest(), 16) % 8` -- literally
+   "hash the headword to one of 8 files".
+3. entry       key atom = `atom("key:" + headword)` (unique per headword
+   -- an address must be unique per shape, the cue-address law of
+   encoding.md section 12); payload = the standard 8-field shape
+   `content(i, 8, 1024, tag="s0-s{seed}")` under roles role:0..7 against
+   codebook f:0..1023. One flat definition per headword -- the flat
+   precursor of W0 recipe entries, deliberately not smaller: a payload
+   picked to fit would make 800/800 vacuous (law 9).
+4. seeds       1, 2, 3 -- vary ONLY the payload stream (the tag), never
+   the headwords, keys or shard assignment; a fresh payload re-runs the
+   whole write/recall cycle against the same sharding.
+5. file layout 8 shard files per seed, seed-scoped names
+   `.artifacts/s0_s{seed}_shard{k}.bin` (never reuse one file across
+   seeds -- clay.md 5.3 item 4), each exactly 131,072 bytes, total
+   1,048,576 per seed.
+6. z           verdict at the headline **6.5** (PLAN section 4 standing
+   rule; D3 declined any global lowering). One decode per recall collects
+   raw z; the accept/refuse verdict is applied offline at 6.5, and at 5.5
+   as a published DIAGNOSTIC arm only (D4-1 precedent) -- the 5.5 arm can
+   neither pass nor fail S0.
+7. file touch  instrumented by counting `Clay.load` calls (the only path
+   that opens clay bytes): exactly one load per recall, of that
+   headword's own shard, for all 800 recalls, and zero loads of any
+   other shard during recall. Codebook and roles are RAM, built once.
+
+**Disclosure before data (honest scope, stated pre-run):** mean per-file
+load is 100 entries = 800 pairs. T3 exact-or-refuse cap at z 6.5 is 75
+shapes (600 pairs), and G1 measured N = 100 (800 pairs) at z 6.5 at >= 95%
+retrieval, not 100%. Whether 800/800 holds at the headline bar is exactly
+what S0 measures; if it does not, the result is published FAIL as measured
+and any change (shard count, payload size, per-representation z) is a user
+decision taken after the data, never here.
+
+**Runner:** `experiments/s0_shard.py`, written after this section.
+Result `results/s0_shard.json`, ledger `substrate_gates.S0`, box in
+clay.md section 6.4.

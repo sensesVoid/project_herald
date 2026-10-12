@@ -5466,6 +5466,20 @@
         }
       ],
       "PASS": true
+    },
+    "S0": {
+      "gate": "S0",
+      "namespace": "substrate_gates",
+      "question": "can a dictionary be hash-sharded across 8 files with exact recall and one file touched per recall?",
+      "bar": "800 of 800 exact; one file touched per recall; total 8 x 128 KB (clay.md section 6.4); wrong 0",
+      "seeds": 3,
+      "entries_per_seed": 800,
+      "exact_total_65": 2234,
+      "refused_total_65": 166,
+      "wrong_total_65": 0,
+      "touch_violations_total": 0,
+      "bytes_per_seed": 1048576,
+      "PASS": false
     }
   },
   "_migration": "legacy flat 'gates' key folded into substrate_gates / goal_gates on 2026-10-06. T-series = is the box sound. G-series = is the goal met.",
