@@ -439,3 +439,51 @@ All three share one non-negotiable: **wrong = 0 must be structural**
 No `src/` or `experiments/` files, no derivation.md bars, no clay.md §7
 rows, no ledger entries. When the time comes, resume by pre-registering
 A0's bar in derivation.md, then writing its runner.
+
+---
+
+## 7. Pending tasks checklist (snapshot 2026-10-13, after L0 PASS)
+
+Single list of everything still open or deferred, with its state. Landed
+gates are NOT listed; boxes in `clay.md` §6.1 with `[x]` and every ledger
+entry in `results/results.json :: goal_gates.*` are done.
+
+**Actionable (frozen design already written):**
+
+- [ ] **P1 - cross-shard sentence production.** Design frozen in
+  `derivation.md` §26 + pending box in `clay.md` §6.1 (2026-10-13).
+  Runner `experiments/p1_crossshard.py` is named, NOT yet built.
+  Build → `--smoke` → full 3-seed run → tick box + §26.4 outcome row →
+  ledger `goal_gates.P1` → sqac → commit (landing order, handoff §5).
+- [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
+  (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
+  vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
+  remaining scope (the id-table growth rule + provenance layer) and
+  either freeze the next sub-bar or close the row.
+
+**Deferred by explicit decision (do not start unasked):**
+
+- [ ] **CACE (Clay-as-a-Compute-Engine).** PLAN §6, DRAFT ONLY by user
+  directive 2026-10-12. Resume path: pre-register A0's bar in
+  derivation.md, then write the runner.
+- [ ] **D expansion (D = 131k/262k+.** Ships post-PoC; D0 stands FAIL as
+  measured (seed-2 miss) unless the user re-registers a revision.
+- [ ] **S1 box 2 re-check at the 6.5 headline** (~100 shapes/shard load
+  wall, currently a RECORD with the box unticked). Any change of shard
+  count or per-representation z is a user decision, per §14 precedent.
+- [ ] **Track B / cue-driven reshaping** - not being done, reasons in
+  §5; redesign sketch in derivation.md §4.
+
+**Documentation-only (no data, no code):**
+
+- [ ] Reconcile the three legacy goal-trace rows in `clay.md` near the
+  top: G5 (→ `derivation.md` D1), G6 (marked "not started" while C0-C2
+  and ledger `goal_gates.G6` already record the matching measurements),
+  G7 (→ `TRAINING.md` G-R0/G-R4). Needs one doc pass to mark each as
+  done/moved/duplicate; never touch measured rows.
+- [ ] `clay.md` D0/B0 boxes remain unticked **as measured** (B0 scheme
+dropped; D0 published with wrong 0) - listed here so nobody re-opens
+  them by accident; only a user-directed re-registration changes them.
+
+**Closed, recorded as FAIL/RECORD (not pending, do not re-run):** B0,
+D0, S1 box 2, 8-shard S0 original, G3/R-CTX, goal criterion 5.
