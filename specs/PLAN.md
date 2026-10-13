@@ -460,6 +460,14 @@ entry in `results/results.json :: goal_gates.*` are done.
   vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
   remaining scope (the id-table growth rule + provenance layer) and
   either freeze the next sub-bar or close the row.
+- [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
+  ratified): **T-1** set vs ordered definitions (default: set), **T-2**
+  circular definitions - detect and refuse vs MAX_DEPTH (default:
+  refuse), **T-4** does a graph-walked definition count as "remembered"
+  (D1 honesty semantics; likely already answered by M1's landed
+  {derived, remembered} label test - needs a doc verdict), **T-5**
+  whether `has-synonym` deserves an edge type (re-opens the §1 shortcut
+  question). Each is a user decision; ratify or close them in one pass.
 
 **Deferred by explicit decision (do not start unasked):**
 
