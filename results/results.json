@@ -37880,7 +37880,12 @@
       ],
       "forgetting_ratio_max": 0.34595,
       "wrong_total": 0,
-      "PASS": false
+      "PASS": false,
+      "ratio_bar_pass": false,
+      "criterion_7_closed": true,
+      "criterion_closed_on": "alternative clause (goal.md 7: predefined statistical separation; derivation.md 22, user-delegated 2026-10-13)",
+      "z_after_max": 4.808,
+      "z_before_mean_min": 9.732
     },
     "G6": {
       "gate": "G6",
@@ -38315,6 +38320,32 @@
       "gate": "E3",
       "namespace": "encoding_gates",
       "question": "bytes materialized per query: whole codebook vs prefix-narrowed shard vs hash shard (feeds G-R1)"
+    }
+  },
+  "side_results": {
+    "s54": {
+      "gate": "S1",
+      "namespace": "side_results",
+      "question": "do clay.md section 5.4's three side results hold?",
+      "box1_digest_equal": 3,
+      "box1_seeds": 3,
+      "box2_exact_65": [
+        184,
+        182,
+        187
+      ],
+      "box2_exact_50": [
+        200,
+        200,
+        200
+      ],
+      "box2_bytes": [
+        131072,
+        131072
+      ],
+      "box3_wrong": 0,
+      "box3_claim_confirmed": false,
+      "PASS": false
     }
   }
 }

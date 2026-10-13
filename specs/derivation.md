@@ -1283,3 +1283,94 @@ precedent: it passes by construction and must say so out loud).
 **Runner:** `experiments/g8_kb_scale.py`, written after this section.
 Result `results/g8_kb_scale.json`, ledger `goal_gates.G8`. Closes
 goal.md criterion 10 (the scale half; currently HALF MEASURED).
+
+## 22. Decision: G5's measure question (user-delegated 2026-10-13)
+
+Section 18 froze G5's ratio bar before the runner: forgetting_ratio
+(mean raw field score after erase / before erase, argmax rows) <= 0.10
+on every trial of every seed. The run (`experiments/g5_forget.py`,
+150 trials) failed that bar: ratio mean 0.307-0.309, max 0.346. Every
+structural property passed -- retained (A+C) exact 1.000, B refused
+150/150 at z 6.5, post-erase digest bit-identical to a never-had-B
+reference 150/150, wrong 0. The landing deferred the measure question
+to the user; on 2026-10-13 the user delegated it back: "Decide the
+measure question on G5's selective-forgetting ratio bar."
+
+**Decision: criterion 7 closes on goal.md section 7's OWN alternative
+clause, with the failed ratio sub-bar preserved in the record.**
+
+goal.md section 7's target is verbatim: ">= 90% reduction in B's
+resonance, **or a predefined statistical separation from retained
+concepts**." The alternative clause is satisfied by the verdict rule
+section 18 itself predefined (B below the false-positive threshold
+while retained stays >= 95% exact), measured:
+
+  B refused after erase      150/150 at z 6.5 (z_after_max <= 4.808)
+  retained z (before-style)  z_before_mean >= 9.732 (separation >= 2x)
+  retained exact             1.000 (11,100/11,100 shape-rows)
+  digest vs never-had-B      150/150 bit-identical
+  wrong                      0
+
+**Why the ratio sub-bar cannot close for ANY implementation** (a
+measurement defect, not a substrate one): score_after is a
+never-written key's argmax score -- mean 0.309, min 0.274, max 0.338,
+against the never-written reference 0.288 (PLAN section 3 diagnostic).
+clay.py documents that score as unbounded readout noise (0.265 at load
+25 rising to 1.643 at load 1000; dot/D is never normalized). The floor
+sits ABOVE the bar (0.29 > 0.10), so the bar is unreachable by exact
+erase measured on raw argmax scores: erase cannot lower a floor that
+exists without B. The clay-side residual of B is zero, witnessed twice
+-- byte identity, and score_after statistically equal to a key that was
+never written (B-after-erase and never-had-B are the same object).
+
+**What moves, what does not:** section 18 stays as frozen and no
+re-run happens; ledger `goal_gates.G5` gains `ratio_bar_pass: false`
+plus the decision fields below, K1's dual-record precedent; PLAN
+section 1 row 7 ticks with the failure preserved in the row text. No
+pre-registered number changes.
+
+
+## 23. Pre-registration: S1 -- clay.md section 5.4 side results
+
+Frozen 2026-10-13, BEFORE `experiments/side_54.py` exists. The three
+boxes are clay.md section 5.4, verbatim; the design choices they leave
+open are frozen here. House rules on top: wrong must be 0 at every
+verdict; full population, never sampled; 3 seeds; no bar moves after
+data.
+
+1. Box 1 -- sum identity. Seeds 1, 2, 3. 200 shapes per seed:
+   keys `atom("s1-key:{i}")`, fillers `content(i, 8, 1024,
+   tag="s1-s{seed}")`. Split by parity -- even indices into clay X, odd
+   into clay Y -- then C = X + Y (elementwise int32 sum of the two M
+   buffers, cast to int16). Reference: one clay written directly with
+   all 200. PASS = digest(C) == digest(reference) on every seed with
+   zero write refusals anywhere (int16 range check recorded).
+
+2. Box 2 -- two-file shard. The same 200 names, shard rule
+   `int(sha256(name).hexdigest(), 16) % 2` (S0's rule, base 2). One
+   Clay per shard saved to its own file; each file asserted to be
+   exactly 131,072 B. Recall every shape from ITS OWN shard only, one
+   file per recall recorded as a touch count. Verdict z 6.5 headline --
+   the box is ticked only if all 200 are exact at 6.5 on every seed
+   with 1 file touched per recall and 2 x 131,072 B. Diagnostics at
+   z 5.5 and 5.0 published alongside (dual-bar precedent, PLAN
+   section 4); if the headline fails the box keeps its measured
+   numbers and stays unticked (S0 precedent).
+
+3. Box 3 -- sparse atoms vs the dense baseline. Arms: dense;
+   key25, key6 (the KEY atom sparse, roles and filler codebook dense);
+   all50, all25 (key, roles and codebook rows all sparse). Density d
+   means n = round(d * D) coordinates chosen by a rng seeded
+   `s1|{seed}|{arm}|{index}|{component}`, kept at their dense +-1
+   values, the rest zeroed, NO renormalization. Loads 100, 150, 200
+   (the box's grid); seeds 1, 2, 3; tag "s1-s{seed}". One raw decode
+   per key, verdicts offline at z 6.5 headline (5.0 diagnostic
+   published). Record exact / refused / wrong per (arm, load, seed) on
+   the full population. The re-check claim of clay.md 5.3 item 10 --
+   "sparsity did not help" -- is confirmed iff no sparse arm exceeds
+   the dense arm's exact count at any (load, seed); the box ticks when
+   the run completes with wrong 0 (it is a RECORD box, not a bar).
+
+**Runner:** `experiments/side_54.py`, written after this section.
+Result `results/side_54.json`, ledger namespace `side_results`,
+key `s54`.

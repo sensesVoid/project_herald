@@ -1,0 +1,956 @@
+{
+ "gate": "S1",
+ "namespace": "side_results",
+ "question": "do clay.md section 5.4's three side results hold?",
+ "bar": "box 1 bitwise on every seed; box 2: all 200 exact at z 6.5 on every seed, one shard file loaded per recall, 2 x 131,072 B; box 3: record exact/refused/wrong per (arm, load, seed); claim 'sparsity did not help' confirmed iff no sparse arm beats dense at any (load, seed); wrong must be 0 everywhere",
+ "spec": "clay.md section 5.4 (boxes) + derivation.md section 23 (design, frozen 2026-10-13 before this runner existed)",
+ "date": "2026-10-13",
+ "box1_sum": [
+  {
+   "seed": 1,
+   "digest_equal": true,
+   "sum_peak": 196,
+   "write_refused": 0,
+   "mutation_moved": true,
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "digest_equal": true,
+   "sum_peak": 180,
+   "write_refused": 0,
+   "mutation_moved": true,
+   "PASS": true
+  },
+  {
+   "seed": 3,
+   "digest_equal": true,
+   "sum_peak": 170,
+   "write_refused": 0,
+   "mutation_moved": true,
+   "PASS": true
+  }
+ ],
+ "box2_shard": [
+  {
+   "seed": 1,
+   "shard_loads": [
+    110,
+    90
+   ],
+   "bytes": [
+    131072,
+    131072
+   ],
+   "file_loads": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 184,
+     "refused": 16,
+     "wrong": 0
+    },
+    "5.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0
+    }
+   },
+   "PASS": false
+  },
+  {
+   "seed": 2,
+   "shard_loads": [
+    110,
+    90
+   ],
+   "bytes": [
+    131072,
+    131072
+   ],
+   "file_loads": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 182,
+     "refused": 18,
+     "wrong": 0
+    },
+    "5.5": {
+     "exact": 198,
+     "refused": 2,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0
+    }
+   },
+   "PASS": false
+  },
+  {
+   "seed": 3,
+   "shard_loads": [
+    110,
+    90
+   ],
+   "bytes": [
+    131072,
+    131072
+   ],
+   "file_loads": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 187,
+     "refused": 13,
+     "wrong": 0
+    },
+    "5.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0
+    }
+   },
+   "PASS": false
+  }
+ ],
+ "box3_sparse": [
+  {
+   "seed": 1,
+   "arm": "dense",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 94,
+     "refused": 6,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 36,
+     "refused": 114,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 139,
+     "refused": 11,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "dense",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 1,
+     "refused": 199,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 110,
+     "refused": 90,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "key25",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 94,
+     "refused": 6,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "key25",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 26,
+     "refused": 124,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 129,
+     "refused": 21,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "key25",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 101,
+     "refused": 99,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "key6",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 81,
+     "refused": 19,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 99,
+     "refused": 1,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "key6",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 8,
+     "refused": 142,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 124,
+     "refused": 26,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "key6",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 73,
+     "refused": 127,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "all50",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 76,
+     "refused": 24,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "all50",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 5,
+     "refused": 145,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 115,
+     "refused": 35,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "all50",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 45,
+     "refused": 155,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "all25",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 34,
+     "refused": 66,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 95,
+     "refused": 5,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "all25",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 150,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 63,
+     "refused": 87,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "arm": "all25",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 8,
+     "refused": 192,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 96,
+     "refused": 4,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 27,
+     "refused": 123,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 141,
+     "refused": 9,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "dense",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 111,
+     "refused": 89,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "key25",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 92,
+     "refused": 8,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "key25",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 16,
+     "refused": 134,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 142,
+     "refused": 8,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "key25",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 1,
+     "refused": 199,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 87,
+     "refused": 113,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "key6",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 78,
+     "refused": 22,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "key6",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 12,
+     "refused": 138,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 123,
+     "refused": 27,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "key6",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 1,
+     "refused": 199,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 76,
+     "refused": 124,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "all50",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 80,
+     "refused": 20,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "all50",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 5,
+     "refused": 145,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 119,
+     "refused": 31,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "all50",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 44,
+     "refused": 156,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "all25",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 25,
+     "refused": 75,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 97,
+     "refused": 3,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "all25",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 150,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 58,
+     "refused": 92,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "arm": "all25",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 4,
+     "refused": 196,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 97,
+     "refused": 3,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 30,
+     "refused": 120,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 144,
+     "refused": 6,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "dense",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 106,
+     "refused": 94,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "key25",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 96,
+     "refused": 4,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "key25",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 18,
+     "refused": 132,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 140,
+     "refused": 10,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "key25",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 95,
+     "refused": 105,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "key6",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 82,
+     "refused": 18,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "key6",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 7,
+     "refused": 143,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 122,
+     "refused": 28,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "key6",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 62,
+     "refused": 138,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "all50",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 82,
+     "refused": 18,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 100,
+     "refused": 0,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "all50",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 6,
+     "refused": 144,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 120,
+     "refused": 30,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "all50",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 52,
+     "refused": 148,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "all25",
+   "load": 100,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 37,
+     "refused": 63,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 97,
+     "refused": 3,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "all25",
+   "load": 150,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 1,
+     "refused": 149,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 56,
+     "refused": 94,
+     "wrong": 0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "arm": "all25",
+   "load": 200,
+   "write_refused": 0,
+   "verdicts": {
+    "6.5": {
+     "exact": 0,
+     "refused": 200,
+     "wrong": 0
+    },
+    "5.0": {
+     "exact": 9,
+     "refused": 191,
+     "wrong": 0
+    }
+   }
+  }
+ ],
+ "box3_claim": {
+  "claim": "sparsity did not help (clay.md 5.3 item 10)",
+  "confirmed": false,
+  "counterexamples": [
+   "key25 beat dense at load 200 seed 2",
+   "key6 beat dense at load 200 seed 2"
+  ]
+ },
+ "nonvacuous": true,
+ "PASS": false,
+ "elapsed_s": 391.3,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

@@ -211,9 +211,9 @@ Classify every recall as exact (all fields equal ground truth), refused (any fie
 
 ### 5.4 Side results worth re-checking
 
-- [ ] Sum two clays and confirm the result equals one clay written directly (bitwise).
-- [ ] Hash-shard 200 shapes across 2 files and confirm all exact at 2 × 128 KB.
-- [ ] Sparse atoms (sparse keys 25% and 6%, all atoms 50% and 25%) against the dense baseline at 100, 150, 200 shapes.
+- [x] Sum two clays and confirm the result equals one clay written directly (bitwise). — **PASS, 3 seeds** (2026-10-13, `experiments/side_54.py`, `results/side_54.json`, ledger `side_results.s54`): 200 shapes split even/odd into clays X and Y, digest(X+Y) == digest(direct write) on seeds 1/2/3, zero write refusals, non-vacuity check (X+X) mismatched the reference as required. Design frozen in `derivation.md` §23 first.
+- [ ] Hash-shard 200 shapes across 2 files and confirm all exact at 2 × 128 KB. — **RECORD: not all exact at the headline z 6.5** (2026-10-13, same run): **184/182/187 of 200** on seeds 1/2/3 (refusals only, **wrong 0**), clean 200/200 at z 5.0 and 198–200 at 5.5; structural bars held — one shard file per recall 600/600, 2 × 131,072 B. ~100 shapes/shard sits above the 75-shape cap at the headline: the same load wall S0 hit at 8 shards (disclosed pre-run in `derivation.md` §23); per the frozen rule the box stays unticked, and S0R at 16 shards (800/800) remains the landed sharding evidence.
+- [x] Sparse atoms (sparse keys 25% and 6%, all atoms 50% and 25%) against the dense baseline at 100, 150, 200 shapes. — **RECORD, 3 seeds** (2026-10-13, same run): **wrong 0** over all 45 (arm, load, seed) cells; exact at load 100 — dense 94/96/97, key25 94/92/96 (≈ dense), key6 81/78/82, all50 76/80/82, all25 **34/25/37** (clearly worse). §5.3 item 10's "sparsity did not help" reproduces and "all atoms at 25% clearly worse" is confirmed. The pre-registered claim rule FIRED: key25 and key6 each scored the single stray exact 1/200 at load 200 seed 2 where dense read 0/200 — both counterexamples sit at the total-refusal floor; published per the frozen rule, not rationalised away.
 
 ## 6. Phase 2 plan
 
