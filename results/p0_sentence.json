@@ -3,8 +3,9 @@
  "namespace": "goal_gates",
  "question": "can the substrate compose a sentence as ordered slots with a derived word bound in?",
  "bar": "all sentences exact in slot order; derived slot word present and never stored; forgetting an ingredient refuses the whole sentence; restore digest bit-identical; wrong 0 (goal.md clay.md 6.1)",
- "spec": "clay.md section 6.1 (P0 box) + derivation.md section 25 (design, frozen 2026-10-13 before this runner existed)",
+ "spec": "clay.md section 6.1 (P0 box) + derivation.md section 25 (design, frozen 2026-10-13 before any runner existed)",
  "date": "2026-10-13",
+ "note": "run 2 supersedes run 1; run-1 deviations disclosed in derivation.md section 25.4 before this data (dictionary entries now written, cues read from the clay, verb-stem entry erased, provenance direct-cue probed). Bars unchanged.",
  "design": {
   "S_words": 600,
   "n_stems": 40,
@@ -36,15 +37,38 @@
    },
    "derived_present": 150,
    "derived_stored": 0,
-   "min_z": 6.43,
-   "median_ms": 22.96,
+   "cue_refused": 150,
+   "dictionary": {
+    "entries_written": 59,
+    "self_check": "59/59"
+   },
+   "min_z": 6.56,
+   "slot_min_z": [
+    6.56,
+    7.48,
+    7.4,
+    7.33
+   ],
+   "median_ms": 41.96,
    "erase": {
-    "erased_refused_whole": true,
-    "control_stayed_exact": true
+    "target_id": 12,
+    "stem": "stem_21",
+    "stem_unique_in_population": true,
+    "stem_use_count": 1,
+    "singleton_stems_in_population": 4,
+    "refused_ids": [
+     12
+    ],
+    "expected_refused_ids": [
+     12
+    ],
+    "exact_after": 149,
+    "wrong_after": 0,
+    "ok": true
    },
    "restore": {
     "digest_match": true,
-    "sentence_exact": true
+    "all_exact": true
    },
    "wrong": 0,
    "PASS": true
@@ -60,15 +84,38 @@
    },
    "derived_present": 150,
    "derived_stored": 0,
-   "min_z": 6.87,
-   "median_ms": 24.41,
+   "cue_refused": 150,
+   "dictionary": {
+    "entries_written": 59,
+    "self_check": "59/59"
+   },
+   "min_z": 6.68,
+   "slot_min_z": [
+    7.32,
+    7.43,
+    6.85,
+    6.68
+   ],
+   "median_ms": 41.77,
    "erase": {
-    "erased_refused_whole": true,
-    "control_stayed_exact": true
+    "target_id": 21,
+    "stem": "stem_29",
+    "stem_unique_in_population": true,
+    "stem_use_count": 1,
+    "singleton_stems_in_population": 3,
+    "refused_ids": [
+     21
+    ],
+    "expected_refused_ids": [
+     21
+    ],
+    "exact_after": 149,
+    "wrong_after": 0,
+    "ok": true
    },
    "restore": {
     "digest_match": true,
-    "sentence_exact": true
+    "all_exact": true
    },
    "wrong": 0,
    "PASS": true
@@ -84,15 +131,38 @@
    },
    "derived_present": 150,
    "derived_stored": 0,
-   "min_z": 6.6,
-   "median_ms": 24.11,
+   "cue_refused": 150,
+   "dictionary": {
+    "entries_written": 59,
+    "self_check": "59/59"
+   },
+   "min_z": 6.28,
+   "slot_min_z": [
+    7.19,
+    6.54,
+    6.28,
+    6.78
+   ],
+   "median_ms": 40.83,
    "erase": {
-    "erased_refused_whole": true,
-    "control_stayed_exact": true
+    "target_id": 53,
+    "stem": "stem_37",
+    "stem_unique_in_population": true,
+    "stem_use_count": 1,
+    "singleton_stems_in_population": 4,
+    "refused_ids": [
+     53
+    ],
+    "expected_refused_ids": [
+     53
+    ],
+    "exact_after": 149,
+    "wrong_after": 0,
+    "ok": true
    },
    "restore": {
     "digest_match": true,
-    "sentence_exact": true
+    "all_exact": true
    },
    "wrong": 0,
    "PASS": true
@@ -103,6 +173,12 @@
   "sentences": 450,
   "derived_present": 450,
   "derived_stored": 0,
+  "cue_refused": 450,
+  "dict_self_check": [
+   "59/59",
+   "59/59",
+   "59/59"
+  ],
   "wrong": 0
  },
  "cross_shard_diagnostic": {
@@ -110,7 +186,7 @@
   "path": ".artifacts/diag_crossshard.json"
  },
  "PASS": true,
- "elapsed_s": 20.0,
+ "elapsed_s": 72.3,
  "env": {
   "python": "3.11.9",
   "torch": "2.14.1+cu130"

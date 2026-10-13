@@ -1532,3 +1532,109 @@ diagnostic.
 |---|---|---|
 | 2026-10-13 | section created; population 600 words / 40 stems x 15 rules, 150 sentences of 4 ordered slots, derived-in-slot bar, structural-refusal + restore bars, z\* = 5.0 carry, seeds 1/2/3 frozen; single-shard form is the verdict, k-shard form disclosed from the cross-shard diagnostic | pre-registration, no runner exists yet |
 | 2026-10-13 | **ran and PASSED**: `experiments/p0_sentence.py`, exit 0, 20.0 s. 450/450 sentences exact in slot order (150 x 3 seeds) at z* = 5.0, wrong 0; 450/450 derived verbs present and 0 stored; erase refused the sentence whole with the control exact; restore digest bit-identical. Ledger `goal_gates.P0`, box ticked in clay.md 6.1. Cross-shard diagnostic (non-binding): composed-query latency linear in files touched, decode-bound at 98% (load 0.8 ms = 2%, decode 42.7 ms). Nothing tuned after data | outcome recorded |
+| 2026-10-13 | **RUN-1 DISCLOSED AS IMPLEMENTATION-DEVIANT (before any run-2 data).** Run 1 did NOT implement three clauses of the frozen 25.1 text: (i) population - the dictionary was never *written into the clay* (only 150 sentence shapes existed; the 59 determiner/stem/rule words were codebook rows and Python state only); (ii) clause (c) - "erase one sentence's verb-stem word" was implemented as erasing the SENTENCE shape itself, so the observed refusal was rule 3 on an uncued key, not dependency refusal; (iii) clause (b) - "address flag + codebook membership both checked" was implemented as membership only (the clay.md Result line claimed a direct-cue check that the runner did not perform), and the rule's transform leaf came from a local table, not from a clay read (25.1 mechanism says "M1's derive"). Disclosed here BEFORE run 2: bars, grid, z*, seeds and population unchanged. Repairs: write the 59 dictionary entries (4 determiners, 40 stems as self-entries, 15 rules each pairing to its suffix-leaf row - M0's pattern); re-cue every slot's word entry and the rule's suffix leaf FROM THE CLAY at readout, so a refusing cue refuses the whole sentence; probe each surface verb directly (must refuse) plus membership; erase the target sentence's VERB-STEM ENTRY by exact subtraction, choosing a sentence whose verb stem is unique in the 150-sentence population (so the frozen "all other 149 stay exact" holds literally) and re-probing the FULL population after the erase. Run 2 supersedes run 1's record; run-1 numbers stand only as disclosed history | runner repaired, run 2 pending |
+
+## 26. P1 - Cross-shard sentence production (k-shard composition)
+
+Frozen 2026-10-13, BEFORE `experiments/p1_crossshard.py` exists.
+
+**Question (clay.md section 6.1, P1 box):** does a sentence whose pieces
+live on k different 128 KB shard files still read back exact in slot
+order with its verb derived, refuse structurally when an ingredient is
+forgotten, and keep S0's one-file-per-piece law - and what does such a
+composed query cost?
+
+Disclosed before freezing (non-binding evidence): `experiments/diag_crossshard.py`
+measured composed-query latency **linear in files touched** (k = 1/2/3/4 ->
+1.00/1.96/3.03/3.89x when each piece reloads its file, 25/25 exact per cell) and
+**decode-bound** (one-shard split: load 0.8 ms = 2%, decode 42.7 ms = 98%);
+the demo's Part 5 showed a live 4-piece sentence at 182/189/184 ms across
+cold/resident/same-shard arms, 4/4 exact. So the bar below scores correctness
+and file-touch discipline; latency is REPORTED per k, never barred.
+
+### 26.1 Frozen design
+
+| what | frozen |
+|---|---|
+| population | P0's repaired population (derivation 25.1 + 25.4 run-2 repairs): the 59 dictionary entries (4 determiners, 40 stems, 15 rules) and the 150 four-slot sentences, hash-sharded over **16 files** by `int(sha256(name).hexdigest(), 16) % 16` (S0/W0's exact rule). Entries go to their own name's shard; a sentence goes to its `p0-sent:{id}` key's shard. ~4 entries per file, far under the 75-shape cap |
+| composition | readout of one sentence = load + decode the sentence's own shard, then load + cue the verb-stem entry from ITS shard and the rule entry from ITS shard (P0 run-2's cue-at-readout, piece by hash-shard). **k** = number of distinct files one composed query must open (k in {1,2,3}; the hash decides k, never the runner) |
+| file touch | instrumented by counting `Clay.load` (S0's tap pattern): each piece loads exactly its own shard, zero loads of any other file for that piece. **Violations = 0** required |
+| z | verdict z\* = 5.0 (8.1 carry); one raw collection; 6.5/4.5 disclosed diagnostics only |
+| seeds | 1, 2, 3 |
+| **P1.pass** | (a) all 150 sentences exact in slot order per seed **and per k stratum**, wrong 0; (b) 150/150 derived verbs present, 0 stored (direct-cue refusal + membership, P0 run-2's test); (c) erase one sentence's verb-stem entry from ITS shard -> that sentence refuses whole, all other 149 exact (full-population re-probe), wrong 0, and bytes changed only in that one file; (d) restore returns that shard's digest bit-identical and all 150 exact again; (e) file-touch violations 0 across every query of every phase |
+| record | per (seed, k): exact/refused/wrong + stratum sizes; loads per query and violations; per-k median composed-query ms (REPORTED, never barred); restore digest matches; **if a k stratum is empty, disclose it as empty - the hash decides, not the runner** |
+| mechanism | byte-for-byte P0 run 2's readout (cue stem entry, cue rule's suffix leaf, derive at readout), but every piece read through the hash-shard file of the piece's key instead of one resident clay |
+| **P1.fail** | any wrong; any stored derived verb; any partial sentence; any file-touch violation (a piece loading the wrong or an extra file); any over-refusal; any restore whose shard digest moves; a non-empty stratum where (a) fails |
+
+### 26.2 Honest-outcome rules
+
+- P0's rules carry verbatim: wrong is never traded for a refusal; a
+  partial sentence is a failure, not a refusal; over-refusal fails; full
+  population only; no z, seed, shard count or load change after data.
+- The cross-shard diagnostic's numbers may be quoted as context; they
+  are never a bar, and P1's own latency record supersedes them for
+  sentence-scale claims.
+- Ledger: `results/results.json :: goal_gates.P1`.
+
+### 26.3 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| P1 runner | `experiments/p1_crossshard.py` (with `--smoke` -> `results/p1_crossshard_smoke.json`) |
+| results | `results/p1_crossshard.json` |
+| ledger | `results/results.json :: goal_gates.P1` |
+| diagnostic | `.artifacts/diag_crossshard.json` (non-binding hop-cost evidence quoted above) |
+
+### 26.4 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-13 | section created; 16-shard hash rule, k = {1,2,3} composition, file-touch tap, P1.pass (a)-(e), latency reported never barred, empty-stratum disclosure, seeds 1/2/3, z\* = 5.0 frozen | pre-registration, no runner exists yet |
+
+## 27. L0 - Reasoning rules as a recipe class (dependency-safe)
+
+Frozen 2026-10-13, BEFORE `experiments/l0_reasoning.py` exists.
+
+**Question (clay.md section 6.1, L0 box):** can reasoning rules live in the
+SAME clay as the facts they reason over - written once as ordinary name
+recipes - produce conclusions that are **derived at readout and never
+stored**, and refuse structurally (whole conclusion group, never a wrong
+answer) when the rule or a premise is forgotten, restoring exactly?
+
+### 27.1 Frozen design
+
+| what | frozen |
+|---|---|
+| population | one clay per seed (tag `l0-s{seed}`). **20 leaf facts** `isa(leaf -> mid)` (1 pair each, level-1 recipes like R0/R2); **5 mids**, each stored as TWO recipes of 3 pairs (within R1's measured p = 3 cap): an `isa` recipe to all 3 tops and a `has_prop` recipe to 3 of 6 properties (seed-drawn, 3-of-6); **2 reasoning rules**, each ONE name recipe pairing to a signature row (M0's rule pattern): `rule_isa_trans has_prop sig:isa_trans` and `rule_prop_inherit has_prop sig:prop_inherit`. Stored: **32 shapes, 52 pairs**. Flat reference (reported, never barred): 50 fact pairs + 120 conclusion pairs = 170 |
+| the two rules | R_T transitivity: `isa(A,B) & isa(B,C) => isa(A,C)`; R_I inheritance: `isa(A,B) & has_prop(B,P) => has_prop(A,P)`. The transform is read FROM THE CLAY at inference (the decoded signature row's name selects it; an unknown signature refuses, never guesses) - M1's derive, no local-table authority |
+| conclusions | full population, checked: `isa(leaf, top)` = 20 x 3 = **60**; `has_prop(leaf, prop)` = 20 x 3 = **60**; total **120**. Query granularity = one conclusion GROUP per (leaf, kind): tops-group or props-group -> **40 queries**. A group is all-or-nothing (rule 3: a refusing cue refuses the group) |
+| z | verdict z\* = 5.0; one raw collection per decode; 6.5/4.5 disclosed diagnostics only |
+| seeds | 1, 2, 3 |
+| **L0.pass** | (a) all 40 query groups exact per seed - the returned top/prop sets equal truth exactly - wrong 0; (b) **conclusions never stored**: the write log contains exactly 32 shapes / 52 pairs (rules and facts only), and direct cues of 120 never-written `l0-concl:*` record keys **refuse 120/120** (vacuity guard, M1's test); (c) **erase R_T** (exact subtraction of its one pair): all 20 isa-groups refuse, **all 20 prop-groups stay exact**, wrong 0 (rule-level dependency WITH specificity); (d) **erase one leaf's premise pair**: that leaf's 2 groups refuse (its 6 conclusions), the other 38 groups stay exact, wrong 0; (e) after EACH erase: restore returns the clay digest **bit-identical** to the pre-erase digest and all 40 groups exact again |
+| record | per seed: group verdicts in every phase; conclusions exact/refused/wrong; vacuity refusal count; write-log shape/pair counts; digest matches (both restores); ms per group and ms per cue (REPORTED, never barred); min z over all decodes |
+| mechanism | each leaf query: cue the leaf's recipe (1 decode), cue the two mid recipes (2), cue both rules (2), compose the conclusion group from the decoded cues. Any refusing cue refuses the whole group (derivation 2's law at group granularity); nothing about a conclusion is ever written |
+| **L0.fail** | any wrong conclusion or group; any stored conclusion (write-count mismatch or a vacuity cue that answers); an erased rule or premise whose dependents answer instead of refusing; an over-refusal (a non-dependent group that refuses); any restore whose digest moves |
+
+### 27.2 Honest-outcome rules
+
+- wrong at any point -> FAIL as measured; refusals are reported, never
+  trimmed; over-refusal FAILs (unlike R-series gates where refusals are
+  the load wall - here the population is tiny and every refusal must be
+  attributable to the erased item).
+- no z, seed, population, rule set or grid change after data exists;
+  full population always.
+- Ledger: `results/results.json :: goal_gates.L0` (goal namespace).
+
+### 27.3 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| L0 runner | `experiments/l0_reasoning.py` (with `--smoke` -> `results/l0_reasoning_smoke.json`) |
+| results | `results/l0_reasoning.json` |
+| ledger | `results/results.json :: goal_gates.L0` |
+
+### 27.4 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-13 | section created; 20/5/3/6 population (32 shapes, 52 pairs), two rules as name+signature recipes, 120 conclusions over 40 group-queries, erase-R_T specificity bar, premise-erase bar, dual restore digest bars, vacuity 120/120, z\* = 5.0, seeds 1/2/3 frozen | pre-registration, no runner exists yet |
