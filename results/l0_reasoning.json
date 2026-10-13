@@ -1,0 +1,506 @@
+{
+ "gate": "L0",
+ "namespace": "goal_gates",
+ "question": "can reasoning rules live in the same clay as their facts, derive conclusions and refuse structurally?",
+ "bar": "all conclusion groups exact, conclusions never stored (write-log count + vacuity refusals); erase a rule refuses only its conclusions; erase a premise refuses only its dependents; restores bit-identical; wrong 0; over-refusal fails (goal.md clay.md 6.1)",
+ "spec": "clay.md section 6.1 (L0 box) + derivation.md section 27 (design, frozen 2026-10-13 before this runner existed; mechanism clarified in 27.4 before this runner existed)",
+ "date": "2026-10-13",
+ "design": {
+  "mids": 5,
+  "tops": 3,
+  "props": 6,
+  "props_per_mid": 3,
+  "rules": [
+   "rule_isa_trans",
+   "rule_prop_inherit"
+  ],
+  "z_verdict": 5.0,
+  "z_diag": [
+   6.5,
+   4.5
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "population": {
+    "leaves": 20,
+    "mids": 5,
+    "tops": 3,
+    "props": 6,
+    "props_per_mid": 3,
+    "groups": 40,
+    "conclusions": 120,
+    "shapes": 32,
+    "pairs": 52,
+    "flat_reference_pairs": 170
+   },
+   "write_log_ok": true,
+   "main": {
+    "tally": {
+     "exact": 40,
+     "refused": 0,
+     "wrong": 0
+    },
+    "verdicts": {
+     "leaf_0:tops": "exact",
+     "leaf_0:props": "exact",
+     "leaf_1:tops": "exact",
+     "leaf_1:props": "exact",
+     "leaf_2:tops": "exact",
+     "leaf_2:props": "exact",
+     "leaf_3:tops": "exact",
+     "leaf_3:props": "exact",
+     "leaf_4:tops": "exact",
+     "leaf_4:props": "exact",
+     "leaf_5:tops": "exact",
+     "leaf_5:props": "exact",
+     "leaf_6:tops": "exact",
+     "leaf_6:props": "exact",
+     "leaf_7:tops": "exact",
+     "leaf_7:props": "exact",
+     "leaf_8:tops": "exact",
+     "leaf_8:props": "exact",
+     "leaf_9:tops": "exact",
+     "leaf_9:props": "exact",
+     "leaf_10:tops": "exact",
+     "leaf_10:props": "exact",
+     "leaf_11:tops": "exact",
+     "leaf_11:props": "exact",
+     "leaf_12:tops": "exact",
+     "leaf_12:props": "exact",
+     "leaf_13:tops": "exact",
+     "leaf_13:props": "exact",
+     "leaf_14:tops": "exact",
+     "leaf_14:props": "exact",
+     "leaf_15:tops": "exact",
+     "leaf_15:props": "exact",
+     "leaf_16:tops": "exact",
+     "leaf_16:props": "exact",
+     "leaf_17:tops": "exact",
+     "leaf_17:props": "exact",
+     "leaf_18:tops": "exact",
+     "leaf_18:props": "exact",
+     "leaf_19:tops": "exact",
+     "leaf_19:props": "exact"
+    },
+    "median_ms": 63.51
+   },
+   "vacuity": {
+    "checked": 120,
+    "refused": 120,
+    "max_top_z": 3.79,
+    "ok": true
+   },
+   "erase_rule": {
+    "tally": {
+     "exact": 20,
+     "refused": 20,
+     "wrong": 0
+    },
+    "verdicts": {
+     "leaf_0:tops": "refused",
+     "leaf_0:props": "exact",
+     "leaf_1:tops": "refused",
+     "leaf_1:props": "exact",
+     "leaf_2:tops": "refused",
+     "leaf_2:props": "exact",
+     "leaf_3:tops": "refused",
+     "leaf_3:props": "exact",
+     "leaf_4:tops": "refused",
+     "leaf_4:props": "exact",
+     "leaf_5:tops": "refused",
+     "leaf_5:props": "exact",
+     "leaf_6:tops": "refused",
+     "leaf_6:props": "exact",
+     "leaf_7:tops": "refused",
+     "leaf_7:props": "exact",
+     "leaf_8:tops": "refused",
+     "leaf_8:props": "exact",
+     "leaf_9:tops": "refused",
+     "leaf_9:props": "exact",
+     "leaf_10:tops": "refused",
+     "leaf_10:props": "exact",
+     "leaf_11:tops": "refused",
+     "leaf_11:props": "exact",
+     "leaf_12:tops": "refused",
+     "leaf_12:props": "exact",
+     "leaf_13:tops": "refused",
+     "leaf_13:props": "exact",
+     "leaf_14:tops": "refused",
+     "leaf_14:props": "exact",
+     "leaf_15:tops": "refused",
+     "leaf_15:props": "exact",
+     "leaf_16:tops": "refused",
+     "leaf_16:props": "exact",
+     "leaf_17:tops": "refused",
+     "leaf_17:props": "exact",
+     "leaf_18:tops": "refused",
+     "leaf_18:props": "exact",
+     "leaf_19:tops": "refused",
+     "leaf_19:props": "exact"
+    },
+    "tops_all_refused": true,
+    "props_all_exact": true,
+    "ok": true
+   },
+   "restore1": {
+    "digest_match": true,
+    "all_exact": true
+   },
+   "erase_premise": {
+    "target": "leaf_0",
+    "mid": "mid_0",
+    "tally": {
+     "exact": 38,
+     "refused": 2,
+     "wrong": 0
+    },
+    "refused_ids": [
+     "leaf_0:props",
+     "leaf_0:tops"
+    ],
+    "expected_refused_ids": [
+     "leaf_0:props",
+     "leaf_0:tops"
+    ],
+    "ok": true
+   },
+   "restore2": {
+    "digest_match": true,
+    "all_exact": true
+   },
+   "min_z": 1.55,
+   "wrong": 0,
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "population": {
+    "leaves": 20,
+    "mids": 5,
+    "tops": 3,
+    "props": 6,
+    "props_per_mid": 3,
+    "groups": 40,
+    "conclusions": 120,
+    "shapes": 32,
+    "pairs": 52,
+    "flat_reference_pairs": 170
+   },
+   "write_log_ok": true,
+   "main": {
+    "tally": {
+     "exact": 40,
+     "refused": 0,
+     "wrong": 0
+    },
+    "verdicts": {
+     "leaf_0:tops": "exact",
+     "leaf_0:props": "exact",
+     "leaf_1:tops": "exact",
+     "leaf_1:props": "exact",
+     "leaf_2:tops": "exact",
+     "leaf_2:props": "exact",
+     "leaf_3:tops": "exact",
+     "leaf_3:props": "exact",
+     "leaf_4:tops": "exact",
+     "leaf_4:props": "exact",
+     "leaf_5:tops": "exact",
+     "leaf_5:props": "exact",
+     "leaf_6:tops": "exact",
+     "leaf_6:props": "exact",
+     "leaf_7:tops": "exact",
+     "leaf_7:props": "exact",
+     "leaf_8:tops": "exact",
+     "leaf_8:props": "exact",
+     "leaf_9:tops": "exact",
+     "leaf_9:props": "exact",
+     "leaf_10:tops": "exact",
+     "leaf_10:props": "exact",
+     "leaf_11:tops": "exact",
+     "leaf_11:props": "exact",
+     "leaf_12:tops": "exact",
+     "leaf_12:props": "exact",
+     "leaf_13:tops": "exact",
+     "leaf_13:props": "exact",
+     "leaf_14:tops": "exact",
+     "leaf_14:props": "exact",
+     "leaf_15:tops": "exact",
+     "leaf_15:props": "exact",
+     "leaf_16:tops": "exact",
+     "leaf_16:props": "exact",
+     "leaf_17:tops": "exact",
+     "leaf_17:props": "exact",
+     "leaf_18:tops": "exact",
+     "leaf_18:props": "exact",
+     "leaf_19:tops": "exact",
+     "leaf_19:props": "exact"
+    },
+    "median_ms": 67.38
+   },
+   "vacuity": {
+    "checked": 120,
+    "refused": 120,
+    "max_top_z": 3.84,
+    "ok": true
+   },
+   "erase_rule": {
+    "tally": {
+     "exact": 20,
+     "refused": 20,
+     "wrong": 0
+    },
+    "verdicts": {
+     "leaf_0:tops": "refused",
+     "leaf_0:props": "exact",
+     "leaf_1:tops": "refused",
+     "leaf_1:props": "exact",
+     "leaf_2:tops": "refused",
+     "leaf_2:props": "exact",
+     "leaf_3:tops": "refused",
+     "leaf_3:props": "exact",
+     "leaf_4:tops": "refused",
+     "leaf_4:props": "exact",
+     "leaf_5:tops": "refused",
+     "leaf_5:props": "exact",
+     "leaf_6:tops": "refused",
+     "leaf_6:props": "exact",
+     "leaf_7:tops": "refused",
+     "leaf_7:props": "exact",
+     "leaf_8:tops": "refused",
+     "leaf_8:props": "exact",
+     "leaf_9:tops": "refused",
+     "leaf_9:props": "exact",
+     "leaf_10:tops": "refused",
+     "leaf_10:props": "exact",
+     "leaf_11:tops": "refused",
+     "leaf_11:props": "exact",
+     "leaf_12:tops": "refused",
+     "leaf_12:props": "exact",
+     "leaf_13:tops": "refused",
+     "leaf_13:props": "exact",
+     "leaf_14:tops": "refused",
+     "leaf_14:props": "exact",
+     "leaf_15:tops": "refused",
+     "leaf_15:props": "exact",
+     "leaf_16:tops": "refused",
+     "leaf_16:props": "exact",
+     "leaf_17:tops": "refused",
+     "leaf_17:props": "exact",
+     "leaf_18:tops": "refused",
+     "leaf_18:props": "exact",
+     "leaf_19:tops": "refused",
+     "leaf_19:props": "exact"
+    },
+    "tops_all_refused": true,
+    "props_all_exact": true,
+    "ok": true
+   },
+   "restore1": {
+    "digest_match": true,
+    "all_exact": true
+   },
+   "erase_premise": {
+    "target": "leaf_0",
+    "mid": "mid_0",
+    "tally": {
+     "exact": 38,
+     "refused": 2,
+     "wrong": 0
+    },
+    "refused_ids": [
+     "leaf_0:props",
+     "leaf_0:tops"
+    ],
+    "expected_refused_ids": [
+     "leaf_0:props",
+     "leaf_0:tops"
+    ],
+    "ok": true
+   },
+   "restore2": {
+    "digest_match": true,
+    "all_exact": true
+   },
+   "min_z": 1.73,
+   "wrong": 0,
+   "PASS": true
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "population": {
+    "leaves": 20,
+    "mids": 5,
+    "tops": 3,
+    "props": 6,
+    "props_per_mid": 3,
+    "groups": 40,
+    "conclusions": 120,
+    "shapes": 32,
+    "pairs": 52,
+    "flat_reference_pairs": 170
+   },
+   "write_log_ok": true,
+   "main": {
+    "tally": {
+     "exact": 40,
+     "refused": 0,
+     "wrong": 0
+    },
+    "verdicts": {
+     "leaf_0:tops": "exact",
+     "leaf_0:props": "exact",
+     "leaf_1:tops": "exact",
+     "leaf_1:props": "exact",
+     "leaf_2:tops": "exact",
+     "leaf_2:props": "exact",
+     "leaf_3:tops": "exact",
+     "leaf_3:props": "exact",
+     "leaf_4:tops": "exact",
+     "leaf_4:props": "exact",
+     "leaf_5:tops": "exact",
+     "leaf_5:props": "exact",
+     "leaf_6:tops": "exact",
+     "leaf_6:props": "exact",
+     "leaf_7:tops": "exact",
+     "leaf_7:props": "exact",
+     "leaf_8:tops": "exact",
+     "leaf_8:props": "exact",
+     "leaf_9:tops": "exact",
+     "leaf_9:props": "exact",
+     "leaf_10:tops": "exact",
+     "leaf_10:props": "exact",
+     "leaf_11:tops": "exact",
+     "leaf_11:props": "exact",
+     "leaf_12:tops": "exact",
+     "leaf_12:props": "exact",
+     "leaf_13:tops": "exact",
+     "leaf_13:props": "exact",
+     "leaf_14:tops": "exact",
+     "leaf_14:props": "exact",
+     "leaf_15:tops": "exact",
+     "leaf_15:props": "exact",
+     "leaf_16:tops": "exact",
+     "leaf_16:props": "exact",
+     "leaf_17:tops": "exact",
+     "leaf_17:props": "exact",
+     "leaf_18:tops": "exact",
+     "leaf_18:props": "exact",
+     "leaf_19:tops": "exact",
+     "leaf_19:props": "exact"
+    },
+    "median_ms": 61.32
+   },
+   "vacuity": {
+    "checked": 120,
+    "refused": 120,
+    "max_top_z": 4.15,
+    "ok": true
+   },
+   "erase_rule": {
+    "tally": {
+     "exact": 20,
+     "refused": 20,
+     "wrong": 0
+    },
+    "verdicts": {
+     "leaf_0:tops": "refused",
+     "leaf_0:props": "exact",
+     "leaf_1:tops": "refused",
+     "leaf_1:props": "exact",
+     "leaf_2:tops": "refused",
+     "leaf_2:props": "exact",
+     "leaf_3:tops": "refused",
+     "leaf_3:props": "exact",
+     "leaf_4:tops": "refused",
+     "leaf_4:props": "exact",
+     "leaf_5:tops": "refused",
+     "leaf_5:props": "exact",
+     "leaf_6:tops": "refused",
+     "leaf_6:props": "exact",
+     "leaf_7:tops": "refused",
+     "leaf_7:props": "exact",
+     "leaf_8:tops": "refused",
+     "leaf_8:props": "exact",
+     "leaf_9:tops": "refused",
+     "leaf_9:props": "exact",
+     "leaf_10:tops": "refused",
+     "leaf_10:props": "exact",
+     "leaf_11:tops": "refused",
+     "leaf_11:props": "exact",
+     "leaf_12:tops": "refused",
+     "leaf_12:props": "exact",
+     "leaf_13:tops": "refused",
+     "leaf_13:props": "exact",
+     "leaf_14:tops": "refused",
+     "leaf_14:props": "exact",
+     "leaf_15:tops": "refused",
+     "leaf_15:props": "exact",
+     "leaf_16:tops": "refused",
+     "leaf_16:props": "exact",
+     "leaf_17:tops": "refused",
+     "leaf_17:props": "exact",
+     "leaf_18:tops": "refused",
+     "leaf_18:props": "exact",
+     "leaf_19:tops": "refused",
+     "leaf_19:props": "exact"
+    },
+    "tops_all_refused": true,
+    "props_all_exact": true,
+    "ok": true
+   },
+   "restore1": {
+    "digest_match": true,
+    "all_exact": true
+   },
+   "erase_premise": {
+    "target": "leaf_0",
+    "mid": "mid_0",
+    "tally": {
+     "exact": 38,
+     "refused": 2,
+     "wrong": 0
+    },
+    "refused_ids": [
+     "leaf_0:props",
+     "leaf_0:tops"
+    ],
+    "expected_refused_ids": [
+     "leaf_0:props",
+     "leaf_0:tops"
+    ],
+    "ok": true
+   },
+   "restore2": {
+    "digest_match": true,
+    "all_exact": true
+   },
+   "min_z": 1.95,
+   "wrong": 0,
+   "PASS": true
+  }
+ ],
+ "totals": {
+  "groups_exact": 120,
+  "groups": 120,
+  "conclusions": 360,
+  "vacuity_refused": 360,
+  "vacuity_checked": 360,
+  "shapes_pairs": [
+   "32/52",
+   "32/52",
+   "32/52"
+  ],
+  "wrong": 0
+ },
+ "PASS": true,
+ "elapsed_s": 42.8,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}
