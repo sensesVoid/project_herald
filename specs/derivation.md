@@ -1471,3 +1471,64 @@ refusal rate reported."*
 | date | change | why |
 |---|---|---|
 | 2026-10-13 | section created; R2/R3/R4 grids, corruption kinds, removals, R4's full 1..8 depth ladder, R1-cap resolution to 400, z\* = 5.0 carry, seeds and bars frozen | pre-registration, no runner exists yet |
+
+## 25. P0 - Sentence production (ordered slots, a derived word bound in)
+
+Frozen 2026-10-13, BEFORE `experiments/p0_sentence.py` exists (K0 precedent).
+
+**Question (clay.md section 6.1, P0 box):** can the substrate compose a
+*sentence* - an ordered slot structure whose fillers are words - where at
+least one slot's word is **derived at readout by a rule written once**
+(M1's mechanism), the whole sentence reads back in exact slot order, and
+any slot whose ingredient is forgotten makes the whole sentence refuse
+(no partial answer, derivation section 2's structural-refusal law raised
+from single words to a multi-slot structure)?
+
+Motivation, measured before freezing (diagnostic `experiments/diag_crossshard.py`,
+non-binding, 2026-10-13): a composed query that spans k shard files costs **linearly
+in k** (k = 1/2/3/4 -> 43.5 / 85.5 / 132.0 / 169.4 ms, 1.00/1.96/3.03/3.89x,
+25/25 exact every cell), and the cost is **decode-bound, not I/O-bound** (one-shard
+split: load 0.8 ms = 2%, decode 42.7 ms = 98%). So sentence latency is bounded by the
+decode cost of its slots' shards, not by vocabulary size. P0 therefore freezes the
+**single-shard** form (all slots' words in one file) as the bar, and publishes the
+k-shard form as a disclosed diagnostic - nothing about the verdict depends on the
+diagnostic.
+
+### 25.1 Frozen design
+
+| what | frozen |
+|---|---|
+| population | a synthetic dictionary of **S = 600 words** over **W = 40 stems** x **R = 15 affix rules** (M0's mechanism: store stems + rules + exceptions once; every word is `stem + rule` unless it is an exception) written into **one clay file** (the cross-shard diagnostic bounds the multi-file case; one file keeps the verdict about the mechanism, not about sharding) |
+| sentences | **N = 150 sentences**, each a single shape with **L = 4 ordered slots** (slot:0 determiner | slot:1 subject word | slot:2 verb stem | slot:3 tense rule). Slots decode in role order, never by score. Subject and verb are drawn from the dictionary; slot 3 holds a RULE whose surface verb (`stem + past_ed`) is computed at readout and **never stored** (M1) |
+| derived-in-slot | every sentence's slot-3 surface verb is derived at readout: the codebook has no row for it and no cue exists for it (vacuity guard: 150 non-empty) |
+| z | verdict z\* = 5.0 (section 8.1 carry); raw z collected once at z_thr = 0; 6.5 / 4.5 disclosed diagnostics only, never verdicts |
+| seeds | 1, 2, 3 (tag `p0-s{seed}`) |
+| **P0.pass** | (a) **all 150 sentences read back exact in slot order** (ordered tuple equal, not a set) on every seed, wrong 0; (b) **150/150 derived surface verbs present** and **0 of them stored** (address flag + codebook membership both checked, M1's provenance test); (c) **structural refusal**: erase one sentence's verb-stem word (exact subtraction) -> that sentence refuses whole (no partial slot readout), all other 149 stay exact, wrong 0; (d) **restore** returns the clay digest bit-identical (T4) and the sentence exact again |
+| record | per seed: exact/refused/wrong sentences; derived-verb present/stored counts; per-slot min z; erase/refuse counts; restore digest-match; ms per sentence (full readout) and ms per hop; k-shard diagnostic ms at k = 1/2/3/4 from the shared diagnostic |
+| mechanism | write each sentence as ONE 4-slot shape (`slot:0..3` roles) with `fields_to_vectors`; readout = decode all 4 slots in role order, then for slot 3 apply the decoded rule's transform leaf to the decoded stem (M1's `derive`) to get the surface verb. A refusing slot decode refuses the sentence (rule 3) |
+| **P0.fail** | any wrong sentence, any stored derived verb, any dependent sentence that answers instead of refusing, any restore whose digest moves, or any over-refusal of the 149 non-erased sentences |
+
+### 25.2 Honest-outcome rules
+
+- wrong at any point -> FAIL as measured; wrong is never traded for a refusal.
+- a derived verb that is STORED (a codebook row or a cue exists) is a FAIL of P0.pass(b) - it would make the "derived, not remembered" claim vacuous.
+- a partial sentence (some slots read, the rest silently dropped) is a FAIL of P0.pass(c); refusal is all-or-nothing.
+- refusal of a non-erased sentence is an over-refusal and FAILs P0.pass(c).
+- no z, seed, S/W/R/N/L or load change after data exists; the full population is checked, never a sample.
+- Ledger: `results/results.json :: goal_gates.P0` (goal namespace, section 8.5's two-namespace rule).
+
+### 25.3 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| P0 runner | `experiments/p0_sentence.py` (with `--smoke` writing `results/p0_sentence_smoke.json`, no bars) |
+| results | `results/p0_sentence.json` |
+| ledger | `results/results.json :: goal_gates.P0` |
+| diagnostic | `.artifacts/diag_crossshard.json` (cross-shard hop cost, non-binding, feeds the latency disclosure) |
+
+### 25.4 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-13 | section created; population 600 words / 40 stems x 15 rules, 150 sentences of 4 ordered slots, derived-in-slot bar, structural-refusal + restore bars, z\* = 5.0 carry, seeds 1/2/3 frozen; single-shard form is the verdict, k-shard form disclosed from the cross-shard diagnostic | pre-registration, no runner exists yet |
+| 2026-10-13 | **ran and PASSED**: `experiments/p0_sentence.py`, exit 0, 20.0 s. 450/450 sentences exact in slot order (150 x 3 seeds) at z* = 5.0, wrong 0; 450/450 derived verbs present and 0 stored; erase refused the sentence whole with the control exact; restore digest bit-identical. Ledger `goal_gates.P0`, box ticked in clay.md 6.1. Cross-shard diagnostic (non-binding): composed-query latency linear in files touched, decode-bound at 98% (load 0.8 ms = 2%, decode 42.7 ms). Nothing tuned after data | outcome recorded |

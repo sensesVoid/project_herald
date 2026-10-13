@@ -29,6 +29,10 @@ clay_t*.bin
 t3_seed_stats.json
 pipe_stage_budget.json
 
+# Smoke outputs of gate runners. Regenerable in seconds; never evidence
+# (a smoke PASS is 12 sentences on seed 1 and scores no bar).
+results/*_smoke.json
+
 # OS noise
 .DS_Store
 Thumbs.db

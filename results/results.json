@@ -39912,6 +39912,124 @@
         "torch": "2.14.1+cu130",
         "device": "cpu"
       }
+    },
+    "P0": {
+      "gate": "P0",
+      "namespace": "goal_gates",
+      "question": "can the substrate compose a sentence as ordered slots with a derived word bound in?",
+      "bar": "all sentences exact in slot order; derived slot word present and never stored; forgetting an ingredient refuses the whole sentence; restore digest bit-identical; wrong 0 (goal.md clay.md 6.1)",
+      "spec": "clay.md section 6.1 (P0 box) + derivation.md section 25 (design, frozen 2026-10-13 before this runner existed)",
+      "date": "2026-10-13",
+      "design": {
+        "S_words": 600,
+        "n_stems": 40,
+        "n_rules": 15,
+        "n_sentences": 150,
+        "n_slots": 4,
+        "slots": [
+          "slot:det",
+          "slot:subj",
+          "slot:verbstem",
+          "slot:rule"
+        ],
+        "z_verdict": 5.0,
+        "z_diag": [
+          6.5,
+          4.5
+        ],
+        "single_shard": true
+      },
+      "per_seed": [
+        {
+          "seed": 1,
+          "smoke": false,
+          "n_sentences": 150,
+          "counts": {
+            "exact": 150,
+            "refused": 0,
+            "wrong": 0
+          },
+          "derived_present": 150,
+          "derived_stored": 0,
+          "min_z": 6.43,
+          "median_ms": 22.96,
+          "erase": {
+            "erased_refused_whole": true,
+            "control_stayed_exact": true
+          },
+          "restore": {
+            "digest_match": true,
+            "sentence_exact": true
+          },
+          "wrong": 0,
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "smoke": false,
+          "n_sentences": 150,
+          "counts": {
+            "exact": 150,
+            "refused": 0,
+            "wrong": 0
+          },
+          "derived_present": 150,
+          "derived_stored": 0,
+          "min_z": 6.87,
+          "median_ms": 24.41,
+          "erase": {
+            "erased_refused_whole": true,
+            "control_stayed_exact": true
+          },
+          "restore": {
+            "digest_match": true,
+            "sentence_exact": true
+          },
+          "wrong": 0,
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "smoke": false,
+          "n_sentences": 150,
+          "counts": {
+            "exact": 150,
+            "refused": 0,
+            "wrong": 0
+          },
+          "derived_present": 150,
+          "derived_stored": 0,
+          "min_z": 6.6,
+          "median_ms": 24.11,
+          "erase": {
+            "erased_refused_whole": true,
+            "control_stayed_exact": true
+          },
+          "restore": {
+            "digest_match": true,
+            "sentence_exact": true
+          },
+          "wrong": 0,
+          "PASS": true
+        }
+      ],
+      "totals": {
+        "exact": 450,
+        "sentences": 450,
+        "derived_present": 450,
+        "derived_stored": 0,
+        "wrong": 0
+      },
+      "cross_shard_diagnostic": {
+        "note": "composed-query latency linear in files touched, decode-bound at 98% (load 0.8 ms = 2%, decode 42.7 ms); diagnostic experiments/diag_crossshard.py, non-binding, k-shard ms disclosed, never a bar",
+        "path": ".artifacts/diag_crossshard.json"
+      },
+      "PASS": true,
+      "elapsed_s": 20.0,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,
