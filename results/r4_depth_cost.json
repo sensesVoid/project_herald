@@ -1,0 +1,1725 @@
+{
+ "gate": "R4",
+ "namespace": "goal_gates",
+ "question": "how do recall latency and refusal rate scale with recipe depth at 50% and 100% of the R1 cap?",
+ "bar": "wrong == 0 at every depth, load and seed; latency and refusal rate reported (clay.md section 6.1)",
+ "spec": "clay.md section 6.1 (bar) + derivation.md section 24.3 (design, frozen 2026-10-13 before this runner existed)",
+ "date": "2026-10-13",
+ "design": {
+  "depths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "loads": [
+   200,
+   400
+  ],
+  "r1_cap_reference": 400,
+  "pool": 8,
+  "pairs": 2,
+  "distractors": 40,
+  "z_verdict": 5.0,
+  "population": "full, never sampled"
+ },
+ "cells": [
+  {
+   "depth": 1,
+   "load": 200,
+   "seed": 1,
+   "nodes": 240,
+   "pairs": 480,
+   "queried": 200,
+   "codebook_rows": 1264,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 6.493,
+   "ms_per_query": 32.464,
+   "ms_per_hop": 26.724,
+   "decode_calls": 240,
+   "cold_hops": 1,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 2,
+   "load": 200,
+   "seed": 1,
+   "nodes": 248,
+   "pairs": 496,
+   "queried": 200,
+   "codebook_rows": 1272,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 6.382,
+   "ms_per_query": 31.909,
+   "ms_per_hop": 25.42,
+   "decode_calls": 248,
+   "cold_hops": 3,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 3,
+   "load": 200,
+   "seed": 1,
+   "nodes": 256,
+   "pairs": 512,
+   "queried": 200,
+   "codebook_rows": 1280,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 6.589,
+   "ms_per_query": 32.943,
+   "ms_per_hop": 25.425,
+   "decode_calls": 256,
+   "cold_hops": 7,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 4,
+   "load": 200,
+   "seed": 1,
+   "nodes": 264,
+   "pairs": 528,
+   "queried": 200,
+   "codebook_rows": 1288,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 6.927,
+   "ms_per_query": 34.637,
+   "ms_per_hop": 25.917,
+   "decode_calls": 264,
+   "cold_hops": 15,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 5,
+   "load": 200,
+   "seed": 1,
+   "nodes": 272,
+   "pairs": 544,
+   "queried": 200,
+   "codebook_rows": 1296,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 6.873,
+   "ms_per_query": 34.363,
+   "ms_per_hop": 24.977,
+   "decode_calls": 272,
+   "cold_hops": 31,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 6,
+   "load": 200,
+   "seed": 1,
+   "nodes": 280,
+   "pairs": 560,
+   "queried": 200,
+   "codebook_rows": 1304,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.564,
+   "ms_per_query": 37.818,
+   "ms_per_hop": 26.581,
+   "decode_calls": 280,
+   "cold_hops": 63,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 7,
+   "load": 200,
+   "seed": 1,
+   "nodes": 288,
+   "pairs": 576,
+   "queried": 200,
+   "codebook_rows": 1312,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.633,
+   "ms_per_query": 38.166,
+   "ms_per_hop": 26.32,
+   "decode_calls": 288,
+   "cold_hops": 127,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 8,
+   "load": 200,
+   "seed": 1,
+   "nodes": 296,
+   "pairs": 592,
+   "queried": 200,
+   "codebook_rows": 1320,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.373,
+   "ms_per_query": 41.867,
+   "ms_per_hop": 28.077,
+   "decode_calls": 296,
+   "cold_hops": 255,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 1,
+   "load": 400,
+   "seed": 1,
+   "nodes": 440,
+   "pairs": 880,
+   "queried": 400,
+   "codebook_rows": 1464,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 13.37,
+   "ms_per_query": 33.424,
+   "ms_per_hop": 30.209,
+   "decode_calls": 440,
+   "cold_hops": 1,
+   "diagnostics": {
+    "6.5": {
+     "exact": 378,
+     "refused": 22,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 2,
+   "load": 400,
+   "seed": 1,
+   "nodes": 448,
+   "pairs": 896,
+   "queried": 400,
+   "codebook_rows": 1472,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 13.433,
+   "ms_per_query": 33.582,
+   "ms_per_hop": 29.804,
+   "decode_calls": 448,
+   "cold_hops": 3,
+   "diagnostics": {
+    "6.5": {
+     "exact": 281,
+     "refused": 119,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 3,
+   "load": 400,
+   "seed": 1,
+   "nodes": 456,
+   "pairs": 912,
+   "queried": 400,
+   "codebook_rows": 1480,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 13.523,
+   "ms_per_query": 33.808,
+   "ms_per_hop": 29.481,
+   "decode_calls": 456,
+   "cold_hops": 7,
+   "diagnostics": {
+    "6.5": {
+     "exact": 291,
+     "refused": 109,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 4,
+   "load": 400,
+   "seed": 1,
+   "nodes": 464,
+   "pairs": 928,
+   "queried": 400,
+   "codebook_rows": 1488,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 14.046,
+   "ms_per_query": 35.116,
+   "ms_per_hop": 30.074,
+   "decode_calls": 464,
+   "cold_hops": 15,
+   "diagnostics": {
+    "6.5": {
+     "exact": 0,
+     "refused": 400,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 5,
+   "load": 400,
+   "seed": 1,
+   "nodes": 472,
+   "pairs": 944,
+   "queried": 400,
+   "codebook_rows": 1496,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 13.903,
+   "ms_per_query": 34.758,
+   "ms_per_hop": 29.238,
+   "decode_calls": 472,
+   "cold_hops": 31,
+   "diagnostics": {
+    "6.5": {
+     "exact": 122,
+     "refused": 278,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 6,
+   "load": 400,
+   "seed": 1,
+   "nodes": 480,
+   "pairs": 960,
+   "queried": 400,
+   "codebook_rows": 1504,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 15.905,
+   "ms_per_query": 39.763,
+   "ms_per_hop": 32.926,
+   "decode_calls": 480,
+   "cold_hops": 63,
+   "diagnostics": {
+    "6.5": {
+     "exact": 0,
+     "refused": 400,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 7,
+   "load": 400,
+   "seed": 1,
+   "nodes": 488,
+   "pairs": 976,
+   "queried": 400,
+   "codebook_rows": 1512,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 16.649,
+   "ms_per_query": 41.623,
+   "ms_per_hop": 33.911,
+   "decode_calls": 488,
+   "cold_hops": 127,
+   "diagnostics": {
+    "6.5": {
+     "exact": 15,
+     "refused": 385,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 8,
+   "load": 400,
+   "seed": 1,
+   "nodes": 496,
+   "pairs": 992,
+   "queried": 400,
+   "codebook_rows": 1520,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 18.215,
+   "ms_per_query": 45.536,
+   "ms_per_hop": 36.478,
+   "decode_calls": 496,
+   "cold_hops": 255,
+   "diagnostics": {
+    "6.5": {
+     "exact": 0,
+     "refused": 400,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 1,
+   "load": 200,
+   "seed": 2,
+   "nodes": 240,
+   "pairs": 480,
+   "queried": 200,
+   "codebook_rows": 1264,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.12,
+   "ms_per_query": 35.6,
+   "ms_per_hop": 29.325,
+   "decode_calls": 240,
+   "cold_hops": 1,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 2,
+   "load": 200,
+   "seed": 2,
+   "nodes": 248,
+   "pairs": 496,
+   "queried": 200,
+   "codebook_rows": 1272,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.809,
+   "ms_per_query": 39.046,
+   "ms_per_hop": 31.128,
+   "decode_calls": 248,
+   "cold_hops": 3,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 3,
+   "load": 200,
+   "seed": 2,
+   "nodes": 256,
+   "pairs": 512,
+   "queried": 200,
+   "codebook_rows": 1280,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.665,
+   "ms_per_query": 38.324,
+   "ms_per_hop": 29.6,
+   "decode_calls": 256,
+   "cold_hops": 7,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 4,
+   "load": 200,
+   "seed": 2,
+   "nodes": 264,
+   "pairs": 528,
+   "queried": 200,
+   "codebook_rows": 1288,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.265,
+   "ms_per_query": 41.327,
+   "ms_per_hop": 30.851,
+   "decode_calls": 264,
+   "cold_hops": 15,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 5,
+   "load": 200,
+   "seed": 2,
+   "nodes": 272,
+   "pairs": 544,
+   "queried": 200,
+   "codebook_rows": 1296,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.298,
+   "ms_per_query": 41.489,
+   "ms_per_hop": 30.158,
+   "decode_calls": 272,
+   "cold_hops": 31,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 6,
+   "load": 200,
+   "seed": 2,
+   "nodes": 280,
+   "pairs": 560,
+   "queried": 200,
+   "codebook_rows": 1304,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.595,
+   "ms_per_query": 42.975,
+   "ms_per_hop": 30.419,
+   "decode_calls": 280,
+   "cold_hops": 63,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 7,
+   "load": 200,
+   "seed": 2,
+   "nodes": 288,
+   "pairs": 576,
+   "queried": 200,
+   "codebook_rows": 1312,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.655,
+   "ms_per_query": 43.277,
+   "ms_per_hop": 29.855,
+   "decode_calls": 288,
+   "cold_hops": 127,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 8,
+   "load": 200,
+   "seed": 2,
+   "nodes": 296,
+   "pairs": 592,
+   "queried": 200,
+   "codebook_rows": 1320,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 9.065,
+   "ms_per_query": 45.327,
+   "ms_per_hop": 30.418,
+   "decode_calls": 296,
+   "cold_hops": 255,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 1,
+   "load": 400,
+   "seed": 2,
+   "nodes": 440,
+   "pairs": 880,
+   "queried": 400,
+   "codebook_rows": 1464,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 15.758,
+   "ms_per_query": 39.396,
+   "ms_per_hop": 35.522,
+   "decode_calls": 440,
+   "cold_hops": 1,
+   "diagnostics": {
+    "6.5": {
+     "exact": 385,
+     "refused": 15,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 2,
+   "load": 400,
+   "seed": 2,
+   "nodes": 448,
+   "pairs": 896,
+   "queried": 400,
+   "codebook_rows": 1472,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 15.964,
+   "ms_per_query": 39.909,
+   "ms_per_hop": 35.401,
+   "decode_calls": 448,
+   "cold_hops": 3,
+   "diagnostics": {
+    "6.5": {
+     "exact": 384,
+     "refused": 16,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 3,
+   "load": 400,
+   "seed": 2,
+   "nodes": 456,
+   "pairs": 912,
+   "queried": 400,
+   "codebook_rows": 1480,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 16.015,
+   "ms_per_query": 40.037,
+   "ms_per_hop": 34.907,
+   "decode_calls": 456,
+   "cold_hops": 7,
+   "diagnostics": {
+    "6.5": {
+     "exact": 279,
+     "refused": 121,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 4,
+   "load": 400,
+   "seed": 2,
+   "nodes": 464,
+   "pairs": 928,
+   "queried": 400,
+   "codebook_rows": 1488,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 15.331,
+   "ms_per_query": 38.328,
+   "ms_per_hop": 32.79,
+   "decode_calls": 464,
+   "cold_hops": 15,
+   "diagnostics": {
+    "6.5": {
+     "exact": 380,
+     "refused": 20,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 5,
+   "load": 400,
+   "seed": 2,
+   "nodes": 472,
+   "pairs": 944,
+   "queried": 400,
+   "codebook_rows": 1496,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 17.513,
+   "ms_per_query": 43.782,
+   "ms_per_hop": 36.861,
+   "decode_calls": 472,
+   "cold_hops": 31,
+   "diagnostics": {
+    "6.5": {
+     "exact": 203,
+     "refused": 197,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 6,
+   "load": 400,
+   "seed": 2,
+   "nodes": 480,
+   "pairs": 960,
+   "queried": 400,
+   "codebook_rows": 1504,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 16.132,
+   "ms_per_query": 40.33,
+   "ms_per_hop": 33.397,
+   "decode_calls": 480,
+   "cold_hops": 63,
+   "diagnostics": {
+    "6.5": {
+     "exact": 0,
+     "refused": 400,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 7,
+   "load": 400,
+   "seed": 2,
+   "nodes": 488,
+   "pairs": 976,
+   "queried": 400,
+   "codebook_rows": 1512,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 16.754,
+   "ms_per_query": 41.886,
+   "ms_per_hop": 34.113,
+   "decode_calls": 488,
+   "cold_hops": 127,
+   "diagnostics": {
+    "6.5": {
+     "exact": 0,
+     "refused": 400,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 8,
+   "load": 400,
+   "seed": 2,
+   "nodes": 496,
+   "pairs": 992,
+   "queried": 400,
+   "codebook_rows": 1520,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 17.453,
+   "ms_per_query": 43.631,
+   "ms_per_hop": 34.908,
+   "decode_calls": 496,
+   "cold_hops": 255,
+   "diagnostics": {
+    "6.5": {
+     "exact": 37,
+     "refused": 363,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 1,
+   "load": 200,
+   "seed": 3,
+   "nodes": 240,
+   "pairs": 480,
+   "queried": 200,
+   "codebook_rows": 1264,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.444,
+   "ms_per_query": 42.218,
+   "ms_per_hop": 34.701,
+   "decode_calls": 240,
+   "cold_hops": 1,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 2,
+   "load": 200,
+   "seed": 3,
+   "nodes": 248,
+   "pairs": 496,
+   "queried": 200,
+   "codebook_rows": 1272,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.802,
+   "ms_per_query": 39.012,
+   "ms_per_hop": 31.178,
+   "decode_calls": 248,
+   "cold_hops": 3,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 3,
+   "load": 200,
+   "seed": 3,
+   "nodes": 256,
+   "pairs": 512,
+   "queried": 200,
+   "codebook_rows": 1280,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 7.824,
+   "ms_per_query": 39.118,
+   "ms_per_hop": 30.044,
+   "decode_calls": 256,
+   "cold_hops": 7,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 4,
+   "load": 200,
+   "seed": 3,
+   "nodes": 264,
+   "pairs": 528,
+   "queried": 200,
+   "codebook_rows": 1288,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 8.81,
+   "ms_per_query": 44.049,
+   "ms_per_hop": 32.983,
+   "decode_calls": 264,
+   "cold_hops": 15,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 5,
+   "load": 200,
+   "seed": 3,
+   "nodes": 272,
+   "pairs": 544,
+   "queried": 200,
+   "codebook_rows": 1296,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 10.054,
+   "ms_per_query": 50.268,
+   "ms_per_hop": 36.557,
+   "decode_calls": 272,
+   "cold_hops": 31,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 6,
+   "load": 200,
+   "seed": 3,
+   "nodes": 280,
+   "pairs": 560,
+   "queried": 200,
+   "codebook_rows": 1304,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 9.647,
+   "ms_per_query": 48.237,
+   "ms_per_hop": 34.078,
+   "decode_calls": 280,
+   "cold_hops": 63,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 7,
+   "load": 200,
+   "seed": 3,
+   "nodes": 288,
+   "pairs": 576,
+   "queried": 200,
+   "codebook_rows": 1312,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 9.875,
+   "ms_per_query": 49.377,
+   "ms_per_hop": 33.896,
+   "decode_calls": 288,
+   "cold_hops": 127,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 8,
+   "load": 200,
+   "seed": 3,
+   "nodes": 296,
+   "pairs": 592,
+   "queried": 200,
+   "codebook_rows": 1320,
+   "exact": 200,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 9.118,
+   "ms_per_query": 45.589,
+   "ms_per_hop": 30.446,
+   "decode_calls": 296,
+   "cold_hops": 255,
+   "diagnostics": {
+    "6.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    },
+    "4.5": {
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 200
+    }
+   }
+  },
+  {
+   "depth": 1,
+   "load": 400,
+   "seed": 3,
+   "nodes": 440,
+   "pairs": 880,
+   "queried": 400,
+   "codebook_rows": 1464,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 16.366,
+   "ms_per_query": 40.915,
+   "ms_per_hop": 36.828,
+   "decode_calls": 440,
+   "cold_hops": 1,
+   "diagnostics": {
+    "6.5": {
+     "exact": 382,
+     "refused": 18,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 2,
+   "load": 400,
+   "seed": 3,
+   "nodes": 448,
+   "pairs": 896,
+   "queried": 400,
+   "codebook_rows": 1472,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 16.51,
+   "ms_per_query": 41.274,
+   "ms_per_hop": 36.456,
+   "decode_calls": 448,
+   "cold_hops": 3,
+   "diagnostics": {
+    "6.5": {
+     "exact": 381,
+     "refused": 19,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 3,
+   "load": 400,
+   "seed": 3,
+   "nodes": 456,
+   "pairs": 912,
+   "queried": 400,
+   "codebook_rows": 1480,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 15.449,
+   "ms_per_query": 38.623,
+   "ms_per_hop": 33.457,
+   "decode_calls": 456,
+   "cold_hops": 7,
+   "diagnostics": {
+    "6.5": {
+     "exact": 12,
+     "refused": 388,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 4,
+   "load": 400,
+   "seed": 3,
+   "nodes": 464,
+   "pairs": 928,
+   "queried": 400,
+   "codebook_rows": 1488,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 13.901,
+   "ms_per_query": 34.753,
+   "ms_per_hop": 29.639,
+   "decode_calls": 464,
+   "cold_hops": 15,
+   "diagnostics": {
+    "6.5": {
+     "exact": 289,
+     "refused": 111,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 5,
+   "load": 400,
+   "seed": 3,
+   "nodes": 472,
+   "pairs": 944,
+   "queried": 400,
+   "codebook_rows": 1496,
+   "exact": 400,
+   "refused": 0,
+   "wrong": 0,
+   "refusal_rate": 0.0,
+   "wall_s": 16.53,
+   "ms_per_query": 41.325,
+   "ms_per_hop": 34.801,
+   "decode_calls": 472,
+   "cold_hops": 31,
+   "diagnostics": {
+    "6.5": {
+     "exact": 285,
+     "refused": 115,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 6,
+   "load": 400,
+   "seed": 3,
+   "nodes": 480,
+   "pairs": 960,
+   "queried": 400,
+   "codebook_rows": 1504,
+   "exact": 398,
+   "refused": 2,
+   "wrong": 0,
+   "refusal_rate": 0.005,
+   "wall_s": 16.292,
+   "ms_per_query": 40.729,
+   "ms_per_hop": 33.735,
+   "decode_calls": 480,
+   "cold_hops": 63,
+   "diagnostics": {
+    "6.5": {
+     "exact": 203,
+     "refused": 197,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 399,
+     "refused": 1,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 7,
+   "load": 400,
+   "seed": 3,
+   "nodes": 488,
+   "pairs": 976,
+   "queried": 400,
+   "codebook_rows": 1512,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 17.887,
+   "ms_per_query": 44.717,
+   "ms_per_hop": 36.409,
+   "decode_calls": 488,
+   "cold_hops": 127,
+   "diagnostics": {
+    "6.5": {
+     "exact": 188,
+     "refused": 212,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  },
+  {
+   "depth": 8,
+   "load": 400,
+   "seed": 3,
+   "nodes": 496,
+   "pairs": 992,
+   "queried": 400,
+   "codebook_rows": 1520,
+   "exact": 399,
+   "refused": 1,
+   "wrong": 0,
+   "refusal_rate": 0.0025,
+   "wall_s": 17.624,
+   "ms_per_query": 44.061,
+   "ms_per_hop": 35.104,
+   "decode_calls": 496,
+   "cold_hops": 255,
+   "diagnostics": {
+    "6.5": {
+     "exact": 0,
+     "refused": 400,
+     "wrong": 0,
+     "instance": 400
+    },
+    "4.5": {
+     "exact": 400,
+     "refused": 0,
+     "wrong": 0,
+     "instance": 400
+    }
+   }
+  }
+ ],
+ "curve": {
+  "200": {
+   "1": {
+    "ms_per_query_median": 35.6,
+    "ms_per_hop_median": 29.325,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "2": {
+    "ms_per_query_median": 39.012,
+    "ms_per_hop_median": 31.128,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "3": {
+    "ms_per_query_median": 38.324,
+    "ms_per_hop_median": 29.6,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "4": {
+    "ms_per_query_median": 41.327,
+    "ms_per_hop_median": 30.851,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "5": {
+    "ms_per_query_median": 41.489,
+    "ms_per_hop_median": 30.158,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "6": {
+    "ms_per_query_median": 42.975,
+    "ms_per_hop_median": 30.419,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "7": {
+    "ms_per_query_median": 43.277,
+    "ms_per_hop_median": 29.855,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   },
+   "8": {
+    "ms_per_query_median": 45.327,
+    "ms_per_hop_median": 30.418,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 600,
+    "queried_total": 600
+   }
+  },
+  "400": {
+   "1": {
+    "ms_per_query_median": 39.396,
+    "ms_per_hop_median": 35.522,
+    "refusal_rate_median": 0.0025,
+    "wrong_total": 0,
+    "exact_total": 1198,
+    "queried_total": 1200
+   },
+   "2": {
+    "ms_per_query_median": 39.909,
+    "ms_per_hop_median": 35.401,
+    "refusal_rate_median": 0.0025,
+    "wrong_total": 0,
+    "exact_total": 1198,
+    "queried_total": 1200
+   },
+   "3": {
+    "ms_per_query_median": 38.623,
+    "ms_per_hop_median": 33.457,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 1200,
+    "queried_total": 1200
+   },
+   "4": {
+    "ms_per_query_median": 35.116,
+    "ms_per_hop_median": 30.074,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 1199,
+    "queried_total": 1200
+   },
+   "5": {
+    "ms_per_query_median": 41.325,
+    "ms_per_hop_median": 34.801,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 1200,
+    "queried_total": 1200
+   },
+   "6": {
+    "ms_per_query_median": 40.33,
+    "ms_per_hop_median": 33.397,
+    "refusal_rate_median": 0.0,
+    "wrong_total": 0,
+    "exact_total": 1198,
+    "queried_total": 1200
+   },
+   "7": {
+    "ms_per_query_median": 41.886,
+    "ms_per_hop_median": 34.113,
+    "refusal_rate_median": 0.0025,
+    "wrong_total": 0,
+    "exact_total": 1198,
+    "queried_total": 1200
+   },
+   "8": {
+    "ms_per_query_median": 44.061,
+    "ms_per_hop_median": 35.104,
+    "refusal_rate_median": 0.0025,
+    "wrong_total": 0,
+    "exact_total": 1198,
+    "queried_total": 1200
+   }
+  }
+ },
+ "totals": {
+  "cells": 48,
+  "wrong": 0,
+  "decode_calls": 17664,
+  "cold_hops_by_depth": {
+   "1": 1,
+   "2": 3,
+   "3": 7,
+   "4": 15,
+   "5": 31,
+   "6": 63,
+   "7": 127,
+   "8": 255
+  }
+ },
+ "PASS": true,
+ "elapsed_s": 875.7,
+ "env": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cu130",
+  "device": "cpu"
+ }
+}

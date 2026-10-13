@@ -1,0 +1,83 @@
+{
+ "gate": "R2",
+ "namespace": "goal_gates",
+ "question": "can a bad recipe be refused at write time with exact rollback?",
+ "bar": "100% of bad recipes refused; M bit-identical after rollback; all good recipes kept exact; wrong 0 (goal.md clay.md 6.1)",
+ "spec": "clay.md section 6.1 (bar) + derivation.md section 24.1 (design, frozen 2026-10-13 before this runner existed)",
+ "date": "2026-10-13",
+ "design": {
+  "n_good": 200,
+  "n_bad": 200,
+  "kinds": [
+   "swap",
+   "relop",
+   "del",
+   "dup"
+  ],
+  "per_kind": 50,
+  "z_verdict": 5.0,
+  "depth": 1
+ },
+ "kind_tally": {
+  "swap": {
+   "refused": 150,
+   "kept": 0
+  },
+  "relop": {
+   "refused": 150,
+   "kept": 0
+  },
+  "del": {
+   "refused": 150,
+   "kept": 0
+  },
+  "dup": {
+   "refused": 150,
+   "kept": 0
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "good_kept": 200,
+   "good_total": 200,
+   "bad_refused": 200,
+   "bad_total": 200,
+   "digest_ok": 200,
+   "digest_total": 200
+  },
+  {
+   "seed": 2,
+   "good_kept": 200,
+   "good_total": 200,
+   "bad_refused": 200,
+   "bad_total": 200,
+   "digest_ok": 200,
+   "digest_total": 200
+  },
+  {
+   "seed": 3,
+   "good_kept": 200,
+   "good_total": 200,
+   "bad_refused": 200,
+   "bad_total": 200,
+   "digest_ok": 200,
+   "digest_total": 200
+  }
+ ],
+ "totals": {
+  "good_kept": 600,
+  "good_total": 600,
+  "bad_refused": 600,
+  "bad_total": 600,
+  "digest_ok": 600,
+  "digest_total": 600,
+  "wrong": 0
+ },
+ "PASS": true,
+ "elapsed_s": 46.1,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

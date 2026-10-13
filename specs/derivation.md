@@ -1374,3 +1374,100 @@ data.
 **Runner:** `experiments/side_54.py`, written after this section.
 Result `results/side_54.json`, ledger namespace `side_results`,
 key `s54`.
+
+## 24. Pre-registration: R2, R3, R4 (clay.md section 6.1, the last three)
+
+*Frozen 2026-10-13, before any `experiments/r2_*`, `r3_*` or `r4_*` file
+exists. clay.md section 6.1 owns the bars (quoted verbatim below); this
+section freezes everything the boxes leave unspecified. Once data exists,
+nothing here changes - amendments go in the log at the bottom, before any
+runner is written. Layer-2 conventions carry from section 8: z\* = 5.0,
+PAIRS = 2, relations {isa, part_of, causes}, union codebook, name-atom
+addresses, exact/refused/wrong with wrong = 0 mandatory, RANK evaluation
+(any refusing hop refuses the chain).*
+
+### 24.1 R2 - Verified derivation
+
+Verbatim bar (clay.md section 6.1): *"At write time derive the concept and
+compare with the source. Refuse and roll back on mismatch. Pass: 100% of
+bad recipes refused; M bit-identical after rollback."*
+
+| what | frozen |
+|---|---|
+| population | depth-1 concepts (recipes over primitive `f:` rows) - the layer where a recipe's derivation is a direct codebook compare; R0 already carries the deep-chain semantics |
+| per seed | 200 GOOD recipes (correct op->filler) + 200 BAD recipes; BAD is built by corrupting a good recipe in one of 4 equal-n-count ways: (a) filler slot swapped for a different primitive row, (b) relation op changed to another of the 3, (c) one target pair deleted, (d) duplicate pair so the recipe has 2 identical targets. 50 of each kind. |
+| mechanism | for each concept: write recipe -> decode every role -> reconstruct the derived filler set from the decoded (op, target) -> compare with the source concept's stored pair set. Match: keep. Mismatch (or any refusing decode): erase every pair of that concept, digest-compared against the reference clay that never saw the bad write (T4/D4-1 bit-identity witness). |
+| good-recipe control | all 200 good recipes must be KEPT and read back exact (verification must not refuse correct writes) |
+| z | verify at z\* = 5.0 (section 8.1 carry); raw z collected once, 6.5/4.5 disclosed diagnostics only |
+| seeds | 1, 2, 3 |
+| **R2.pass** | 100% of bad recipes refused AND every rollback digest bit-identical AND all 200 good recipes kept exact, wrong 0 |
+| record | refused/kept by corruption kind; rollback digest-match count; ms per write-verify |
+
+### 24.2 R3 - Dependency-safe forgetting
+
+Verbatim bar (clay.md section 6.1): *"Forget a primitive's recipe and a
+mid-level concept. Pass: every dependent refuses; 0 wrong; re-adding the
+recipe restores them exactly."*
+
+| what | frozen |
+|---|---|
+| population | the R0 d=4 build (depth 1..4, pool 8/level, 200 queried at level 4, 40 distractors) - one depth that has both a primitive-leaf layer and a mid-level concept to remove |
+| two removals | (i) **primitive**: erase one `f:` primitive link from a level-1 concept (a leaf recipe); (ii) **mid-level**: erase one whole level-2 concept's recipe (both its pairs) |
+| dependents | every node whose chain reaches the removed item (R0 `dependents_of`); each must refuse, 0 wrong |
+| non-dependents | must stay exact, 0 wrong |
+| restore | re-add exactly what was removed; every dependent returns exact AND the clay digest returns bit-identical to the pre-removal digest |
+| z | verdict z\* = 5.0; 6.5/4.5 disclosed diagnostics only |
+| seeds | 1, 2, 3 |
+| **R3.pass** | for BOTH removals on every seed: dependents 100% refused, 0 wrong, non-dependents exact, restore returns all dependents exact with byte-identical M |
+| record | dependent/non-dependent counts and verdicts per removal per seed; restore digest-match |
+
+### 24.3 R4 - Cost of depth
+
+Verbatim bar (clay.md section 6.1): *"Total recall time and refusal rate
+for depth 1 to 8 at 50% and 100% of the R1 cap. Pass: 0 wrong; latency and
+refusal rate reported."*
+
+| what | frozen |
+|---|---|
+| depth grid | d in {1, 2, 3, 4, 5, 6, 7, 8} - the bar says "depth 1 to 8", so the full ladder (R0's {1,2,4,8} was the depth-existence gate; this is the cost curve and reads every integer depth) |
+| load points | "the R1 cap" resolved to R1's p=2 cap = **400** (the largest measured all-exact capacity, seeds 1/2/3); the two load levels are 200 (50%) and 400 (100%), expressed as the number of queried concepts at the deepest level |
+| construction | R0's build scaled to the load: POOL = 8 per intermediate level, PAIRS = 2, 40 distractors; at each depth the queried population is the frozen N for that load point |
+| timing | total wall time for the full evocation pass (every queried concept decoded + every recursive hop resolved), published as ms per query and ms per hop; the ~37 ms/level CPU reference is disclosed, never a bar |
+| refusal rate | refused / total queried, at z\* = 5.0, per depth per load |
+| z | verdict z\* = 5.0; 6.5/4.5 disclosed diagnostics only |
+| seeds | 1, 2, 3 |
+| **R4.pass** | **wrong = 0 at every depth, load and seed.** Latency and refusal rate are REPORTED (the bar is the absence of wrong, not a latency budget - clay.md calls the 37 ms a reference, not a bar) |
+| record | ms/query, ms/hop, refusal rate per (depth, load, seed); cold hops = 2^d - 1 |
+
+### 24.4 Honest-outcome rules
+
+- wrong at any point in any gate -> that gate FAIL as measured; wrong is
+  never traded for a refusal after the fact.
+- R2: a bad recipe that is KEPT (not refused) is a FAIL of R2.pass; a
+  rollback whose digest moves is a FAIL; verification that also refuses
+  good recipes is a FAIL (it must not over-refuse).
+- R3: a dependent that answers wrong (instead of refusing) FAILs the gate
+  even if most refuse; a restore that does not return the byte-identical
+  digest FAILs.
+- R4: refusal is a legitimate outcome (load wall) and is reported, never
+  trimmed; only a wrong answer fails the gate.
+- no z, seed, population, grid or load change after data exists.
+- every gate checks the FULL population, never a sample.
+- Ledger: `results/results.json :: goal_gates.{R2,R3,R4}` (the goal
+  namespace, per section 8.5's two-namespace rule).
+
+### 24.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| R2 runner | `experiments/r2_verify.py` |
+| R3 runner | `experiments/r3_forget.py` |
+| R4 runner | `experiments/r4_depth_cost.py` |
+| results | `results/r2_verify.json`, `results/r3_forget.json`, `results/r4_depth_cost.json` |
+| ledger | `results/results.json :: goal_gates.{R2,R3,R4}` |
+
+### 24.6 Amendment log (append before any runner exists, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-13 | section created; R2/R3/R4 grids, corruption kinds, removals, R4's full 1..8 depth ladder, R1-cap resolution to 400, z\* = 5.0 carry, seeds and bars frozen | pre-registration, no runner exists yet |

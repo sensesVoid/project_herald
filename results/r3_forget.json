@@ -1,0 +1,142 @@
+{
+ "gate": "R3",
+ "namespace": "goal_gates",
+ "question": "does forgetting a primitive or a mid-level concept leave every dependent refusing (0 wrong) and restore exactly?",
+ "bar": "dependents 100% refused, 0 wrong; non-dependents exact; restore returns dependents exact with byte-identical M (clay.md section 6.1)",
+ "spec": "clay.md section 6.1 (bar) + derivation.md section 24.2 (design, frozen 2026-10-13 before this runner existed)",
+ "date": "2026-10-13",
+ "design": {
+  "depth": 4,
+  "removals": [
+   "primitive",
+   "midlevel"
+  ],
+  "z_verdict": 5.0,
+  "population": "full, never sampled"
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "removals": [
+    {
+     "kind": "primitive",
+     "node": "r0-s1-L1-0",
+     "dependents": 167,
+     "dep_refused": 167,
+     "dep_wrong": 0,
+     "dep_exact": 0,
+     "non_dependents": 33,
+     "non_exact": 33,
+     "non_wrong": 0,
+     "restore_digest_match": true,
+     "dep_restored_exact": 167,
+     "dep_restore_wrong": 0,
+     "PASS": true
+    },
+    {
+     "kind": "midlevel",
+     "node": "r0-s1-L2-0",
+     "dependents": 87,
+     "dep_refused": 87,
+     "dep_wrong": 0,
+     "dep_exact": 0,
+     "non_dependents": 113,
+     "non_exact": 113,
+     "non_wrong": 0,
+     "restore_digest_match": true,
+     "dep_restored_exact": 87,
+     "dep_restore_wrong": 0,
+     "PASS": true
+    }
+   ],
+   "PASS": true
+  },
+  {
+   "seed": 2,
+   "removals": [
+    {
+     "kind": "primitive",
+     "node": "r0-s2-L1-0",
+     "dependents": 191,
+     "dep_refused": 191,
+     "dep_wrong": 0,
+     "dep_exact": 0,
+     "non_dependents": 9,
+     "non_exact": 9,
+     "non_wrong": 0,
+     "restore_digest_match": true,
+     "dep_restored_exact": 191,
+     "dep_restore_wrong": 0,
+     "PASS": true
+    },
+    {
+     "kind": "midlevel",
+     "node": "r0-s2-L2-0",
+     "dependents": 41,
+     "dep_refused": 41,
+     "dep_wrong": 0,
+     "dep_exact": 0,
+     "non_dependents": 159,
+     "non_exact": 159,
+     "non_wrong": 0,
+     "restore_digest_match": true,
+     "dep_restored_exact": 41,
+     "dep_restore_wrong": 0,
+     "PASS": true
+    }
+   ],
+   "PASS": true
+  },
+  {
+   "seed": 3,
+   "removals": [
+    {
+     "kind": "primitive",
+     "node": "r0-s3-L1-0",
+     "dependents": 192,
+     "dep_refused": 192,
+     "dep_wrong": 0,
+     "dep_exact": 0,
+     "non_dependents": 8,
+     "non_exact": 8,
+     "non_wrong": 0,
+     "restore_digest_match": true,
+     "dep_restored_exact": 192,
+     "dep_restore_wrong": 0,
+     "PASS": true
+    },
+    {
+     "kind": "midlevel",
+     "node": "r0-s3-L2-0",
+     "dependents": 92,
+     "dep_refused": 92,
+     "dep_wrong": 0,
+     "dep_exact": 0,
+     "non_dependents": 108,
+     "non_exact": 108,
+     "non_wrong": 0,
+     "restore_digest_match": true,
+     "dep_restored_exact": 92,
+     "dep_restore_wrong": 0,
+     "PASS": true
+    }
+   ],
+   "PASS": true
+  }
+ ],
+ "totals": {
+  "removals": 6,
+  "dependents": 770,
+  "dep_refused": 770,
+  "dep_wrong": 0,
+  "restore_digest_match": 6
+ },
+ "PASS": true,
+ "elapsed_s": 115.5,
+ "env": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cu130",
+  "device": "cpu"
+ }
+}
