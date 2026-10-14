@@ -80,8 +80,8 @@ specified but no gate exists yet — not that it failed.
 **Eleven criteria pass (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), one fails as measured (5).** The project's
 actual risk lives in 5's mechanism; every other criterion is now measured.
 
-**Today's added evidence (2026-10-14):** five new gates landed, all pre-registered in `derivation.md`
-before the runner existed (freeze-first, the GAP-10 close-out discipline). All five PASS at exit 0.
+**Today's added evidence (2026-10-14):** six new gates landed, all pre-registered in `derivation.md`
+before the runner existed (freeze-first, the GAP-10 close-out discipline). All six PASS at exit 0.
 
 | gate | spec (frozen) | what it answers | headline result |
 |---|---|---|---|
@@ -91,9 +91,9 @@ before the runner existed (freeze-first, the GAP-10 close-out discipline). All f
 | **M3R** | `derivation.md` §29 (bars B1'–B6') | does M3 hold on REAL WordNet-derived rows — 200-row windows of the E0 registry's (lemma, id) stream, same frozen same-synset law, with the morphology law measured (not assumed) on the artifact? | **PASS, 3 windows** (2026-10-14, `experiments/m3r_wordnet.py`, `results/m3r_wordnet.json`, 58.2 s; smoke 20/20 after four disclosed pre-verdict runner repairs): **wrong 0 across all 3 windows**; **derived fraction 77/121/43 of 200 per window (40% pooled)**; corpus-wide same-synset conformance **89,319/206,978 = 43%**; W1 (79 base) answered **200/200 exact from 633 pairs**; W0 (985 pairs) 197/200 and W2 (1,257 pairs) 181/200 — refusals only past the 970-pair ceiling, never wrong; pairs = 8×base+1; substrate **131,072 B at every build**, one file. Arm B (RECORD): 94–107/200 in one box. L1 morphology **0/0/2 per window** — the frozen no-plurals disclosure holds (index.noun needed for a real morphology law). B6' smoke: erase base → its dependent refuses, erased row reads never-written, no other row harmed, restore exact; tampered base decode → derived WRONG. B2' evaluated with §29's qualifier: derived grade == base grade on all 241 derived rows (strict equal-count published per window). |
 | **P1** | `derivation.md` §26 (bars P1.pass a–e) | does a sentence whose pieces live on **k different shard files** still read back exact in slot order with its verb derived, refuse structurally when an ingredient is forgotten, and keep S0's one-file-per-piece law — and what does a composed query cost? | **PASS, 3 seeds, 150 sentences each** (2026-10-14, `experiments/p1_crossshard.py`, `results/p1_crossshard.json`, exit 0, 53.2 s; smoke 12/12 after two disclosed pre-verdict repairs): **450/450 exact**, refused 0, **wrong 0**, and exact in **every non-empty k stratum** (2/17/131, 2/20/128, **0**/27/123 — seed 3's k = 1 stratum **empty, disclosed as empty**); 450/450 derived verbs, 0 stored, 450/450 direct cues refused; dict 59/59 per seed; **file-touch violations 0**, loads = the exact sum of k (distinct files opened == k, observed by tap); erase-from-its-shard refused exactly the target (ids 12/21/53 on shards 15/11/8), 149 exact, **bytes changed in exactly one file**; restore: that shard **and all 16 file digests** bit-identical, 150 exact again; max 18 shapes in any file. **Latency FLAT in k, not linear** — 26.59/26.94/27.55 ms (seed 1), 30.85/29.53/30.84 (seed 2), —/30.20/30.56 (seed 3) ≈ 0.4–0.5 ms per extra file against a ~9 ms per-piece decode. This **supersedes the pre-freeze diagnostic's "linear in k"** for sentence-scale claims: that diagnostic varied the number of *pieces*, P1 holds pieces at 3 and varies only file-sharing. P1 is also faster than P0 (27.5–30.7 vs 40.8–42.0 ms) because per-file load falls from 209 shapes to ≤ 18. |
 
-**What today closes.** GAP-10's context hole (C3), GAP-1's first concrete thinker landing (X0), GAP-10's projection-law hole for the language domain (M3R: 43% on WordNet, measured; morphology ~0 today, disclosed — needs index.noun), and **P1 supplies the measured cross-shard protocol that Gap 9's handoff rule needs** (one file per piece, violations 0, ~0.4–0.5 ms per extra file, structural refusal intact across shards). The GAP-10 close-out discipline is now active gate-by-gate: each new domain or refusal class gets its own pre-registration in `derivation.md`, frozen before the runner exists.
+**What today closes.** GAP-10's context hole (C3), GAP-1's first concrete thinker landing (X0), GAP-10's projection-law hole for the language domain (M3R: 43% on WordNet, measured; morphology ~0 today, disclosed — needs index.noun), **GAP-2's per-domain batteries** (X1: each domain earns its own battery and its own graduation numbers; G-R5's numbers explicitly do not transfer), **GAP-9's cross-clay handoff interface** (X1: the rule is frozen, implemented, measured, and its cost published), and **P1 supplies the measured cross-shard protocol** Gap 9's handoff sits on (one file per piece, violations 0, ~0.4–0.5 ms per extra file, structural refusal intact across shards). The co-location tension flagged in `PROPOSED_THINKER` §3.1 is resolved in `derivation.md` §32.1: rules live with their facts, so **cross-clay derivation stays explicitly unmeasured**. The GAP-10 close-out discipline is now active gate-by-gate: each new domain or refusal class gets its own pre-registration in `derivation.md`, frozen before the runner exists.
 
-**What today does NOT yet close.** language and reasoning thinker domains (X0 is ONE synthetic domain, not three), the GAP-9 cross-clay handoff interface (X0 has one clay), and the GAP-10 bridge battery class (unbridged cross-domain queries still refuse at the seam by construction — measured when a real bridge is needed). M3R's 43% is corpus-wide same-synset conformance; the morphology law is still ~0 on today's artifact (a data gap, not a law gap). C3's leak bar is measured at session loads up to 400 pairs; the K1 z-5.0 tail was disclosed (report-only, single-role level) but the 8-role conjunction held everywhere — the context-clay design's honest limit is that C3 is unmeasured at the high session loads that K1's tail implies, and report it if it fails there.
+**What today does NOT yet close.** the **math/code and bridge** domains and therefore the **three-clay driver** (X1 is two clays; joining them needs a vocabulary bridge, which Gap 10 ruled unowned with no battery yet — adding one now would be a domain invented before its battery, the G-R2 failure mode applied to taxonomy), **cross-clay derivation** (the §32.1 co-location ruling keeps rules with their facts, so this surface is unmeasured by construction), the GAP-10 bridge battery class, and the **DCT harvest / SEAL path** — X1's calibration is battery-and-graduate only and no concept failed to graduate, so nothing ever exercised the harvest. Focus-corruption calibration and high-session-load context behavior also stay open (the context clay's own limits, `PROPOSED_THINKER` §3.4). M3R's 43% is corpus-wide same-synset conformance; the morphology law is still ~0 on today's artifact (a data gap, not a law gap). C3's leak bar is measured at session loads up to 400 pairs; the K1 z-5.0 tail was disclosed (report-only, single-role level) but the 8-role conjunction held everywhere — report it if it fails at the high session loads that tail implies.
 
 ---
 
@@ -464,22 +464,44 @@ gates are NOT listed; boxes in `clay.md` with `[x]` and every ledger
 entry in `results/results.json :: goal_gates.*` are done.
 
 **Landed 2026-10-13 → 2026-10-14, now closed:** P0 (run 2), L0, M3, M3R,
-C3, X0, **P1** — all PASS at exit 0 with freeze-first pre-registrations in
-`derivation.md` §25–31. The gate queue for the *existing* architecture is
+C3, X0, **P1**, **X1** — all PASS at exit 0 with freeze-first pre-registrations
+in `derivation.md` §25–32. The gate queue for the *existing* architecture is
 empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
 
-- [ ] **Thinker domains 2 and 3 (language, reasoning).** `PROPOSED_THINKER.md`
-  §5 step 3 names this as the next step in its own list; X0 is ONE synthetic
-  math/code domain. Blocked on **Gap 2's battery design** (each domain earns
-  its own battery + verdict rule; G-R5's numbers do not transfer) and on
-  **Gap 9's cross-clay handoff rule** — for which P1 (landed 2026-10-14) now
-  supplies the *measured* cross-shard protocol to build on: one file per
-  piece, violations 0, ~0.4–0.5 ms per extra file against a ~9 ms per-piece
-  decode, and structural refusal intact across shards. The GAP-10
-  close-out discipline applies: `derivation.md` §32 pre-registration frozen
-  BEFORE any runner exists.
+- [ ] **Three-clay driver: math/code + the bridge domain.** Now the only
+  domain Gap 10 still leaves unowned. Blocked on **the bridge's own battery
+  class**, which must be pre-registered before any runner exists (the
+  §32.1 ruling: adding a domain after its data exists is the G-R2 failure mode
+  applied to taxonomy). X0's math clay is already built and X1's handoff rule
+  is frozen and measured, so this is an *extension* of measured parts — but the
+  bridge vocabulary alignment is genuinely new surface, and the refusal policy
+  for a cross-domain query with no bridged mapping (refuse at the seam) must be
+  frozen with it. Resume path: `derivation.md` §33 pre-registration, then the
+  runner.
+- [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
+  co-location ruling (rules live with their facts, as L0 measured them). If the
+  topology ever needs rules separated from their facts, this is a P1-style
+  gate of its own — it cannot be inherited from L0.
+- [ ] **DCT harvest / SEAL path.** X1's calibration graduated every concept at
+  loop 1, so nothing exercised the harvest-and-retilt mechanism or the 50-loop
+  SEAL rule *as a thinker mechanism*. A battery that deliberately fails to
+  graduate a concept is the honest place to add it; every concept graduating is
+  not evidence the harvest works.
+- [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
+  (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
+  vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
+  remaining scope (the id-table growth rule + provenance layer) and
+  either freeze the next sub-bar or close the row.
+- [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
+  ratified): **T-1** set vs ordered definitions (default: set), **T-2**
+  circular definitions - detect and refuse vs MAX_DEPTH (default:
+  refuse), **T-4** does a graph-walked definition count as "remembered"
+  (D1 honesty semantics; likely already answered by M1's landed
+  {derived, remembered} label test - needs a doc verdict), **T-5**
+  whether `has-synonym` deserves an edge type (re-opens the §1 shortcut
+  question). Each is a user decision; ratify or close them in one pass.
 - [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
   (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
   vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the

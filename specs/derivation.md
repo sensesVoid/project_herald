@@ -1900,3 +1900,180 @@ cued (cue-log asserted); validator recomputes from fresh decodes.
 |---|---|---|
 | 2026-10-14 | section created; 12 constants + 4 operators + 2 sealed + 8 unknown, 50 queries/seed (30/10/5/5), floor-division with zero-divisor rejection, bars X0-1..X0-5 | pre-registration, no runner exists yet |
 | 2026-10-14 | ran: `experiments/x0_thinker.py` (smoke 19/19 first, verdict exit 0, 25.8 s, `results/x0_thinker.json`, ledger `goal_gates.X0`) — **PASS all five bars**: wrong 0, exact 90/90 answerable, refused 60/60 unanswerable with **0 partial emissions**, node accounting 150/150, cue log 494 cues with **0 sealed/unknown cues** (registry-structural refusal, no clay read); graduation loops 1/1/1 (record, as expected); zero-divisor rejections 1/1/0 disclosed; validation refusals observed only in smoke's X0-4 tamper probe. Disclosures in the result: node counts 3/5/7 (binary trees, frozen 2-7 read as a bound); validation re-decodes operator cues as well as leaves (stronger than this section's leaf-only text) | outcome |
+
+## 32. Pre-registration: X1 -- thinker domains 2 and 3 (language, reasoning) + the GAP-9 handoff rule
+
+Frozen 2026-10-14, BEFORE `experiments/x1_thinker.py` exists. This is
+`PROPOSED_THINKER.md` section 5 step 3 ("Next in this step: language and
+reasoning"), Gap 2 (per-domain batteries), and Gap 9 (the cross-clay handoff
+rule, which that document says must be frozen before any multi-clay driver).
+
+### 32.1 Scope rulings, frozen here so they are not choices made after data
+
+| ruling | frozen |
+|---|---|
+| domains in this gate | **language + reasoning**, on **two clays** (`LCLAY`, `RCLAY`). Math/code is X0's and is NOT extended here |
+| why two and not one | a single new clay cannot exercise a handoff. The handoff is the named blocker (Gap 9: "the largest unmeasured surface"), so the gate that adds the language domain is the gate that must measure the interface |
+| why not math as a third clay | joining the domains needs a **bridge/mapping** ("plus" -> `add`), which Gap 10 ruled UNOWNED with its own unwritten battery class. Adding it now would be a domain invented before its battery exists — the G-R2 failure mode applied to taxonomy. Math/bridges wait for their own pre-registration |
+| the co-location tension (`PROPOSED_THINKER` 3.1) | **RESOLVED: each clay keeps its own rules co-located with its own facts.** `RCLAY` holds the L0 facts AND the L0 rules together, exactly as L0 measured them (32 shapes / 52 pairs, one clay). Multi-clay composition therefore happens at the **query** level, not at the derivation level. Consequence stated plainly: **X1 does not measure cross-clay DERIVATION**, and L0 is not re-used as evidence for one. A cross-clay derivation surface stays unmeasured and is listed as such |
+| handoff payload | a **name-keyed address**, not a vocabulary bridge. `RCLAY` holds rows keyed by a word-form string (`wprop:<form>`); the string is composed in `LCLAY` and never stored in either clay. No vocabulary alignment, no operator translation -- so Gap 10's bridge ruling is respected, not silently consumed |
+| calibration vs dependency | the **calibration battery is non-destructive** (identity / application / group-read / reorder / end-to-end) and is the ONLY thing that decides graduation. Destructive items (erase / break / restore) are the **dependency battery**, run once per seed after calibration, and are **bars, never graduation inputs**. Running an erase inside a calibration loop would make graduation depend on mutation order |
+
+### 32.2 The GAP-9 handoff rule (FROZEN -- this is the deliverable)
+
+`PROPOSED_THINKER` Gap 9 offers (a) re-encode each crossing value through the
+target clay's own vocabulary, or (b) declare a shared cross-clay filler space.
+**Rule (a) is chosen and frozen**, because (b) is a substrate change and this
+architecture changes no law without user direction; (a) also keeps every clay's
+graduation covering everything that clay cues.
+
+> **HANDOFF RULE (a), frozen 2026-10-14.** The value that crosses a clay
+> boundary is a **NAME STRING** produced by composing the source clay's decoded
+> names, and nothing else. Concretely:
+> 1. the source clay decodes to names (a stem's self-entry, a rule's suffix
+>    leaf); the thinker composes the intermediate **string** in RAM;
+> 2. the crossing step is a lookup in the **target clay's own registry**,
+>    returning the target's own `(address, roles, expected)` triple;
+> 3. only then is the target's address cued, in the target's own namespace
+>    under the target's own role atoms and the target's own codebook;
+> 4. **no atom, vector, score or z ever crosses.** The handoff log is a list of
+>    string tuples `(source_clay, target_clay, name, target_address)`, and the
+>    runner asserts every entry is a string.
+
+Why this is the safe rule and not merely the cheap one: a vector crossing would
+put a source-clay atom into a target-clay probe, where no graduation ever
+covered it -- exactly the hole Gap 9 describes. A name crossing keeps every
+cue inside a namespace whose graduation was measured.
+
+**Handoff battery class (Gap 9's second requirement -- frozen):** six item
+classes, all with ground truth from the build: (H1) end-to-end answerable,
+(H2) unknown at target -> refuse, (H3) sealed at target -> refuse, no cue,
+(H4) sealed at source -> refuse, **no crossing value produced**,
+(H5) erase at target -> refuse; restore -> exact, digest bit-identical,
+(H6) name-identity: the crossing name equals the composed name exactly.
+
+### 32.3 Populations (frozen)
+
+**`LCLAY` -- language, word formation (M0/P0's mechanism).**
+12 stems `s00..s11`; frozen sealed set `s10`, `s11` (never written, never cued).
+6 morph rules `m0..m5`, each one pair to its suffix leaf `x_<form>`, the 6
+leaves written as the rules' paired fillers. Written concepts: 16. Roles:
+`x1l:stem` (entry), `x1l:morph` (rule -> leaf). Codebook = the 24 real names
+**plus 40 never-written pad rows = 64 entries**, honoring clay.md 5.3 item 8
+("pad, never shrink below 64"); P0 used 59 unpadded and disclosed it -- X1 does
+not repeat that.
+
+**`RCLAY` -- reasoning (L0's mechanism, co-located).**
+12 leafs, 4 mids (12 % 4 == 0, L0's own divisibility assert), 3 tops, 6 props,
+3 props per mid; 2 rules (`rule_isa_trans`, `rule_prop_inherit`) each one pair
+to a signature row. Frozen sealed set: `leaf_sealed`, never written. Shapes and
+pairs as L0's landed write log, asserted at build. Roles: `x1r:isa`,
+`x1r:prop`, and distinct per-slot role atoms `x1r:isa:0..2` / `x1r:prop:0..2`
+(R2's landed dup-kind finding: a repeated role in one shape stores the
+elementwise SUM of its fillers). Codebook = 29 real names + the **6
+`denotes:<stem>` names that are the wprop rows' values** + **29 pad rows = 64
+entries** (the pad count was frozen as 35 before the runner existed; corrected
+in the 32.11 amendment below -- the >= 64 bar never moved).
+
+### 32.4 Query classes (frozen, per seed, 3 seeds)
+
+| class | n | mechanism | ground truth |
+|---|---|---|---|
+| **L** language | 18 | `apply(m_b, apply(m_a, stem))` -- cue stem self-entry, cue both rules, compose each intermediate **string**, validate by fresh re-decode + recompose | `stem + SUFFIX[a] + SUFFIX[b]`, from the TRUE names |
+| **R** reasoning | 18 | L0's group query, kind cycling `tops` / `prop`: cue the leaf fact, BOTH mid recipes, and the group's OWN rule | sorted `mid_tops[mid]` / sorted `mid_props[mid]`, from the design |
+| **X** cross-clay | 18 | derive the form in `LCLAY` -> **handoff the name** -> cue `RCLAY`'s `wprop:<form>` -> return the property name | the built `wprop:<form>` row's property |
+| **refusal classes** | 12 | 3 each: sealed-at-source, unknown-at-source, sealed-at-target, unknown-at-target | expected verdict = refused, cause named |
+
+Total 66 queries/seed, 198 total. Node accounting counts every cued node in
+both clays (X1-6).
+
+### 32.5 Calibration battery, per domain (non-destructive; decides graduation)
+
+**language:** (L-b1) identity -- every written stem and rule decodes to itself;
+(L-b2) apply -- each rule applied to its designated stem yields the exact form;
+(L-b3) swap-sensitivity -- `apply(m_b, apply(m_a, s))` and
+`apply(m_a, apply(m_b, s))` must give **different** exact strings (catches a
+rule-cue mix-up that would silently answer).
+
+**reasoning:** (R-b1) identity -- every written fact and rule decodes to itself;
+(R-b2) group read -- every mid's `tops` and `prop` groups read exact;
+(R-b3) reorder -- reading the mid's recipes in reversed slot order yields the
+**same sorted** group (the BAG law: order is never load-bearing).
+
+**handoff:** (H-b1) end-to-end for every `wprop` row the build wrote.
+
+Graduation (frozen): a written concept graduates iff **every** battery item
+assigned to it passes; a concept with no assigned item is published
+`battery_empty` and excluded from the denominator (G-R5's convention). The
+frozen sealed sets are never written and never cued. **Loops-to-graduation is
+recorded, never a bar** (X0's precedent).
+
+### 32.6 Bars -- X1 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X1-1** | **wrong 0** over every query of every phase |
+| **X1-2** | all 54 answerable queries exact: **18 L + 18 R + 18 X**, published per class |
+| **X1-3** | all 12 refusal-class queries refuse with the declared cause, **0 partial emissions**, and **0 crossings produced** by a refused source (handoff-log assertion) |
+| **X1-4** | vacuity guard: the **full never-written population** of both clays (sealed sets + every pad row's address) refuses on a direct cue -- **0 false accepts** (L0 / C3 precedent) |
+| **X1-5** | cue discipline: every cue targets a **graduated address in its own clay's namespace**, and the handoff log is **strings only** -- no vector, atom or score crosses |
+| **X1-6** | accounting: sub-query count == node count on **every** query, across both clays |
+| **X1-7** | validation is load-bearing (**smoke**): a tampered compose-path decode in **each** clay must make the validator refuse, never emit |
+| **X1-8** | dependency + restore: erase-at-target refuses **exactly** the dependent X-queries with every other query exact, wrong 0, and the erased clay's digest returns **bit-identical** (T4) |
+| **X1-9** | per-domain graduation: every non-empty-battery written concept graduates, and `graduated` and `sealed` form a **disjoint, complete** partition of each registry |
+
+### 32.7 Honest-outcome rules
+
+- wrong is never traded for a refusal; a refusal never earns credit as an
+  answerable result.
+- A refusal-class item that refuses is **not** counted toward X1-2.
+- The **Gap 2 verdict rule is frozen here as option (a)**: every battery and
+  refusal item declares an `expected` verdict (`exact` / `refused`) and counts
+  as correct only when the verdict matches. This is the explicit, pre-registered
+  deviation from G-R5's "refusals count against DCT" bar, required because
+  premise-drop / chain-break / erase items are *correctly* answered by refusal.
+  Mixing them silently would make graduation impossible on any battery
+  containing correctly-refusing items (Gap 2's own words).
+- No z, seed, population, shard count, codebook size or bar changes after
+  data. Full population only, never a sample.
+- If a codebook needs padding, pad with never-written rows; never shrink below
+  64 entries.
+- Ledger: `results/results.json :: goal_gates.X1`.
+
+### 32.8 Record (published, never barred)
+
+ms per phase (decompose / dispatch / compose / validate) and **per handoff
+hop**; per-domain graduated / sealed / battery_empty counts and loops;
+per-battery-item tallies; handoff log size and its string-only assertion;
+refusal causes by class; min z per class; vacuity probe counts.
+
+### 32.9 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X1 runner | `experiments/x1_thinker.py` (with `--smoke` -> `results/x1_thinker_smoke.json`) |
+| results | `results/x1_thinker.json` |
+| ledger | `results/results.json :: goal_gates.X1` |
+
+### 32.10 What X1 still will NOT have measured (frozen honesty list)
+
+- **cross-clay DERIVATION** (32.1's co-location ruling) -- a rule in one clay
+  deriving from facts in another;
+- the **math/code and bridge** domains, and therefore the three-clay driver
+  (Gap 1's "across three clays" and Gap 7's "then three" stay open);
+- **focus-corruption calibration** and high-session-load context behavior (the
+  context clay's own open limits, 3.4);
+- G-R5's DCT harvesting and the 50-loop SEAL rule as a *thinker* mechanism --
+  X1's calibration is battery-and-graduate only, with no harvest step, because
+  every concept is expected to graduate at loop 1. A battery that DOES fail to
+  graduate a concept is the honest place to add the harvest path, and X1 does
+  not have one.
+
+### 32.11 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; two domains + the GAP-9 rule (a) name-crossing frozen; co-location tension resolved (rules with facts, cross-clay derivation explicitly NOT measured); calibration battery separated from the destructive dependency battery; LCLAY 12 stems/6 rules (2 sealed) + 64-entry padded codebook; RCLAY L0's 12/4/3/6 population + 1 sealed leaf + 64-entry padded codebook; 66 queries/seed (18 L + 18 R + 18 X + 12 refusal); bars X1-1..X1-9; Gap 2 verdict rule frozen as option (a) | pre-registration, no runner exists yet |
+| 2026-10-14 | **R-CODEBOOK PAD CORRECTED BEFORE THE VERDICT RUN** (runner written and smoke-run; no full-population data exists). 32.3 said R's codebook is "29 real names plus 35 pad rows = 64". That arithmetic was wrong: R's codebook must also hold the **6 `denotes:<stem>` names**, which are the wprop rows' values and therefore live in R's own vocabulary. So R's real names are 35 and the pad is **29**, total still exactly 64 — the bar (clay.md 5.3 item 8's >= 64) is unchanged and still met; only the split between real and pad moved. No bar, seed, population, query count or z moved. | arithmetic slip, corrected pre-data |
+| 2026-10-14 | **X1-6's "sub-query count" DEFINED PRE-DATA** as the **dispatch-phase** cue count, not the total clay reads. Validation deliberately re-decodes every cued node (X0's pattern), so a total-read count would make `sub_queries == nodes` unfalsifiable — the bar would pass by construction. `sub_queries` is therefore the decomposer's own output and `cues` is reported separately. Published in the artifact. | bar made falsifiable, not weakened |
+| 2026-10-14 | **RAN and PASSED, all nine bars**: `experiments/x1_thinker.py` (exit 0, 19.1 s; `results/x1_thinker.json`, ledger `goal_gates.X1`, box ticked in clay.md 6.6). 198 queries (3 seeds x 66). **162/162 answerable exact** (18 L + 18 R + 18 X per seed), **wrong 0 everywhere**; **36/36 refusal-class queries refused with the declared cause**, 0 partial emissions, **0 hops from a refused source**; **vacuity 219/219, 0 false accepts** (73 never-written probes per seed over both clays); cue discipline **1,702 cues/seed, 0 violations**, every cue in its own clay's namespace; handoff log **strings only**, 0 non-string hops of 60/seed; accounting 0 violations; X1-7 tamper-in-each-clay refused (smoke); X1-8 erase `x1r-wprop:s00ed` refused exactly the 3 dependent X-queries, all others exact, digest **bit-identical**; X1-9 loops-to-graduation 1/1/1, per domain `graduated + sealed` a **disjoint complete** partition (L 16+2 of 18, R 24+2 of 26). Battery tallies per seed: L-b1 16, L-b2 6, L-b3 6, R-b1 14, R-b2 4, R-b3 4, H-b1 6 — all pass. Both codebooks **padded to 64** (clay.md 5.3 item 8). Min z 30.4-50.7 against the 5.0 bar. **Handoff cost ~1.2-1.7 ms/hop** vs ~15.9 ms per dispatch cue and ~16.5 ms validation per query: Gap 9 rule (a)'s encode step is **cheaper than one clay read**. Three pre-verdict runner repairs, all disclosed and none touching a bar: (i) `build_codebook` returned only the transposed `(D, n)` view, so writes indexed the wrong axis; (ii) battery item R-b3 compared the reversed-slot read **ordered** against the design's list, but the BAG law makes order irrelevant — probing `isa:2` first returns `top_2` first, so 32.5's "same **sorted** group" requires a sorted comparison (this failed 4/4 mids until fixed); (iii) R's registry universe omitted its own sealed concepts, so `graduated + sealed == registry` was incomplete by construction. Disclosures: **LCLAY's population is seed-INDEPENDENT** (fixed stems/rules), so L's three seeds are three identical measurements and only R varies; node counts L 3 / R 8 / X 3 (implementation-disclosed, 32 left them open); H-b1's 6 items are the same 6 forms the X sweep walks 3x each. **Still unmeasured, per 32.10:** cross-clay DERIVATION, the math/bridge domains and therefore the three-clay driver, focus-corruption calibration, and the DCT harvest/SEAL path (no concept failed to graduate, so no harvest fired) | outcome |

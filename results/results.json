@@ -43844,6 +43844,1022 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X1": {
+      "gate": "X1",
+      "namespace": "goal_gates",
+      "question": "can the thinker loop run across TWO clays (language + reasoning) under the frozen GAP-9 handoff rule, with wrong 0, no partial emissions, and no vector crossing?",
+      "spec": "derivation.md section 32 (bars X1-1..X1-9)",
+      "date": "2026-10-14",
+      "handoff_rule": {
+        "choice": "(a) re-encode every crossing value through the target clay's own vocabulary",
+        "mechanism": "the crossing value is a NAME STRING composed in the source clay, resolved through the TARGET's own registry to the target's own address",
+        "rejected": "(b) shared cross-clay filler space - a substrate change, and a vector crossing is exactly the hole Gap 9 names (no graduation covered a foreign atom)",
+        "typed": "str -> str; the log is asserted to be strings only"
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "queries_per_seed": 66,
+        "answerable": {
+          "L": 18,
+          "R": 18,
+          "X": 18
+        },
+        "refusal_classes": 12,
+        "z_verdict": 5.0,
+        "validation": "fresh re-decode of every cued node in both clays",
+        "gap2_verdict_rule": "option (a): every item declares an expected verdict and cause; refusals never count as answerable results",
+        "co_location": "rules co-located with their facts in RCLAY, as L0 measured; cross-clay DERIVATION is explicitly NOT measured here"
+      },
+      "bars": {
+        "X1_1_wrong0": "wrong 0 over every query of every phase",
+        "X1_2_answerable": "18 L + 18 R + 18 X exact per seed",
+        "X1_3_refusals": "all 12 refusal-class queries refuse with the declared cause, 0 partial emissions, 0 crossings from a refused source",
+        "X1_4_vacuity": "full never-written population of both clays refuses, 0 false accepts",
+        "X1_5_cue_discipline": "every cue targets a graduated address in its own clay; handoff log is strings only",
+        "X1_6_accounting": "sub-query count == node count every query",
+        "X1_7_validation": "tampered compose path in each clay -> validator refuses, never emits (smoke)",
+        "X1_8_dependency": "erase at target refuses exactly the dependent X queries; restore digest bit-identical",
+        "X1_9_graduation": "every non-empty-battery concept graduates; graduated and sealed form a disjoint complete partition per domain"
+      },
+      "per_seed": [
+        {
+          "seed": 1,
+          "store": {
+            "L_shapes": 16,
+            "L_pairs": 16,
+            "R_shapes": 28,
+            "R_pairs": 44,
+            "codebook_L": 64,
+            "codebook_R": 64
+          },
+          "graduation": {
+            "L": {
+              "graduated": [
+                "m0",
+                "m1",
+                "m2",
+                "m3",
+                "m4",
+                "m5",
+                "s00",
+                "s01",
+                "s02",
+                "s03",
+                "s04",
+                "s05",
+                "s06",
+                "s07",
+                "s08",
+                "s09"
+              ],
+              "sealed": [
+                "s10",
+                "s11"
+              ],
+              "non_graduating": [],
+              "battery_empty": [],
+              "partition_complete": true,
+              "partition_disjoint": true,
+              "graduated_n": 16,
+              "sealed_n": 2,
+              "registry_n": 18
+            },
+            "R": {
+              "graduated": [
+                "leaf_0",
+                "leaf_1",
+                "leaf_10",
+                "leaf_11",
+                "leaf_2",
+                "leaf_3",
+                "leaf_4",
+                "leaf_5",
+                "leaf_6",
+                "leaf_7",
+                "leaf_8",
+                "leaf_9",
+                "mid_0",
+                "mid_1",
+                "mid_2",
+                "mid_3",
+                "rule_isa_trans",
+                "rule_prop_inherit",
+                "s00ed",
+                "s01s",
+                "s02ing",
+                "s03er",
+                "s04est",
+                "s05ly"
+              ],
+              "sealed": [
+                "leaf_sealed",
+                "s07ed"
+              ],
+              "non_graduating": [],
+              "battery_empty": [],
+              "partition_complete": true,
+              "partition_disjoint": true,
+              "graduated_n": 24,
+              "sealed_n": 2,
+              "registry_n": 26
+            },
+            "loops_to_graduation": 1,
+            "battery_tally": {
+              "L": {
+                "L-b1": 16,
+                "L-b2": 6,
+                "L-b3": 6
+              },
+              "R": {
+                "R-b1": 14,
+                "R-b2": 4,
+                "R-b3": 4
+              },
+              "H": {
+                "H-b1": 6
+              }
+            },
+            "battery_failures": {
+              "L": [],
+              "R": [],
+              "H": []
+            }
+          },
+          "counts": {
+            "L": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            },
+            "R": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            },
+            "X": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "answerable_exact": 54,
+          "refusals": {
+            "rows": [
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_R",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_R",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_R",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_target",
+                "status": "refused",
+                "cause": "sealed_target",
+                "want_cause": "sealed_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              },
+              {
+                "label": "sealed_target",
+                "status": "refused",
+                "cause": "sealed_target",
+                "want_cause": "sealed_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              },
+              {
+                "label": "unknown_target",
+                "status": "refused",
+                "cause": "unknown_target",
+                "want_cause": "unknown_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              }
+            ],
+            "ok": 12,
+            "total": 12
+          },
+          "vacuity": {
+            "probes": 73,
+            "false_accepts": 0,
+            "detail": []
+          },
+          "handoff": {
+            "hops": 60,
+            "non_string_hops": 0,
+            "namespace_ok": true,
+            "example": [
+              "LCLAY",
+              "RCLAY",
+              "s00ed",
+              "x1r-wprop:s00ed"
+            ],
+            "ms_total": 0.07150002056732774
+          },
+          "accounting": {
+            "violations": 0,
+            "queries": 54
+          },
+          "cue_discipline": {
+            "total_cues": 1702,
+            "violations": 0
+          },
+          "min_z": {
+            "L": 50.708,
+            "R": 30.375,
+            "X": 37.395
+          },
+          "ms_phase_total": {
+            "decompose": 0.02,
+            "dispatch": 860.27,
+            "compose": 0.22,
+            "validate": 889.12,
+            "handoff": 0.07
+          },
+          "erase": {
+            "victim_form": "s00ed",
+            "victim_addr": "x1r-wprop:s00ed",
+            "x_refused": [
+              0,
+              6,
+              12
+            ],
+            "x_expected_refused": [
+              0,
+              6,
+              12
+            ],
+            "others_exact": true,
+            "x_wrong": 0,
+            "ok": true
+          },
+          "restore": {
+            "digest_match": true,
+            "counts": {
+              "L": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              },
+              "R": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              },
+              "X": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              }
+            },
+            "ok": true
+          },
+          "bars": {
+            "X1-1_wrong0": true,
+            "X1-2_answerable": true,
+            "X1-3_refusals": true,
+            "X1-4_vacuity": true,
+            "X1-5_cue_discipline": true,
+            "X1-6_accounting": true,
+            "X1-8_dependency": true,
+            "X1-9_graduation": true
+          },
+          "elapsed_s": 6.9
+        },
+        {
+          "seed": 2,
+          "store": {
+            "L_shapes": 16,
+            "L_pairs": 16,
+            "R_shapes": 28,
+            "R_pairs": 44,
+            "codebook_L": 64,
+            "codebook_R": 64
+          },
+          "graduation": {
+            "L": {
+              "graduated": [
+                "m0",
+                "m1",
+                "m2",
+                "m3",
+                "m4",
+                "m5",
+                "s00",
+                "s01",
+                "s02",
+                "s03",
+                "s04",
+                "s05",
+                "s06",
+                "s07",
+                "s08",
+                "s09"
+              ],
+              "sealed": [
+                "s10",
+                "s11"
+              ],
+              "non_graduating": [],
+              "battery_empty": [],
+              "partition_complete": true,
+              "partition_disjoint": true,
+              "graduated_n": 16,
+              "sealed_n": 2,
+              "registry_n": 18
+            },
+            "R": {
+              "graduated": [
+                "leaf_0",
+                "leaf_1",
+                "leaf_10",
+                "leaf_11",
+                "leaf_2",
+                "leaf_3",
+                "leaf_4",
+                "leaf_5",
+                "leaf_6",
+                "leaf_7",
+                "leaf_8",
+                "leaf_9",
+                "mid_0",
+                "mid_1",
+                "mid_2",
+                "mid_3",
+                "rule_isa_trans",
+                "rule_prop_inherit",
+                "s00ed",
+                "s01s",
+                "s02ing",
+                "s03er",
+                "s04est",
+                "s05ly"
+              ],
+              "sealed": [
+                "leaf_sealed",
+                "s07ed"
+              ],
+              "non_graduating": [],
+              "battery_empty": [],
+              "partition_complete": true,
+              "partition_disjoint": true,
+              "graduated_n": 24,
+              "sealed_n": 2,
+              "registry_n": 26
+            },
+            "loops_to_graduation": 1,
+            "battery_tally": {
+              "L": {
+                "L-b1": 16,
+                "L-b2": 6,
+                "L-b3": 6
+              },
+              "R": {
+                "R-b1": 14,
+                "R-b2": 4,
+                "R-b3": 4
+              },
+              "H": {
+                "H-b1": 6
+              }
+            },
+            "battery_failures": {
+              "L": [],
+              "R": [],
+              "H": []
+            }
+          },
+          "counts": {
+            "L": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            },
+            "R": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            },
+            "X": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "answerable_exact": 54,
+          "refusals": {
+            "rows": [
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_R",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_R",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_R",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_target",
+                "status": "refused",
+                "cause": "sealed_target",
+                "want_cause": "sealed_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              },
+              {
+                "label": "sealed_target",
+                "status": "refused",
+                "cause": "sealed_target",
+                "want_cause": "sealed_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              },
+              {
+                "label": "unknown_target",
+                "status": "refused",
+                "cause": "unknown_target",
+                "want_cause": "unknown_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              }
+            ],
+            "ok": 12,
+            "total": 12
+          },
+          "vacuity": {
+            "probes": 73,
+            "false_accepts": 0,
+            "detail": []
+          },
+          "handoff": {
+            "hops": 60,
+            "non_string_hops": 0,
+            "namespace_ok": true,
+            "example": [
+              "LCLAY",
+              "RCLAY",
+              "s00ed",
+              "x1r-wprop:s00ed"
+            ],
+            "ms_total": 0.0999000039882958
+          },
+          "accounting": {
+            "violations": 0,
+            "queries": 54
+          },
+          "cue_discipline": {
+            "total_cues": 1702,
+            "violations": 0
+          },
+          "min_z": {
+            "L": 50.708,
+            "R": 31.832,
+            "X": 33.609
+          },
+          "ms_phase_total": {
+            "decompose": 0.02,
+            "dispatch": 844.83,
+            "compose": 0.2,
+            "validate": 884.11,
+            "handoff": 0.1
+          },
+          "erase": {
+            "victim_form": "s00ed",
+            "victim_addr": "x1r-wprop:s00ed",
+            "x_refused": [
+              0,
+              6,
+              12
+            ],
+            "x_expected_refused": [
+              0,
+              6,
+              12
+            ],
+            "others_exact": true,
+            "x_wrong": 0,
+            "ok": true
+          },
+          "restore": {
+            "digest_match": true,
+            "counts": {
+              "L": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              },
+              "R": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              },
+              "X": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              }
+            },
+            "ok": true
+          },
+          "bars": {
+            "X1-1_wrong0": true,
+            "X1-2_answerable": true,
+            "X1-3_refusals": true,
+            "X1-4_vacuity": true,
+            "X1-5_cue_discipline": true,
+            "X1-6_accounting": true,
+            "X1-8_dependency": true,
+            "X1-9_graduation": true
+          },
+          "elapsed_s": 6.0
+        },
+        {
+          "seed": 3,
+          "store": {
+            "L_shapes": 16,
+            "L_pairs": 16,
+            "R_shapes": 28,
+            "R_pairs": 44,
+            "codebook_L": 64,
+            "codebook_R": 64
+          },
+          "graduation": {
+            "L": {
+              "graduated": [
+                "m0",
+                "m1",
+                "m2",
+                "m3",
+                "m4",
+                "m5",
+                "s00",
+                "s01",
+                "s02",
+                "s03",
+                "s04",
+                "s05",
+                "s06",
+                "s07",
+                "s08",
+                "s09"
+              ],
+              "sealed": [
+                "s10",
+                "s11"
+              ],
+              "non_graduating": [],
+              "battery_empty": [],
+              "partition_complete": true,
+              "partition_disjoint": true,
+              "graduated_n": 16,
+              "sealed_n": 2,
+              "registry_n": 18
+            },
+            "R": {
+              "graduated": [
+                "leaf_0",
+                "leaf_1",
+                "leaf_10",
+                "leaf_11",
+                "leaf_2",
+                "leaf_3",
+                "leaf_4",
+                "leaf_5",
+                "leaf_6",
+                "leaf_7",
+                "leaf_8",
+                "leaf_9",
+                "mid_0",
+                "mid_1",
+                "mid_2",
+                "mid_3",
+                "rule_isa_trans",
+                "rule_prop_inherit",
+                "s00ed",
+                "s01s",
+                "s02ing",
+                "s03er",
+                "s04est",
+                "s05ly"
+              ],
+              "sealed": [
+                "leaf_sealed",
+                "s07ed"
+              ],
+              "non_graduating": [],
+              "battery_empty": [],
+              "partition_complete": true,
+              "partition_disjoint": true,
+              "graduated_n": 24,
+              "sealed_n": 2,
+              "registry_n": 26
+            },
+            "loops_to_graduation": 1,
+            "battery_tally": {
+              "L": {
+                "L-b1": 16,
+                "L-b2": 6,
+                "L-b3": 6
+              },
+              "R": {
+                "R-b1": 14,
+                "R-b2": 4,
+                "R-b3": 4
+              },
+              "H": {
+                "H-b1": 6
+              }
+            },
+            "battery_failures": {
+              "L": [],
+              "R": [],
+              "H": []
+            }
+          },
+          "counts": {
+            "L": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            },
+            "R": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            },
+            "X": {
+              "exact": 18,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "answerable_exact": 54,
+          "refusals": {
+            "rows": [
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_L",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_L",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_R",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_source_R",
+                "status": "refused",
+                "cause": "sealed_source",
+                "want_cause": "sealed_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "unknown_source_R",
+                "status": "refused",
+                "cause": "unknown_source",
+                "want_cause": "unknown_source",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "label": "sealed_target",
+                "status": "refused",
+                "cause": "sealed_target",
+                "want_cause": "sealed_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              },
+              {
+                "label": "sealed_target",
+                "status": "refused",
+                "cause": "sealed_target",
+                "want_cause": "sealed_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              },
+              {
+                "label": "unknown_target",
+                "status": "refused",
+                "cause": "unknown_target",
+                "want_cause": "unknown_target",
+                "emitted": null,
+                "cues": 2,
+                "correct": true
+              }
+            ],
+            "ok": 12,
+            "total": 12
+          },
+          "vacuity": {
+            "probes": 73,
+            "false_accepts": 0,
+            "detail": []
+          },
+          "handoff": {
+            "hops": 60,
+            "non_string_hops": 0,
+            "namespace_ok": true,
+            "example": [
+              "LCLAY",
+              "RCLAY",
+              "s00ed",
+              "x1r-wprop:s00ed"
+            ],
+            "ms_total": 0.07189996540546417
+          },
+          "accounting": {
+            "violations": 0,
+            "queries": 54
+          },
+          "cue_discipline": {
+            "total_cues": 1702,
+            "violations": 0
+          },
+          "min_z": {
+            "L": 50.708,
+            "R": 33.009,
+            "X": 35.693
+          },
+          "ms_phase_total": {
+            "decompose": 0.02,
+            "dispatch": 884.54,
+            "compose": 0.21,
+            "validate": 891.41,
+            "handoff": 0.07
+          },
+          "erase": {
+            "victim_form": "s00ed",
+            "victim_addr": "x1r-wprop:s00ed",
+            "x_refused": [
+              0,
+              6,
+              12
+            ],
+            "x_expected_refused": [
+              0,
+              6,
+              12
+            ],
+            "others_exact": true,
+            "x_wrong": 0,
+            "ok": true
+          },
+          "restore": {
+            "digest_match": true,
+            "counts": {
+              "L": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              },
+              "R": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              },
+              "X": {
+                "exact": 18,
+                "refused": 0,
+                "wrong": 0
+              }
+            },
+            "ok": true
+          },
+          "bars": {
+            "X1-1_wrong0": true,
+            "X1-2_answerable": true,
+            "X1-3_refusals": true,
+            "X1-4_vacuity": true,
+            "X1-5_cue_discipline": true,
+            "X1-6_accounting": true,
+            "X1-8_dependency": true,
+            "X1-9_graduation": true
+          },
+          "elapsed_s": 6.2
+        }
+      ],
+      "x1_pass": true,
+      "elapsed_s": 19.1,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,

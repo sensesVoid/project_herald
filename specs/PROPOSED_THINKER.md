@@ -347,6 +347,24 @@ mode). Avoid by freezing the bar and the battery definitions first.
 
 ### Gap 2 — Per-domain battery design is undefined for math/code/reasoning
 
+**Status: RESOLVED and MEASURED 2026-10-14 (`derivation.md` §32, gate X1).**
+Each domain now earns its own battery and its own graduation numbers, and
+G-R5's numbers explicitly do **not** transfer. What was frozen: language =
+identity / apply / **swap-sensitivity** (applying rules in either order must
+give two *different* exact strings — this is what catches a rule-cue mix-up
+that would otherwise answer silently); reasoning = identity / group-read /
+**reorder** (the same fillers read through reversed slot roles must give the
+same *sorted* group — the BAG law, since probing `isa:2` first returns
+`top_2` first); handoff = end-to-end only. **The verdict rule is frozen as
+option (a): every item declares an expected verdict AND cause, and counts only
+when both match** — premise-drop / chain-break / erase items are *correctly*
+answered by refusal, so silently mixing them with G-R5's "refusals count
+against DCT" bar would make graduation impossible on any battery containing
+them. Measured: L 16+2 of 18, R 24+2 of 26, `graduated ∪ sealed` a disjoint
+complete partition, loops-to-graduation 1, wrong 0.
+
+**Original gap text, kept for the record.**
+
 **What's missing:** G-R5's battery is gloss surface mutation. Math/code/reasoning
 need their own battery definitions, and "graduation" must mean something domain-
 coherent, not "copy G-R5 verbatim."
@@ -528,6 +546,33 @@ result of this project," and by not moving any bar based on a literature number.
 
 ### Gap 9 — The cross-clay handoff interface is undefined
 
+**Status: RESOLVED and MEASURED 2026-10-14 (`derivation.md` §32, gate X1).**
+**Rule (a) is frozen**: the only value that crosses a clay boundary is a **NAME
+STRING** composed in the source clay, resolved through the *target's* own
+registry to the target's own address, and only then cued — in the target's own
+namespace, role atom and codebook. Rule (b), a shared cross-clay filler space,
+is rejected: it is a substrate change, and a vector crossing is precisely the
+hole this gap names, because no graduation ever covered a foreign atom in a
+local probe. In the runner `handoff()` is typed `str -> str` and the handoff
+log is asserted to be strings only — 60 hops per seed, 0 non-string, target
+always in R's namespace. The required **handoff battery class** exists and
+passed: end-to-end, unknown-at-target, sealed-at-target, sealed-at-source
+(refusing the source and producing **no hop at all**), erase-at-target
+(refusing exactly the dependents, digest bit-identical on restore), and
+name-identity.
+
+**The cost measurement Gap 9 asked for:** a hop costs **~1.2–1.7 ms** against
+~15.9 ms per dispatch cue and ~16.5 ms of validation per query. So rule (a)'s
+"encode step per hop" is real but **cheaper than a single clay read** — which
+is the argument that makes it affordable rather than merely correct.
+
+**What this still does not cover:** cross-clay **derivation**. X1 resolves the
+§3.1 co-location tension by keeping each rule's recipes with its facts (as L0
+measured them), so no rule derives across clays. That surface is unmeasured by
+construction and cannot be inherited from L0.
+
+**Original gap text, kept for the record.**
+
 **What's missing:** each clay has its own codebook/role vocabulary (§2 item 1),
 yet §3.3 dispatches decoded sub-query results between clays with no rule for
 re-encoding them. Graduation is per-concept per-clay and no battery exercises
@@ -592,16 +637,25 @@ thinker runner, and any further domain needs a §5-vehicle pre-registration.
    **PASS** (leak 0, H0 digest 75/75, wrong 0); the driver X0 pre-registered
    in §31 and **PASS** (90/90 exact, 60/60 structural refusals, wrong 0,
    partial emissions 0 — `results/c3_context.json`,
-   `results/x0_thinker.json`). **Next in this step: language and reasoning**,
-   and the GAP-9 handoff rule it needs now has a measured substrate to build
-   on: **P1** (`derivation.md` §26, PASS 2026-10-14 — 450/450 sentences exact
-   with their pieces spread over k = 1..3 of 16 shard files, **file-touch
-   violations 0**, ~0.4–0.5 ms per extra file against a ~9 ms per-piece
-   decode, structural refusal intact across shards, restore bit-identical).
-   Two readings P1 settled for anyone reusing it: composed-query cost is
-   **flat in distinct files and linear in pieces** (the earlier
-   `diag_crossshard` "linear in k" varied pieces, not files), and a shard
-   file can be the unit of the context clay without changing any law.
+   `results/x0_thinker.json`); **X1** pre-registered in §32 and **PASS** — the
+   language and reasoning domains on two clays, with **Gap 2's per-domain
+   batteries** (each domain its own battery and its own graduation numbers) and
+   **Gap 9's handoff rule** frozen, implemented and measured: **162/162
+   answerable exact, 36/36 declared-cause refusals, 219/219 vacuity, 0 partial
+   emissions, 0 non-string hops, wrong 0** (`results/x1_thinker.json`).
+   **Next in this step: the third clay.** That means the math/code domain plus
+   the **bridge/mapping** knowledge Gap 10 left unowned — which must get its
+   own battery class pre-registered first (`derivation.md` §33), because adding
+   a domain after its data exists is the G-R2 failure mode applied to taxonomy.
+   Two other measurements now sit underneath it: P1's cross-shard protocol
+   (§26, one file per piece, ~0.4–0.5 ms per extra file) and X1's name-crossing
+   handoff (§32, ~1.2–1.7 ms per hop). Three readings are settled and worth
+   reusing: composed-query cost is **flat in distinct files and linear in
+   pieces** (P1); a **name** crossing is cheaper than a clay read and keeps
+   every cue inside a namespace whose graduation was measured (X1); and **every
+   concept graduating is not evidence the harvest works** — X1 graduated
+   everything at loop 1, so the DCT harvest and the 50-loop SEAL rule remain
+   unexercised as thinker mechanisms.
 4. Run the external literature scan and attach a short reference list with usage
    notes, clearly separated from the repo's measured results.
 
