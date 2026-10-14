@@ -80,11 +80,11 @@ specified but no gate exists yet — not that it failed.
 **Eleven criteria pass (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), one fails as measured (5).** The project's
 actual risk lives in 5's mechanism; every other criterion is now measured.
 
-**Today's added evidence (2026-10-14):** eight new gates landed, all pre-registered in `derivation.md`
-before the runner existed (freeze-first, the GAP-10 close-out discipline). Seven PASS at exit 0;
+**Today's added evidence (2026-10-14):** nine new gates landed, all pre-registered in `derivation.md`
+before the runner existed (freeze-first, the GAP-10 close-out discipline). Eight PASS at exit 0;
 **X2 (the third clay + CACE) FAILS AS MEASURED, refuted on mode B alone** — see §6, which is now a
-verdict rather than a draft. **X3 then measured depth and found no wall through 64**, closing §6.4's
-named risk.
+verdict rather than a draft. **X3 measured depth and found no wall through 64** (closing §6.4's named
+risk), and **X4 closed the latent negative-literal silent wrong** structurally.
 
 | gate | spec (frozen) | what it answers | headline result |
 |---|---|---|---|
@@ -505,16 +505,17 @@ A0's bar in derivation.md, then writing its runner.
 
 ---
 
-## 7. Pending tasks checklist (snapshot 2026-10-14, after C3 + X0 + M3 + M3R PASS)
+## 7. Pending tasks checklist (snapshot 2026-10-14, after X1 + X2 + X3 + X4)
 
 Single list of everything still open or deferred, with its state. Landed
 gates are NOT listed; boxes in `clay.md` with `[x]` and every ledger
 entry in `results/results.json :: goal_gates.*` are done.
 
 **Landed 2026-10-13 → 2026-10-14, now closed:** P0 (run 2), L0, M3, M3R,
-C3, X0, **P1**, **X1** — all PASS at exit 0 with freeze-first pre-registrations
-in `derivation.md` §25–32. The gate queue for the *existing* architecture is
-empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
+C3, X0, **P1**, **X1**, **X3**, **X4** — all PASS at exit 0 — plus **X2**,
+which FAILS AS MEASURED on mode B alone (§6). Pre-registrations in
+`derivation.md` §25–35. The gate queue for the *existing* architecture is
+empty; what is open is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
 
@@ -538,11 +539,24 @@ empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
   balanced ones, and the store's value depends on the query distribution being
   spine-like. A design that wants the saving on balanced DAGs would need
   interned subtree results, which nothing here measures yet.
-- [ ] **Negative literals and `2×2` systems, transcendental derivatives,
-  limits at a point** — the declared out-of-scope remainder of PLAN §6.2.
-  Negative literals need a sign representation first; `digits_of` taking abs
-  would silently read `mc:num:-1` back as `1`, which is a hidden wrong, not a
-  refusal.
+- [ ] **Negative literals — CLOSED as a correctness risk 2026-10-14 (gate X4)**
+  and reopened as capability. `digits_of` taking `abs` was a *latent* silent
+  wrong: a negative written under a positive address would have read back as
+  the positive magnitude. It never fired, so it was a landmine with no
+  guardrail. X4 froze the fix — **sign in the ADDRESS** plus one `mc:sign`
+  pair plus a reader that **requires** the sign row — and proved both routes
+  closed by mutation (21/21 each): erasing the sign pair refuses with
+  `missing_sign`, and a bare-digit write refuses too. 72/72 signed literals
+  round-trip; negative prior results now store and recall. **What is still out
+  is the depth × operator cross**, which this unblocks.
+- [ ] **Depth × operator axes crossed** — depth is measured (X3, no wall through
+  64) but only with `add`/`sub`. X4's signed representation removes the value
+  explosion that made `mul` at depth impractical **only if the literal pool
+  stays small**; `fdiv` still needs a zero-divisor policy at depth. Not run in
+  X4 on purpose: mixing a capability gate into a safety gate dilutes both.
+- [ ] **`2×2` systems, transcendental derivatives, limits at a point** — the
+  declared out-of-scope remainder of PLAN §6.2, plus rational prior results
+  (a `Fraction` is still not a digit row, so it refuses).
 - [ ] **Clay-side multiplication or division.** Mode B is refuted for addition
   because the sum vector contains its operands. Multiplication is not a
   per-position operation at all, so nothing in this substrate routes it — worth
@@ -556,24 +570,7 @@ empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
   SEAL rule *as a thinker mechanism*. A battery that deliberately fails to
   graduate a concept is the honest place to add it; every concept graduating is
   not evidence the harvest works.
-- [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
-  (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
-  vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
-  remaining scope (the id-table growth rule + provenance layer) and
-  either freeze the next sub-bar or close the row.
-- [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
-  ratified): **T-1** set vs ordered definitions (default: set), **T-2**
-  circular definitions - detect and refuse vs MAX_DEPTH (default:
-  refuse), **T-4** does a graph-walked definition count as "remembered"
-  (D1 honesty semantics; likely already answered by M1's landed
-  {derived, remembered} label test - needs a doc verdict), **T-5**
-  whether `has-synonym` deserves an edge type (re-opens the §1 shortcut
-  question). Each is a user decision; ratify or close them in one pass.
-- [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
-  (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
-  vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
-  remaining scope (the id-table growth rule + provenance layer) and
-  either freeze the next sub-bar or close the row.
+
 - [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
   ratified): **T-1** set vs ordered definitions (default: set), **T-2**
   circular definitions - detect and refuse vs MAX_DEPTH (default:
@@ -583,11 +580,19 @@ empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
   whether `has-synonym` deserves an edge type (re-opens the §1 shortcut
   question). Each is a user decision; ratify or close them in one pass.
 
+- [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
+  (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
+  vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
+  remaining scope (the id-table growth rule + provenance layer) and
+  either freeze the next sub-bar or close the row.
 **Deferred by explicit decision (do not start unasked):**
 
-- [ ] **CACE (Clay-as-a-Compute-Engine).** PLAN §6, DRAFT ONLY by user
-  directive 2026-10-12. Resume path: pre-register A0's bar in
-  derivation.md, then write the runner.
+- [x] ~~**CACE (Clay-as-a-Compute-Engine).**~~ **NO LONGER DEFERRED — MEASURED
+  2026-10-14 as gate X2.** The draft-only directive of 2026-10-12 was lifted by
+  the user and CACE was merged with the third clay into one pre-registered gate
+  (`derivation.md` §33). Postures **A** and **C** pass and are measured;
+  posture **B** is **refuted**. See §6 for the verdict, which now replaces this
+  entry rather than describing a future resume path.
 - [ ] **D expansion (D = 131k/262k+.** Ships post-PoC; D0 stands FAIL as
   measured (seed-2 miss) unless the user re-registers a revision.
 - [ ] **S1 box 2 re-check at the 6.5 headline** (~100 shapes/shard load

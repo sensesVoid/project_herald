@@ -2356,3 +2356,97 @@ measure: **the addressed prior-result store as a DAG-compression mechanism.**
 | 2026-10-14 | section created; leaf pool of 8 literals + 3 vars FIXED so depth is the only axis; ops `add`/`sub` only by declared choice (mul explodes values at depth 64, fdiv adds a zero-divisor axis — both declared out); depths {1,2,4,8,16,32,64} x shapes {LEFT spine, BALanced}; two arms per expression (EMPTY-STORE vs RECALL from strictly shallower depths); recursive prior-result recall as the new mechanism; bars X3-1..X3-7 with X3-7 recorded-not-barred and X3-3 requiring the onset to be located either way | pre-registration, no runner exists yet |
 | 2026-10-14 | **ONE PRE-VERDICT RUNNER REPAIR**: the `balanced` builder over-counted nodes (its loop condition paired unevenly), so smoke caught 3 of 14 checks failing the "same node count" assertion. Rewritten to pair adjacent leaves repeatedly, carrying an odd one up unchanged — exactly one operator per pairing, so the node count is n and the chain length is ceil(log2(n+1)). Smoke 14/14 after the fix; bars untouched | runner repaired, disclosed |
 | 2026-10-14 | **RAN: PASS, all seven bars, 3 seeds.** `experiments/x3_depth.py` (exit 0, 28.5 s; `results/x3_depth.json`, ledger `goal_gates.X3`, box ticked in clay.md 6.6). **42/42 cells exact, wrong 0, and NO refusal onset through depth 64** — the direct answer to PLAN 6.4's named depth risk, and the first depth-free result in the program. Depths {1,2,4,8,16,32,64} x {LEFT, BAL}, both arms, z\* 5.0. **Three findings, all structural rather than incidental:** (1) **z is FLAT with depth** — 21.775 at depth 1 to 20.741 at depth 64, overall min 19.288-19.54 against the 5.0 bar — so **G-R2's z-margin worry does NOT reproduce in mode A**, and the reason is that depth adds *reads*, not *load*: a fixed leaf pool keeps MClay's distinct-shape count constant. (2) **Reads are governed by NODE COUNT, not chain length** — LEFT and BALANCED have identical read counts at every depth (5/7/11/20/40/78/156 at seed 1), so a 64-long chain costs exactly what a 7-long chain costs; latency tracks reads at ~4.5 ms/read (704 ms at 156 reads). (3) **Recursive recall's saving is structural, not uniform**: on the LEFT spine the largest cached subtree **subsumes** the smaller ones, so one maximal recall replaces the whole tail — **176 -> 91 reads at depth 64 on seed 2** (48% cut, 833 -> 417 ms) — while on the BALANCED tree the smaller balanced trees are **not** subtrees of the larger one, so it saves only ~6 reads. X3-7 held everywhere: recall never increased reads and never produced a wrong. Disclosures: add/sub only by declared choice, so the depth axis is pure chain length; depth beyond 64, operator variety crossed with depth, cross-clay at depth, negative literals and unbounded-store pacing all remain out per 34.7 | outcome |
+
+## 35. Pre-registration: X4 -- the SIGN representation, and closing the silent wrong
+
+Frozen 2026-10-14, BEFORE `experiments/x4_signed.py` exists. Chosen ahead of
+the harvest gate because it removes a **latent silent wrong** and unblocks the
+depth x operator cross, where the harvest gate needs no prerequisite.
+
+### 35.1 The landmine, stated precisely
+
+`src`-level helper `digits_of(n)` is `str(abs(n))`. So `mc:num:-1` and
+`mc:num:1` carry the **same** digit pairs, and a write of a negative under a
+positive address would read back as the positive magnitude. X2 never tripped it
+because its recall-store guard skipped non-**integral** and negative results
+(`emitted >= 0`), and because no negative literal was ever written — negatives
+simply **refused**. That is safe today and unsafe the moment anyone stores a
+negative, so it is a landmine with no guardrail, not a bug that has fired.
+
+A **silent wrong** is the one failure this whole program is organised against
+(handoff 5, rule 2; PLAN 6.5's "wrong = 0 must be structural"). X4 closes it
+structurally rather than by convention.
+
+### 35.2 The frozen representation
+
+- **The sign lives in the ADDRESS.** A number's key is `mc:num:<signed
+  integer>` — `mc:num:-247` and `mc:num:247` are **different addresses**, so
+  the magnitude of a negative can never be read out of a positive's address.
+- **Digit rows stay magnitude-only**, one pair per position under
+  `mc:dig:0..L-1`.
+- **A negative number carries exactly one extra pair** under the role
+  `mc:sign` whose filler is the codebook name `sign:neg`. A non-negative number
+  carries **no** sign row.
+- **The READER REQUIRES THE SIGN ROW for a negative address.** If the sign pair
+  is absent the read **REFUSES**. This is the load-bearing clause: it is what
+  turns "stored without its sign" from a silent positive into a refusal, and
+  it is falsifiable by a mutation probe.
+
+### 35.3 Population (frozen)
+
+Signed literal pool of **24**: `(0, 1, 7, 9, 12, 47, 89, 128, 247, 1009, 2024,
+4096, 9973, 12345, 24701, 65535, 1000003, -1, -7, -9, -47, -247, -65535,
+-1000003)` — 17 non-negative (X2's set) plus 7 negative, so the gate also
+re-checks that nothing regressed on the positives. `sign:neg` added to MClay's
+codebook (padded back to >= 64 per clay.md 5.3 item 8).
+
+### 35.4 Bars -- X4 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X4-1** | **wrong 0** across every class |
+| **X4-2** | every one of the 24 signed literals stores and reads back **exact**, sign included |
+| **X4-3** | **THE LANDMINE, closed:** erasing the sign pair from a negative number makes its read **REFUSE** — it must never return the positive magnitude. Mutation probe, full signed pool, per negative |
+| **X4-4** | a **bare-digit write** under a negative address (digits present, sign pair absent) also **REFUSES** — the second route to the same silent wrong |
+| **X4-5** | capability reopened: `sub` producing a **negative** answer is exact, and a **negative prior result** can be stored and RECALLED exactly (both impossible before this gate) |
+| **X4-6** | erase + restore of a negative number returns MClay's digest **bit-identical** (T4) |
+| **X4-7** | vacuity on the new sign vocabulary: a cue of `mc:num:<abs>` and of an unwritten negative **refuses**, 0 false accepts |
+| **X4-8** | cue discipline (every cue in MClay's own namespace) and accounting (reads == expected) hold throughout |
+
+### 35.5 Honest-outcome rules
+
+- wrong is never traded for a refusal; any wrong fails.
+- X4-3 and X4-4 are **not** satisfied by "the happy path was exact" — they are
+  satisfied only by the mutation probes, and are the whole point of the gate.
+- No representation, pool, bar or seed changes after data.
+- Ledger: `results/results.json :: goal_gates.X4`.
+
+### 35.6 What X4 still will NOT have measured (frozen honesty list)
+
+- **Rational prior results** — an exact `Fraction` is still not a digit row, so
+  a non-integral answer still cannot be stored (it refuses). Unchanged from X2.
+- **Clay-side arithmetic** — mode B stays refuted; X4 changes the
+  *representation*, not the computation.
+- **The depth x operator cross** — now **unblocked** (signed values keep `mul`
+  bounded if the literal pool stays small), but deliberately not run here: X4's
+  job is the representation, and mixing a capability gate into a safety gate is
+  how both get diluted.
+- **Two's complement / modular encoding**, rejected here because it would make
+  `abs` the *only* wrong-reading route to re-open; the address-carried sign has
+  no such route.
+
+### 35.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X4 runner | `experiments/x4_signed.py` (with `--smoke` -> `results/x4_signed_smoke.json`) |
+| results | `results/x4_signed.json` |
+| ledger | `results/results.json :: goal_gates.X4` |
+
+### 35.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; the landmine named precisely (`digits_of` takes abs, so a negative written under a positive address reads back positive); representation frozen as **sign in the ADDRESS** + one `mc:sign` pair + a reader that REQUIRES the sign row for a negative address; signed pool of 24 (17 positive re-check + 7 negative); bars X4-1..X4-8 with X4-3/X4-4 mutation probes declared as the point of the gate rather than as extras | pre-registration, no runner exists yet |
+| 2026-10-14 | **TWO PRE-VERDICT RUNNER REPAIRS, both in the smoke and neither touching a bar.** (i) the smoke re-wrote literals `build_world_signed` had already written, which doubled `-247`'s magnitude **and left two sign pairs**, so the X4-3 erase removed one and the sign survived — smoke 5/8. An isolated diagnostic showed the mechanism working correctly (sign row z **26.9 -> 2.78**, read returns `missing_sign`), so this was a smoke bug, not a mechanism failure; the smoke now reads what the build wrote. (ii) the X4-4 cleanup called `erase_signed` on a number whose sign pair was already absent, which decremented the sign counter to **-1** and left a spurious sign row; added `erase_magnitude_only` so the sign is never double-decremented. Smoke 9/9 after both | runner repaired, disclosed |
+| 2026-10-14 | **RAN: PASS, all eight bars, 3 seeds.** `experiments/x4_signed.py` (exit 0, 1.9 s; `results/x4_signed.json`, ledger `goal_gates.X4`, box ticked in clay.md 6.6). **wrong 0**; **72/72 signed literals round-trip exact** (24/seed: 17 non-negative re-checked + 7 negative); **X4-3 21/21** erasing only the sign pair made every negative **REFUSE with `missing_sign`**, never the positive magnitude; **X4-4 21/21** a bare-digit write under a negative address refused too — both routes to the silent wrong are now closed; **X4-5 4/4** `sub` producing a negative is exact and a **negative prior result stores and recalls**, both impossible before; X4-6 erase/restore of a negative is digest **bit-identical**; X4-7 vacuity 12/12, 0 false accepts on unwritten magnitudes and unwritten negatives; X4-8 cue discipline and accounting clean. **The silent wrong is now structurally impossible, not merely untripped** — the difference being that the reader *requires* the sign row rather than the code avoiding the case. Disclosures: rational prior results still refuse (a `Fraction` is not a digit row); mode B stays refuted, since X4 changes the representation and not the computation; the depth x operator cross is now **unblocked** but deliberately not run here | outcome |

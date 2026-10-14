@@ -1,0 +1,1043 @@
+{
+ "gate": "X4",
+ "namespace": "goal_gates",
+ "question": "can a negative number be represented so that the positive-magnitude silent wrong is structurally impossible, rather than merely not-yet-tripped?",
+ "spec": "derivation.md section 35 (bars X4-1..X4-8)",
+ "date": "2026-10-14",
+ "landmine": "digits_of(n) is str(abs(n)), so a negative written under a positive address reads back as the positive magnitude. Never tripped in this repo - X2's recall guard skipped negatives and no negative literal was ever written, so negatives simply refused. A landmine with no guardrail.",
+ "representation": {
+  "sign_in_address": "mc:num:-247 and mc:num:247 are different addresses, so a negative's magnitude can never be read from a positive's address",
+  "digits": "magnitude-only, one pair per position",
+  "sign_pair": "a negative carries exactly one extra pair under role mc:sign with filler sign:neg",
+  "load_bearing_clause": "the READER REQUIRES the sign row for a negative address; absent => REFUSE, never fall back to the magnitude",
+  "rejected_alternative": "two's complement / modular encoding - it would leave abs as the only route by which a negative can be misread, which is the route being closed"
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "signed_pool": [
+   0,
+   1,
+   7,
+   9,
+   12,
+   47,
+   89,
+   128,
+   247,
+   1009,
+   2024,
+   4096,
+   9973,
+   12345,
+   24701,
+   65535,
+   1000003,
+   -1,
+   -7,
+   -9,
+   -47,
+   -247,
+   -65535,
+   -1000003
+  ],
+  "negatives": [
+   -1,
+   -7,
+   -9,
+   -47,
+   -247,
+   -65535,
+   -1000003
+  ]
+ },
+ "not_measured": [
+  "rational prior results (a Fraction is still not a digit row)",
+  "clay-side arithmetic (mode B stays refuted - X4 changes the representation, not the computation)",
+  "the depth x operator cross - now UNBLOCKED by this representation but deliberately not run here, because mixing a capability gate into a safety gate dilutes both"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "store": {
+    "M": [
+     46,
+     96
+    ],
+    "codebook_M": 145
+   },
+   "counts": {
+    "roundtrip": {
+     "exact": 24,
+     "refused": 0,
+     "wrong": 0
+    },
+    "mutation_sign_erased": {
+     "refused": 7,
+     "wrong": 0,
+     "exact": 0
+    },
+    "bare_digit_write": {
+     "refused": 7,
+     "wrong": 0,
+     "exact": 0
+    },
+    "capability": {
+     "exact": 4,
+     "refused": 0,
+     "wrong": 0
+    },
+    "vacuity": {
+     "refused": 12,
+     "exact": 0,
+     "wrong": 0
+    }
+   },
+   "signed_pool": [
+    0,
+    1,
+    7,
+    9,
+    12,
+    47,
+    89,
+    128,
+    247,
+    1009,
+    2024,
+    4096,
+    9973,
+    12345,
+    24701,
+    65535,
+    1000003,
+    -1,
+    -7,
+    -9,
+    -47,
+    -247,
+    -65535,
+    -1000003
+   ],
+   "negatives": [
+    -1,
+    -7,
+    -9,
+    -47,
+    -247,
+    -65535,
+    -1000003
+   ],
+   "negative_answers_from_sub": 4,
+   "vacuity_probes": 12,
+   "mutation_sign_erased_refused": 7,
+   "bare_digit_write_refused": 7,
+   "restore": {
+    "victim": -247,
+    "digest_match": true,
+    "refused_while_erased": true,
+    "exact_after_restore": true,
+    "ok": true
+   },
+   "cue_discipline": {
+    "violations": 0,
+    "total_cues": 184
+   },
+   "accounting": {
+    "bad": 0
+   },
+   "detail": {
+    "roundtrip": [
+     {
+      "n": 0,
+      "got": 0,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 1,
+      "got": 1,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 7,
+      "got": 7,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 9,
+      "got": 9,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 12,
+      "got": 12,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 47,
+      "got": 47,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 89,
+      "got": 89,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 128,
+      "got": 128,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": 247,
+      "got": 247,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": 1009,
+      "got": 1009,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 2024,
+      "got": 2024,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 4096,
+      "got": 4096,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 9973,
+      "got": 9973,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 12345,
+      "got": 12345,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 24701,
+      "got": 24701,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 65535,
+      "got": 65535,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 1000003,
+      "got": 1000003,
+      "cause": "",
+      "reads": 7
+     },
+     {
+      "n": -1,
+      "got": -1,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -7,
+      "got": -7,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -9,
+      "got": -9,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -47,
+      "got": -47,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": -247,
+      "got": -247,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": -65535,
+      "got": -65535,
+      "cause": "",
+      "reads": 6
+     },
+     {
+      "n": -1000003,
+      "got": -1000003,
+      "cause": "",
+      "reads": 8
+     }
+    ],
+    "mutation": [
+     {
+      "n": -1,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -7,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -9,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -47,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -247,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -65535,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -1000003,
+      "got": null,
+      "cause": "missing_sign"
+     }
+    ],
+    "bare": [
+     {
+      "n": -1,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -7,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -9,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -47,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -247,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -65535,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -1000003,
+      "got": null,
+      "cause": "missing_sign"
+     }
+    ]
+   },
+   "bars": {
+    "X4-1_wrong0": true,
+    "X4-2_roundtrip": true,
+    "X4-3_sign_erased_refuses": true,
+    "X4-4_bare_write_refuses": true,
+    "X4-5_negative_capability": true,
+    "X4-6_restore": true,
+    "X4-7_vacuity": true,
+    "X4-8_discipline": true
+   },
+   "wrong": 0,
+   "elapsed_s": 1.9
+  },
+  {
+   "seed": 2,
+   "store": {
+    "M": [
+     46,
+     96
+    ],
+    "codebook_M": 145
+   },
+   "counts": {
+    "roundtrip": {
+     "exact": 24,
+     "refused": 0,
+     "wrong": 0
+    },
+    "mutation_sign_erased": {
+     "refused": 7,
+     "wrong": 0,
+     "exact": 0
+    },
+    "bare_digit_write": {
+     "refused": 7,
+     "wrong": 0,
+     "exact": 0
+    },
+    "capability": {
+     "exact": 4,
+     "refused": 0,
+     "wrong": 0
+    },
+    "vacuity": {
+     "refused": 12,
+     "exact": 0,
+     "wrong": 0
+    }
+   },
+   "signed_pool": [
+    0,
+    1,
+    7,
+    9,
+    12,
+    47,
+    89,
+    128,
+    247,
+    1009,
+    2024,
+    4096,
+    9973,
+    12345,
+    24701,
+    65535,
+    1000003,
+    -1,
+    -7,
+    -9,
+    -47,
+    -247,
+    -65535,
+    -1000003
+   ],
+   "negatives": [
+    -1,
+    -7,
+    -9,
+    -47,
+    -247,
+    -65535,
+    -1000003
+   ],
+   "negative_answers_from_sub": 4,
+   "vacuity_probes": 12,
+   "mutation_sign_erased_refused": 7,
+   "bare_digit_write_refused": 7,
+   "restore": {
+    "victim": -247,
+    "digest_match": true,
+    "refused_while_erased": true,
+    "exact_after_restore": true,
+    "ok": true
+   },
+   "cue_discipline": {
+    "violations": 0,
+    "total_cues": 184
+   },
+   "accounting": {
+    "bad": 0
+   },
+   "detail": {
+    "roundtrip": [
+     {
+      "n": 0,
+      "got": 0,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 1,
+      "got": 1,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 7,
+      "got": 7,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 9,
+      "got": 9,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 12,
+      "got": 12,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 47,
+      "got": 47,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 89,
+      "got": 89,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 128,
+      "got": 128,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": 247,
+      "got": 247,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": 1009,
+      "got": 1009,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 2024,
+      "got": 2024,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 4096,
+      "got": 4096,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 9973,
+      "got": 9973,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 12345,
+      "got": 12345,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 24701,
+      "got": 24701,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 65535,
+      "got": 65535,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 1000003,
+      "got": 1000003,
+      "cause": "",
+      "reads": 7
+     },
+     {
+      "n": -1,
+      "got": -1,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -7,
+      "got": -7,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -9,
+      "got": -9,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -47,
+      "got": -47,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": -247,
+      "got": -247,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": -65535,
+      "got": -65535,
+      "cause": "",
+      "reads": 6
+     },
+     {
+      "n": -1000003,
+      "got": -1000003,
+      "cause": "",
+      "reads": 8
+     }
+    ],
+    "mutation": [
+     {
+      "n": -1,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -7,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -9,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -47,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -247,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -65535,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -1000003,
+      "got": null,
+      "cause": "missing_sign"
+     }
+    ],
+    "bare": [
+     {
+      "n": -1,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -7,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -9,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -47,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -247,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -65535,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -1000003,
+      "got": null,
+      "cause": "missing_sign"
+     }
+    ]
+   },
+   "bars": {
+    "X4-1_wrong0": true,
+    "X4-2_roundtrip": true,
+    "X4-3_sign_erased_refuses": true,
+    "X4-4_bare_write_refuses": true,
+    "X4-5_negative_capability": true,
+    "X4-6_restore": true,
+    "X4-7_vacuity": true,
+    "X4-8_discipline": true
+   },
+   "wrong": 0,
+   "elapsed_s": 1.2
+  },
+  {
+   "seed": 3,
+   "store": {
+    "M": [
+     46,
+     96
+    ],
+    "codebook_M": 145
+   },
+   "counts": {
+    "roundtrip": {
+     "exact": 24,
+     "refused": 0,
+     "wrong": 0
+    },
+    "mutation_sign_erased": {
+     "refused": 7,
+     "wrong": 0,
+     "exact": 0
+    },
+    "bare_digit_write": {
+     "refused": 7,
+     "wrong": 0,
+     "exact": 0
+    },
+    "capability": {
+     "exact": 4,
+     "refused": 0,
+     "wrong": 0
+    },
+    "vacuity": {
+     "refused": 12,
+     "exact": 0,
+     "wrong": 0
+    }
+   },
+   "signed_pool": [
+    0,
+    1,
+    7,
+    9,
+    12,
+    47,
+    89,
+    128,
+    247,
+    1009,
+    2024,
+    4096,
+    9973,
+    12345,
+    24701,
+    65535,
+    1000003,
+    -1,
+    -7,
+    -9,
+    -47,
+    -247,
+    -65535,
+    -1000003
+   ],
+   "negatives": [
+    -1,
+    -7,
+    -9,
+    -47,
+    -247,
+    -65535,
+    -1000003
+   ],
+   "negative_answers_from_sub": 4,
+   "vacuity_probes": 12,
+   "mutation_sign_erased_refused": 7,
+   "bare_digit_write_refused": 7,
+   "restore": {
+    "victim": -247,
+    "digest_match": true,
+    "refused_while_erased": true,
+    "exact_after_restore": true,
+    "ok": true
+   },
+   "cue_discipline": {
+    "violations": 0,
+    "total_cues": 184
+   },
+   "accounting": {
+    "bad": 0
+   },
+   "detail": {
+    "roundtrip": [
+     {
+      "n": 0,
+      "got": 0,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 1,
+      "got": 1,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 7,
+      "got": 7,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 9,
+      "got": 9,
+      "cause": "",
+      "reads": 1
+     },
+     {
+      "n": 12,
+      "got": 12,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 47,
+      "got": 47,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 89,
+      "got": 89,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": 128,
+      "got": 128,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": 247,
+      "got": 247,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": 1009,
+      "got": 1009,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 2024,
+      "got": 2024,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 4096,
+      "got": 4096,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 9973,
+      "got": 9973,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": 12345,
+      "got": 12345,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 24701,
+      "got": 24701,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 65535,
+      "got": 65535,
+      "cause": "",
+      "reads": 5
+     },
+     {
+      "n": 1000003,
+      "got": 1000003,
+      "cause": "",
+      "reads": 7
+     },
+     {
+      "n": -1,
+      "got": -1,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -7,
+      "got": -7,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -9,
+      "got": -9,
+      "cause": "",
+      "reads": 2
+     },
+     {
+      "n": -47,
+      "got": -47,
+      "cause": "",
+      "reads": 3
+     },
+     {
+      "n": -247,
+      "got": -247,
+      "cause": "",
+      "reads": 4
+     },
+     {
+      "n": -65535,
+      "got": -65535,
+      "cause": "",
+      "reads": 6
+     },
+     {
+      "n": -1000003,
+      "got": -1000003,
+      "cause": "",
+      "reads": 8
+     }
+    ],
+    "mutation": [
+     {
+      "n": -1,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -7,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -9,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -47,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -247,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -65535,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -1000003,
+      "got": null,
+      "cause": "missing_sign"
+     }
+    ],
+    "bare": [
+     {
+      "n": -1,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -7,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -9,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -47,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -247,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -65535,
+      "got": null,
+      "cause": "missing_sign"
+     },
+     {
+      "n": -1000003,
+      "got": null,
+      "cause": "missing_sign"
+     }
+    ]
+   },
+   "bars": {
+    "X4-1_wrong0": true,
+    "X4-2_roundtrip": true,
+    "X4-3_sign_erased_refuses": true,
+    "X4-4_bare_write_refuses": true,
+    "X4-5_negative_capability": true,
+    "X4-6_restore": true,
+    "X4-7_vacuity": true,
+    "X4-8_discipline": true
+   },
+   "wrong": 0,
+   "elapsed_s": 1.2
+  }
+ ],
+ "x4_pass": true,
+ "elapsed_s": 4.3,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}
