@@ -592,7 +592,16 @@ thinker runner, and any further domain needs a §5-vehicle pre-registration.
    **PASS** (leak 0, H0 digest 75/75, wrong 0); the driver X0 pre-registered
    in §31 and **PASS** (90/90 exact, 60/60 structural refusals, wrong 0,
    partial emissions 0 — `results/c3_context.json`,
-   `results/x0_thinker.json`). Next in this step: language and reasoning.
+   `results/x0_thinker.json`). **Next in this step: language and reasoning**,
+   and the GAP-9 handoff rule it needs now has a measured substrate to build
+   on: **P1** (`derivation.md` §26, PASS 2026-10-14 — 450/450 sentences exact
+   with their pieces spread over k = 1..3 of 16 shard files, **file-touch
+   violations 0**, ~0.4–0.5 ms per extra file against a ~9 ms per-piece
+   decode, structural refusal intact across shards, restore bit-identical).
+   Two readings P1 settled for anyone reusing it: composed-query cost is
+   **flat in distinct files and linear in pieces** (the earlier
+   `diag_crossshard` "linear in k" varied pieces, not files), and a shard
+   file can be the unit of the context clay without changing any law.
 4. Run the external literature scan and attach a short reference list with usage
    notes, clearly separated from the repo's measured results.
 

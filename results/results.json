@@ -43319,6 +43319,531 @@
       "env": {
         "python": "3.11.9"
       }
+    },
+    "P1": {
+      "gate": "P1",
+      "namespace": "goal_gates",
+      "question": "does a sentence whose pieces live on k different shard files still read back exact in slot order with its verb derived, refuse structurally on a forgotten ingredient, and keep S0's one-file-per-piece law?",
+      "bar": "all sentences exact in slot order AND per k stratum; derived slot word present and never stored; forgetting an ingredient refuses the whole sentence; one file per piece, violations 0; restore digest bit-identical; wrong 0 (clay.md 6.1)",
+      "spec": "clay.md section 6.1 (P1 box) + derivation.md section 26 (design, frozen 2026-10-13 before any runner existed)",
+      "date": "2026-10-14",
+      "design": {
+        "n_shards": 16,
+        "shard_rule": "int(sha256(stored_key).hexdigest(), 16) % 16 -- S0/W0's exact rule applied to the piece's stored key",
+        "pieces_per_query": 3,
+        "k_definition": "distinct files one composed query must open (sentence shape, verb-stem entry, rule entry); the hash decides k",
+        "k_values": [
+          1,
+          2,
+          3
+        ],
+        "n_sentences": 150,
+        "n_slots": 4,
+        "z_verdict": 5.0,
+        "z_diag": [
+          6.5,
+          4.5
+        ],
+        "one_raw_collection": true,
+        "latency": "reported per k, never barred (26.1)"
+      },
+      "disclosures": [
+        "k strata are decided by the hash, not chosen; an empty stratum is reported as empty (26.1).",
+        "the cache is per query, so every query re-reads its k files cold and per-k latency is a faithful cold measurement",
+        "codebook is P0's 59 entries, carried verbatim; clay.md 5.3 item 8's >=64 guidance is inherited from P0, unchanged",
+        "a cue that accepts but returns a different word is classified refused, not wrong -- P0 run 2's own rule (derivation 25.4), replicated byte-for-byte; nothing is emitted either way",
+        "erase/restore maintenance loads are counted separately from composed queries and are not file-touch violations",
+        "the pre-freeze diagnostic's linear-in-k ms are context only; P1's own per-k medians supersede them (26.2)"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "smoke": false,
+          "n_sentences": 150,
+          "layout": {
+            "shapes_per_shard": [
+              17,
+              12,
+              15,
+              10,
+              9,
+              10,
+              12,
+              16,
+              13,
+              12,
+              14,
+              18,
+              14,
+              12,
+              13,
+              12
+            ],
+            "max_shapes_in_one_shard": 18,
+            "bytes_per_file": 131072,
+            "files": 16,
+            "bytes_total": 2097152,
+            "bytes_ok": true
+          },
+          "k_strata": {
+            "1": 2,
+            "2": 17,
+            "3": 131
+          },
+          "empty_strata": [],
+          "k_of_first_10": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "shards_of_first_10": [
+            5,
+            0,
+            5,
+            1,
+            8,
+            0,
+            5,
+            0,
+            12,
+            12
+          ],
+          "counts": {
+            "exact": 150,
+            "refused": 0,
+            "wrong": 0
+          },
+          "by_k": {
+            "1": {
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0
+            },
+            "2": {
+              "exact": 17,
+              "refused": 0,
+              "wrong": 0
+            },
+            "3": {
+              "exact": 131,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "stratum_ok": true,
+          "provenance": {
+            "derived_present": 150,
+            "derived_stored": 0,
+            "direct_cue_refused": 150,
+            "probes": 150
+          },
+          "dictionary": {
+            "entries_written": 59,
+            "self_check": "59/59",
+            "file_touch_violations": 0
+          },
+          "min_z": 28.929,
+          "diagnostic_bars": {
+            "6.5": {
+              "exact": 150,
+              "refused": 0,
+              "wrong": 0
+            },
+            "4.5": {
+              "exact": 150,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "latency_ms_median_by_k": {
+            "1": 26.59,
+            "2": 26.94,
+            "3": 27.55
+          },
+          "latency_ms_median_all": 27.45,
+          "loads": {
+            "per_query_sum": 429,
+            "distinct_files_per_query_sum": 429,
+            "expected_sum": 429,
+            "violations": 0
+          },
+          "erase": {
+            "target_id": 12,
+            "stem": "stem_21",
+            "stem_unique_in_population": true,
+            "stem_use_count": 1,
+            "shard": 15,
+            "files_changed": [
+              15
+            ],
+            "bytes_changed_in_exactly_one_file": true,
+            "refused_ids": [
+              12
+            ],
+            "expected_refused_ids": [
+              12
+            ],
+            "exact_after": 149,
+            "wrong_after": 0,
+            "ok": true
+          },
+          "restore": {
+            "shard": 15,
+            "shard_digest_match": true,
+            "all_shard_digests_match": true,
+            "exact_after": 150,
+            "ok": true
+          },
+          "violations_sample": [],
+          "wrong": 0,
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "smoke": false,
+          "n_sentences": 150,
+          "layout": {
+            "shapes_per_shard": [
+              17,
+              12,
+              15,
+              10,
+              9,
+              10,
+              12,
+              16,
+              13,
+              12,
+              14,
+              18,
+              14,
+              12,
+              13,
+              12
+            ],
+            "max_shapes_in_one_shard": 18,
+            "bytes_per_file": 131072,
+            "files": 16,
+            "bytes_total": 2097152,
+            "bytes_ok": true
+          },
+          "k_strata": {
+            "1": 2,
+            "2": 20,
+            "3": 128
+          },
+          "empty_strata": [],
+          "k_of_first_10": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "shards_of_first_10": [
+            5,
+            0,
+            5,
+            1,
+            8,
+            0,
+            5,
+            0,
+            12,
+            12
+          ],
+          "counts": {
+            "exact": 150,
+            "refused": 0,
+            "wrong": 0
+          },
+          "by_k": {
+            "1": {
+              "exact": 2,
+              "refused": 0,
+              "wrong": 0
+            },
+            "2": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "3": {
+              "exact": 128,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "stratum_ok": true,
+          "provenance": {
+            "derived_present": 150,
+            "derived_stored": 0,
+            "direct_cue_refused": 150,
+            "probes": 150
+          },
+          "dictionary": {
+            "entries_written": 59,
+            "self_check": "59/59",
+            "file_touch_violations": 0
+          },
+          "min_z": 29.243,
+          "diagnostic_bars": {
+            "6.5": {
+              "exact": 150,
+              "refused": 0,
+              "wrong": 0
+            },
+            "4.5": {
+              "exact": 150,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "latency_ms_median_by_k": {
+            "1": 30.85,
+            "2": 29.53,
+            "3": 30.84
+          },
+          "latency_ms_median_all": 30.71,
+          "loads": {
+            "per_query_sum": 426,
+            "distinct_files_per_query_sum": 426,
+            "expected_sum": 426,
+            "violations": 0
+          },
+          "erase": {
+            "target_id": 21,
+            "stem": "stem_29",
+            "stem_unique_in_population": true,
+            "stem_use_count": 1,
+            "shard": 11,
+            "files_changed": [
+              11
+            ],
+            "bytes_changed_in_exactly_one_file": true,
+            "refused_ids": [
+              21
+            ],
+            "expected_refused_ids": [
+              21
+            ],
+            "exact_after": 149,
+            "wrong_after": 0,
+            "ok": true
+          },
+          "restore": {
+            "shard": 11,
+            "shard_digest_match": true,
+            "all_shard_digests_match": true,
+            "exact_after": 150,
+            "ok": true
+          },
+          "violations_sample": [],
+          "wrong": 0,
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "smoke": false,
+          "n_sentences": 150,
+          "layout": {
+            "shapes_per_shard": [
+              17,
+              12,
+              15,
+              10,
+              9,
+              10,
+              12,
+              16,
+              13,
+              12,
+              14,
+              18,
+              14,
+              12,
+              13,
+              12
+            ],
+            "max_shapes_in_one_shard": 18,
+            "bytes_per_file": 131072,
+            "files": 16,
+            "bytes_total": 2097152,
+            "bytes_ok": true
+          },
+          "k_strata": {
+            "1": 0,
+            "2": 27,
+            "3": 123
+          },
+          "empty_strata": [
+            1
+          ],
+          "k_of_first_10": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            3,
+            3,
+            2,
+            3
+          ],
+          "shards_of_first_10": [
+            5,
+            0,
+            5,
+            1,
+            8,
+            0,
+            5,
+            0,
+            12,
+            12
+          ],
+          "counts": {
+            "exact": 150,
+            "refused": 0,
+            "wrong": 0
+          },
+          "by_k": {
+            "1": {
+              "exact": 0,
+              "refused": 0,
+              "wrong": 0
+            },
+            "2": {
+              "exact": 27,
+              "refused": 0,
+              "wrong": 0
+            },
+            "3": {
+              "exact": 123,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "stratum_ok": true,
+          "provenance": {
+            "derived_present": 150,
+            "derived_stored": 0,
+            "direct_cue_refused": 150,
+            "probes": 150
+          },
+          "dictionary": {
+            "entries_written": 59,
+            "self_check": "59/59",
+            "file_touch_violations": 0
+          },
+          "min_z": 26.929,
+          "diagnostic_bars": {
+            "6.5": {
+              "exact": 150,
+              "refused": 0,
+              "wrong": 0
+            },
+            "4.5": {
+              "exact": 150,
+              "refused": 0,
+              "wrong": 0
+            }
+          },
+          "latency_ms_median_by_k": {
+            "1": null,
+            "2": 30.2,
+            "3": 30.56
+          },
+          "latency_ms_median_all": 30.56,
+          "loads": {
+            "per_query_sum": 423,
+            "distinct_files_per_query_sum": 423,
+            "expected_sum": 423,
+            "violations": 0
+          },
+          "erase": {
+            "target_id": 53,
+            "stem": "stem_37",
+            "stem_unique_in_population": true,
+            "stem_use_count": 1,
+            "shard": 8,
+            "files_changed": [
+              8
+            ],
+            "bytes_changed_in_exactly_one_file": true,
+            "refused_ids": [
+              53
+            ],
+            "expected_refused_ids": [
+              53
+            ],
+            "exact_after": 149,
+            "wrong_after": 0,
+            "ok": true
+          },
+          "restore": {
+            "shard": 8,
+            "shard_digest_match": true,
+            "all_shard_digests_match": true,
+            "exact_after": 150,
+            "ok": true
+          },
+          "violations_sample": [],
+          "wrong": 0,
+          "PASS": true
+        }
+      ],
+      "totals": {
+        "exact": 450,
+        "sentences": 450,
+        "wrong": 0,
+        "derived_present": 450,
+        "derived_stored": 0,
+        "direct_cue_refused": 450,
+        "dict_self_check": [
+          "59/59",
+          "59/59",
+          "59/59"
+        ],
+        "file_touch_violations": 0,
+        "loads": 1278,
+        "latency_ms_median_by_k": {
+          "1": [
+            26.59,
+            30.85,
+            null
+          ],
+          "2": [
+            26.94,
+            29.53,
+            30.2
+          ],
+          "3": [
+            27.55,
+            30.84,
+            30.56
+          ]
+        }
+      },
+      "PASS": true,
+      "elapsed_s": 53.2,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,
