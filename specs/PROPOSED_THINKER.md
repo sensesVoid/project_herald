@@ -478,6 +478,18 @@ needs its own experiment on this substrate.
 
 ### Gap 6 — Validation step is described but not standardized
 
+**Status: the two validation families are now BOTH exercised and measured.**
+Re-probe validation carries X2's A4(c) — **3/3 injected tampered prior results
+caught by a clay re-decode + recompute in both mode A and mode C, 0 wrong
+emitted**, which is exactly Gap 6's "independent view" requirement made
+falsifiable. Recompute validation carries X2's A1/A2/A3 (**210/210 exact
+against an independent `int`/`Fraction` recompute**) and X3's depth ladder
+(**42/42, no refusal onset through depth 64**). The *label* Gap 6 asks for —
+"which queries get which kind" — is still not standardized as a written rule;
+what exists is two pre-registered gates that each chose one family and said so.
+
+**Original gap text, kept for the record.**
+
 **What's missing:** the thinker's validation step says "re-probe or recompute and
 refuse if any leaf fails," but there is no standard for which queries get which
 kind of validation, what "recompute truth" means per domain, or how validation
@@ -702,11 +714,26 @@ thinker runner, and any further domain needs a §5-vehicle pre-registration.
    ~0.15 ms/40 hops in X2). Four readings are settled and worth reusing:
    composed-query cost is **flat in distinct files and linear in pieces** (P1);
    a **name** crossing is cheaper than a clay read and keeps every cue inside a
-   namespace whose graduation was measured (X1); **every concept graduating is
-   not evidence the harvest works** — nothing failed at loop 1, so the DCT
-   harvest and the 50-loop SEAL rule remain unexercised; and **a VSA sum is
-   unreadable because it contains its summands** — the one measurement that
-   should stop anyone from re-trying "let the clay do the arithmetic" (X2).
+namespace whose graduation was measured (X1); **every concept graduating is
+    not evidence the harvest works** — which is what X1 showed, and what gate
+    **X5** then settled (`derivation.md` §36, PASS 2026-10-14) by putting the
+    core **in the clay**: per seed 4 graduated / 3 sealed / 1 `battery_empty`,
+    5 concepts failing at loop 1 drawing **147–152 harvests over 49–50 events**,
+    two **THIN** concepts failing on a *threshold* (not a conflict)
+    **graduating after 6 harvests at loops 4 and 7**, every sealed concept
+    refusing structurally when cued (0 emissions), and — the reason the core
+    lives in the clay — **erasing a retilted concept's pairs returning the
+    digest bit-identical**, so a clay-side retilt is reversible under T4. Two
+    structural readings worth keeping: a **shared-role conflict can never satisfy
+    GC = 1.0** (one decode row, so at most one of an `m > 1` group's targets is
+    exact) and the harvest resolves it into a *winner*, not into satisfaction;
+    and **`Clay.decode` returns the filler**, so a core must be stored as
+    `role ⊗ core` or the role cancels and the probe collapses (storing `core`
+    directly put every probe at z 2.57). Still open per §36.6: the **revocation
+    path** (3.3 step 7) and harvesting **under the capacity wall**. And **a VSA
+    sum is
+    unreadable because it contains its summands** — the one measurement that
+    should stop anyone from re-trying "let the clay do the arithmetic" (X2).
 4. Run the external literature scan and attach a short reference list with usage
    notes, clearly separated from the repo's measured results.
 

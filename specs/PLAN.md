@@ -80,11 +80,12 @@ specified but no gate exists yet — not that it failed.
 **Eleven criteria pass (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), one fails as measured (5).** The project's
 actual risk lives in 5's mechanism; every other criterion is now measured.
 
-**Today's added evidence (2026-10-14):** nine new gates landed, all pre-registered in `derivation.md`
-before the runner existed (freeze-first, the GAP-10 close-out discipline). Eight PASS at exit 0;
+**Today's added evidence (2026-10-14):** ten new gates landed, all pre-registered in `derivation.md`
+before the runner existed (freeze-first, the GAP-10 close-out discipline). Nine PASS at exit 0;
 **X2 (the third clay + CACE) FAILS AS MEASURED, refuted on mode B alone** — see §6, which is now a
 verdict rather than a draft. **X3 measured depth and found no wall through 64** (closing §6.4's named
-risk), and **X4 closed the latent negative-literal silent wrong** structurally.
+risk), **X4 closed the latent negative-literal silent wrong** structurally, and **X5 ran the harvest
+and SEAL path for the first time by putting the concept core in the clay**.
 
 | gate | spec (frozen) | what it answers | headline result |
 |---|---|---|---|
@@ -96,7 +97,7 @@ risk), and **X4 closed the latent negative-literal silent wrong** structurally.
 
 **What today closes.** GAP-10's context hole (C3), GAP-1's first concrete thinker landing (X0), GAP-10's projection-law hole for the language domain (M3R: 43% on WordNet, measured; morphology ~0 today, disclosed — needs index.noun), **GAP-2's per-domain batteries** (X1: each domain earns its own battery and its own graduation numbers; G-R5's numbers explicitly do not transfer), **GAP-9's cross-clay handoff interface** (X1: the rule is frozen, implemented, measured, and its cost published), and **P1 supplies the measured cross-shard protocol** Gap 9's handoff sits on (one file per piece, violations 0, ~0.4–0.5 ms per extra file, structural refusal intact across shards). The co-location tension flagged in `PROPOSED_THINKER` §3.1 is resolved in `derivation.md` §32.1: rules live with their facts, so **cross-clay derivation stays explicitly unmeasured**. The GAP-10 close-out discipline is now active gate-by-gate: each new domain or refusal class gets its own pre-registration in `derivation.md`, frozen before the runner exists.
 
-**What today does NOT yet close.** the **math/code and bridge** domains and therefore the **three-clay driver** (X1 is two clays; joining them needs a vocabulary bridge, which Gap 10 ruled unowned with no battery yet — adding one now would be a domain invented before its battery, the G-R2 failure mode applied to taxonomy), **cross-clay derivation** (the §32.1 co-location ruling keeps rules with their facts, so this surface is unmeasured by construction), the GAP-10 bridge battery class, and the **DCT harvest / SEAL path** — X1's calibration is battery-and-graduate only and no concept failed to graduate, so nothing ever exercised the harvest. Focus-corruption calibration and high-session-load context behavior also stay open (the context clay's own limits, `PROPOSED_THINKER` §3.4). M3R's 43% is corpus-wide same-synset conformance; the morphology law is still ~0 on today's artifact (a data gap, not a law gap). C3's leak bar is measured at session loads up to 400 pairs; the K1 z-5.0 tail was disclosed (report-only, single-role level) but the 8-role conjunction held everywhere — report it if it fails at the high session loads that tail implies.
+**What today does NOT yet close.** **cross-clay derivation** (the §32.1 co-location ruling keeps rules with their facts, so this surface is unmeasured by construction), **cross-clay derivation under load**, the **revocation path** (§3.3 step 7 — never exercised), harvesting **under the capacity wall** (X5's clay is light), a merely *slow* seal seed rather than an unreachable one, and **the depth × operator cross**. Focus-corruption calibration and high-session-load context behavior also stay open (the context clay's own limits, `PROPOSED_THINKER` §3.4). M3R's 43% is corpus-wide same-synset conformance; the morphology law is still ~0 on today's artifact (a data gap, not a law gap). C3's leak bar is measured at session loads up to 400 pairs; the K1 z-5.0 tail was disclosed (report-only, single-role level) but the 8-role conjunction held everywhere — report it if it fails at the high session loads that tail implies.
 
 ---
 
@@ -512,9 +513,9 @@ gates are NOT listed; boxes in `clay.md` with `[x]` and every ledger
 entry in `results/results.json :: goal_gates.*` are done.
 
 **Landed 2026-10-13 → 2026-10-14, now closed:** P0 (run 2), L0, M3, M3R,
-C3, X0, **P1**, **X1**, **X3**, **X4** — all PASS at exit 0 — plus **X2**,
+C3, X0, **P1**, **X1**, **X3**, **X4**, **X5** — all PASS at exit 0 — plus **X2**,
 which FAILS AS MEASURED on mode B alone (§6). Pre-registrations in
-`derivation.md` §25–35. The gate queue for the *existing* architecture is
+`derivation.md` §25–36. The gate queue for the *existing* architecture is
 empty; what is open is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
@@ -565,11 +566,18 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style
   gate of its own — it cannot be inherited from L0.
-- [ ] **DCT harvest / SEAL path.** X1's calibration graduated every concept at
-  loop 1, so nothing exercised the harvest-and-retilt mechanism or the 50-loop
-  SEAL rule *as a thinker mechanism*. A battery that deliberately fails to
-  graduate a concept is the honest place to add it; every concept graduating is
-  not evidence the harvest works.
+- [ ] ~~**DCT harvest / SEAL path.**~~ **DONE 2026-10-14 — gate X5**
+  (`derivation.md` §36, PASS). They had never fired, because every concept
+  graduated at loop 1. X5 puts the core **in the clay** and they now work:
+  4 graduated / 3 sealed / 1 `battery_empty` per seed; 5 concepts failing at
+  loop 1 drawing **147–152 harvests over 49–50 events**; two THIN concepts
+  that failed on a *threshold* **graduating after 6 harvests at loops 4 and 7**;
+  every sealed concept refusing structurally when cued (0 emissions); and
+  **erasing a retilted concept's pairs returning the digest bit-identical**, so a
+  clay-side retilt is reversible under T4. **Still open per §36.6:** the
+  **revocation path** (§3.3 step 7), harvesting **under the capacity wall**, a
+  merely *slow* seal seed, and G-R5's gloss battery semantics (X5's shared-role
+  conflicts are a different stressor, so G-R5's numbers do not transfer).
 
 - [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
   ratified): **T-1** set vs ordered definitions (default: set), **T-2**

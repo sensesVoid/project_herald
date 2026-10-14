@@ -2450,3 +2450,115 @@ codebook (padded back to >= 64 per clay.md 5.3 item 8).
 | 2026-10-14 | section created; the landmine named precisely (`digits_of` takes abs, so a negative written under a positive address reads back positive); representation frozen as **sign in the ADDRESS** + one `mc:sign` pair + a reader that REQUIRES the sign row for a negative address; signed pool of 24 (17 positive re-check + 7 negative); bars X4-1..X4-8 with X4-3/X4-4 mutation probes declared as the point of the gate rather than as extras | pre-registration, no runner exists yet |
 | 2026-10-14 | **TWO PRE-VERDICT RUNNER REPAIRS, both in the smoke and neither touching a bar.** (i) the smoke re-wrote literals `build_world_signed` had already written, which doubled `-247`'s magnitude **and left two sign pairs**, so the X4-3 erase removed one and the sign survived — smoke 5/8. An isolated diagnostic showed the mechanism working correctly (sign row z **26.9 -> 2.78**, read returns `missing_sign`), so this was a smoke bug, not a mechanism failure; the smoke now reads what the build wrote. (ii) the X4-4 cleanup called `erase_signed` on a number whose sign pair was already absent, which decremented the sign counter to **-1** and left a spurious sign row; added `erase_magnitude_only` so the sign is never double-decremented. Smoke 9/9 after both | runner repaired, disclosed |
 | 2026-10-14 | **RAN: PASS, all eight bars, 3 seeds.** `experiments/x4_signed.py` (exit 0, 1.9 s; `results/x4_signed.json`, ledger `goal_gates.X4`, box ticked in clay.md 6.6). **wrong 0**; **72/72 signed literals round-trip exact** (24/seed: 17 non-negative re-checked + 7 negative); **X4-3 21/21** erasing only the sign pair made every negative **REFUSE with `missing_sign`**, never the positive magnitude; **X4-4 21/21** a bare-digit write under a negative address refused too — both routes to the silent wrong are now closed; **X4-5 4/4** `sub` producing a negative is exact and a **negative prior result stores and recalls**, both impossible before; X4-6 erase/restore of a negative is digest **bit-identical**; X4-7 vacuity 12/12, 0 false accepts on unwritten magnitudes and unwritten negatives; X4-8 cue discipline and accounting clean. **The silent wrong is now structurally impossible, not merely untripped** — the difference being that the reader *requires* the sign row rather than the code avoiding the case. Disclosures: rational prior results still refuse (a `Fraction` is not a digit row); mode B stays refuted, since X4 changes the representation and not the computation; the depth x operator cross is now **unblocked** but deliberately not run here | outcome |
+
+## 36. Pre-registration: X5 -- the HARVEST and SEAL path, in the clay
+
+Frozen 2026-10-14, BEFORE `experiments/x5_harvest.py` exists. This is
+`PROPOSED_THINKER.md` section 3.2's calibration loop, which has **never fired**:
+X1's calibration graduated every concept at loop 1, so the harvest-and-retilt
+step and the 50-loop SEAL rule have never been exercised as mechanisms.
+
+### 36.1 What is actually new, stated against G-R5
+
+G-R5 landed the harvest, but **entirely in RAM**: each concept's `core` is an
+int8 ternary vector held by the thinker, probes are `role (x) core` scored
+against a codebook, and the harvest accumulates `_harvest_delta` into an `acc`
+array. The clay is not in that loop at all.
+
+X5 puts the core **in the clay**. The concept's ternary core is written as a
+filler under `key (x) role`, so:
+- reads go through `Clay.decode` rather than a RAM-side dot product;
+- a **harvest becomes a real clay operation**: erase the old pair, write the
+  re-ternarized one — so the retilt is reversible under T4's identity, which
+  nothing has yet shown for a *modified* concept;
+- SEAL's majority mask is likewise a clay write.
+
+That is the difference between "the calibration algorithm works" and "the clay
+can be re-tilted safely", and only the second is worth a gate.
+
+### 36.2 The mechanism, frozen from G-R5's landed form
+
+- `acc` = sum over the concept's battery items of `role (x) sum(target fillers)`
+- `core` = `ternarize(acc, m0)` — G-R5's `ternarize`, imported, not rewritten
+- probe = `role (x) core`, scored against the frozen codebook
+- harvest for a failing item: `(1 - DCT) * (role (x) (V_target - V_wrong))`,
+  the frozen difference form, accumulated into `acc`, then **re-ternarize**. The
+  archive's literal product form stays rejected
+  (`experiments/gr5_harvest_check.py`)
+- graduation conjunction unchanged: **DCT >= 0.95 AND GC = 1.0**
+- SEAL at the cap: **per-dim strict majority** over the scored-core trajectory
+  (`count * 2 > n_snap`), no strict majority -> 0 (noisy dim sealed off)
+- loop cap **50**, as G-R5. `battery_empty` published and excluded from the
+  denominator (G-R5's convention)
+
+### 36.3 How a loop-1 failure is produced HONESTLY (frozen)
+
+**Shared-role conflicts.** A concept's battery items all bind the **same** role
+atom with **different** target fillers. Then `acc` is the SUM of those targets
+and a probe for role `r` correlates with all of them, so at a sufficient item
+count some items decode to a neighbour and the concept does not graduate at
+loop 1. This is real crosstalk from a real mechanism, not a planted wrong.
+
+Concept groups per seed (frozen): **8 concepts** — 2 with 2 items, 2 with 4,
+2 with 8, and **2 deliberately unreachable** (16 shared-role items, chosen so
+that no ternary core satisfies all of them) to force the SEAL path. Plus 1
+`battery_empty` concept published and excluded. 3 seeds.
+
+### 36.4 Bars -- X5 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X5-1** | **emission wrong 0.** Every concept a query driver actually cues returns its truth or refuses. *Calibration-internal `wrong` verdicts are the harvest's FUEL, not failures* — they are counted and published, and this bar is about what leaves the system |
+| **X5-2** | the harvest **fires**: every concept failing at loop 1 receives >= 1 harvest, the frozen difference form is the one used, and per-concept harvest counts are published |
+| **X5-3** | every concept ends in **exactly one** of {graduated, sealed}; `graduated + sealed` is a disjoint complete partition; `battery_empty` published and excluded from the denominator; loops-to-graduation and cap hits published |
+| **X5-4** | SEAL correctness: a **sealed** concept, cued by a query driver, **refuses structurally** — it never emits — and the query that would have used it emits **nothing** (0 partial emissions) |
+| **X5-5** | a concept that graduated **after** at least one harvest is **correct** when cued: the retilt did not make it wrong |
+| **X5-6** | **the clay's undo law holds through a retilt**: after harvest(s), erasing the concept's original pair set returns the clay's digest **bit-identical** to before the concept existed (T4). This is the property that makes a clay-side retilt safe and it is the reason the core lives in the clay |
+| **X5-7** | SEAL is the frozen per-dim strict majority over the scored-core trajectory: the masked fraction is published, and the sealed core **refuses when cued** rather than answering |
+
+### 36.5 Honest-outcome rules
+
+- **Emission wrong 0 is absolute.** A calibration-internal `wrong` is expected
+  and is the harvest's input; an emitted wrong is a FAIL with no trade.
+- A sealed concept is **never** counted as graduated (G-R5's precedent).
+- **Graduated cores are never re-tilted** (`TRAINING.md` section 4): once
+  graduated, a concept leaves the loop. Only non-graduating concepts harvest.
+- If a concept graduates and is then wrong when cued, that is X5-5 failing and
+  is not excusable as "calibration noise".
+- Loop cap, seeds, concept groups, bar and harvest form are frozen; nothing
+  moves after data. Full population, never a sample.
+- Ledger: `results/results.json :: goal_gates.X5`.
+
+### 36.6 What X5 still will NOT have measured (frozen honesty list)
+
+- **The thinker's revocation path** (`PROPOSED_THINKER` 3.3 step 7: revoke a
+  concept's graduated status on a query-time validation failure, then queue it
+  for a pre-registered re-calibration). X5 measures calibration-time harvesting
+  only; a concept is never revoked here.
+- **Whether a harvest helps or hurts once a concept is already loaded** — X5's
+  concepts are calibrated against a light clay, so this says nothing about
+  harvesting under the capacity wall.
+- **G-R5's own battery semantics** (gloss surface mutation). X5 uses shared-role
+  conflicts to force failure, a different and much more brutal stressor; G-R5's
+  harvest numbers do not transfer and are not claimed to.
+- **Seeding the SEAL path with a concept that is merely SLOW rather than
+  unreachable** — X5's cap-losers are unreachable by construction, so the cap is
+  exercised but a marginal case is not.
+- **`battery_empty` as more than a published count.**
+
+### 36.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X5 runner | `experiments/x5_harvest.py` (with `--smoke` -> `results/x5_harvest_smoke.json`) |
+| results | `results/x5_harvest.json` |
+| ledger | `results/results.json :: goal_gates.X5` |
+
+### 36.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; G-R5's landed harvest / ternarize / strict-majority-seal form frozen and IMPORTED rather than reinvented; the core moved **into the clay** as the concept's filler so a harvest is a real erase+write and T4's identity becomes testable through a retilt; loop-1 failure produced by **shared-role conflicts** (a real crosstalk mechanism, not a planted wrong); 8 concepts/seed in groups of 2/4/8/16 items plus 1 `battery_empty`; bars X5-1..X5-7 with X5-1 scoped to EMISSION wrong, because calibration-internal `wrong` verdicts are the harvest's fuel and barring them would make the gate unable to test the thing it exists to test | pre-registration, no runner exists yet |
+| 2026-10-14 | **POPULATION CORRECTED BEFORE ANY VERDICT DATA** (runner written, smoke failed 0/6 — no full-population run has happened). The frozen "k items all bind the SAME role" construction is **not expressible**: `Clay.decode` returns **one row per role**, so a concept with k items on one role yields a single row, not k probes. Two consequences, both folded into the frozen population: (i) a concept is a list of **GROUPS**, a group being one role atom with `m` targets bound to it, and grading is per item off that group's single row; (ii) **`m == 1` is satisfiable and `m > 1` is a genuine conflict** — with one row, at most one of an `m > 1` group's targets can be exact, so such a concept cannot satisfy GC = 1.0 and must go to the seal path. Three archetypes are therefore frozen: **OK** (all `m == 1`, a control that must graduate at loop 1), **CONFLICT** (an `m > 1` group, which must fail at loop 1 and drive harvest then seal), and **THIN** (all `m == 1` but a deliberately **high `m0`**, so the ternarized core is sparse and the item's z lands under the bar — a **threshold** failure the harvest can actually repair, which is what gives X5-5 non-zero instances). Bars X5-1..X5-7 unchanged; X5-5 is additionally declared **vacuity-safe**: if no concept graduates after a harvest, that is **published as zero instances and is not evidence**, per handoff rule 9 | population corrected pre-data |
+| 2026-10-14 | **TWO MORE PRE-VERDICT RUNNER REPAIRS, both found in smoke and both about the clay's semantics rather than about calibration.** (i) **`Clay.decode(key, roles)` returns the FILLER**, because bind is self-inverse: it computes `M (x) key (x) role` and a stored pair `key (x) role (x) filler` comes back as `filler`. So the filler must be `role (x) core` for the probe to be G-R5's `role (x) core`; storing `core` directly made every probe score ~0 (z **2.57**) and every item refuse. After the fix an all-`m==1` control reads z **167.9 / 173.76** and graduates at loop 1. (ii) **`uninstall` must erase the core that is CURRENTLY in the clay**, which after a harvest is not `self.core`; erasing the new core over the old one left residue (max abs M = 2) and would have failed X5-6 spuriously. The installed core is now tracked explicitly. Both disclosed because X5-6 is a safety bar and neither should be reached by accident | runner repaired, disclosed |
+| 2026-10-14 | **RAN: PASS, all seven bars, 3 seeds.** `experiments/x5_harvest.py` (exit 0, ~5 s; `results/x5_harvest.json`, ledger `goal_gates.X5`, box ticked in clay.md 6.6). Per seed **4 graduated / 3 sealed / 1 battery_empty** (published and excluded from the denominator), a **disjoint complete partition**. **The harvest fires and does real work**: 5 concepts fail at loop 1, harvests **147-152** across **49-50 events**, and the two **THIN** concepts — which failed on a *threshold* (z under bar) rather than a conflict — **graduated after 6 harvests at loops 4 and 7**, so X5-5 has real instances instead of being vacuous. **Emission wrong 0** across every cued concept, with calibration-internal `wrong` (350/seed) counted as the harvest's FUEL. **X5-4: every sealed concept refuses structurally when cued and never emits** (0 partial emissions) — only graduated concepts are ever cued (3.3 step 3). **X5-6, the reason the core lives in the clay: erasing every concept's final pairs returns the digest BIT-IDENTICAL to before the concept existed (max abs M = 0)**, so a clay-side retilt is fully reversible under T4. Conflicts behave exactly as the mechanism predicts: an `m > 1` shared-role group yields one decode row, so at most one of its targets can be exact, GC can never reach 1.0, and the harvest can only resolve a conflict into a *winner* — sealed masked fractions **0.875-0.940**, i.e. the strict majority masks most dims off. Disclosures per 36.6: the revocation path (3.3 step 7), harvesting under the capacity wall, G-R5's gloss-surface battery semantics, a merely SLOW seal seed, and `battery_empty` beyond a count all remain unmeasured | outcome |
