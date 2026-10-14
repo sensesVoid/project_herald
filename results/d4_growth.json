@@ -1,0 +1,561 @@
+{
+ "gate": "D4_2",
+ "namespace": "goal_gates",
+ "question": "does the addressing layer's byte cost stay flat per entry as knowledge grows -- i.e. is D4's '0 bytes of learning, aside from its vocabulary' claim falsifiable rather than extrapolated?",
+ "spec": "derivation.md section 38 (bars D4-2-1..D4-2-5)",
+ "date": "2026-10-14",
+ "framing": "38.7(i): the flatness is a property of the PACKING FORMAT (pointers 8 B/entry, provenance ceil(n/8) B), so D4-2-3 is VERIFICATION NOT DISCOVERY. The gate's real content is D4-2-1 (fresh-process regeneration at every n) and D4-2-5 (collision guard at every n), either of which can genuinely fail.",
+ "ladder": {
+  "points": [
+   100,
+   1000,
+   10000,
+   100000
+  ],
+  "rule": "G8's population rule, verbatim: evenly spaced over the SORTED registry keys",
+  "declared_out": "n = 10^6 -- the registry holds 117,659 entries so 10^6 needs synthetic payloads, and the fresh-process check costs one atom per entry. G8 already covers the clay SUBSTRATE at 10^6; the ADDRESSING LAYER at 10^6 stays unmeasured by this gate."
+ },
+ "design": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "per_component_bars": {
+   "pointers": "exactly 8.000 B/entry at every n",
+   "provenance": "0.125 B/entry plus a ceil(n/8) rounding term bounded by 7/8 bytes IN TOTAL (<= 0.875/n per entry)",
+   "header": "CONSTANT IN BYTES, so per-entry cost is 24/n and vanishes"
+  },
+  "expected_by_construction": {
+   "pointers": 8.0,
+   "provenance": 0.125
+  },
+  "total_bar_B": 2800000,
+  "accounting": "the landed d4_registry.pack_artifact is IMPORTED and driven at every n, so the curve measures the same artifact D4-0 landed"
+ },
+ "curve_bytes_per_entry": {
+  "header": [
+   0.24,
+   0.024,
+   0.0024,
+   0.00024
+  ],
+  "lemma_floor": [
+   17.45,
+   17.493,
+   17.2211,
+   14.81013
+  ],
+  "pointers": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "provenance": [
+   0.13,
+   0.125,
+   0.125,
+   0.125
+  ],
+  "total": [
+   25.82,
+   25.642,
+   25.3485,
+   22.93537
+  ]
+ },
+ "component_shape": {
+  "pointers_B_per_entry": [
+   8.0,
+   8.0,
+   8.0,
+   8.0
+  ],
+  "pointers_exactly_8": true,
+  "provenance_B_per_entry": [
+   0.13,
+   0.125,
+   0.125,
+   0.125
+  ],
+  "provenance_declared_rounding_bound_B_per_entry": 0.00875,
+  "provenance_measured_headroom_B_per_entry": 0.0050000000000000044,
+  "header_bytes_constant": [
+   24
+  ],
+  "header_B_per_entry": [
+   0.24,
+   0.024,
+   0.0024,
+   0.00024
+  ],
+  "note": "three different shapes, three different bars: pointers are exactly 8 B/entry; provenance is 0.125 B/entry plus a ceil(n/8) rounding term bounded by 7/8 bytes IN TOTAL; the header is CONSTANT IN BYTES so its per-entry cost vanishes as 24/n. 'Flat per entry' is the WRONG claim for the header and 38.7 (iii) corrects it."
+ },
+ "vocabulary_floor_grows_absolute": true,
+ "total_bytes_grows_absolute": true,
+ "absolute_bytes": {
+  "lemma_floor": [
+   1745,
+   17493,
+   172211,
+   1481013
+  ],
+  "total": [
+   2582,
+   25642,
+   253485,
+   2293537
+  ]
+ },
+ "marginal_cost_of_knowledge": {
+  "B_per_entry_pointers_plus_provenance": 8.125,
+  "constant_across_ladder": true,
+  "note": "the marginal cost of one more entry in the ADDRESSING layer is exactly 8.125 B and does not move with n; the only component that grows is the vocabulary floor, and total bytes/entry FALLS with scale (25.82 -> 22.94) because more entries share each lemma"
+ },
+ "per_n": {
+  "100": [
+   {
+    "n": 100,
+    "n_entries": 100,
+    "n_lemmas": 171,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 1745,
+    "payload_pointer_bytes": 800,
+    "provenance_bytes": 13,
+    "total_bytes": 2582,
+    "file_bytes": 2582,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.24,
+     "lemma_floor": 17.45,
+     "pointers": 8.0,
+     "provenance": 0.13,
+     "total": 25.82
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s1_n100.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 100,
+     "n_total": 100
+    },
+    "collision_guard": {
+     "n": 100,
+     "distinct": 100,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 100,
+    "n_entries": 100,
+    "n_lemmas": 171,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 1745,
+    "payload_pointer_bytes": 800,
+    "provenance_bytes": 13,
+    "total_bytes": 2582,
+    "file_bytes": 2582,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.24,
+     "lemma_floor": 17.45,
+     "pointers": 8.0,
+     "provenance": 0.13,
+     "total": 25.82
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s2_n100.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 100,
+     "n_total": 100
+    },
+    "collision_guard": {
+     "n": 100,
+     "distinct": 100,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 100,
+    "n_entries": 100,
+    "n_lemmas": 171,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 1745,
+    "payload_pointer_bytes": 800,
+    "provenance_bytes": 13,
+    "total_bytes": 2582,
+    "file_bytes": 2582,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.24,
+     "lemma_floor": 17.45,
+     "pointers": 8.0,
+     "provenance": 0.13,
+     "total": 25.82
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s3_n100.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 100,
+     "n_total": 100
+    },
+    "collision_guard": {
+     "n": 100,
+     "distinct": 100,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   }
+  ],
+  "1000": [
+   {
+    "n": 1000,
+    "n_entries": 1000,
+    "n_lemmas": 1728,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 17493,
+    "payload_pointer_bytes": 8000,
+    "provenance_bytes": 125,
+    "total_bytes": 25642,
+    "file_bytes": 25642,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.024,
+     "lemma_floor": 17.493,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 25.642
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s1_n1000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 1000
+    },
+    "collision_guard": {
+     "n": 1000,
+     "distinct": 1000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 1000,
+    "n_entries": 1000,
+    "n_lemmas": 1728,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 17493,
+    "payload_pointer_bytes": 8000,
+    "provenance_bytes": 125,
+    "total_bytes": 25642,
+    "file_bytes": 25642,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.024,
+     "lemma_floor": 17.493,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 25.642
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s2_n1000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 1000
+    },
+    "collision_guard": {
+     "n": 1000,
+     "distinct": 1000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 1000,
+    "n_entries": 1000,
+    "n_lemmas": 1728,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 17493,
+    "payload_pointer_bytes": 8000,
+    "provenance_bytes": 125,
+    "total_bytes": 25642,
+    "file_bytes": 25642,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.024,
+     "lemma_floor": 17.493,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 25.642
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s3_n1000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 1000
+    },
+    "collision_guard": {
+     "n": 1000,
+     "distinct": 1000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   }
+  ],
+  "10000": [
+   {
+    "n": 10000,
+    "n_entries": 10000,
+    "n_lemmas": 16427,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 172211,
+    "payload_pointer_bytes": 80000,
+    "provenance_bytes": 1250,
+    "total_bytes": 253485,
+    "file_bytes": 253485,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.0024,
+     "lemma_floor": 17.2211,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 25.3485
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s1_n10000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 10000
+    },
+    "collision_guard": {
+     "n": 10000,
+     "distinct": 10000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 10000,
+    "n_entries": 10000,
+    "n_lemmas": 16427,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 172211,
+    "payload_pointer_bytes": 80000,
+    "provenance_bytes": 1250,
+    "total_bytes": 253485,
+    "file_bytes": 253485,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.0024,
+     "lemma_floor": 17.2211,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 25.3485
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s2_n10000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 10000
+    },
+    "collision_guard": {
+     "n": 10000,
+     "distinct": 10000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 10000,
+    "n_entries": 10000,
+    "n_lemmas": 16427,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 172211,
+    "payload_pointer_bytes": 80000,
+    "provenance_bytes": 1250,
+    "total_bytes": 253485,
+    "file_bytes": 253485,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.0024,
+     "lemma_floor": 17.2211,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 25.3485
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s3_n10000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 10000
+    },
+    "collision_guard": {
+     "n": 10000,
+     "distinct": 10000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   }
+  ],
+  "100000": [
+   {
+    "n": 100000,
+    "n_entries": 100000,
+    "n_lemmas": 130508,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 1481013,
+    "payload_pointer_bytes": 800000,
+    "provenance_bytes": 12500,
+    "total_bytes": 2293537,
+    "file_bytes": 2293537,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.00024,
+     "lemma_floor": 14.81013,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 22.93537
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s1_n100000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 100000
+    },
+    "collision_guard": {
+     "n": 100000,
+     "distinct": 100000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 100000,
+    "n_entries": 100000,
+    "n_lemmas": 130508,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 1481013,
+    "payload_pointer_bytes": 800000,
+    "provenance_bytes": 12500,
+    "total_bytes": 2293537,
+    "file_bytes": 2293537,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.00024,
+     "lemma_floor": 14.81013,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 22.93537
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s2_n100000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 100000
+    },
+    "collision_guard": {
+     "n": 100000,
+     "distinct": 100000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   },
+   {
+    "n": 100000,
+    "n_entries": 100000,
+    "n_lemmas": 130508,
+    "header_bytes": 24,
+    "lemma_floor_bytes": 1481013,
+    "payload_pointer_bytes": 800000,
+    "provenance_bytes": 12500,
+    "total_bytes": 2293537,
+    "file_bytes": 2293537,
+    "file_matches_accounting": true,
+    "bytes_per_entry": {
+     "header": 0.00024,
+     "lemma_floor": 14.81013,
+     "pointers": 8.0,
+     "provenance": 0.125,
+     "total": 22.93537
+    },
+    "address_strings_found": 0,
+    "path": "C:\\Users\\geral\\Project_Herald\\.artifacts\\d4_growth_s3_n100000.bin",
+    "fresh_process": {
+     "ok": true,
+     "sig_match": true,
+     "atom_match": true,
+     "n_checked": 256,
+     "n_total": 100000
+    },
+    "collision_guard": {
+     "n": 100000,
+     "distinct": 100000,
+     "guard_holds": true,
+     "injected_duplicate_detected": true,
+     "duplicate_detected": true
+    }
+   }
+  ]
+ },
+ "bars": {
+  "D4-2-1_fresh_process_every_n": true,
+  "D4-2-2_zero_address_strings": true,
+  "D4-2-3a_pointers_exact_8B": true,
+  "D4-2-3b_provenance_flat_plus_rounding": true,
+  "D4-2-3c_header_constant_in_bytes": true,
+  "D4-2-3d_accounting_matches_file": true,
+  "D4-2-4_published": true,
+  "D4-2-5_collision_guard_every_n": true
+ },
+ "PASS": true,
+ "elapsed_s": 163.5,
+ "env": {
+  "python": "3.11.9"
+ }
+}

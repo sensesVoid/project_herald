@@ -618,11 +618,15 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   conformance. Antonyms excluded — they fail the same grounding test.
   **D4-2 frozen** (`derivation.md` §38) and **SYNONYM frozen** (§39).
 
-- [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
-  (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
-  vocabulary"; D4-0 and D4-1 already landed in the ledger. Confirm the
-  remaining scope (the id-table growth rule + provenance layer) and
-  either freeze the next sub-bar or close the row.
+- [x] ~~**D4 remainder - flat adaptive model.**~~ **CLOSED 2026-10-14: D4-2
+  MEASURED PASS** (`experiments/d4_growth.py`, `results/d4_growth.json`,
+  ledger `goal_gates.D4_2`; D4 box ticked in `clay.md` §8, outcome row in
+  `derivation.md` §38.7). The remaining scope was ruled by the user 2026-10-14
+  and frozen as D4-2 (`derivation.md` §38); its full ladder is now measured
+  (n = 100 → 100,000, 3 seeds), so no next sub-bar is owed and the row closes.
+  Claim status: addressing-layer marginal cost 8.125 B/entry flat in n; the
+  vocabulary floor is the only component that grows; n = 10⁶ on the
+  addressing layer is declared out (G8 covers the clay substrate there).
 **Deferred by explicit decision (do not start unasked):**
 
 - [x] ~~**CACE (Clay-as-a-Compute-Engine).**~~ **NO LONGER DEFERRED — MEASURED
