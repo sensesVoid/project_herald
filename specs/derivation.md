@@ -1640,3 +1640,259 @@ answer) when the rule or a premise is forgotten, restoring exactly?
 | 2026-10-13 | section created; 20/5/3/6 population (32 shapes, 52 pairs), two rules as name+signature recipes, 120 conclusions over 40 group-queries, erase-R_T specificity bar, premise-erase bar, dual restore digest bars, vacuity 120/120, z\* = 5.0, seeds 1/2/3 frozen | pre-registration, no runner exists yet |
 | 2026-10-13 | mechanism-cell clarification, appended BEFORE any runner exists: a group query cues its **own kind's rule** (tops-group cues R_T, props-group cues R_I), not both rules. The 27.1 mechanism cell's "cue both rules (2)" read literally would make bar (c) structurally unsatisfiable - erasing R_T would refuse every group, including the 20 prop-groups that (c) requires to stay exact. Both mid recipes remain always cued exactly as frozen; a mismatched or unknown signature refuses (never guesses), so a wrong rule cue can never surface as a wrong answer | clarifying ambiguity before data; bars unchanged |
 | 2026-10-13 | **ran and PASSED**: `experiments/l0_reasoning.py`, exit 0, 42.8 s. 120/120 groups exact (40 x 3 seeds) at z* = 5.0, wrong 0; write log 32/52 as frozen; vacuity 360/360 refused (max z 3.79/3.84/4.15); erase R_T = tops all refused + props all exact; erase premise = exactly 2 refused, 38 exact; restores bit-identical. Two pre-verdict runner repairs, both before any verdict data: (1) mid recipes originally bound 3 pairs to one repeated role, which the substrate sums elementwise (R2 dup-kind finding) - rewritten with distinct role atoms; (2) vacuity probed one key per group instead of one per conclusion - corrected to the frozen 120. Disclosure: the 10-leaf smoke saw one vacuity false-accept at z 5.062 (K1's documented z-5.0 tail; clay.py `_verdicts` defaults to 5.5); the frozen 360 probes stayed under 4.20, no bar moved. Ledger `goal_gates.L0`, box ticked in clay.md 6.1 | outcome recorded |
+
+## 28. Pre-registration: M3 -- shape-replaces-bytes (table -> shape assignment, constant substrate)
+
+Frozen 2026-10-14, BEFORE `experiments/m3_shape_bytes.py` exists.
+
+**Question (the user's theory under test).** Feed the clay a data table. The
+clay scans each row and assigns it a *shape* -- an addressable identity whose
+content is projected at query time rather than stored. The clay does not grow:
+it repurposes its fixed byte size, because query-time resonance with the law
+(and the row's own address) produces the information instead of reading bytes.
+How much of a table can live as shape, where is the wall, and does anything go
+wrong on the way there?
+
+**Population** (seeds 1/2/3, full population, never sampled).
+N = 200 data rows x 8 fields, values 0..1023. Per seed, the table is planted:
+
+- the LAW: slot `L = seed_of("m3|slot|<seed>") % 8`, value formula
+  `val(i) = seed_of("m3|val|<i>|<seed>") % 1024` (derived from names, never
+  stored -- derivation 9.1's transform rule);
+- a conforming row i: fields = `content(i, 8, 1024, tag="m3-row|<seed>")` with
+  slot L replaced by `val(i)` -- i.e. the row IS the law's projection;
+- an exception row i: fields = `content(i, 8, 1024, tag="m3-exc|<seed>")`, a
+  fully salted stand-in for idiosyncratic bytes (disclosure: any seeded
+  simulation is regenerable from its tag; the experiment measures the arm's
+  STORE-vs-PROJECT mechanism, not cryptographic one-wayness);
+- exceptions(E) = first E of a per-seed permutation (M2's nested prefixes).
+
+**Mechanism (the scan and the two read paths).**
+
+- scan: recompute the law projection against each planted row and classify
+  `conforming | exception` from the data alone. The scan's classification --
+  never the plant flag -- drives BOTH what gets stored and how queries route.
+  A scan/plant mismatch, if it ever occurs, is published and the scan wins.
+- shape assignment: conforming row -> address only (`atom("key:row:<i>")`,
+  D1 as amended: no shape_id), **0 pairs**. exception row -> address + 8 field
+  pairs (the bytes). law -> ONE pair (`key:law:m3` -- `rel:pos` -> filler L).
+- query (M0's own-cue precedent: exceptions are read from their own cue):
+  1. conforming -> decode the law pair from the clay; if the law read refuses,
+     the row refuses structurally (the clay is load-bearing on this path).
+     Answer = project from the DECODED slot + the row id.
+  2. exception -> decode the 8 fields at the row address, z-verdicted.
+  3. grade every answer against the planted table (never against projection
+     output).
+- substrate: one clay file per build, saved and byte-counted every (seed, E).
+
+**Arms.**
+
+- **Arm S (shape):** stores exceptions + law. pairs = 8E + 1, asserted from the
+  actual write() call count, never from the formula (M0's disclosure rule).
+- **Arm B (bytes, RECORD only):** stores all 200 rows flat = 1,600 pairs --
+  the conventional way to keep the same table in one box. Expected to meet the
+  measured capacity wall; its outcome is recorded, never barred, and it gets no
+  PASS/FAIL.
+
+**Grid and verdict.** E in {0, 25, 50, 75, 100, 150, 200}, nested prefixes.
+z* = 5.0 verdict (carry from 8.1/9.1, the M0-M2 bar), 6.5 and 4.5 diagnostics
+only. Raw z collected once per read at z_thr = -1e9, evaluated offline.
+
+**Bars -- M3 PASSES iff ALL of these hold on EVERY seed x EVERY E:**
+
+| # | bar | believed from |
+|---|-----|---------------|
+| B1 | Arm S wrong = 0 -- every row, both paths, every E | M2: wrong 0 across all 16 E x 3 seeds up to 1,770 pairs at z* 5.0 |
+| B2 | conforming rows exact = 200 - E at EVERY E (projection never degrades with load) | M2 onset probe: rule/law reads are the robust class |
+| B3 | exceptions: exact = E for E <= 75; for E >= 100 every verdict in {exact, refused} | M2: exact through E=99 (970 pairs), first refusal at E=100 |
+| B4 | pairs written = 8E + 1 exactly; the written-address set = {law} union exception set, 0 conforming addresses | M0's count-from-writes rule |
+| B5 | substrate file = 131,072 B at every (seed, E, arm); Arm S answers the whole table from ONE file | T1, G8 (bytes constant at every K) |
+| B6 | erase the law -> every conforming row refuses while exceptions still read (structural); a law pair written with a tampered slot -> conforming rows grade WRONG, never exact | L0 erase specificity; M0 run-1's verdict() lesson |
+
+Empty-set rule (standing 9): at E=0 exceptions n=0, at E=200 conforming n=0 --
+rates are omitted for empty sets, never reported as 0 or 1.
+
+**Record (no bar):** Arm B exact/refused/wrong profile at every E; files the
+bytes way needs to hold 1,600 pairs (>= ceil(1600/800) = 2 shards of 131,072 B
+by R1's flat control at z* 5.0) vs Arm S's single file; saving = 1600/(8E+1) and
+the first E where it drops below 2x (frozen prediction: E=100); first E with any
+Arm S refusal (capacity onset); max raw z of conforming-row-address probes (the
+"addressable without being stored" diagnostic); ms per row; diagnostics at
+6.5/4.5.
+
+**Dishonest-move guards.** The runner must not: (a) route queries from the
+plant flag (routing comes from the scan); (b) report pairs from the formula
+instead of counting write() calls; (c) grade projection against its own output
+(the table is planted first; the read path uses the DECODED slot, and B6
+proves a wrong slot grades wrong); (d) move any bar after seeing data.
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; N=200 x 8, law 1 pair, exceptions 8 pairs, grid {0,25,50,75,100,150,200}, z* = 5.0 carry from 8.1/9.1, seeds 1/2/3, bars B1-B6, Arm B record-only, routing by scan classification (M0's own-cue precedent), plant-flag routing banned | pre-registration, no runner exists yet |
+| 2026-10-14 | **ran and PASSED**: `experiments/m3_shape_bytes.py`, exit 0, 156.1 s; smoke 52/52 first, after one pre-verdict runner repair (pair counter counted write() calls instead of bindings - counter corrected, the frozen 401 check unchanged). B1-B5 all hold on every seed: wrong 0 over 21 builds; conforming exact at every E; exceptions exact through E=100 (801 pairs), refusal-only at E=150/200 (onset 1,201 pairs); pairs 8E+1 from write() calls; 131,072 B at every build; saving break E=100 = the frozen prediction; scan/plant mismatch 0. Arm B (record): 93-112/200 exact in one box, 2 files needed flat. Non-binding diagnostic `.artifacts/diag_m3_sequential.json`: sequential vs batched queries verdict-identical, z bit-identical, digest unmoved, 2.7-3.2x slower sequential. Disclosures: unwritten-address z max 5.2149 (K1 tail, grading unaffected); law read below z* at 1,601 pairs on seed 1; seeded stand-in for idiosyncratic bytes | outcome recorded; clay.md 6.2 box ticked |
+
+## 29. Pre-registration: M3R -- shape-replaces-bytes on REAL data (WordNet-derived rows)
+
+Frozen 2026-10-14, BEFORE `experiments/m3r_wordnet.py` exists.
+
+**Question.** M3's law was planted; M3's honest limit said the decisive unknown
+is how much of a REAL table is projection-recoverable. This gate measures that
+on WordNet-derived rows.
+
+**Data and population.** `.artifacts/e0_registry.json` (E0's artifact, pinned
+Princeton WordNet 3.0: 117,659 synset ids, 149,229 lemmas, 206,978 (lemma, id)
+rows). Row order: corpus id order (registry insertion order = data-file line
+order), lemmas alphabetical within an id. N = 200 consecutive rows per window;
+three frozen windows: W1 = rows[0:200], W2 = rows[103000:103200],
+W3 = rows[206778:206978]. Determinism = corpus order; there are no seed draws.
+
+**Fields (8, all pointer-derived; identical for co-synset rows by
+construction).** f0 = pos code (N/V/A/R -> 0..3); f1..f4 = the 8-digit synset
+offset split into digit pairs; f5..f7 = three salted sha256(pos:offset) % 1024.
+The lemma string is the row's IDENTITY (address `key:m3r:<lemma>|<id>`), never
+a field.
+
+**Laws.**
+- **L2 (the clay law, frozen):** a row is DERIVED iff its id already occurred
+  in an earlier row of the same window; the base row is the first row per id.
+  Projection = resonance-read of the base row's 8 fields from the clay (same
+  pointer, same bytes - the corpus really duplicates them).
+- **L1 (RECORD only, no bar):** rows whose lemma matches a regular affix
+  pattern (ies/es/s) with the stem-lemma sharing the id. Disclosure frozen
+  here: this registry is built from data-file word lists, which do NOT list
+  surface plurals ('dogs' absent), so L1 is expected tiny -- measuring it
+  honest-flags that morphology needs index.noun as a future data source.
+
+**Arms.** Arm S (shape): base rows, 8 pairs each, + ONE law pair
+(`key:law:m3r` -- `rel:pos` -> filler 0); derived rows: 0 pairs. Arm B
+(RECORD): all 200 rows flat = 1,600 pairs. Query routing: scan-time
+assignment (M3/M0 precedent): base -> own cue decode; derived -> resonance
+read of its base row; the law gates the derived path. Every answer graded
+against the REAL 8-field table; assignment recomputed by the scan (grouping
+by id within window), never assumed.
+
+**Bars -- M3R PASSES iff ALL hold on EVERY window:**
+
+| # | bar |
+|---|-----|
+| B1' | Arm S wrong = 0 -- every row, both paths |
+| B2' | derived rows exact = derived count (projection exact whenever its base row reads exact; empty-set rule: rate omitted if 0) |
+| B3' | base rows exact for windows with 8*base + 1 <= 970 pairs (M2's measured ceiling at z* 5.0); past that every base verdict in {exact, refused} |
+| B4' | pairs = 8*base + 1 counted from write() calls; zero derived addresses written; exactly one base stored per id |
+| B5' | substrate = 131,072 B at every build; single file |
+| B6' | erase one base row -> exactly its derived rows refuse, every other row unaffected; a tampered decoded base field -> derived rows graded wrong (smoke) |
+
+**Record (no bar):** derived fraction per window (the headline number);
+global (whole-corpus) vs in-window L2 conformance; the L1 morphology rate as
+measured; Arm B profile; saving = 1600/(8*base + 1); ms per row.
+
+z* = 5.0 verdict (carry from 8.1/9.1), 6.5/4.5 diagnostics. Raw z collected
+once at -1e9, graded offline. Dishonest-move guards: grade against the real
+table; count pairs from write() calls; never write a derived address (asserted
+from the written-address set); bars frozen here before the runner exists.
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; corpus windows W1/W2/W3 frozen at rows 0/103000/206778, L2 same-synset law, L1 morphology record-only with the data-source disclosure, Arm B record-only, bars B1'-B6', z* = 5.0 carry, empty-set rule | pre-registration, no runner exists yet |
+| 2026-10-14 | **ran and PASSED**: `experiments/m3r_wordnet.py`, exit 0, 58.2 s; smoke 20/20 after FOUR disclosed pre-verdict runner repairs: (1) smoke's unconditional base-exact expectation contradicted frozen B3' at W0's 985 pairs (past the 970 ceiling) - operationalization aligned to the bar AS WRITTEN, bar unchanged; (2) the B6' victim was picked from DERIVED rows and erased a never-written address - victim is now a base row WITH dependents; (3) the erased row itself was counted among "every other row" - it correctly reads never-written (T4), excluded from harm and its refusal made its own assertion; (4) base rows gated on the law read, contradicting the frozen routing (the law gates the derived path only) - fixed. B2' evaluated with section 29's own qualifier (derived grade == base grade on all 241 derived rows); the strict equal-count reading is published per window as derived_exact_strict. Results: wrong 0 across 3 windows; derived 77/121/43 of 200 (40% pooled); corpus-wide L2 = 89,319/206,978 = 43%; W1 answered 200/200 exact from 633 pairs; W0 197/200 (985 pairs) and W2 181/200 (1,257 pairs) - refusals only past the ceiling, never wrong; Arm B 94-107/200 in one box; L1 morphology 0/0/2 - the frozen no-plurals disclosure holds; substrate 131,072 B at every build | outcome recorded; clay.md 6.2 M3R box ticked |
+
+## 30. Pre-registration: C3 -- context clay lifecycle (temporal medium; goal.md temporal reuse + no leakage)
+
+Frozen 2026-10-14, BEFORE `experiments/c3_context.py` exists.
+Design: PROPOSED_THINKER.md section 3.4 (a DRAFT); this gate is the measurable
+subset.
+
+**Question.** Can a same-substrate clay serve as session-scoped working state
+with (i) exact overwrite, (ii) selective eviction, (iii) leak-free session
+end -- leak-freedom checked by DIGEST, not statistics (goal.md's "no state
+leakage across sequential queries" made structurally checkable via T4)?
+
+**Population.** Seeds 1/2/3; 25 trials per seed; ONE clay per seed, reused
+across trials (every trial must return it to H0). Per trial:
+1. assert trial-start digest == H0 (fresh baseline);
+2. session A: write 20 binding rows (8 fields each, disjoint addresses);
+   query all live rows;
+3. overwrite 5 rows: erase-by-log (exact inverse) + write new fields at the
+   same address; re-query returns ONLY the new fields;
+4. evict 5 rows via erase-by-log; evicted refuse, retained exact;
+5. session A end: erase every logged write -> digest == H0 bit-identical;
+   leak probes: all session-A addresses probed at z* -- all must refuse;
+6. session B: 15 fresh rows, queried exact, ended the same way, then BOTH
+   A- and B- addresses leak-probed.
+
+**Mechanism.** The write-log is the runner's RAM record of (address, roles,
+fillers) per write; undo = clay.erase of the exact same tensors (the T4 path).
+Every write must be logged (count asserted); no write outside the log.
+
+**Bars -- C3 PASSES iff on EVERY (seed, trial):**
+
+| # | bar |
+|---|---|
+| C3-1 | trial start AND both session ends: digest == H0 bit-identical |
+| C3-2 | live rows exact; overwritten rows return ONLY the new fields (old truth never accepted) |
+| C3-3 | evicted rows refuse; retained exact; wrong 0 in every phase |
+| C3-4 | leak bar: 0 session addresses accepted after session end (vacuity at z*, K1-tail disclosed via published max raw z) |
+| C3-5 | cross-session: session B exact while live; after B's end both A and B addresses refuse |
+
+**Record:** write-log entries/bytes (max, mean) -- the undo cost of context,
+reported per PROPOSED_THINKER gap-4 accounting discipline; ms per phase;
+leak-probe max raw z per trial.
+
+z* = 5.0 (carry 8.1/9.1), diagnostics 6.5/4.5, raw z at -1e9. Sessions sized
+<= 400 pairs (inside the measured ceiling). Guards: leak probes graded by z*
+alone; digest comparisons bit-exact (T4); grading against planted truths,
+never decode output.
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; 3 seeds x 25 trials, sessions A(20+5 over +5 evict)/B(15), H0 digest bars, leak probes at z*, bars C3-1..C3-5 | pre-registration, no runner exists yet |
+| 2026-10-14 | ran: `experiments/c3_context.py` (smoke 10/10, verdict exit 0, 174.1 s, `results/c3_context.json`, ledger `goal_gates.C3`) — **PASS all five bars**: leak accepted 0, H0 mismatches 0, wrong 0, live refused 0 over 75 trials; write-log count asserted (0 violations), max 15 live entries = 960 B derived vs 31.5 MB naive tensor log. REPORT-ONLY (added after the first verdict run, which also passed; never a bar, does not gate `c3_pass`): mid-B bleed probe of erased session-A addresses while session B is resident — accepted 0, role-z max 4.999 / 5.396 / 4.834 across seeds (K1's z-5.0 tail visible at single-role level; the 8-role conjunction held) | outcome + disclosed report-only probe, which can only add a failure signal, never remove one |
+
+## 31. Pre-registration: X0 -- thinker driver, one synthetic math/code domain (compose -> validate -> refuse, end to end)
+
+Frozen 2026-10-14, BEFORE `experiments/x0_thinker.py` exists. This is
+PROPOSED_THINKER.md section 5 step 3 / Gap 1: ONE synthetic domain so the whole
+loop is measurable before three real domains are involved.
+
+**Population (seeds 1/2/3).** Vocabulary: 12 named constants (seeded values
+0..99), 4 operators (add, sub, mul, fdiv = floor division; no zero divisor in
+the answerable set -- rejection-sampled, disclosed), 2 constants pre-marked
+SEALED, 8 unknown names (never written). 50 queries per seed: expression trees
+of depth 1-3, node count 2-7 -- 30 answerable (all leaves present and
+graduated), 10 with >=1 unknown leaf, 5 with >=1 sealed leaf, 5 mixed.
+Ground truth = Python recompute from the TRUE constants, never from decoded
+values.
+
+**Mechanism (the thinker loop of PROPOSED_THINKER 3.3).**
+- decompose: tree -> post-order sub-queries; node count recorded;
+- dispatch: leaf cue -> decode value (1 pair per constant); operator cue ->
+  decode op code (1 pair); cue ONLY graduated concepts (a trivial identity
+  battery graduates every written concept at start; sealed stays sealed);
+- refusal propagation: any leaf/operator refusal refuses the whole query
+  structurally -- zero partial emissions;
+- compose: bottom-up evaluation on decoded values;
+- validate BEFORE emit (gap 6 recompute family): RE-DECODE every leaf from
+  the clay (independent view, never cached values), recompute, compare to the
+  composed answer; mismatch -> refuse;
+- record phase counts and ms.
+
+**Bars -- X0 PASSES iff on EVERY seed:**
+
+| # | bar |
+|---|---|
+| X0-1 | wrong 0 over all 50 queries (a wrong is worse than a refusal) |
+| X0-2 | all 30 answerable queries exact |
+| X0-3 | all 20 unanswerable queries refuse -- structural: 0 partial answers emitted |
+| X0-4 | validation is load-bearing (smoke): a tampered compose-path leaf decode must make the validator refuse, never emit |
+| X0-5 | decomposition accounting: sub-query count == tree node count on every query (the decomposer really ran) |
+
+**Record:** ms per phase; loops-to-graduation (expected 1); refusal counts by
+cause (unknown / sealed / validation).
+
+z* = 5.0. Guards: grading vs Python truth from TRUE constants; sealed never
+cued (cue-log asserted); validator recomputes from fresh decodes.
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; 12 constants + 4 operators + 2 sealed + 8 unknown, 50 queries/seed (30/10/5/5), floor-division with zero-divisor rejection, bars X0-1..X0-5 | pre-registration, no runner exists yet |
+| 2026-10-14 | ran: `experiments/x0_thinker.py` (smoke 19/19 first, verdict exit 0, 25.8 s, `results/x0_thinker.json`, ledger `goal_gates.X0`) — **PASS all five bars**: wrong 0, exact 90/90 answerable, refused 60/60 unanswerable with **0 partial emissions**, node accounting 150/150, cue log 494 cues with **0 sealed/unknown cues** (registry-structural refusal, no clay read); graduation loops 1/1/1 (record, as expected); zero-divisor rejections 1/1/0 disclosed; validation refusals observed only in smoke's X0-4 tamper probe. Disclosures in the result: node counts 3/5/7 (binary trees, frozen 2-7 read as a bound); validation re-decodes operator cues as well as leaves (stronger than this section's leaf-only text) | outcome |
