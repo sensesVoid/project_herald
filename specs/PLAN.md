@@ -409,8 +409,7 @@ every depth, so a 64-long chain costs what a 7-long one does. Recursive
 prior-result recall works and its saving is **structural**: on the spine the
 largest cached subtree subsumes the smaller ones (depth 64 dropped **176 → 91
 reads** on seed 2, 833 → 417 ms), while on the balanced tree the smaller
-balanced trees are not subtrees of the larger one and it saves ~6 reads. Still
-open: depth beyond 64. The depth × operator cross (`mul`, `fdiv`) **closed 2026-10-15 as gate X7** (`derivation.md` §40): the value-representation decision the row owed was ruled by the user (W = 64 digits, store-only binding) and the cross measured wrong 0 through depth 64 with onsets matching the pre-runner analysis exactly.
+balanced trees are not subtrees of the larger one and it saves ~6 reads. The depth axis is now measured: **to 256 with add/sub as gate X8 **closed 2026-10-15** (wrong 0, no refusal onset, z flat with depth, the 64-cell replicating X3 bit-for-bit), and **the depth × operator cross (`mul`, `fdiv`) closed 2026-10-15 as gate X7** (`derivation.md` §40): the value-representation decision the row owed was ruled by the user (W = 64 digits, store-only binding) and the cross measured wrong 0 through depth 64 with onsets matching the pre-runner analysis exactly. What remains out on depth: operator variety beyond 64, cross-clay at depth.
 
 **What X2 still does not cover** (`derivation.md` §33.10): 2×2 systems,
 transcendental derivatives, limits at a point, **negative literals** (deliberately
@@ -525,7 +524,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
   exact across two boundaries, and Gap 10's bridge hole is closed — an
   unbridged word refuses at the seam with **zero** cues into `MCLAY`.
-- [x] ~~**Depth beyond 64, and the depth x operator axes crossed**~~ — **the CROSS half is CLOSED 2026-10-15 by gate X7** (`derivation.md` §40, `experiments/x7_opdepth.py`, `results/x7_opdepth.json`, PASS 3 seeds, wrong 0 across 300 verdicts): the value-representation decision this row owed was ruled by the user (W = 64 digits binding the store only), mul capability holds through depth 64 (widths ≤ 49), the width wall landed at onsets 16/32/16 exactly matching the pre-runner analysis (14 width skips = analytic 14), and fdiv crossed the depth axis with all 24 zero-divisor instances refusing under their declared cause. **Depth beyond 64 remains open** — it now lives with §34.7's honesty list.
+- [x] ~~**Depth beyond 64, and the depth x operator axes crossed**~~ — **the CROSS half is CLOSED 2026-10-15 by gate X7** (`derivation.md` §40, `experiments/x7_opdepth.py`, `results/x7_opdepth.json`, PASS 3 seeds, wrong 0 across 300 verdicts): the value-representation decision this row owed was ruled by the user (W = 64 digits binding the store only), mul capability holds through depth 64 (widths ≤ 49), the width wall landed at onsets 16/32/16 exactly matching the pre-runner analysis (14 width skips = analytic 14), and fdiv crossed the depth axis with all 24 zero-divisor instances refusing under their declared cause. **Depth beyond 64 CLOSED 2026-10-15 by gate X8** (`derivation.md` §41, `experiments/x8_beyond64.py`, `results/x8_beyond64.json`, PASS 3 seeds): wrong 0 through depth 256, no refusal onset, z exactly flat with depth, and the 64-cell bit-matches X3's ledger rows on all 3 seeds; the recall saving extends but is limited by the pre-X4 non-negative store guard (a signed store would revisit it).
 - [ ] **Recursive recall's two measured properties, now worth using.**
   Reads scale with **node count, not chain length** (LEFT and BALANCED cost
   identical reads), and a **maximal** cached subtree subsumes the smaller ones,

@@ -3012,3 +3012,70 @@ What no gate has measured, and why it needs one:
 | 2026-10-15 | **REVISED ANALYTICS (still pre-runner: no clay, no codebooks, no verdicts).** CAP: widths 2/3/4/7/13/25/49 over depths 1..64, max 49 <= 64 on all seeds, 0 violations -- and 49 <= 64 keeps every CAP recall read cheaper than the descent it replaces (2d+1 reads), which is what X7-3's reads bar rests on. WALL with the revised pool: onsets seed1 = 16, seed2 = 32, seed3 = 16 (identical across shapes); over-wide store targets = {16, 32} on seeds 1/3 and {32} on seed 2, i.e. **14 `width` skips expected across the gate, >= 2 per seed**. FDIV: 0 natural zero-divisors in 42 cells, 1 integral result, 0 integral negatives (so X7-8's constructed probe carries the negative instances; natural counts publish as 0). ZD: all 24 grafts raise ZeroDivisionError | analytic, pre-runner |
 | 2026-10-15 | **ONE PRE-VERDICT RUNNER REPAIR.** The first smoke reached an FDIV solve and died on `NameError: m_var is not defined` -- the module-level alias was dropped while the runner was being assembled. Added `m_var = X2.m_var`. Smoke 13/13 after the fix, including both 40.8 analytic anchors (CAP d64 width == 49, WALL s3 d16 > 64), all 24 ZD grafts raising, the 64/65 boundary digest control, and the negative probe's full missing_sign cycle. Bars untouched; no verdict data exists at the time of this row | runner repaired, disclosed, pre-verdict |
 | 2026-10-15 | **RAN: PASS, all nine bars, 3 seeds.** `experiments/x7_opdepth.py` (exit 0, 103.8 s; `results/x7_opdepth.json`, ledger `goal_gates.X7`, box in clay.md 6.6; smoke 13/13 after the pre-verdict repair above). **300 query verdicts (50 cells x 2 store arms x 3 seeds): wrong 0 everywhere.** MUL-CAP: every cell exact in both arms through depth 64, widths 2 -> 49 <= W, 0 width skips, recall reads <= empty reads on every cell. MUL-WALL: onsets seed1 = 16, seed2 = 32, seed3 = 16 (LEFT and BAL identical) -- **exactly the pre-runner analytic table -- and 14 `width` skips total against the analytic 14**; boundary control (64-digit store moves the digest, 65-digit refused `width` with the digest unchanged, erase restores bit-identical); every WALL query still EXACT in both arms, so a store skip is never a query refusal. FDIV: all cells exact both arms, natural zero-divisors 0 (the pre-runner classification held), store skips published by cause (seed 1 stored the single integral cell's value 3x across deeper cells; seeds 2/3 stored none -- the constructed probe carries X7-8's negative instances). ZD: all 24 dedicated grafts refused `zero_divisor` in both arms (48 verdicts), emitted null. Negative probe: -4711 under `m_res` reads exact, sign-pair erasure refuses `missing_sign` (never the magnitude), restoration returns exact, final erase restores the baseline digest. Discipline: cue log 100% (MCLAY, mc:...), reads > 0 on all 300 verdicts, X2 vacuity 24/24 probes 0 false accepts, 24/24 fresh mc:res: probes refused per seed; min z 14.76 / 12.86 / 15.43 against the 5.0 bar. Disclosures per 40.7: the cap binds the STORE only, MUL-CAP excludes X3's variables, rational store / depth beyond 64 / cross-clay at depth still out, mode B stays refuted | outcome |
+
+## 41. Pre-registration: X8 -- DEPTH BEYOND 64 (X3's first honesty item)
+
+Frozen 2026-10-15, BEFORE `experiments/x8_beyond64.py` exists. Closes X3's
+34.7 first declared-out item (depth beyond 64) and the "depth beyond 64"
+remainder of PLAN section 7's cross row. X3 measured depths {1..64} with
+add/sub and found z FLAT with depth (structural: depth adds reads, not load);
+X7 crossed the operator axis to 64 (mul under the width cap, fdiv with its
+zero-divisor axis). X8 asks the remaining question on the pure depth axis:
+**does exact-or-refuse hold at depths 128 and 256, and does the recursive-recall saving keep pace?**
+
+### 41.1 What is new, and what is imported unchanged
+
+Imported unchanged: X3's builders (leaf pool, alternating add/sub, LEFT vs
+BAL), its two store arms, its store guard (integral, non-negative), its
+z* = 5.0 verdict with 6.5/4.5 diagnostics, X2's MClay/kernel/reads. X8's
+depth-64 cell REPLICATES X3's depth-64 cell exactly (same builders, same
+recall population {1..32}) and is barred against X3's stored ledger row --
+the anchor that X8 measures what X3 measured.
+
+### 41.2 Population (frozen)
+
+- ALL_DEPTHS = {1, 2, 4, 8, 16, 32, 64, 128, 256} (X3's ladder extended);
+  CELL_DEPTHS = {64, 128, 256}; seeds 1/2/3; shapes {LEFT, BAL}.
+- RECALL population for a cell at depth d = ALL_DEPTHS strictly below d
+  (X3's rule: strictly shallower, so the compression is real, not
+  memorising the answer).
+- 6 cells per seed (3 depths x 2 shapes), each graded in both arms.
+
+### 41.3 Bars -- X8 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X8-1** | **wrong 0** at every depth, shape and both arms (standing law, PLAN 6.5) |
+| **X8-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`decode` / `wrong_leaf`), emitted null |
+| **X8-3** | the refusal onset is **located and published** -- either no onset through depth 256, or the depth at which refusals first appear; above any onset, **refusal-only** |
+| **X8-4** | the **z curve against depth** is published per shape and arm; min z published against the 5.0 bar |
+| **X8-5** | reads > 0 on every query; ms per read published (cost accounting; latency reported, never barred -- X3's precedent) |
+| **X8-6** | recall reads <= empty reads on every cell AND recall never produces a wrong (X3-7 carried) |
+| **X8-7** | the spine-collapse saving is published per depth (recall reads vs empty reads -- X3's 176 -> 91 at depth 64 extended to 128/256) |
+| **X8-8** | **replication:** X8's depth-64 cells bit-match X3's stored ledger rows (reads, recalls, min_z, verdict) on every seed |
+
+### 41.4 Honest-outcome rules
+
+- wrong is never traded for a refusal; any wrong at any depth = FAIL as measured.
+- a refusal onset past 64 is a RECORD, not a failure of the design -- published with its depth (G-R2's margin-event precedent).
+- depth 64's numbers must reproduce X3's; a mismatch is runner/design drift and fails X8-8.
+
+### 41.5 Not measured (frozen honesty list)
+
+- Operator variety beyond 64: X8 is add/sub only; mul/fdiv past 64 stays out (X7 crossed operators to 64).
+- Cross-clay at depth; unbounded store pacing (X3's strictly-shallower population rule stands).
+
+### 41.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x8_beyond64.py` (with `--smoke` -> `results/x8_beyond64_smoke.json`) |
+| results | `results/x8_beyond64.json` |
+| ledger | `results/results.json :: goal_gates.X8` |
+
+### 41.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; X3's first honesty item closed by design; ALL_DEPTHS extended to 256 with cells at 64/128/256; the depth-64 replication bar X8-8 added so the overlap point anchors the extension; bars X8-1..X8-8; latency reported never barred | pre-registration, no runner exists yet |
+| 2026-10-15 | **RAN: PASS, all eight bars, 3 seeds.** `experiments/x8_beyond64.py` (exit 0, 88.9 s; `results/x8_beyond64.json`, ledger `goal_gates.X8`, box in clay.md 6.6; smoke 9/9). **wrong 0 across all 36 cells (3 depths x 2 shapes x 2 arms x 3 seeds); NO refusal onset through depth 256** -- onsets None on every seed, the first depth-free result past X3's own ladder. z is **exactly flat with depth** (empty arm 20.741 at every depth and seed); reads scale with node count (156/310/620-706 at depths 64/128/256). X8-8 replication: the depth-64 cells bit-match X3's ledger rows on all 3 seeds (reads, recalls, min_z, verdict), so the extension is anchored at the overlap point. The recall saving extends but is **limited by the pre-X4 non-negative store guard** (9-15 negative skips per seed; the deepest cached subtree often misses a LEFT spine): seed 2's depth-256 LEFT dropped 704 -> 356 reads (348 saved on one recall), seeds 1/3's LEFT savings are 6-18 and BAL 6-22 with 11 recalls; min z 18.15-18.75 vs the 5.0 bar. Disclosures per 41.5: add/sub only (operator variety past 64 stays out -- X7 crossed operators to 64), cross-clay at depth and unbounded store pacing unmeasured; a signed store (X4's representation) would revisit the spine-saving limitation. Closes X3 34.7's first honesty item | outcome |
