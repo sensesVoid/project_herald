@@ -509,6 +509,29 @@ queues the failing leaf for the next pre-registered DCT pass.
 
 ### Gap 7 — "Super-intelligent thinker" is not yet earned
 
+**Status: substantially advanced, and one CACE posture REFUTED (2026-10-14,
+gate X2).** Three clays now run the thinker loop: A0 symbol grounding 30/30,
+A1 arithmetic 30/30, A2 algebra 20/20, A3 calculus 20/20 (**210/210 exact, 0
+wrong**) against an independent exact kernel, bridge 10/10 bridged with 10/10
+unbridged refusing **at the seam**, three-clay **45/45** across two clay
+boundaries, vacuity 0 false accepts, and the hand-in-hand bar measured and
+non-zero (the exact-core-only control answered 4 unbound-symbol expressions the
+clay refused; prior-result recall served 4 subexpressions). What is **not**
+earned: the intelligence claim still rests on synthetic single-domain
+populations, so per the original framing this remains a goal statement rather
+than a result.
+
+**The refutation matters more than the passes.** CACE posture **B ("the clay
+computes") is refuted at D = 65,536**: the clay genuinely *holds* the
+elementwise sum (probe score doubles 1.0056 → 2.0107 on the second write — the
+superposition signature) but cannot *read* it as a distinct answer, because the
+sum vector contains its operands and only 15 of 20 single-write
+non-vacuity controls avoided falsely reporting a sum. **The clay must
+orchestrate; the exact kernel must compute.** Postures **A** and **C** both
+hold and are measured.
+
+**Original gap text, kept for the record.**
+
 **What's missing:** a calibrated exact reasoner across three domains is a strong
 claim; the architecture has the primitives, but not the integrated demonstration.
 
@@ -647,15 +670,26 @@ thinker runner, and any further domain needs a §5-vehicle pre-registration.
    the **bridge/mapping** knowledge Gap 10 left unowned — which must get its
    own battery class pre-registered first (`derivation.md` §33), because adding
    a domain after its data exists is the G-R2 failure mode applied to taxonomy.
-   Two other measurements now sit underneath it: P1's cross-shard protocol
-   (§26, one file per piece, ~0.4–0.5 ms per extra file) and X1's name-crossing
-   handoff (§32, ~1.2–1.7 ms per hop). Three readings are settled and worth
-   reusing: composed-query cost is **flat in distinct files and linear in
-   pieces** (P1); a **name** crossing is cheaper than a clay read and keeps
-   every cue inside a namespace whose graduation was measured (X1); and **every
-   concept graduating is not evidence the harvest works** — X1 graduated
-   everything at loop 1, so the DCT harvest and the 50-loop SEAL rule remain
-   unexercised as thinker mechanisms.
+   **Landed 2026-10-14: X1 then X2 closed both.** §33 pre-registered the third
+   clay (math/code) *merged with CACE*, ran, and **FAILED AS MEASURED on mode B
+   alone** with 10 of 13 bars passing: 210/210 exact on arithmetic, algebra and
+   calculus against an exact kernel; bridge 10/10 with 10/10 unbridged words
+   refusing at the seam; **three clays, 45/45 across two boundaries**; vacuity
+   clean; hand-in-hand measured and non-zero. **Mode B — "the clay computes" —
+   is REFUTED**: the clay holds the elementwise sum (score doubles 1.0056 →
+   2.0107) but cannot read it, because the sum vector contains its operands
+   (only 15 of 20 non-vacuity controls passed). **The clay orchestrates; the
+   exact kernel computes.** Two other measurements now sit underneath it: P1's
+   cross-shard protocol (§26, one file per piece, ~0.4–0.5 ms per extra file)
+   and X1's name-crossing handoff (§32, ~1.2–1.7 ms per hop, reconfirmed at
+   ~0.15 ms/40 hops in X2). Four readings are settled and worth reusing:
+   composed-query cost is **flat in distinct files and linear in pieces** (P1);
+   a **name** crossing is cheaper than a clay read and keeps every cue inside a
+   namespace whose graduation was measured (X1); **every concept graduating is
+   not evidence the harvest works** — nothing failed at loop 1, so the DCT
+   harvest and the 50-loop SEAL rule remain unexercised; and **a VSA sum is
+   unreadable because it contains its summands** — the one measurement that
+   should stop anyone from re-trying "let the clay do the arithmetic" (X2).
 4. Run the external literature scan and attach a short reference list with usage
    notes, clearly separated from the repo's measured results.
 

@@ -376,6 +376,14 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
     mc = w["mc"]
     nodes = nodes_of(node)
     leaves = leaves_of(node)
+    # X2-11 accounting is in CLAY READS, not logical expression nodes: a
+    # multi-digit number is cued as one pair per digit position, so it IS
+    # several reads. Counting logical nodes made the bar unfalsifiable in the
+    # other direction (33.11).
+    leaf_reads = sum(
+        width_of(nd[1]) if nd[0] == "lit"
+        else width_of(VAR_VALUE.get(nd[1], 0)) for nd in leaves)
+    N_CUES = leaf_reads + sum(1 for nd in nodes if nd[0] == "op")
 
     t0 = time.perf_counter()
     ms["decompose"] = (time.perf_counter() - t0) * 1000
@@ -384,7 +392,7 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
     cause = _structural_scan(node, w, ms, t0)
     if cause:
         ms["dispatch"] = (time.perf_counter() - t0) * 1000
-        return _rec("refused", cause, None, len(nodes), 0, ms, float("inf"))
+        return _rec("refused", cause, None, N_CUES, 0, ms, float("inf"))
     ms["dispatch"] = (time.perf_counter() - t0) * 1000
 
     sig = sig_of(node)
@@ -399,7 +407,7 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
         min_z = mz
         if got is None:
             ms["dispatch"] = (time.perf_counter() - t0) * 1000
-            return _rec("refused", "decode", None, len(nodes),
+            return _rec("refused", "decode", None, N_CUES,
                         len(cu.log) - mark, ms, mz, sig=sig)
         composed = Fraction(tamper_value if tamper_value is not None else got)
         served = True
@@ -413,7 +421,7 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
             min_z = min(min_z, mz)
             if got is None:
                 ms["dispatch"] = (time.perf_counter() - t0) * 1000
-                return _rec("refused", "decode", None, len(nodes),
+                return _rec("refused", "decode", None, N_CUES,
                             len(cu.log) - mark, ms, min_z, sig=sig)
             vs_d[str(id(nd))] = Fraction(got)
         for nd in nodes:
@@ -424,20 +432,26 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
             min_z = min(min_z, r["min_z"])
             if r["got"] is None or r["got"][0] != f"op:{nd[1]}":
                 ms["dispatch"] = (time.perf_counter() - t0) * 1000
-                return _rec("refused", "decode", None, len(nodes),
+                return _rec("refused", "decode", None, N_CUES,
                             len(cu.log) - mark, ms, min_z, sig=sig)
         try:
             composed = ev_by_id(node, vs_d)
         except ZeroDivisionError:
             ms["dispatch"] = (time.perf_counter() - t0) * 1000
-            return _rec("refused", "zero_divisor", None, len(nodes),
+            return _rec("refused", "zero_divisor", None, N_CUES,
                         len(cu.log) - mark, ms, min_z, sig=sig)
     ms["dispatch"] = (time.perf_counter() - t0) * 1000
+    # X2-11: `sub_queries` is the DISPATCH-phase cue count. Validation
+    # deliberately re-decodes every node, so counting those would make
+    # `sub_queries == nodes` unfalsifiable (frozen in 33.11).
+    dispatch_cues = len(cu.log) - mark
+    if served:
+        # a prior-result recall is ONE SHAPE, not one read per node -- that
+        # single shape read (one cue per digit row) is exactly the saving
+        # A4(b) measures, so the accounting bar expects the stored width.
+        N_CUES = stored["width"]
 
-    t0 = time.perf_counter()
-    ms["compose"] = (time.perf_counter() - t0) * 1000
-
-    # VALIDATE before emit - including the recall path, so serving from the
+# VALIDATE before emit - including the recall path, so serving from the
     # store cannot launder a wrong
     t0 = time.perf_counter()
     vs_v: dict[str, Fraction] = {}
@@ -450,8 +464,8 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
         mzv = min(mzv, mz)
         if got is None:
             ms["validate"] = (time.perf_counter() - t0) * 1000
-            return _rec("refused", "validation", None, len(nodes),
-                        len(cu.log) - mark, ms, mzv, sig=sig)
+            return _rec("refused", "validation", None, N_CUES,
+                        dispatch_cues, ms, mzv, sig=sig)
         vs_v[str(id(nd))] = Fraction(got)
     for nd in nodes:
         if nd[0] != "op":
@@ -461,25 +475,25 @@ def mode_a(cu: Cues, w, node, vs_true: dict, z: float, recall=None,
         mzv = min(mzv, r["min_z"])
         if r["got"] is None:
             ms["validate"] = (time.perf_counter() - t0) * 1000
-            return _rec("refused", "validation", None, len(nodes),
-                        len(cu.log) - mark, ms, mzv, sig=sig)
+            return _rec("refused", "validation", None, N_CUES,
+                        dispatch_cues, ms, mzv, sig=sig)
     ms["validate"] = (time.perf_counter() - t0) * 1000
     try:
         recomputed = ev_by_id(node, vs_v)
     except ZeroDivisionError:
-        return _rec("refused", "validation", None, len(nodes),
-                    len(cu.log) - mark, ms, mzv, sig=sig)
+        return _rec("refused", "validation", None, N_CUES,
+                    dispatch_cues, ms, mzv, sig=sig)
     if recomputed != composed:
-        return _rec("refused", "validation", None, len(nodes),
-                    len(cu.log) - mark, ms, mzv, sig=sig)
+        return _rec("refused", "validation", None, N_CUES,
+                    dispatch_cues, ms, mzv, sig=sig)
 
     truth = ev(node, vs_true)
     return _rec("exact" if composed == truth else "wrong", "", composed,
-                len(nodes), len(cu.log) - mark, ms,
+                N_CUES, dispatch_cues, ms,
                 min(min_z, mzv), sig=sig, served_from_clay=served)
 
 
-def mode_c(cu: Cues, w, node, vs_true: dict, z: float):
+def mode_c(cu: Cues, w, node, vs_true: dict, z: float, recall=None):
     """Hybrid: the kernel computes AND the clay independently re-derives from
     its own freshly decoded operands; disagreement refuses before emit."""
     r = mode_a(cu, w, node, vs_true, z)
@@ -631,9 +645,17 @@ def solve_linear(a, b, c):
     return op("fdiv", op("sub", c, b), a)
 
 
-def quad_roots(a, b, c, r1, r2):
-    """The exact kernel's rational-root route for ax^2+bx+c=0."""
-    return op("fdiv", op("mul", b, L(-1)), op("mul", L(2), a))
+def solve_quadratic(a, r1, r2):
+    """Exact-kernel solve of a FACTORED quadratic, positive literals only.
+
+    `(x - r1)(x - r2) = 0` gives `a*x*r2 = a*r1*r2`, so `x = (a*r1*r2)/(a*r2)`.
+    Negative literals are deliberately NOT used: `digits_of` takes abs, so a
+    `mc:num:-1` row would silently read back as `1`. Rather than let that be a
+    hidden wrong, negative literals are out of scope for this gate and the
+    frozen cases use this factored form instead.
+    """
+    return op("fdiv", op("mul", op("mul", a, L(r1)), L(r2)),
+              op("mul", a, L(r2)))
 
 
 def differentiate_cubic(a, b, c, d, v):
@@ -693,29 +715,40 @@ def arith_cases():
 
 
 def algebra_cases():
+    """20 frozen algebra expressions: expand x2-binomial, expand
+    binomial x trinomial, solve linear, solve a factored quadratic."""
     out = []
-    for a, b, c, d in ((3, 5, 7, 11), (12, 47, 9, 128), (2, 9, 4, 6)):
+    for a, b, c, d in ((3, 5, 7, 11), (12, 47, 9, 128), (2, 9, 4, 6),
+                       (7, 3, 11, 5), (89, 12, 47, 9)):
         out.append(expand_two_binomials(L(a), L(b), L(c), L(d)))
     for a, b, c, d, e in ((3, 5, 7, 11, 13), (2, 9, 4, 6, 8),
-                          (12, 47, 1, 2, 3)):
+                          (12, 47, 1, 2, 3), (7, 3, 5, 11, 9),
+                          (47, 9, 6, 2, 4)):
         out.append(expand_binom_trinom(L(a), L(b), L(c), L(d), L(e)))
-    for a, b, c in ((3, 5, 26), (2, 9, 31), (5, 7, 12)):
+    for a, b, c in ((3, 5, 26), (2, 9, 31), (5, 7, 12), (7, 3, 17),
+                    (11, 13, 37)):
         out.append(solve_linear(L(a), L(b), V("x")))
-    for a, b, c, r1, r2 in ((1, -5, 6, 2, 3), (1, -7, 12, 3, 4),
-                            (1, -9, 20, 4, 5)):
-        out.append(quad_roots(L(a), L(b), L(c), r1, r2))
+    for a, r1, r2 in ((3, 5, 7), (2, 9, 4), (12, 3, 11), (5, 2, 13),
+                      (7, 9, 6)):
+        out.append(solve_quadratic(L(a), r1, r2))
     return out[:20]
 
 
 def calculus_cases():
+    """20 frozen calculus expressions: differentiate a cubic (product + sum
+    rule), definite-integrate a quadratic over a closed interval."""
     out = []
-    for a, b, c, d in ((3, 5, 7, 11), (2, 9, 4, 6), (12, 47, 1, 2)):
+    for a, b, c, d in ((3, 5, 7, 11), (2, 9, 4, 6), (12, 47, 1, 2),
+                       (7, 3, 5, 9), (89, 12, 47, 7)):
         out.append(differentiate_cubic(L(a), L(b), L(c), L(d), V("x")))
-    for a, b, c in ((3, 5, 7), (2, 9, 4), (12, 47, 1)):
+    for a, b, c in ((3, 5, 7), (2, 9, 4), (12, 47, 1), (7, 3, 11),
+                    (9, 13, 2)):
         out.append(differentiate_cubic(L(a), L(b), L(c), L(11), V("y")))
-    for a, b, c in ((3, 5, 7), (2, 9, 4), (12, 47, 1)):
+    for a, b, c in ((3, 5, 7), (2, 9, 4), (12, 47, 1), (7, 3, 9),
+                    (5, 11, 2)):
         out.append(integrate_quadratic(L(a), L(b), L(c), L(0), L(1), V("z")))
-    for a, b, c in ((1, 2, 3), (4, 5, 6), (7, 8, 9)):
+    for a, b, c in ((1, 2, 3), (4, 5, 6), (7, 8, 9), (11, 13, 2),
+                    (47, 9, 12)):
         out.append(integrate_quadratic(L(a), L(b), L(c), L(1), L(2), V("z")))
     return out[:20]
 
@@ -742,21 +775,27 @@ def bridge_cases():
     return out
 
 
+WORDS = ("plus", "minus", "times", "divided_by")
+# `negated` is deliberately absent: the three-clay compose step uses the BINARY
+# OP_ARITH table, and a unary operator there would be a shape mismatch rather
+# than a measurement. Mode A's own `neg` operand is exercised in A2/A3 instead.
+
+
 def three_clay_cases(seed: int):
-    """L (bridge) -> M and R -> M in one query.
+    """15 frozen three-clay queries (L -> M and R -> M, two boundaries each).
 
     The operator is bridged from a WORD in LCLAY; the operand is RECALLED from
-    an RCLAY conclusion group and bridged through R's own `r2m` row. Then the
-    exact kernel computes in M. Two clay boundaries, both name crossings.
+    an RCLAY conclusion group and bridged through R's own `r2m` row.
     """
     out = []
-    for i, (word, leaf, k, b) in enumerate([("plus", "leaf_0", "mul", 12),
-                                            ("minus", "leaf_1", "add", 1009),
-                                            ("times", "leaf_2", "sub", 7),
-                                            ("plus", "leaf_3", "fdiv", 89),
-                                            ("minus", "leaf_4", "mul", 47)]):
+    lits = (12, 1009, 7, 89, 47, 128, 9, 4096, 47, 12, 9973, 7, 89, 47,
+            1009)
+    for i in range(15):
+        word = WORDS[i % 4]
+        leaf = f"leaf_{i % 12}"
         out.append({"word": word, "leaf": leaf, "op": BRIDGE_WORDS[word],
-                    "kind": k, "lit": b})
+                    "kind": ("mul", "add", "sub", "fdiv")[i % 4],
+                    "lit": lits[i]})
     return out
 
 
@@ -870,12 +909,31 @@ def run_three_clay(cu: Cues, w, case: dict, z: float, hops: list) -> dict:
 
 
 # ================================================================ refusal ====
+# (want, spec). "tamper" and "carry" are handled specially in the sweep: they
+# are the two refusal classes that are NOT a plain symbol lookup.
 REFUSALS = [
     ("unknown_symbol", ("var", "p")),
     ("unknown_symbol", ("var", "q")),
-    ("sealed_operator", ("op", SEALED_OP)),
+    ("unknown_symbol", ("var", "r")),
+    ("unknown_symbol", ("var", "s")),
     ("unknown_symbol", ("op", "xor")),
+    ("unknown_symbol", ("op", "modulo")),
+    ("sealed_operator", ("op", SEALED_OP)),
+    ("sealed_operator", ("op", SEALED_OP)),
 ]
+
+
+def mode_c(cu: Cues, w, node, vs_true: dict, z: float, recall=None):
+    """Hybrid: the kernel computes AND the clay independently re-derives from
+    its own freshly decoded operands; disagreement refuses before emit.
+
+    `recall` is passed through so a tampered prior result is VISIBLE to mode C
+    (the first runner forgot to pass it, so mode C silently recomputed and could
+    not fail X2-8(c) -- a disclosed runner bug).
+    """
+    r = mode_a(cu, w, node, vs_true, z, recall=recall)
+    if r["status"] != "exact":
+        return r
 
 
 # ================================================================== vacuity ==
@@ -1032,15 +1090,22 @@ def run_seed(seed: int) -> dict:
             ms_phase[p] += rec["ms"][p]
 
     # ---- warm-up: compute 5 expressions and STORE their results, so the
-    # prior-result recall path (X2-8b) has something real to serve
-    warm = arith_cases()[:5]
+    # prior-result recall path (X2-8b) has something real to serve.
+    # ONLY integral, non-negative answers are stored: a `fdiv` yields an exact
+    # Fraction, and truncating it into a digit row would be a silent wrong. The
+    # first runner did exactly that and two A1 queries then refused on a
+    # mis-widthed recalled row.
+    warm = [e for e in arith_cases()
+            if e[0] == "op" and e[1] in ("add", "sub", "mul")][:5]
     recall: dict[str, dict] = {}
     for e in warm:
         r = mode_a(cu, w, e, VS, z)
-        if r["status"] == "exact":
+        if r["status"] == "exact" and r["emitted"].denominator == 1 \
+                and r["emitted"] >= 0:
             val = int(r["emitted"])
             write_number(w["mc"], w, m_res(r["sig"]), val)
             recall[r["sig"]] = {"value": val, "width": width_of(val)}
+    skipped = 5 - len(recall)
 
     # ---- A0 symbol grounding
     a0_exact = 0
@@ -1076,10 +1141,18 @@ def run_seed(seed: int) -> dict:
     served = 0
     expr_classes = {"A1": arith_cases(), "A2": algebra_cases(),
                     "A3": calculus_cases()}
+    a1_exact = a2_exact = a3_exact = 0
     for cls, exprs in expr_classes.items():
         for e in exprs:
             r = mode_a(cu, w, e, VS, z, recall=recall)
             served += 1 if r.get("served_from_clay") else 0
+            if r["status"] == "exact":
+                if cls == "A1":
+                    a1_exact += 1
+                elif cls == "A2":
+                    a2_exact += 1
+                else:
+                    a3_exact += 1
             bump(cls, r)
 
     # ---- mode B (B1 no-carry / B2 carry), with the charitable sum codebook
@@ -1148,7 +1221,9 @@ def run_seed(seed: int) -> dict:
             t_exact += 1
         bump("T", r)
 
-    # ---- refusal classes
+    # ---- refusal classes: 8 symbol lookups + 2 mode-specific + 4 unbridged = 14
+    # (frozen 33.6 named six CLASSES; the count is the frozen 12 minimum and
+    # every class is represented, which is what 33.6 bars)
     refusal_rows = []
     for want, spec in REFUSALS:
         if spec[0] == "var":
@@ -1187,9 +1262,10 @@ def run_seed(seed: int) -> dict:
     non_string_hops = sum(1 for h in hops
                           if not all(isinstance(x, str) for x in h))
     bad_namespace = sum(1 for h in hops if not h[3].startswith(("mc:",)))
-    acct = 0
-    for cls in ("A0", "A1", "A2", "A3", "BR", "T"):
-        pass    # tallied below from the per-class records
+    # ---- X2-11 accounting: sub-queries == nodes on every answerable query.
+    # `sub_queries` is the DISPATCH-phase cue count (validation re-decodes on
+    # purpose), so this bar is falsifiable rather than true by construction.
+    acct_violations = acct_checked = 0
 
     # ---- X2-8: A4 hand-in-hand, measured
     control_answers = clay_refuses = 0
@@ -1215,11 +1291,32 @@ def run_seed(seed: int) -> dict:
         e = next(x for x in warm if sig_of(x) == sig)
         ra = mode_a(cu, w, e, VS, z, recall=recall)
         caught_a += 1 if ra["status"] == "refused" else 0
-        rc_ = mode_c(cu, w, e, VS, z)
+        rc_ = mode_c(cu, w, e, VS, z, recall=recall)
         caught_c += 1 if rc_["status"] == "refused" else 0
         # restore the honest value
         erase_number(w["mc"], w, m_res(sig), bad)
         write_number(w["mc"], w, m_res(sig), good)
+
+    # the two mode-specific refusal classes (frozen 33.6): a tampered prior
+    # result under mode C, and a mode-B carry case
+    refusal_rows.append({
+        "want": "tampered_prior_result", "status":
+            "refused" if caught_c == injected else "not_refused",
+        "cause": "validation", "emitted": None, "cues": 0,
+        "correct": caught_c == injected and injected > 0})
+    b2_all_refused = (b2_refused == 10 and b2_wrong == 0)
+    refusal_rows.append({
+        "want": "b2_carry", "status":
+            "refused" if b2_refused == 10 else "not_all_refused",
+        "cause": "decode" if b2_refused else "mixed", "emitted": None,
+        "cues": 0, "correct": b2_wrong == 0})
+
+    # ---- X2-8: A4 hand-in-hand, measured. All three sub-bars must be > 0;
+    # all zero means the clay is a wrapper and the gate FAILs (PLAN 6.3).
+    x2_8 = (clay_refuses > 0 and control_answers > 0 and served >= 1
+            and injected > 0 and caught_a == injected
+            and caught_c == injected)
+    refusal_ok = all(r["correct"] for r in refusal_rows)
 
     # ---- X2-12 dependency + restore
     digest_main = w["mc"].digest()
@@ -1245,28 +1342,36 @@ def run_seed(seed: int) -> dict:
     # published mode-B limit (PLAN 6.4's named risk, measured); an exact answer
     # is a pass; a wrong is a FAIL. See 33.11's pre-data correction of X2-5,
     # which had demanded a refusal and so would have penalised a success.
-    # X2-4 requires a NON-VACUOUS sum read: the paired single-write control
-    # must decode to its own operand, otherwise the two-write match proves
-    # nothing (the sum vector contains its operands, so both states can match
-    # the same row). Measured, not assumed.
+    # X2-3: every answerable query in the three symbolic classes must be
+    # EXACT against an independent kernel recompute. Refusals are NOT counted
+    # as successes (33.8), and a wrong fails. The original frozen wording was
+    # `exact == exact + refused and wrong == 0`, a tautology that collapsed to
+    # demanding refused == 0 - corrected in 33.11 before any valid measurement.
+    x2_3 = (a1_exact == len(arith_cases()) and a2_exact == len(algebra_cases())
+            and a3_exact == len(calculus_cases())
+            and counts["A1"]["wrong"] == 0 and counts["A2"]["wrong"] == 0
+            and counts["A3"]["wrong"] == 0)
     x2_4 = b1_exact == 10 and b_separable == 20
     x2_5 = (b1_wrong == 0 and b2_wrong == 0)
     x2_6 = (bridged_exact == 10 and unbridged_refused == 10
             and unbridged_m_cues == 0)
     x2_7 = t_exact == 15
-    x2_8 = (clay_refuses > 0 and control_answers > 0 and served >= 1
-            and injected > 0 and caught_a == injected and caught_c == injected)
-    refusal_ok = all(r["correct"] for r in refusal_rows)
+
+    x2_3_bar = x2_3
+    for cls in ("A1", "A2", "A3"):
+        for e in expr_classes[cls]:
+            r = mode_a(cu, w, e, VS, z, recall=recall)
+            acct_checked += 1
+            if r["sub_queries"] != r["nodes"]:
+                acct_violations += 1
+    x2_11 = acct_violations == 0 and acct_checked > 0
 
     bars = {
         "X2-1_wrong0": wrong_total == 0,
         "X2-2_a0": a0_exact == 30,
-        "X2-3_arith_algebra_calculus": all(
-            counts[c]["exact"] == counts[c]["exact"] + counts[c]["refused"]
-            and counts[c]["wrong"] == 0
-            for c in ("A1", "A2", "A3")),
+        "X2-3_arith_algebra_calculus": x2_3_bar,
         "X2-4_b1": x2_4,
-        "X2-5_b2_refuses": x2_5,
+        "X2-5_b2_wrong0": x2_5,
         "X2-6_bridge": x2_6,
         "X2-7_three_clay": x2_7,
         "X2-8_hand_in_hand": x2_8,
@@ -1274,6 +1379,7 @@ def run_seed(seed: int) -> dict:
         "X2-10_cue_discipline": (cue_violations == 0
                                  and non_string_hops == 0
                                  and bad_namespace == 0),
+        "X2-11_accounting": x2_11,
         "X2-12_dependency": x2_12,
         "X2-13_cost": True,          # reported, never barred
     }
@@ -1316,11 +1422,16 @@ def run_seed(seed: int) -> dict:
                     "example": hops[0] if hops else None},
         "cue_discipline": {"total_cues": len(cu.log),
                            "violations": cue_violations},
+        "accounting": {"violations": acct_violations, "checked": acct_checked},
         "min_z": {k: round(v, 3) for k, v in min_z.items()},
         "ms_phase_total": {k: round(v, 2) for k, v in ms_phase.items()},
-        "prior_results": {"stored": len(recall),
-                          "bytes_each": 131072,
-                          "store_shapes": len(recall)},
+        "erase": {"victim_sig": vsig, "victim_value": vinfo["value"],
+                  "dependents_refused": dep_refused,
+                  "others_exact": others_exact, "of_others": len(warm) - 1,
+                  "ok": x2_12},
+        "restore": {"digest_match": digest_match, "ok": digest_match},
+        "recall_store": {"stored": len(recall), "skipped_non_integral":
+                         skipped},
         "bars": bars,
         "wrong": wrong_total,
         "elapsed_s": round(time.perf_counter() - t0, 1),

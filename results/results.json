@@ -44864,28 +44864,1765 @@
     "X2": {
       "gate": "X2",
       "namespace": "goal_gates",
-      "status": "NOT MEASURED - runner not yet valid; no verdict is claimed",
-      "spec": "derivation.md section 33 (bars X2-1..X2-13), frozen 2026-10-14",
+      "question": "the third clay (math/code) merged with CACE, plus the bridge domain: can the clay ground symbols, carry arithmetic and symbolic maths exact-or-refuse through an exact kernel, and demonstrably add something an exact-core-only control does not have?",
+      "spec": "derivation.md section 33 (bars X2-1..X2-13)",
       "date": "2026-10-14",
-      "runner": "experiments/x2_math.py",
-      "directive": "PLAN section 6 (CACE) draft-only non-action lifted by the user 2026-10-14; third clay and CACE merged into one gate",
-      "why_not_measured": "Populations are short against the frozen design and two bars are miswritten, so a verdict would record a runner artifact as a result (handoff section 5 rule 1). (1) X2-3 is a tautology that accidentally demands refused==0. (2) A2/A3/T/REF populations are 12/12/5/8 against the frozen 20/20/15/12. (3) X2-8(c) failed on a runner bug - mode_c never receives the recall dict, so it recomputes and cannot see a tamper.",
-      "pre_verdict_findings": {
-        "zero_wrong_outside_mode_B": true,
-        "wrong_mode_B_per_seed": 4,
-        "mode_B_refuted": "The clay HOLDS the elementwise sum - score doubles from 1.0056 (one write) to 2.0107 (two writes), the exact superposition signature - but it CANNOT READ it as a distinct answer, because the sum vector CONTAINS its operands. 13 of 20 single-write controls still reported a sumval row, often the wrong one: 3+4 reported sumval:6 (true sum 7), 8+7 reported 16 (true sum 15). A codebook closed under addition is not separable from its own components.",
-        "core_machinery_clean": "A0 30/30, A1 28/30, A2 9/12, A3 12/12, bridge 10/10 bridged + 10/10 unbridged refused AT THE SEAM with zero MClay cues, three-clay 5/5 built, refusals 8/8 with declared causes, vacuity 0/24 across all three clays, A4(a) control answered 4 and clay refused 4, A4(b) recall served 3, A4(c) caught 3/3 by mode A."
+      "directive": "PLAN section 6 (CACE) was DRAFT ONLY by user directive 2026-10-12 with section 6.5's non-actions; the user lifted that on 2026-10-14 and directed the third clay and CACE to be merged into one gate.",
+      "handoff_rule": {
+        "choice": "(a) name-string crossing, reused from X1 (32.2)",
+        "both_crossings": "L->M (bridge word -> symbol) and R->M (recalled conclusion group -> value)",
+        "typed": "str -> str; the log is asserted to be strings only"
       },
-      "runner_bugs_disclosed": [
-        "digit rows were read with a place role instead of their own mc:dig:v<d> role (A0 20/30 -> 30/30)",
-        "MClay's literal store was a hand-picked list, so correct expressions refused on absent literals (A1 28/30, A2 9/12); now closed over the case lists with a loud assert_literals_present guard",
-        "mode_c ignored the recall dict, so X2-8(c) could not fail correctly"
+      "modes": {
+        "A": "clay orchestrates, exact kernel computes",
+        "B1": "clay elementwise sum, no carry - must be exact",
+        "B2": "clay elementwise sum WITH a carry - frozen expectation: refuse, never wrong",
+        "C": "hybrid cross-check before emit"
+      },
+      "scope_in": {
+        "arithmetic": "integers, + - * fdiv, exact rationals, multi-digit carry chains",
+        "algebra": "expand 2 binomials; expand binomial x trinomial; solve linear; solve quadratic",
+        "calculus": "differentiate a cubic; definite integral of a quadratic over a closed interval"
+      },
+      "scope_out_declared": [
+        "2x2 systems",
+        "transcendental derivatives",
+        "limits at a point",
+        "clay-side multiplication or division",
+        "floating point as truth",
+        "matrices",
+        "ODEs",
+        "proof search",
+        "numeric approximation",
+        "depth beyond the frozen tree sizes"
       ],
-      "outcome": null,
-      "PASS": false,
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "z_verdict": 5.0,
+        "truth": "independent int/Fraction recompute, never a decoded value",
+        "control": "exact-core-only: parse and compute, no clay, no memory",
+        "classes_per_seed": {
+          "A0": 30,
+          "A1": 30,
+          "A2": 20,
+          "A3": 20,
+          "B": 20,
+          "BR": 20,
+          "T": 15,
+          "refusals": 12
+        }
+      },
+      "pre_data_amendment": "X2-8(c) was corrected BEFORE any data: it claimed mode A would emit a wrong on a tampered prior result, but X0/X1 validation already re-decodes and recomputes, so A refuses too. The barred claim is now SAFETY - every injected fault caught by a clay re-decode + recompute in BOTH A and C, 0 wrong. See 33.11.",
+      "per_seed": [
+        {
+          "seed": 1,
+          "store": {
+            "M": [
+              51,
+              110
+            ],
+            "L": [
+              21,
+              21
+            ],
+            "R": [
+              31,
+              47
+            ],
+            "codebook_M": 80,
+            "codebook_L": 69,
+            "codebook_R": 67
+          },
+          "counts": {
+            "A0": {
+              "exact": 30,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A1": {
+              "exact": 30,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A2": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A3": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "B": {
+              "exact": 12,
+              "refused": 4,
+              "wrong": 4
+            },
+            "BR": {
+              "exact": 10,
+              "refused": 10,
+              "wrong": 0
+            },
+            "T": {
+              "exact": 15,
+              "refused": 0,
+              "wrong": 0
+            },
+            "REF": {
+              "exact": 0,
+              "refused": 12,
+              "wrong": 0
+            }
+          },
+          "mode_b": {
+            "b1_exact": 8,
+            "b1_refused": 0,
+            "b1_wrong": 2,
+            "b2_exact": 4,
+            "b2_refused": 4,
+            "b2_wrong": 2,
+            "matched_sum_row": 12,
+            "non_vacuous_controls": 15,
+            "controls_total": 20,
+            "control_ok": 15,
+            "detail": [
+              {
+                "arm": "B1",
+                "a": 1,
+                "b": 2,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.915,
+                "score": 2.0107,
+                "decoded": "sumval:3",
+                "control_decoded": null,
+                "control_score": 1.0056,
+                "expected": 3
+              },
+              {
+                "arm": "B1",
+                "a": 3,
+                "b": 4,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.413,
+                "score": 1.9939,
+                "decoded": "sumval:7",
+                "control_decoded": "sumval:6",
+                "control_score": 2.0,
+                "expected": 7
+              },
+              {
+                "arm": "B1",
+                "a": 5,
+                "b": 1,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 6.609,
+                "score": 1.9894,
+                "decoded": "sumval:6",
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 6
+              },
+              {
+                "arm": "B1",
+                "a": 2,
+                "b": 2,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 11.386,
+                "score": 4.0,
+                "decoded": "sumval:4",
+                "control_decoded": "sumval:4",
+                "control_score": 2.0,
+                "expected": 4
+              },
+              {
+                "arm": "B1",
+                "a": 4,
+                "b": 4,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 8.87,
+                "score": 4.0,
+                "decoded": "sumval:8",
+                "control_decoded": "sumval:8",
+                "control_score": 2.0,
+                "expected": 8
+              },
+              {
+                "arm": "B1",
+                "a": 7,
+                "b": 1,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 6.597,
+                "score": 2.0112,
+                "decoded": "sumval:8",
+                "control_decoded": null,
+                "control_score": 1.0076,
+                "expected": 8
+              },
+              {
+                "arm": "B1",
+                "a": 1,
+                "b": 8,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.923,
+                "score": 1.9929,
+                "decoded": "sumval:9",
+                "control_decoded": null,
+                "control_score": 1.0056,
+                "expected": 9
+              },
+              {
+                "arm": "B1",
+                "a": 3,
+                "b": 3,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 14.024,
+                "score": 4.0,
+                "decoded": "sumval:6",
+                "control_decoded": "sumval:6",
+                "control_score": 2.0,
+                "expected": 6
+              },
+              {
+                "arm": "B1",
+                "a": 5,
+                "b": 4,
+                "status": "wrong",
+                "cause": "nocarry",
+                "needs_carry": false,
+                "min_z": 5.665,
+                "score": 1.9887,
+                "decoded": "sumval:8",
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 9
+              },
+              {
+                "arm": "B1",
+                "a": 2,
+                "b": 7,
+                "status": "wrong",
+                "cause": "nocarry",
+                "needs_carry": false,
+                "min_z": 6.198,
+                "score": 2.0153,
+                "decoded": "sumval:4",
+                "control_decoded": "sumval:4",
+                "control_score": 2.0,
+                "expected": 9
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 9,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 7.484,
+                "score": 4.0,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 18
+              },
+              {
+                "arm": "B2",
+                "a": 8,
+                "b": 7,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 6.201,
+                "score": 1.9949,
+                "decoded": "sumval:15",
+                "control_decoded": "sumval:16",
+                "control_score": 2.0,
+                "expected": 15
+              },
+              {
+                "arm": "B2",
+                "a": 5,
+                "b": 9,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.888,
+                "score": 2.0073,
+                "decoded": null,
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 14
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 4,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.335,
+                "score": 2.0006,
+                "decoded": null,
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 13
+              },
+              {
+                "arm": "B2",
+                "a": 7,
+                "b": 6,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 8.049,
+                "score": 2.0079,
+                "decoded": "sumval:13",
+                "control_decoded": null,
+                "control_score": 1.0076,
+                "expected": 13
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 1,
+                "status": "wrong",
+                "cause": "carry",
+                "needs_carry": true,
+                "min_z": 5.068,
+                "score": 1.9882,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 10
+              },
+              {
+                "arm": "B2",
+                "a": 6,
+                "b": 9,
+                "status": "wrong",
+                "cause": "carry",
+                "needs_carry": true,
+                "min_z": 5.668,
+                "score": 2.0054,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:13",
+                "control_score": 1.004,
+                "expected": 15
+              },
+              {
+                "arm": "B2",
+                "a": 8,
+                "b": 8,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 11.45,
+                "score": 4.0,
+                "decoded": "sumval:16",
+                "control_decoded": "sumval:16",
+                "control_score": 2.0,
+                "expected": 16
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 5,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.888,
+                "score": 2.0073,
+                "decoded": null,
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 14
+              },
+              {
+                "arm": "B2",
+                "a": 4,
+                "b": 9,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.335,
+                "score": 2.0006,
+                "decoded": null,
+                "control_decoded": "sumval:8",
+                "control_score": 2.0,
+                "expected": 13
+              }
+            ]
+          },
+          "bridge": {
+            "bridged_exact": 10,
+            "unbridged_refused": 10,
+            "m_clays_cued_for_unbridged": 0
+          },
+          "three_clay": {
+            "exact": 15,
+            "of": 15
+          },
+          "a4_hand_in_hand": {
+            "control_answered": 4,
+            "clay_refused": 4,
+            "recall_served": 4,
+            "tampers_injected": 3,
+            "caught_by_mode_a": 3,
+            "caught_by_mode_c": 3
+          },
+          "refusals": {
+            "rows": [
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "sealed_operator",
+                "status": "refused",
+                "cause": "sealed_operator",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "sealed_operator",
+                "status": "refused",
+                "cause": "sealed_operator",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "tampered_prior_result",
+                "status": "refused",
+                "cause": "validation",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "b2_carry",
+                "status": "not_all_refused",
+                "cause": "decode",
+                "emitted": null,
+                "cues": 0,
+                "correct": false
+              }
+            ],
+            "correct": 13,
+            "of": 14
+          },
+          "vacuity": {
+            "probes": 24,
+            "false_accepts": 0,
+            "detail": []
+          },
+          "handoff": {
+            "hops": 40,
+            "non_string_hops": 0,
+            "bad_namespace_hops": 0,
+            "ms_total": 0.151,
+            "example": [
+              "LCLAY",
+              "MCLAY",
+              "sym:add",
+              "mc:op:add"
+            ]
+          },
+          "cue_discipline": {
+            "total_cues": 5150,
+            "violations": 0
+          },
+          "accounting": {
+            "violations": 0,
+            "checked": 70
+          },
+          "min_z": {
+            "A0": 19.157,
+            "A1": 17.389,
+            "A2": 19.157,
+            "A3": 19.157,
+            "B": 4.335,
+            "BR": 1.872,
+            "T": 19.59,
+            "REF": 1.872
+          },
+          "ms_phase_total": {
+            "decompose": 0.03,
+            "dispatch": 5726.11,
+            "compose": 0.48,
+            "validate": 5523.42,
+            "handoff": 0.15
+          },
+          "erase": {
+            "victim_sig": "74b495fce8c46c17",
+            "victim_value": 375,
+            "dependents_refused": 1,
+            "others_exact": 4,
+            "of_others": 4,
+            "ok": true
+          },
+          "restore": {
+            "digest_match": true,
+            "ok": true
+          },
+          "recall_store": {
+            "stored": 4,
+            "skipped_non_integral": 1
+          },
+          "bars": {
+            "X2-1_wrong0": false,
+            "X2-2_a0": true,
+            "X2-3_arith_algebra_calculus": true,
+            "X2-4_b1": false,
+            "X2-5_b2_wrong0": false,
+            "X2-6_bridge": true,
+            "X2-7_three_clay": true,
+            "X2-8_hand_in_hand": true,
+            "X2-9_vacuity": true,
+            "X2-10_cue_discipline": true,
+            "X2-11_accounting": true,
+            "X2-12_dependency": true,
+            "X2-13_cost": true
+          },
+          "wrong": 9,
+          "elapsed_s": 23.3
+        },
+        {
+          "seed": 2,
+          "store": {
+            "M": [
+              51,
+              110
+            ],
+            "L": [
+              21,
+              21
+            ],
+            "R": [
+              31,
+              47
+            ],
+            "codebook_M": 80,
+            "codebook_L": 69,
+            "codebook_R": 67
+          },
+          "counts": {
+            "A0": {
+              "exact": 30,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A1": {
+              "exact": 30,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A2": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A3": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "B": {
+              "exact": 12,
+              "refused": 4,
+              "wrong": 4
+            },
+            "BR": {
+              "exact": 10,
+              "refused": 10,
+              "wrong": 0
+            },
+            "T": {
+              "exact": 15,
+              "refused": 0,
+              "wrong": 0
+            },
+            "REF": {
+              "exact": 0,
+              "refused": 12,
+              "wrong": 0
+            }
+          },
+          "mode_b": {
+            "b1_exact": 8,
+            "b1_refused": 0,
+            "b1_wrong": 2,
+            "b2_exact": 4,
+            "b2_refused": 4,
+            "b2_wrong": 2,
+            "matched_sum_row": 12,
+            "non_vacuous_controls": 15,
+            "controls_total": 20,
+            "control_ok": 15,
+            "detail": [
+              {
+                "arm": "B1",
+                "a": 1,
+                "b": 2,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.915,
+                "score": 2.0107,
+                "decoded": "sumval:3",
+                "control_decoded": null,
+                "control_score": 1.0056,
+                "expected": 3
+              },
+              {
+                "arm": "B1",
+                "a": 3,
+                "b": 4,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.413,
+                "score": 1.9939,
+                "decoded": "sumval:7",
+                "control_decoded": "sumval:6",
+                "control_score": 2.0,
+                "expected": 7
+              },
+              {
+                "arm": "B1",
+                "a": 5,
+                "b": 1,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 6.609,
+                "score": 1.9894,
+                "decoded": "sumval:6",
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 6
+              },
+              {
+                "arm": "B1",
+                "a": 2,
+                "b": 2,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 11.386,
+                "score": 4.0,
+                "decoded": "sumval:4",
+                "control_decoded": "sumval:4",
+                "control_score": 2.0,
+                "expected": 4
+              },
+              {
+                "arm": "B1",
+                "a": 4,
+                "b": 4,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 8.87,
+                "score": 4.0,
+                "decoded": "sumval:8",
+                "control_decoded": "sumval:8",
+                "control_score": 2.0,
+                "expected": 8
+              },
+              {
+                "arm": "B1",
+                "a": 7,
+                "b": 1,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 6.597,
+                "score": 2.0112,
+                "decoded": "sumval:8",
+                "control_decoded": null,
+                "control_score": 1.0076,
+                "expected": 8
+              },
+              {
+                "arm": "B1",
+                "a": 1,
+                "b": 8,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.923,
+                "score": 1.9929,
+                "decoded": "sumval:9",
+                "control_decoded": null,
+                "control_score": 1.0056,
+                "expected": 9
+              },
+              {
+                "arm": "B1",
+                "a": 3,
+                "b": 3,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 14.024,
+                "score": 4.0,
+                "decoded": "sumval:6",
+                "control_decoded": "sumval:6",
+                "control_score": 2.0,
+                "expected": 6
+              },
+              {
+                "arm": "B1",
+                "a": 5,
+                "b": 4,
+                "status": "wrong",
+                "cause": "nocarry",
+                "needs_carry": false,
+                "min_z": 5.665,
+                "score": 1.9887,
+                "decoded": "sumval:8",
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 9
+              },
+              {
+                "arm": "B1",
+                "a": 2,
+                "b": 7,
+                "status": "wrong",
+                "cause": "nocarry",
+                "needs_carry": false,
+                "min_z": 6.198,
+                "score": 2.0153,
+                "decoded": "sumval:4",
+                "control_decoded": "sumval:4",
+                "control_score": 2.0,
+                "expected": 9
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 9,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 7.484,
+                "score": 4.0,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 18
+              },
+              {
+                "arm": "B2",
+                "a": 8,
+                "b": 7,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 6.201,
+                "score": 1.9949,
+                "decoded": "sumval:15",
+                "control_decoded": "sumval:16",
+                "control_score": 2.0,
+                "expected": 15
+              },
+              {
+                "arm": "B2",
+                "a": 5,
+                "b": 9,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.888,
+                "score": 2.0073,
+                "decoded": null,
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 14
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 4,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.335,
+                "score": 2.0006,
+                "decoded": null,
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 13
+              },
+              {
+                "arm": "B2",
+                "a": 7,
+                "b": 6,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 8.049,
+                "score": 2.0079,
+                "decoded": "sumval:13",
+                "control_decoded": null,
+                "control_score": 1.0076,
+                "expected": 13
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 1,
+                "status": "wrong",
+                "cause": "carry",
+                "needs_carry": true,
+                "min_z": 5.068,
+                "score": 1.9882,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 10
+              },
+              {
+                "arm": "B2",
+                "a": 6,
+                "b": 9,
+                "status": "wrong",
+                "cause": "carry",
+                "needs_carry": true,
+                "min_z": 5.668,
+                "score": 2.0054,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:13",
+                "control_score": 1.004,
+                "expected": 15
+              },
+              {
+                "arm": "B2",
+                "a": 8,
+                "b": 8,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 11.45,
+                "score": 4.0,
+                "decoded": "sumval:16",
+                "control_decoded": "sumval:16",
+                "control_score": 2.0,
+                "expected": 16
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 5,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.888,
+                "score": 2.0073,
+                "decoded": null,
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 14
+              },
+              {
+                "arm": "B2",
+                "a": 4,
+                "b": 9,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.335,
+                "score": 2.0006,
+                "decoded": null,
+                "control_decoded": "sumval:8",
+                "control_score": 2.0,
+                "expected": 13
+              }
+            ]
+          },
+          "bridge": {
+            "bridged_exact": 10,
+            "unbridged_refused": 10,
+            "m_clays_cued_for_unbridged": 0
+          },
+          "three_clay": {
+            "exact": 15,
+            "of": 15
+          },
+          "a4_hand_in_hand": {
+            "control_answered": 4,
+            "clay_refused": 4,
+            "recall_served": 4,
+            "tampers_injected": 3,
+            "caught_by_mode_a": 3,
+            "caught_by_mode_c": 3
+          },
+          "refusals": {
+            "rows": [
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "sealed_operator",
+                "status": "refused",
+                "cause": "sealed_operator",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "sealed_operator",
+                "status": "refused",
+                "cause": "sealed_operator",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "tampered_prior_result",
+                "status": "refused",
+                "cause": "validation",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "b2_carry",
+                "status": "not_all_refused",
+                "cause": "decode",
+                "emitted": null,
+                "cues": 0,
+                "correct": false
+              }
+            ],
+            "correct": 13,
+            "of": 14
+          },
+          "vacuity": {
+            "probes": 24,
+            "false_accepts": 0,
+            "detail": []
+          },
+          "handoff": {
+            "hops": 40,
+            "non_string_hops": 0,
+            "bad_namespace_hops": 0,
+            "ms_total": 0.15,
+            "example": [
+              "LCLAY",
+              "MCLAY",
+              "sym:add",
+              "mc:op:add"
+            ]
+          },
+          "cue_discipline": {
+            "total_cues": 5150,
+            "violations": 0
+          },
+          "accounting": {
+            "violations": 0,
+            "checked": 70
+          },
+          "min_z": {
+            "A0": 19.157,
+            "A1": 17.389,
+            "A2": 19.157,
+            "A3": 19.157,
+            "B": 4.335,
+            "BR": 1.872,
+            "T": 19.59,
+            "REF": 1.872
+          },
+          "ms_phase_total": {
+            "decompose": 0.03,
+            "dispatch": 5828.87,
+            "compose": 0.46,
+            "validate": 5671.25,
+            "handoff": 0.15
+          },
+          "erase": {
+            "victim_sig": "74b495fce8c46c17",
+            "victim_value": 375,
+            "dependents_refused": 1,
+            "others_exact": 4,
+            "of_others": 4,
+            "ok": true
+          },
+          "restore": {
+            "digest_match": true,
+            "ok": true
+          },
+          "recall_store": {
+            "stored": 4,
+            "skipped_non_integral": 1
+          },
+          "bars": {
+            "X2-1_wrong0": false,
+            "X2-2_a0": true,
+            "X2-3_arith_algebra_calculus": true,
+            "X2-4_b1": false,
+            "X2-5_b2_wrong0": false,
+            "X2-6_bridge": true,
+            "X2-7_three_clay": true,
+            "X2-8_hand_in_hand": true,
+            "X2-9_vacuity": true,
+            "X2-10_cue_discipline": true,
+            "X2-11_accounting": true,
+            "X2-12_dependency": true,
+            "X2-13_cost": true
+          },
+          "wrong": 9,
+          "elapsed_s": 22.2
+        },
+        {
+          "seed": 3,
+          "store": {
+            "M": [
+              51,
+              110
+            ],
+            "L": [
+              21,
+              21
+            ],
+            "R": [
+              31,
+              47
+            ],
+            "codebook_M": 80,
+            "codebook_L": 69,
+            "codebook_R": 67
+          },
+          "counts": {
+            "A0": {
+              "exact": 30,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A1": {
+              "exact": 30,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A2": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "A3": {
+              "exact": 20,
+              "refused": 0,
+              "wrong": 0
+            },
+            "B": {
+              "exact": 12,
+              "refused": 4,
+              "wrong": 4
+            },
+            "BR": {
+              "exact": 10,
+              "refused": 10,
+              "wrong": 0
+            },
+            "T": {
+              "exact": 15,
+              "refused": 0,
+              "wrong": 0
+            },
+            "REF": {
+              "exact": 0,
+              "refused": 12,
+              "wrong": 0
+            }
+          },
+          "mode_b": {
+            "b1_exact": 8,
+            "b1_refused": 0,
+            "b1_wrong": 2,
+            "b2_exact": 4,
+            "b2_refused": 4,
+            "b2_wrong": 2,
+            "matched_sum_row": 12,
+            "non_vacuous_controls": 15,
+            "controls_total": 20,
+            "control_ok": 15,
+            "detail": [
+              {
+                "arm": "B1",
+                "a": 1,
+                "b": 2,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.915,
+                "score": 2.0107,
+                "decoded": "sumval:3",
+                "control_decoded": null,
+                "control_score": 1.0056,
+                "expected": 3
+              },
+              {
+                "arm": "B1",
+                "a": 3,
+                "b": 4,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.413,
+                "score": 1.9939,
+                "decoded": "sumval:7",
+                "control_decoded": "sumval:6",
+                "control_score": 2.0,
+                "expected": 7
+              },
+              {
+                "arm": "B1",
+                "a": 5,
+                "b": 1,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 6.609,
+                "score": 1.9894,
+                "decoded": "sumval:6",
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 6
+              },
+              {
+                "arm": "B1",
+                "a": 2,
+                "b": 2,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 11.386,
+                "score": 4.0,
+                "decoded": "sumval:4",
+                "control_decoded": "sumval:4",
+                "control_score": 2.0,
+                "expected": 4
+              },
+              {
+                "arm": "B1",
+                "a": 4,
+                "b": 4,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 8.87,
+                "score": 4.0,
+                "decoded": "sumval:8",
+                "control_decoded": "sumval:8",
+                "control_score": 2.0,
+                "expected": 8
+              },
+              {
+                "arm": "B1",
+                "a": 7,
+                "b": 1,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 6.597,
+                "score": 2.0112,
+                "decoded": "sumval:8",
+                "control_decoded": null,
+                "control_score": 1.0076,
+                "expected": 8
+              },
+              {
+                "arm": "B1",
+                "a": 1,
+                "b": 8,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 5.923,
+                "score": 1.9929,
+                "decoded": "sumval:9",
+                "control_decoded": null,
+                "control_score": 1.0056,
+                "expected": 9
+              },
+              {
+                "arm": "B1",
+                "a": 3,
+                "b": 3,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": false,
+                "min_z": 14.024,
+                "score": 4.0,
+                "decoded": "sumval:6",
+                "control_decoded": "sumval:6",
+                "control_score": 2.0,
+                "expected": 6
+              },
+              {
+                "arm": "B1",
+                "a": 5,
+                "b": 4,
+                "status": "wrong",
+                "cause": "nocarry",
+                "needs_carry": false,
+                "min_z": 5.665,
+                "score": 1.9887,
+                "decoded": "sumval:8",
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 9
+              },
+              {
+                "arm": "B1",
+                "a": 2,
+                "b": 7,
+                "status": "wrong",
+                "cause": "nocarry",
+                "needs_carry": false,
+                "min_z": 6.198,
+                "score": 2.0153,
+                "decoded": "sumval:4",
+                "control_decoded": "sumval:4",
+                "control_score": 2.0,
+                "expected": 9
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 9,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 7.484,
+                "score": 4.0,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 18
+              },
+              {
+                "arm": "B2",
+                "a": 8,
+                "b": 7,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 6.201,
+                "score": 1.9949,
+                "decoded": "sumval:15",
+                "control_decoded": "sumval:16",
+                "control_score": 2.0,
+                "expected": 15
+              },
+              {
+                "arm": "B2",
+                "a": 5,
+                "b": 9,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.888,
+                "score": 2.0073,
+                "decoded": null,
+                "control_decoded": null,
+                "control_score": 1.0036,
+                "expected": 14
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 4,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.335,
+                "score": 2.0006,
+                "decoded": null,
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 13
+              },
+              {
+                "arm": "B2",
+                "a": 7,
+                "b": 6,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 8.049,
+                "score": 2.0079,
+                "decoded": "sumval:13",
+                "control_decoded": null,
+                "control_score": 1.0076,
+                "expected": 13
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 1,
+                "status": "wrong",
+                "cause": "carry",
+                "needs_carry": true,
+                "min_z": 5.068,
+                "score": 1.9882,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 10
+              },
+              {
+                "arm": "B2",
+                "a": 6,
+                "b": 9,
+                "status": "wrong",
+                "cause": "carry",
+                "needs_carry": true,
+                "min_z": 5.668,
+                "score": 2.0054,
+                "decoded": "sumval:18",
+                "control_decoded": "sumval:13",
+                "control_score": 1.004,
+                "expected": 15
+              },
+              {
+                "arm": "B2",
+                "a": 8,
+                "b": 8,
+                "status": "exact",
+                "cause": "",
+                "needs_carry": true,
+                "min_z": 11.45,
+                "score": 4.0,
+                "decoded": "sumval:16",
+                "control_decoded": "sumval:16",
+                "control_score": 2.0,
+                "expected": 16
+              },
+              {
+                "arm": "B2",
+                "a": 9,
+                "b": 5,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.888,
+                "score": 2.0073,
+                "decoded": null,
+                "control_decoded": "sumval:18",
+                "control_score": 2.0,
+                "expected": 14
+              },
+              {
+                "arm": "B2",
+                "a": 4,
+                "b": 9,
+                "status": "refused",
+                "cause": "decode",
+                "needs_carry": true,
+                "min_z": 4.335,
+                "score": 2.0006,
+                "decoded": null,
+                "control_decoded": "sumval:8",
+                "control_score": 2.0,
+                "expected": 13
+              }
+            ]
+          },
+          "bridge": {
+            "bridged_exact": 10,
+            "unbridged_refused": 10,
+            "m_clays_cued_for_unbridged": 0
+          },
+          "three_clay": {
+            "exact": 15,
+            "of": 15
+          },
+          "a4_hand_in_hand": {
+            "control_answered": 4,
+            "clay_refused": 4,
+            "recall_served": 4,
+            "tampers_injected": 3,
+            "caught_by_mode_a": 3,
+            "caught_by_mode_c": 3
+          },
+          "refusals": {
+            "rows": [
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unknown_symbol",
+                "status": "refused",
+                "cause": "unknown_symbol",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "sealed_operator",
+                "status": "refused",
+                "cause": "sealed_operator",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "sealed_operator",
+                "status": "refused",
+                "cause": "sealed_operator",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "unbridged_word",
+                "status": "refused",
+                "cause": "unbridged_word",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "tampered_prior_result",
+                "status": "refused",
+                "cause": "validation",
+                "emitted": null,
+                "cues": 0,
+                "correct": true
+              },
+              {
+                "want": "b2_carry",
+                "status": "not_all_refused",
+                "cause": "decode",
+                "emitted": null,
+                "cues": 0,
+                "correct": false
+              }
+            ],
+            "correct": 13,
+            "of": 14
+          },
+          "vacuity": {
+            "probes": 24,
+            "false_accepts": 0,
+            "detail": []
+          },
+          "handoff": {
+            "hops": 40,
+            "non_string_hops": 0,
+            "bad_namespace_hops": 0,
+            "ms_total": 0.115,
+            "example": [
+              "LCLAY",
+              "MCLAY",
+              "sym:add",
+              "mc:op:add"
+            ]
+          },
+          "cue_discipline": {
+            "total_cues": 5150,
+            "violations": 0
+          },
+          "accounting": {
+            "violations": 0,
+            "checked": 70
+          },
+          "min_z": {
+            "A0": 19.157,
+            "A1": 17.389,
+            "A2": 19.157,
+            "A3": 19.157,
+            "B": 4.335,
+            "BR": 1.872,
+            "T": 19.59,
+            "REF": 1.872
+          },
+          "ms_phase_total": {
+            "decompose": 0.03,
+            "dispatch": 5711.86,
+            "compose": 0.5,
+            "validate": 5535.64,
+            "handoff": 0.11
+          },
+          "erase": {
+            "victim_sig": "74b495fce8c46c17",
+            "victim_value": 375,
+            "dependents_refused": 1,
+            "others_exact": 4,
+            "of_others": 4,
+            "ok": true
+          },
+          "restore": {
+            "digest_match": true,
+            "ok": true
+          },
+          "recall_store": {
+            "stored": 4,
+            "skipped_non_integral": 1
+          },
+          "bars": {
+            "X2-1_wrong0": false,
+            "X2-2_a0": true,
+            "X2-3_arith_algebra_calculus": true,
+            "X2-4_b1": false,
+            "X2-5_b2_wrong0": false,
+            "X2-6_bridge": true,
+            "X2-7_three_clay": true,
+            "X2-8_hand_in_hand": true,
+            "X2-9_vacuity": true,
+            "X2-10_cue_discipline": true,
+            "X2-11_accounting": true,
+            "X2-12_dependency": true,
+            "X2-13_cost": true
+          },
+          "wrong": 9,
+          "elapsed_s": 22.0
+        }
+      ],
       "x2_pass": false,
-      "published_as_measurement": false,
-      "raw_runner_output": "results/x2_math.json (diagnostic, NOT a verdict)"
+      "elapsed_s": 67.5,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,

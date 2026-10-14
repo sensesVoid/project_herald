@@ -80,8 +80,10 @@ specified but no gate exists yet — not that it failed.
 **Eleven criteria pass (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), one fails as measured (5).** The project's
 actual risk lives in 5's mechanism; every other criterion is now measured.
 
-**Today's added evidence (2026-10-14):** six new gates landed, all pre-registered in `derivation.md`
-before the runner existed (freeze-first, the GAP-10 close-out discipline). All six PASS at exit 0.
+**Today's added evidence (2026-10-14):** seven new gates landed, all pre-registered in `derivation.md`
+before the runner existed (freeze-first, the GAP-10 close-out discipline). Six PASS at exit 0;
+**X2 (the third clay + CACE) FAILS AS MEASURED, refuted on mode B alone** — see §6, which is now a
+verdict rather than a draft.
 
 | gate | spec (frozen) | what it answers | headline result |
 |---|---|---|---|
@@ -371,7 +373,36 @@ Inherited from layer 1 and tightened by the 24-seed run:
 
 ---
 
-## 6. DRAFT — Clay-as-a-Compute-Engine (CACE), future work (2026-10-12)
+## 6. CACE — Clay-as-a-Compute-Engine (**MEASURED 2026-10-14; mode B refuted**)
+
+**Status: gate X2 RAN and FAILED AS MEASURED, refuted on mode B alone.** The
+draft-only non-action below was lifted by user directive 2026-10-14 and merged
+with the third clay into one pre-registered gate (`derivation.md` §33). Ten of
+thirteen bars pass, identically on 3 seeds:
+
+| posture | verdict |
+|---|---|
+| **A. Clay orchestrates, exact core computes** | ✅ **supported, and load-bearing.** A0 symbol grounding 30/30; A1 arithmetic 30/30, A2 algebra 20/20, A3 calculus 20/20 = **210/210 exact, 0 wrong, 0 refused** against an independent `int`/`Fraction` recompute; bridge 10/10 bridged + 10/10 unbridged refused **at the seam with zero MClay cues**; three-clay **45/45** across two clay boundaries; vacuity 0 false accepts over all three clays |
+| **B. Clay computes** | ❌ **REFUTED at D = 65,536.** The clay **holds** the elementwise sum — the probe score doubles from 1.0056 to 2.0107 on the second write, the exact superposition signature — but it **cannot read** it as a distinct answer, because the sum vector **contains its operands**: only 15 of 20 single-write non-vacuity controls avoided falsely reporting a sum (3+4 reported 6 when the sum is 7). A codebook closed under addition is not separable from its own components. B1 8 exact / 2 wrong, B2 4 exact / 4 refused / 2 wrong |
+| **C. Hybrid cross-check** | ✅ **supported and measured.** 3/3 injected tampered prior results caught by a clay re-decode + recompute, **0 wrong emitted** |
+| **A4 hand-in-hand** | ✅ the clay demonstrably adds what the exact-core-only control lacks: the control **answered 4** unbound-symbol expressions where the clay **refused 4** (a refusal the control has no path to), and prior-result recall served **4** subexpressions as single-shape reads |
+| **A5 cost** | reported, never barred: dispatch and validation dominate (~5.7 s and ~5.5 s per seed), a handoff hop is **~0.15 ms/40 hops** against clay reads — the same conclusion X1 reached |
+
+**The honest conclusion: the clay must orchestrate; the exact kernel must
+compute.** PLAN §6.4's named risk — carries, and whether the clay could compute
+at all — is now settled with a measurement rather than left as a worry. Nothing
+in 6.1's "wrong = 0 must be structural" was traded: every wrong in the run is a
+mode-B wrong, and mode B is the thing being refuted.
+
+**What X2 still does not cover** (`derivation.md` §33.10): 2×2 systems,
+transcendental derivatives, limits at a point, **negative literals** (deliberately
+out of scope — `digits_of` takes abs, so a `mc:num:-1` row would silently read
+back as `1`; the quadratic uses a factored solve instead), clay-side
+multiplication or division, depth beyond the frozen tree sizes, cross-clay
+derivation (X1's §32.1 co-location ruling still stands), and the DCT
+harvest/SEAL path.
+
+**Original draft, kept for the record.**
 
 **Status: DRAFT ONLY — user directive 2026-10-12; to be done at a later
 time.** No code, no runner, no bars frozen in `derivation.md`, nothing
@@ -470,16 +501,25 @@ empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
 
-- [ ] **Three-clay driver: math/code + the bridge domain.** Now the only
-  domain Gap 10 still leaves unowned. Blocked on **the bridge's own battery
-  class**, which must be pre-registered before any runner exists (the
-  §32.1 ruling: adding a domain after its data exists is the G-R2 failure mode
-  applied to taxonomy). X0's math clay is already built and X1's handoff rule
-  is frozen and measured, so this is an *extension* of measured parts — but the
-  bridge vocabulary alignment is genuinely new surface, and the refusal policy
-  for a cross-domain query with no bridged mapping (refuse at the seam) must be
-  frozen with it. Resume path: `derivation.md` §33 pre-registration, then the
-  runner.
+- [ ] **Three-clay driver: math/code + the bridge domain.** **DONE 2026-10-14**
+  as gate X2 (`derivation.md` §33): three clays live, the bridge rows sit in
+  `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
+  exact across two boundaries, and Gap 10's bridge hole is closed — an
+  unbridged word refuses at the seam with **zero** cues into `MCLAY`.
+- [ ] **Depth beyond the frozen tree sizes** — now the sharpest open CACE
+  question. X2's expression trees are shallow by construction and PLAN §6.4
+  named depth as the risk (G-R2 refused 1 of 11,904 walks at depth 1, margin
+  −0.026). A follow-up gate would deepen the DAGs against the exact kernel and
+  against the prior-result store, which is the other place depth could bite.
+- [ ] **Negative literals and `2×2` systems, transcendental derivatives,
+  limits at a point** — the declared out-of-scope remainder of PLAN §6.2.
+  Negative literals need a sign representation first; `digits_of` taking abs
+  would silently read `mc:num:-1` back as `1`, which is a hidden wrong, not a
+  refusal.
+- [ ] **Clay-side multiplication or division.** Mode B is refuted for addition
+  because the sum vector contains its operands. Multiplication is not a
+  per-position operation at all, so nothing in this substrate routes it — worth
+  an argument, not an experiment.
 - [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style

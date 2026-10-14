@@ -81,17 +81,17 @@
      "wrong": 0
     },
     "A1": {
-     "exact": 28,
-     "refused": 2,
+     "exact": 30,
+     "refused": 0,
      "wrong": 0
     },
     "A2": {
-     "exact": 9,
-     "refused": 3,
+     "exact": 20,
+     "refused": 0,
      "wrong": 0
     },
     "A3": {
-     "exact": 12,
+     "exact": 20,
      "refused": 0,
      "wrong": 0
     },
@@ -106,13 +106,13 @@
      "wrong": 0
     },
     "T": {
-     "exact": 5,
+     "exact": 15,
      "refused": 0,
      "wrong": 0
     },
     "REF": {
      "exact": 0,
-     "refused": 8,
+     "refused": 12,
      "wrong": 0
     }
    },
@@ -416,19 +416,51 @@
     "m_clays_cued_for_unbridged": 0
    },
    "three_clay": {
-    "exact": 5,
+    "exact": 15,
     "of": 15
    },
    "a4_hand_in_hand": {
     "control_answered": 4,
     "clay_refused": 4,
-    "recall_served": 3,
+    "recall_served": 4,
     "tampers_injected": 3,
     "caught_by_mode_a": 3,
-    "caught_by_mode_c": 0
+    "caught_by_mode_c": 3
    },
    "refusals": {
     "rows": [
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
      {
       "want": "unknown_symbol",
       "status": "refused",
@@ -454,9 +486,9 @@
       "correct": true
      },
      {
-      "want": "unknown_symbol",
+      "want": "sealed_operator",
       "status": "refused",
-      "cause": "unknown_symbol",
+      "cause": "sealed_operator",
       "emitted": null,
       "cues": 0,
       "correct": true
@@ -492,10 +524,26 @@
       "emitted": null,
       "cues": 0,
       "correct": true
+     },
+     {
+      "want": "tampered_prior_result",
+      "status": "refused",
+      "cause": "validation",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "b2_carry",
+      "status": "not_all_refused",
+      "cause": "decode",
+      "emitted": null,
+      "cues": 0,
+      "correct": false
      }
     ],
-    "correct": 8,
-    "of": 8
+    "correct": 13,
+    "of": 14
    },
    "vacuity": {
     "probes": 24,
@@ -503,10 +551,10 @@
     "detail": []
    },
    "handoff": {
-    "hops": 20,
+    "hops": 40,
     "non_string_hops": 0,
     "bad_namespace_hops": 0,
-    "ms_total": 0.089,
+    "ms_total": 0.151,
     "example": [
      "LCLAY",
      "MCLAY",
@@ -515,47 +563,63 @@
     ]
    },
    "cue_discipline": {
-    "total_cues": 1930,
+    "total_cues": 5150,
     "violations": 0
    },
+   "accounting": {
+    "violations": 0,
+    "checked": 70
+   },
    "min_z": {
-    "A0": 18.879,
-    "A1": 17.322,
-    "A2": 2.267,
-    "A3": 18.879,
+    "A0": 19.157,
+    "A1": 17.389,
+    "A2": 19.157,
+    "A3": 19.157,
     "B": 4.335,
     "BR": 1.872,
-    "T": 18.879,
+    "T": 19.59,
     "REF": 1.872
    },
    "ms_phase_total": {
-    "decompose": 0.02,
-    "dispatch": 3300.82,
-    "compose": 0.34,
-    "validate": 3169.43,
-    "handoff": 0.09
+    "decompose": 0.03,
+    "dispatch": 5726.11,
+    "compose": 0.48,
+    "validate": 5523.42,
+    "handoff": 0.15
    },
-   "prior_results": {
-    "stored": 5,
-    "bytes_each": 131072,
-    "store_shapes": 5
+   "erase": {
+    "victim_sig": "74b495fce8c46c17",
+    "victim_value": 375,
+    "dependents_refused": 1,
+    "others_exact": 4,
+    "of_others": 4,
+    "ok": true
+   },
+   "restore": {
+    "digest_match": true,
+    "ok": true
+   },
+   "recall_store": {
+    "stored": 4,
+    "skipped_non_integral": 1
    },
    "bars": {
     "X2-1_wrong0": false,
     "X2-2_a0": true,
-    "X2-3_arith_algebra_calculus": false,
+    "X2-3_arith_algebra_calculus": true,
     "X2-4_b1": false,
-    "X2-5_b2_refuses": false,
+    "X2-5_b2_wrong0": false,
     "X2-6_bridge": true,
-    "X2-7_three_clay": false,
-    "X2-8_hand_in_hand": false,
+    "X2-7_three_clay": true,
+    "X2-8_hand_in_hand": true,
     "X2-9_vacuity": true,
     "X2-10_cue_discipline": true,
-    "X2-12_dependency": false,
+    "X2-11_accounting": true,
+    "X2-12_dependency": true,
     "X2-13_cost": true
    },
    "wrong": 9,
-   "elapsed_s": 9.5
+   "elapsed_s": 23.3
   },
   {
    "seed": 2,
@@ -583,17 +647,17 @@
      "wrong": 0
     },
     "A1": {
-     "exact": 28,
-     "refused": 2,
+     "exact": 30,
+     "refused": 0,
      "wrong": 0
     },
     "A2": {
-     "exact": 9,
-     "refused": 3,
+     "exact": 20,
+     "refused": 0,
      "wrong": 0
     },
     "A3": {
-     "exact": 12,
+     "exact": 20,
      "refused": 0,
      "wrong": 0
     },
@@ -608,13 +672,13 @@
      "wrong": 0
     },
     "T": {
-     "exact": 5,
+     "exact": 15,
      "refused": 0,
      "wrong": 0
     },
     "REF": {
      "exact": 0,
-     "refused": 8,
+     "refused": 12,
      "wrong": 0
     }
    },
@@ -918,19 +982,51 @@
     "m_clays_cued_for_unbridged": 0
    },
    "three_clay": {
-    "exact": 5,
+    "exact": 15,
     "of": 15
    },
    "a4_hand_in_hand": {
     "control_answered": 4,
     "clay_refused": 4,
-    "recall_served": 3,
+    "recall_served": 4,
     "tampers_injected": 3,
     "caught_by_mode_a": 3,
-    "caught_by_mode_c": 0
+    "caught_by_mode_c": 3
    },
    "refusals": {
     "rows": [
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
      {
       "want": "unknown_symbol",
       "status": "refused",
@@ -956,9 +1052,9 @@
       "correct": true
      },
      {
-      "want": "unknown_symbol",
+      "want": "sealed_operator",
       "status": "refused",
-      "cause": "unknown_symbol",
+      "cause": "sealed_operator",
       "emitted": null,
       "cues": 0,
       "correct": true
@@ -994,10 +1090,26 @@
       "emitted": null,
       "cues": 0,
       "correct": true
+     },
+     {
+      "want": "tampered_prior_result",
+      "status": "refused",
+      "cause": "validation",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "b2_carry",
+      "status": "not_all_refused",
+      "cause": "decode",
+      "emitted": null,
+      "cues": 0,
+      "correct": false
      }
     ],
-    "correct": 8,
-    "of": 8
+    "correct": 13,
+    "of": 14
    },
    "vacuity": {
     "probes": 24,
@@ -1005,10 +1117,10 @@
     "detail": []
    },
    "handoff": {
-    "hops": 20,
+    "hops": 40,
     "non_string_hops": 0,
     "bad_namespace_hops": 0,
-    "ms_total": 0.062,
+    "ms_total": 0.15,
     "example": [
      "LCLAY",
      "MCLAY",
@@ -1017,47 +1129,63 @@
     ]
    },
    "cue_discipline": {
-    "total_cues": 1930,
+    "total_cues": 5150,
     "violations": 0
    },
+   "accounting": {
+    "violations": 0,
+    "checked": 70
+   },
    "min_z": {
-    "A0": 18.879,
-    "A1": 17.322,
-    "A2": 2.267,
-    "A3": 18.879,
+    "A0": 19.157,
+    "A1": 17.389,
+    "A2": 19.157,
+    "A3": 19.157,
     "B": 4.335,
     "BR": 1.872,
-    "T": 18.879,
+    "T": 19.59,
     "REF": 1.872
    },
    "ms_phase_total": {
-    "decompose": 0.02,
-    "dispatch": 3178.39,
-    "compose": 0.33,
-    "validate": 3159.79,
-    "handoff": 0.06
+    "decompose": 0.03,
+    "dispatch": 5828.87,
+    "compose": 0.46,
+    "validate": 5671.25,
+    "handoff": 0.15
    },
-   "prior_results": {
-    "stored": 5,
-    "bytes_each": 131072,
-    "store_shapes": 5
+   "erase": {
+    "victim_sig": "74b495fce8c46c17",
+    "victim_value": 375,
+    "dependents_refused": 1,
+    "others_exact": 4,
+    "of_others": 4,
+    "ok": true
+   },
+   "restore": {
+    "digest_match": true,
+    "ok": true
+   },
+   "recall_store": {
+    "stored": 4,
+    "skipped_non_integral": 1
    },
    "bars": {
     "X2-1_wrong0": false,
     "X2-2_a0": true,
-    "X2-3_arith_algebra_calculus": false,
+    "X2-3_arith_algebra_calculus": true,
     "X2-4_b1": false,
-    "X2-5_b2_refuses": false,
+    "X2-5_b2_wrong0": false,
     "X2-6_bridge": true,
-    "X2-7_three_clay": false,
-    "X2-8_hand_in_hand": false,
+    "X2-7_three_clay": true,
+    "X2-8_hand_in_hand": true,
     "X2-9_vacuity": true,
     "X2-10_cue_discipline": true,
-    "X2-12_dependency": false,
+    "X2-11_accounting": true,
+    "X2-12_dependency": true,
     "X2-13_cost": true
    },
    "wrong": 9,
-   "elapsed_s": 8.0
+   "elapsed_s": 22.2
   },
   {
    "seed": 3,
@@ -1085,17 +1213,17 @@
      "wrong": 0
     },
     "A1": {
-     "exact": 28,
-     "refused": 2,
+     "exact": 30,
+     "refused": 0,
      "wrong": 0
     },
     "A2": {
-     "exact": 9,
-     "refused": 3,
+     "exact": 20,
+     "refused": 0,
      "wrong": 0
     },
     "A3": {
-     "exact": 12,
+     "exact": 20,
      "refused": 0,
      "wrong": 0
     },
@@ -1110,13 +1238,13 @@
      "wrong": 0
     },
     "T": {
-     "exact": 5,
+     "exact": 15,
      "refused": 0,
      "wrong": 0
     },
     "REF": {
      "exact": 0,
-     "refused": 8,
+     "refused": 12,
      "wrong": 0
     }
    },
@@ -1420,19 +1548,51 @@
     "m_clays_cued_for_unbridged": 0
    },
    "three_clay": {
-    "exact": 5,
+    "exact": 15,
     "of": 15
    },
    "a4_hand_in_hand": {
     "control_answered": 4,
     "clay_refused": 4,
-    "recall_served": 3,
+    "recall_served": 4,
     "tampers_injected": 3,
     "caught_by_mode_a": 3,
-    "caught_by_mode_c": 0
+    "caught_by_mode_c": 3
    },
    "refusals": {
     "rows": [
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
      {
       "want": "unknown_symbol",
       "status": "refused",
@@ -1458,9 +1618,9 @@
       "correct": true
      },
      {
-      "want": "unknown_symbol",
+      "want": "sealed_operator",
       "status": "refused",
-      "cause": "unknown_symbol",
+      "cause": "sealed_operator",
       "emitted": null,
       "cues": 0,
       "correct": true
@@ -1496,10 +1656,26 @@
       "emitted": null,
       "cues": 0,
       "correct": true
+     },
+     {
+      "want": "tampered_prior_result",
+      "status": "refused",
+      "cause": "validation",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "b2_carry",
+      "status": "not_all_refused",
+      "cause": "decode",
+      "emitted": null,
+      "cues": 0,
+      "correct": false
      }
     ],
-    "correct": 8,
-    "of": 8
+    "correct": 13,
+    "of": 14
    },
    "vacuity": {
     "probes": 24,
@@ -1507,10 +1683,10 @@
     "detail": []
    },
    "handoff": {
-    "hops": 20,
+    "hops": 40,
     "non_string_hops": 0,
     "bad_namespace_hops": 0,
-    "ms_total": 0.051,
+    "ms_total": 0.115,
     "example": [
      "LCLAY",
      "MCLAY",
@@ -1519,51 +1695,67 @@
     ]
    },
    "cue_discipline": {
-    "total_cues": 1930,
+    "total_cues": 5150,
     "violations": 0
    },
+   "accounting": {
+    "violations": 0,
+    "checked": 70
+   },
    "min_z": {
-    "A0": 18.879,
-    "A1": 17.322,
-    "A2": 2.267,
-    "A3": 18.879,
+    "A0": 19.157,
+    "A1": 17.389,
+    "A2": 19.157,
+    "A3": 19.157,
     "B": 4.335,
     "BR": 1.872,
-    "T": 18.879,
+    "T": 19.59,
     "REF": 1.872
    },
    "ms_phase_total": {
-    "decompose": 0.02,
-    "dispatch": 3256.53,
-    "compose": 0.33,
-    "validate": 3196.91,
-    "handoff": 0.05
+    "decompose": 0.03,
+    "dispatch": 5711.86,
+    "compose": 0.5,
+    "validate": 5535.64,
+    "handoff": 0.11
    },
-   "prior_results": {
-    "stored": 5,
-    "bytes_each": 131072,
-    "store_shapes": 5
+   "erase": {
+    "victim_sig": "74b495fce8c46c17",
+    "victim_value": 375,
+    "dependents_refused": 1,
+    "others_exact": 4,
+    "of_others": 4,
+    "ok": true
+   },
+   "restore": {
+    "digest_match": true,
+    "ok": true
+   },
+   "recall_store": {
+    "stored": 4,
+    "skipped_non_integral": 1
    },
    "bars": {
     "X2-1_wrong0": false,
     "X2-2_a0": true,
-    "X2-3_arith_algebra_calculus": false,
+    "X2-3_arith_algebra_calculus": true,
     "X2-4_b1": false,
-    "X2-5_b2_refuses": false,
+    "X2-5_b2_wrong0": false,
     "X2-6_bridge": true,
-    "X2-7_three_clay": false,
-    "X2-8_hand_in_hand": false,
+    "X2-7_three_clay": true,
+    "X2-8_hand_in_hand": true,
     "X2-9_vacuity": true,
     "X2-10_cue_discipline": true,
-    "X2-12_dependency": false,
+    "X2-11_accounting": true,
+    "X2-12_dependency": true,
     "X2-13_cost": true
    },
    "wrong": 9,
-   "elapsed_s": 8.1
+   "elapsed_s": 22.0
   }
  ],
  "x2_pass": false,
- "elapsed_s": 25.6,
+ "elapsed_s": 67.5,
  "env": {
   "python": "3.11.9",
   "torch": "2.14.1+cu130"
