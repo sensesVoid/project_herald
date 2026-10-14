@@ -848,6 +848,16 @@ with.
       first-class home instead of being merely published. **Antonyms are NOT
       included** — they fail the same grounding test a rule requires, since
       nothing is shared. Pre-registration: `derivation.md` §39.
+      **MEASURED 2026-10-15: FAIL as measured** (`experiments/synonym_rule.py`,
+      `results/synonym_rule.json`, ledger `goal_gates.SYNONYM`; exit 1,
+      232.0 s, smoke 12/12): the rule mechanism holds everywhere measured — wrong 0
+      across 4,341 verdicts, 426/426 positives derive exact, 3,915/3,915 negatives
+      refuse (near-miss 89/89), 0 conclusion keys written, store pairs = facts + 1
+      rule pair and flat in the synonym set — and the single failure is SYN-2's
+      vacuity half: one of 346 never-written-conclusion probes decoded at z = 5.0467
+      (K1's unwritten-key tail, L0's smoke-disclosed shape at 5.062). No bar
+      moved; the owed amendment (vacuity probes above the documented tail, or a
+      published-tail allowance) is a user decision per §14.
 
 ## 7. Amendment log
 

@@ -1,0 +1,470 @@
+{
+ "gate": "SYNONYM",
+ "namespace": "goal_gates",
+ "question": "can a same-definition-set pair be DERIVED as a synonym conclusion at readout, exact-or-refuse, with the conclusion never stored and the regress never shortcutted?",
+ "spec": "derivation.md section 39 (bars SYN-1..SYN-7)",
+ "date": "2026-10-15",
+ "ruling": "synonymy is a derivation rule, never a stored edge (T-5; derivation.md 39.1)",
+ "population": {
+  "windows_per_seed": 3,
+  "synsets_per_window": 30,
+  "bases": [
+   0,
+   58829,
+   117459
+  ],
+  "jitter": "(seed-1)*7",
+  "positives": "every within-synset distinct-lemma pair (full)",
+  "negatives": "one representative pair per distinct-synset pair (full; verdict is synset-pair-determined, disclosed 39.8)",
+  "tau": 0.98,
+  "near_miss_floor": 0.25,
+  "ground_truth": "corpus co-synset structure (sid equality), never hand-labelled (39.5)"
+ },
+ "definition_record": "member lemmas + M3R's 8 pointer-derived fields (39.8 self-critique: members-only collides on duplicate-member synsets)",
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "z_diag": [
+   6.5,
+   4.5
+  ]
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "windows": [
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 292,
+     "fact_pairs_expected": 291,
+     "positives": 43,
+     "positives_exact": 43,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 5,
+     "near_miss_refused": 5,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 29,
+     "reads_executed": 1434,
+     "vacuity": {
+      "checked": 111,
+      "refused": 111,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-N-000002",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 42,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 43,
+      "restored_refused": 0
+     }
+    },
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 316,
+     "fact_pairs_expected": 315,
+     "positives": 69,
+     "positives_exact": 69,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 7,
+     "near_miss_refused": 7,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 27,
+     "reads_executed": 1512,
+     "vacuity": {
+      "checked": 128,
+      "refused": 128,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-N-0019E5",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 68,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 69,
+      "restored_refused": 0
+     }
+    },
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 277,
+     "fact_pairs_expected": 276,
+     "positives": 6,
+     "positives_exact": 6,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 17,
+     "near_miss_refused": 17,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 21,
+     "reads_executed": 1323,
+     "vacuity": {
+      "checked": 106,
+      "refused": 106,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-R-002IMU",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 5,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 6,
+      "restored_refused": 0
+     }
+    }
+   ],
+   "wrong": 0,
+   "plan_roles_min": 19,
+   "plan_roles_max": 29,
+   "min_z": 11.578,
+   "elapsed_s": 74.8,
+   "ladder": [
+    {
+     "synsets": 25,
+     "pairs": 245,
+     "fact_pairs": 244,
+     "rule_pairs": 1,
+     "derivable_synonyms": 41
+    },
+    {
+     "synsets": 50,
+     "pairs": 485,
+     "fact_pairs": 484,
+     "rule_pairs": 1,
+     "derivable_synonyms": 62
+    },
+    {
+     "synsets": 75,
+     "pairs": 717,
+     "fact_pairs": 716,
+     "rule_pairs": 1,
+     "derivable_synonyms": 70
+    }
+   ],
+   "bars": {
+    "SYN-1_wrong0": true,
+    "SYN-2_never_stored": true,
+    "SYN-3_positives_exact": true,
+    "SYN-4_negatives_refuse": true,
+    "SYN-5_distance": true,
+    "SYN-6_erase_refuses": true,
+    "SYN-7_bytes_flat": true
+   }
+  },
+  {
+   "seed": 2,
+   "windows": [
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 294,
+     "fact_pairs_expected": 293,
+     "positives": 47,
+     "positives_exact": 47,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 5,
+     "near_miss_refused": 5,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 29,
+     "reads_executed": 1446,
+     "vacuity": {
+      "checked": 111,
+      "refused": 111,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-N-000007",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 46,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 47,
+      "restored_refused": 0
+     }
+    },
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 319,
+     "fact_pairs_expected": 318,
+     "positives": 78,
+     "positives_exact": 78,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 9,
+     "near_miss_refused": 9,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 27,
+     "reads_executed": 1539,
+     "vacuity": {
+      "checked": 128,
+      "refused": 127,
+      "false_accepts": 1
+     },
+     "erase_cycle": {
+      "target": "EN-W-N-0019EC",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 77,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 78,
+      "restored_refused": 0
+     }
+    },
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 278,
+     "fact_pairs_expected": 277,
+     "positives": 7,
+     "positives_exact": 7,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 17,
+     "near_miss_refused": 17,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 21,
+     "reads_executed": 1326,
+     "vacuity": {
+      "checked": 107,
+      "refused": 107,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-R-002IN1",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 6,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 7,
+      "restored_refused": 0
+     }
+    }
+   ],
+   "wrong": 0,
+   "plan_roles_min": 19,
+   "plan_roles_max": 29,
+   "min_z": 11.128,
+   "elapsed_s": 68.6,
+   "ladder": [
+    {
+     "synsets": 25,
+     "pairs": 245,
+     "fact_pairs": 244,
+     "rule_pairs": 1,
+     "derivable_synonyms": 41
+    },
+    {
+     "synsets": 50,
+     "pairs": 485,
+     "fact_pairs": 484,
+     "rule_pairs": 1,
+     "derivable_synonyms": 62
+    },
+    {
+     "synsets": 75,
+     "pairs": 717,
+     "fact_pairs": 716,
+     "rule_pairs": 1,
+     "derivable_synonyms": 70
+    }
+   ],
+   "bars": {
+    "SYN-1_wrong0": true,
+    "SYN-2_never_stored": false,
+    "SYN-3_positives_exact": true,
+    "SYN-4_negatives_refuse": true,
+    "SYN-5_distance": true,
+    "SYN-6_erase_refuses": true,
+    "SYN-7_bytes_flat": true
+   }
+  },
+  {
+   "seed": 3,
+   "windows": [
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 297,
+     "fact_pairs_expected": 296,
+     "positives": 53,
+     "positives_exact": 53,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 5,
+     "near_miss_refused": 5,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 29,
+     "reads_executed": 1464,
+     "vacuity": {
+      "checked": 112,
+      "refused": 112,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-N-00000P",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 52,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 53,
+      "restored_refused": 0
+     }
+    },
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 324,
+     "fact_pairs_expected": 323,
+     "positives": 114,
+     "positives_exact": 114,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 9,
+     "near_miss_refused": 9,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 32,
+     "reads_executed": 1647,
+     "vacuity": {
+      "checked": 128,
+      "refused": 128,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-N-0019EJ",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 113,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 114,
+      "restored_refused": 0
+     }
+    },
+    {
+     "synsets": 30,
+     "shapes": 31,
+     "pairs": 280,
+     "fact_pairs_expected": 279,
+     "positives": 9,
+     "positives_exact": 9,
+     "positives_refused": 0,
+     "negatives": 435,
+     "negatives_refused": 435,
+     "negatives_wrong": 0,
+     "near_miss_total": 15,
+     "near_miss_refused": 15,
+     "conclusion_keys_written": 0,
+     "plan_roles_min": 19,
+     "plan_roles_max": 21,
+     "reads_executed": 1332,
+     "vacuity": {
+      "checked": 109,
+      "refused": 109,
+      "false_accepts": 0
+     },
+     "erase_cycle": {
+      "target": "EN-W-R-002IN5",
+      "target_refused_after_erase": 1,
+      "target_exact_after_erase": 0,
+      "other_exact_after_erase": 8,
+      "other_refused_after_erase": 0,
+      "digest_restored": true,
+      "restored_exact": 9,
+      "restored_refused": 0
+     }
+    }
+   ],
+   "wrong": 0,
+   "plan_roles_min": 19,
+   "plan_roles_max": 32,
+   "min_z": 10.983,
+   "elapsed_s": 77.7,
+   "ladder": [
+    {
+     "synsets": 25,
+     "pairs": 245,
+     "fact_pairs": 244,
+     "rule_pairs": 1,
+     "derivable_synonyms": 41
+    },
+    {
+     "synsets": 50,
+     "pairs": 485,
+     "fact_pairs": 484,
+     "rule_pairs": 1,
+     "derivable_synonyms": 62
+    },
+    {
+     "synsets": 75,
+     "pairs": 717,
+     "fact_pairs": 716,
+     "rule_pairs": 1,
+     "derivable_synonyms": 70
+    }
+   ],
+   "bars": {
+    "SYN-1_wrong0": true,
+    "SYN-2_never_stored": true,
+    "SYN-3_positives_exact": true,
+    "SYN-4_negatives_refuse": true,
+    "SYN-5_distance": true,
+    "SYN-6_erase_refuses": true,
+    "SYN-7_bytes_flat": true
+   }
+  }
+ ],
+ "synonym_pass": false,
+ "totals": {
+  "positives": 426,
+  "positives_exact": 426,
+  "negatives": 3915,
+  "wrong": 0,
+  "near_miss_refused": 89
+ },
+ "elapsed_s": 232.0
+}
