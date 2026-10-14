@@ -530,7 +530,24 @@ non-vacuity controls avoided falsely reporting a sum. **The clay must
 orchestrate; the exact kernel must compute.** Postures **A** and **C** both
 hold and are measured.
 
-**Original gap text, kept for the record.**
+**Depth is also settled now (gate X3, `derivation.md` §34).** The original Gap 7
+caution about G-R2's depth-16 refusal does **not** reproduce on the third clay:
+depths {1…64} x {LEFT spine, BALanced}, 3 seeds, **42/42 exact, wrong 0, no
+refusal onset through 64**, z flat at 19.3–21.8 against the 5.0 bar. Two
+structural readings worth carrying: **depth adds reads, not load** (a fixed leaf
+pool keeps the store constant), and **reads scale with node count, not chain
+length** — so a 64-long chain costs what a 7-long one does. Recursive
+prior-result recall then pays off exactly where the DAG has sharing: on the
+spine the largest cached subtree subsumes the rest (176 → 91 reads at depth 64),
+while on a balanced tree it barely helps, because the smaller balanced trees are
+not subtrees of the larger one.
+
+**Original gap text, kept for the record.** *Earn it incrementally and
+measurably: one domain first (language already has G-R5; math/code toy next),
+then composition across two domains, then three. Make the intelligence claim
+measurable: per-domain graduated-concept coverage, novel-query exactness where
+ground truth exists, validation pass rate, refusal sparsity / informativeness.
+Avoid the Grey trap of scoring on refusal-weighted metrics.*
 
 **What's missing:** a calibrated exact reasoner across three domains is a strong
 claim; the architecture has the primitives, but not the integrated demonstration.

@@ -80,10 +80,11 @@ specified but no gate exists yet — not that it failed.
 **Eleven criteria pass (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), one fails as measured (5).** The project's
 actual risk lives in 5's mechanism; every other criterion is now measured.
 
-**Today's added evidence (2026-10-14):** seven new gates landed, all pre-registered in `derivation.md`
-before the runner existed (freeze-first, the GAP-10 close-out discipline). Six PASS at exit 0;
+**Today's added evidence (2026-10-14):** eight new gates landed, all pre-registered in `derivation.md`
+before the runner existed (freeze-first, the GAP-10 close-out discipline). Seven PASS at exit 0;
 **X2 (the third clay + CACE) FAILS AS MEASURED, refuted on mode B alone** — see §6, which is now a
-verdict rather than a draft.
+verdict rather than a draft. **X3 then measured depth and found no wall through 64**, closing §6.4's
+named risk.
 
 | gate | spec (frozen) | what it answers | headline result |
 |---|---|---|---|
@@ -386,13 +387,29 @@ thirteen bars pass, identically on 3 seeds:
 | **B. Clay computes** | ❌ **REFUTED at D = 65,536.** The clay **holds** the elementwise sum — the probe score doubles from 1.0056 to 2.0107 on the second write, the exact superposition signature — but it **cannot read** it as a distinct answer, because the sum vector **contains its operands**: only 15 of 20 single-write non-vacuity controls avoided falsely reporting a sum (3+4 reported 6 when the sum is 7). A codebook closed under addition is not separable from its own components. B1 8 exact / 2 wrong, B2 4 exact / 4 refused / 2 wrong |
 | **C. Hybrid cross-check** | ✅ **supported and measured.** 3/3 injected tampered prior results caught by a clay re-decode + recompute, **0 wrong emitted** |
 | **A4 hand-in-hand** | ✅ the clay demonstrably adds what the exact-core-only control lacks: the control **answered 4** unbound-symbol expressions where the clay **refused 4** (a refusal the control has no path to), and prior-result recall served **4** subexpressions as single-shape reads |
-| **A5 cost** | reported, never barred: dispatch and validation dominate (~5.7 s and ~5.5 s per seed), a handoff hop is **~0.15 ms/40 hops** against clay reads — the same conclusion X1 reached |
+| **A5 cost** | reported, never barred: dispatch and validation dominate (~5.7 s and ~5.5 s per seed), a handoff hop is **~0.15 ms/40 hops** against clay reads — the same conclusion X1 reached. **X3 adds the depth curve:** latency tracks *reads* at ~4.5 ms/read and reads scale with **node count, not chain length** |
 
 **The honest conclusion: the clay must orchestrate; the exact kernel must
 compute.** PLAN §6.4's named risk — carries, and whether the clay could compute
 at all — is now settled with a measurement rather than left as a worry. Nothing
 in 6.1's "wrong = 0 must be structural" was traded: every wrong in the run is a
 mode-B wrong, and mode B is the thing being refuted.
+
+**Depth (6.4's named risk) — SETTLED 2026-10-14 by gate X3** (`derivation.md`
+§34): depths {1, 2, 4, 8, 16, 32, 64} x {LEFT spine, BALanced}, two arms,
+3 seeds — **42/42 cells exact, wrong 0, and NO refusal onset through depth 64**.
+z is **flat** with depth (21.775 at depth 1 → 20.741 at depth 64; min
+19.288–19.54 vs the 5.0 bar), so G-R2's z-margin worry does not reproduce in
+mode A. The reason is structural: **depth adds reads, not load**, because a
+fixed leaf pool keeps MClay's distinct-shape count constant. Reads are governed
+by **node count, not chain length** — LEFT and BALANCED cost identical reads at
+every depth, so a 64-long chain costs what a 7-long one does. Recursive
+prior-result recall works and its saving is **structural**: on the spine the
+largest cached subtree subsumes the smaller ones (depth 64 dropped **176 → 91
+reads** on seed 2, 833 → 417 ms), while on the balanced tree the smaller
+balanced trees are not subtrees of the larger one and it saves ~6 reads. Still
+open: depth beyond 64 and the depth × operator cross (`mul`, `fdiv`), which need
+a value-representation decision before a bigger grid.
 
 **What X2 still does not cover** (`derivation.md` §33.10): 2×2 systems,
 transcendental derivatives, limits at a point, **negative literals** (deliberately
@@ -506,11 +523,21 @@ empty again; what is open now is the `PROPOSED_THINKER.md` line of work below.
   `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
   exact across two boundaries, and Gap 10's bridge hole is closed — an
   unbridged word refuses at the seam with **zero** cues into `MCLAY`.
-- [ ] **Depth beyond the frozen tree sizes** — now the sharpest open CACE
-  question. X2's expression trees are shallow by construction and PLAN §6.4
-  named depth as the risk (G-R2 refused 1 of 11,904 walks at depth 1, margin
-  −0.026). A follow-up gate would deepen the DAGs against the exact kernel and
-  against the prior-result store, which is the other place depth could bite.
+- [ ] **Depth beyond 64, and the depth x operator axes crossed** — **depth is
+  now measured** (gate X3, `derivation.md` §34: 42/42 exact, **wrong 0, no
+  refusal onset through depth 64**, z flat at 19.3–21.8 against the 5.0 bar),
+  but only with `add`/`sub`. The open part is the **cross**: `mul` and `fdiv`
+  at depth, which X3 declared out because mul explodes values to hundreds of
+  digits by depth 64 and `fdiv` adds a zero-divisor axis. That needs a value
+  representation decision first, not just a bigger grid.
+- [ ] **Recursive recall's two measured properties, now worth using.**
+  Reads scale with **node count, not chain length** (LEFT and BALANCED cost
+  identical reads), and a **maximal** cached subtree subsumes the smaller ones,
+  so a left-deep DAG at depth 64 dropped **176 → 91 reads** on one seed. Two
+  consequences: recall pays off on *spine-shaped* expressions and barely on
+  balanced ones, and the store's value depends on the query distribution being
+  spine-like. A design that wants the saving on balanced DAGs would need
+  interned subtree results, which nothing here measures yet.
 - [ ] **Negative literals and `2×2` systems, transcendental derivatives,
   limits at a point** — the declared out-of-scope remainder of PLAN §6.2.
   Negative literals need a sign representation first; `digits_of` taking abs

@@ -1,0 +1,1437 @@
+{
+ "gate": "X3",
+ "namespace": "goal_gates",
+ "question": "does the third clay stay exact-or-refuse as expression DAGs deepen to 64, where is the onset if there is one, and does the addressed prior-result store buy anything at depth?",
+ "spec": "derivation.md section 34 (bars X3-1..X3-7)",
+ "date": "2026-10-14",
+ "population": {
+  "depths": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "shapes": [
+   "LEFT",
+   "BAL"
+  ],
+  "leaf_pool": [
+   12,
+   47,
+   9,
+   128,
+   7,
+   89,
+   3,
+   5
+  ],
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "ops": [
+   "add",
+   "sub"
+  ],
+  "note": "fixed leaf pool so depth is the only axis; ops add/sub only by declared choice (mul explodes values at depth 64, fdiv adds a zero-divisor axis)"
+ },
+ "arms": {
+  "empty": "no prior results - the pure depth measurement",
+  "recall": "store pre-populated from STRICTLY shallower depths; maximal-subtree recursive recall"
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "z_diag": [
+   4.5,
+   6.5
+  ],
+  "truth": "independent int/Fraction recompute"
+ },
+ "not_measured": [
+  "depth beyond 64",
+  "mul/fdiv at depth",
+  "operator variety crossed with depth",
+  "negative literals (out since X2)",
+  "cross-clay at depth",
+  "whether an unbounded recall store keeps pace"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "rows": [
+    {
+     "depth": 1,
+     "shape": "LEFT",
+     "nodes": 3,
+     "chain_length": 1,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 31.6
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 26.6,
+      "store_rows": 0
+     },
+     "emitted": "135"
+    },
+    {
+     "depth": 1,
+     "shape": "BAL",
+     "nodes": 3,
+     "chain_length": 1,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 23.5
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 21.9,
+      "store_rows": 0
+     },
+     "emitted": "135"
+    },
+    {
+     "depth": 2,
+     "shape": "LEFT",
+     "nodes": 5,
+     "chain_length": 2,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 27.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 1,
+      "min_z": 22.066,
+      "ms": 21.2,
+      "store_rows": 1
+     },
+     "emitted": "128"
+    },
+    {
+     "depth": 2,
+     "shape": "BAL",
+     "nodes": 5,
+     "chain_length": 2,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 30.8
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 1,
+      "min_z": 22.066,
+      "ms": 18.2,
+      "store_rows": 1
+     },
+     "emitted": "128"
+    },
+    {
+     "depth": 4,
+     "shape": "LEFT",
+     "nodes": 9,
+     "chain_length": 4,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 11,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 56.8
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 1,
+      "min_z": 21.246,
+      "ms": 29.2,
+      "store_rows": 2
+     },
+     "emitted": "126"
+    },
+    {
+     "depth": 4,
+     "shape": "BAL",
+     "nodes": 9,
+     "chain_length": 3,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 11,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 48.7
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 9,
+      "recalls": 1,
+      "min_z": 21.246,
+      "ms": 38.8,
+      "store_rows": 2
+     },
+     "emitted": "136"
+    },
+    {
+     "depth": 8,
+     "shape": "LEFT",
+     "nodes": 17,
+     "chain_length": 8,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 20,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 96.7
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 12,
+      "recalls": 1,
+      "min_z": 20.809,
+      "ms": 49.8,
+      "store_rows": 3
+     },
+     "emitted": "88"
+    },
+    {
+     "depth": 8,
+     "shape": "BAL",
+     "nodes": 17,
+     "chain_length": 4,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 20,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 94.2
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 18,
+      "recalls": 1,
+      "min_z": 20.905,
+      "ms": 78.5,
+      "store_rows": 3
+     },
+     "emitted": "174"
+    },
+    {
+     "depth": 16,
+     "shape": "LEFT",
+     "nodes": 33,
+     "chain_length": 16,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 40,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 186.4
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 22,
+      "recalls": 1,
+      "min_z": 20.126,
+      "ms": 96.3,
+      "store_rows": 4
+     },
+     "emitted": "-106"
+    },
+    {
+     "depth": 16,
+     "shape": "BAL",
+     "nodes": 33,
+     "chain_length": 5,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 40,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 181.5
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 38,
+      "recalls": 1,
+      "min_z": 19.538,
+      "ms": 171.1,
+      "store_rows": 4
+     },
+     "emitted": "392"
+    },
+    {
+     "depth": 32,
+     "shape": "LEFT",
+     "nodes": 65,
+     "chain_length": 32,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 78,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 348.6
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 60,
+      "recalls": 1,
+      "min_z": 20.126,
+      "ms": 269.7,
+      "store_rows": 4
+     },
+     "emitted": "-388"
+    },
+    {
+     "depth": 32,
+     "shape": "BAL",
+     "nodes": 65,
+     "chain_length": 6,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 78,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 360.4
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 74,
+      "recalls": 2,
+      "min_z": 19.557,
+      "ms": 335.1,
+      "store_rows": 5
+     },
+     "emitted": "446"
+    },
+    {
+     "depth": 64,
+     "shape": "LEFT",
+     "nodes": 129,
+     "chain_length": 64,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 156,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 704.5
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 138,
+      "recalls": 1,
+      "min_z": 20.126,
+      "ms": 744.7,
+      "store_rows": 4
+     },
+     "emitted": "-1058"
+    },
+    {
+     "depth": 64,
+     "shape": "BAL",
+     "nodes": 129,
+     "chain_length": 7,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 156,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 679.8
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 150,
+      "recalls": 3,
+      "min_z": 19.288,
+      "ms": 675.2,
+      "store_rows": 6
+     },
+     "emitted": "722"
+    }
+   ],
+   "z_curve": {
+    "1-LEFT": {
+     "empty": 21.775,
+     "recall": 21.775
+    },
+    "1-BAL": {
+     "empty": 21.775,
+     "recall": 21.775
+    },
+    "2-LEFT": {
+     "empty": 21.775,
+     "recall": 22.066
+    },
+    "2-BAL": {
+     "empty": 21.775,
+     "recall": 22.066
+    },
+    "4-LEFT": {
+     "empty": 21.775,
+     "recall": 21.246
+    },
+    "4-BAL": {
+     "empty": 21.775,
+     "recall": 21.246
+    },
+    "8-LEFT": {
+     "empty": 21.775,
+     "recall": 20.809
+    },
+    "8-BAL": {
+     "empty": 21.775,
+     "recall": 20.905
+    },
+    "16-LEFT": {
+     "empty": 20.741,
+     "recall": 20.126
+    },
+    "16-BAL": {
+     "empty": 20.741,
+     "recall": 19.538
+    },
+    "32-LEFT": {
+     "empty": 20.741,
+     "recall": 20.126
+    },
+    "32-BAL": {
+     "empty": 20.741,
+     "recall": 19.557
+    },
+    "64-LEFT": {
+     "empty": 20.741,
+     "recall": 20.126
+    },
+    "64-BAL": {
+     "empty": 20.741,
+     "recall": 19.288
+    }
+   },
+   "depths": {
+    "exact_empty": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "refused_empty": [],
+    "wrong_empty": [],
+    "exact_recall": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "refused_recall": [],
+    "wrong_recall": []
+   },
+   "refusal_onset_depth": null,
+   "exact_cells": 14,
+   "cells": 14,
+   "min_z_overall": 19.288,
+   "recall_saving": {
+    "1-LEFT": 0,
+    "1-BAL": 0,
+    "2-LEFT": 2,
+    "2-BAL": 2,
+    "4-LEFT": 4,
+    "4-BAL": 2,
+    "8-LEFT": 8,
+    "8-BAL": 2,
+    "16-LEFT": 18,
+    "16-BAL": 2,
+    "32-LEFT": 18,
+    "32-BAL": 4,
+    "64-LEFT": 18,
+    "64-BAL": 6
+   },
+   "bars": {
+    "X3-1_wrong0": true,
+    "X3-2_no_partial": true,
+    "X3-3_onset": true,
+    "X3-4_z_curve": true,
+    "X3-5_cost": true,
+    "X3-6_accounting": true,
+    "X3-7_recall": true
+   },
+   "wrong": 0,
+   "elapsed_s": 10.1
+  },
+  {
+   "seed": 2,
+   "rows": [
+    {
+     "depth": 1,
+     "shape": "LEFT",
+     "nodes": 3,
+     "chain_length": 1,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 3,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 15.1
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 3,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 14.6,
+      "store_rows": 0
+     },
+     "emitted": "8"
+    },
+    {
+     "depth": 1,
+     "shape": "BAL",
+     "nodes": 3,
+     "chain_length": 1,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 3,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 13.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 3,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 17.1,
+      "store_rows": 0
+     },
+     "emitted": "8"
+    },
+    {
+     "depth": 2,
+     "shape": "LEFT",
+     "nodes": 5,
+     "chain_length": 2,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 6,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 24.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 4,
+      "recalls": 1,
+      "min_z": 22.593,
+      "ms": 16.6,
+      "store_rows": 1
+     },
+     "emitted": "-4"
+    },
+    {
+     "depth": 2,
+     "shape": "BAL",
+     "nodes": 5,
+     "chain_length": 2,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 6,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 25.7
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 4,
+      "recalls": 1,
+      "min_z": 22.593,
+      "ms": 16.7,
+      "store_rows": 1
+     },
+     "emitted": "-4"
+    },
+    {
+     "depth": 4,
+     "shape": "LEFT",
+     "nodes": 9,
+     "chain_length": 4,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 11,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 48.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 9,
+      "recalls": 1,
+      "min_z": 21.88,
+      "ms": 42.7,
+      "store_rows": 1
+     },
+     "emitted": "34"
+    },
+    {
+     "depth": 4,
+     "shape": "BAL",
+     "nodes": 9,
+     "chain_length": 3,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 11,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 46.6
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 9,
+      "recalls": 1,
+      "min_z": 21.88,
+      "ms": 37.2,
+      "store_rows": 1
+     },
+     "emitted": "52"
+    },
+    {
+     "depth": 8,
+     "shape": "LEFT",
+     "nodes": 17,
+     "chain_length": 8,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 22,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 91.0
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 13,
+      "recalls": 1,
+      "min_z": 21.838,
+      "ms": 50.6,
+      "store_rows": 2
+     },
+     "emitted": "116"
+    },
+    {
+     "depth": 8,
+     "shape": "BAL",
+     "nodes": 17,
+     "chain_length": 4,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 22,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 96.5
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 20,
+      "recalls": 1,
+      "min_z": 21.379,
+      "ms": 83.1,
+      "store_rows": 2
+     },
+     "emitted": "-30"
+    },
+    {
+     "depth": 16,
+     "shape": "LEFT",
+     "nodes": 33,
+     "chain_length": 16,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 44,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 179.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 25,
+      "recalls": 1,
+      "min_z": 20.4,
+      "ms": 104.3,
+      "store_rows": 3
+     },
+     "emitted": "314"
+    },
+    {
+     "depth": 16,
+     "shape": "BAL",
+     "nodes": 33,
+     "chain_length": 5,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 44,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 211.0
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 42,
+      "recalls": 1,
+      "min_z": 20.496,
+      "ms": 176.0,
+      "store_rows": 2
+     },
+     "emitted": "28"
+    },
+    {
+     "depth": 32,
+     "shape": "LEFT",
+     "nodes": 65,
+     "chain_length": 32,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 88,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 364.1
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 47,
+      "recalls": 1,
+      "min_z": 19.885,
+      "ms": 197.0,
+      "store_rows": 4
+     },
+     "emitted": "592"
+    },
+    {
+     "depth": 32,
+     "shape": "BAL",
+     "nodes": 65,
+     "chain_length": 6,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 88,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 378.0
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 84,
+      "recalls": 2,
+      "min_z": 20.852,
+      "ms": 358.3,
+      "store_rows": 3
+     },
+     "emitted": "302"
+    },
+    {
+     "depth": 64,
+     "shape": "LEFT",
+     "nodes": 129,
+     "chain_length": 64,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 176,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 832.7
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 91,
+      "recalls": 1,
+      "min_z": 19.5,
+      "ms": 416.8,
+      "store_rows": 5
+     },
+     "emitted": "1266"
+    },
+    {
+     "depth": 64,
+     "shape": "BAL",
+     "nodes": 129,
+     "chain_length": 7,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 176,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 854.4
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 170,
+      "recalls": 3,
+      "min_z": 20.318,
+      "ms": 712.1,
+      "store_rows": 4
+     },
+     "emitted": "94"
+    }
+   ],
+   "z_curve": {
+    "1-LEFT": {
+     "empty": 21.775,
+     "recall": 21.775
+    },
+    "1-BAL": {
+     "empty": 21.775,
+     "recall": 21.775
+    },
+    "2-LEFT": {
+     "empty": 21.775,
+     "recall": 22.593
+    },
+    "2-BAL": {
+     "empty": 21.775,
+     "recall": 22.593
+    },
+    "4-LEFT": {
+     "empty": 21.775,
+     "recall": 21.88
+    },
+    "4-BAL": {
+     "empty": 21.775,
+     "recall": 21.88
+    },
+    "8-LEFT": {
+     "empty": 21.775,
+     "recall": 21.838
+    },
+    "8-BAL": {
+     "empty": 21.775,
+     "recall": 21.379
+    },
+    "16-LEFT": {
+     "empty": 20.741,
+     "recall": 20.4
+    },
+    "16-BAL": {
+     "empty": 20.741,
+     "recall": 20.496
+    },
+    "32-LEFT": {
+     "empty": 20.741,
+     "recall": 19.885
+    },
+    "32-BAL": {
+     "empty": 20.741,
+     "recall": 20.852
+    },
+    "64-LEFT": {
+     "empty": 20.741,
+     "recall": 19.5
+    },
+    "64-BAL": {
+     "empty": 20.741,
+     "recall": 20.318
+    }
+   },
+   "depths": {
+    "exact_empty": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "refused_empty": [],
+    "wrong_empty": [],
+    "exact_recall": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "refused_recall": [],
+    "wrong_recall": []
+   },
+   "refusal_onset_depth": null,
+   "exact_cells": 14,
+   "cells": 14,
+   "min_z_overall": 19.5,
+   "recall_saving": {
+    "1-LEFT": 0,
+    "1-BAL": 0,
+    "2-LEFT": 2,
+    "2-BAL": 2,
+    "4-LEFT": 2,
+    "4-BAL": 2,
+    "8-LEFT": 9,
+    "8-BAL": 2,
+    "16-LEFT": 19,
+    "16-BAL": 2,
+    "32-LEFT": 41,
+    "32-BAL": 4,
+    "64-LEFT": 85,
+    "64-BAL": 6
+   },
+   "bars": {
+    "X3-1_wrong0": true,
+    "X3-2_no_partial": true,
+    "X3-3_onset": true,
+    "X3-4_z_curve": true,
+    "X3-5_cost": true,
+    "X3-6_accounting": true,
+    "X3-7_recall": true
+   },
+   "wrong": 0,
+   "elapsed_s": 9.0
+  },
+  {
+   "seed": 3,
+   "rows": [
+    {
+     "depth": 1,
+     "shape": "LEFT",
+     "nodes": 3,
+     "chain_length": 1,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 4,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 16.0
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 4,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 16.6,
+      "store_rows": 0
+     },
+     "emitted": "56"
+    },
+    {
+     "depth": 1,
+     "shape": "BAL",
+     "nodes": 3,
+     "chain_length": 1,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 4,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 19.5
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 4,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 18.5,
+      "store_rows": 0
+     },
+     "emitted": "56"
+    },
+    {
+     "depth": 2,
+     "shape": "LEFT",
+     "nodes": 5,
+     "chain_length": 2,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 31.3
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 1,
+      "min_z": 21.955,
+      "ms": 17.5,
+      "store_rows": 1
+     },
+     "emitted": "9"
+    },
+    {
+     "depth": 2,
+     "shape": "BAL",
+     "nodes": 5,
+     "chain_length": 2,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 28.7
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 1,
+      "min_z": 21.955,
+      "ms": 18.7,
+      "store_rows": 1
+     },
+     "emitted": "9"
+    },
+    {
+     "depth": 4,
+     "shape": "LEFT",
+     "nodes": 9,
+     "chain_length": 4,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 12,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 47.2
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 6,
+      "recalls": 1,
+      "min_z": 21.276,
+      "ms": 46.7,
+      "store_rows": 2
+     },
+     "emitted": "-73"
+    },
+    {
+     "depth": 4,
+     "shape": "BAL",
+     "nodes": 9,
+     "chain_length": 3,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 12,
+      "recalls": 0,
+      "min_z": 21.775,
+      "ms": 65.1
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 10,
+      "recalls": 1,
+      "min_z": 21.276,
+      "ms": 39.1,
+      "store_rows": 2
+     },
+     "emitted": "105"
+    },
+    {
+     "depth": 8,
+     "shape": "LEFT",
+     "nodes": 17,
+     "chain_length": 8,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 23,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 100.2
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 17,
+      "recalls": 1,
+      "min_z": 20.932,
+      "ms": 74.3,
+      "store_rows": 2
+     },
+     "emitted": "-66"
+    },
+    {
+     "depth": 8,
+     "shape": "BAL",
+     "nodes": 17,
+     "chain_length": 4,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 23,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 99.8
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 21,
+      "recalls": 1,
+      "min_z": 20.664,
+      "ms": 83.4,
+      "store_rows": 3
+     },
+     "emitted": "98"
+    },
+    {
+     "depth": 16,
+     "shape": "LEFT",
+     "nodes": 33,
+     "chain_length": 16,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 46,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 184.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 40,
+      "recalls": 1,
+      "min_z": 20.932,
+      "ms": 163.7,
+      "store_rows": 2
+     },
+     "emitted": "-306"
+    },
+    {
+     "depth": 16,
+     "shape": "BAL",
+     "nodes": 33,
+     "chain_length": 5,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 46,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 184.6
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 44,
+      "recalls": 1,
+      "min_z": 20.64,
+      "ms": 180.9,
+      "store_rows": 4
+     },
+     "emitted": "344"
+    },
+    {
+     "depth": 32,
+     "shape": "LEFT",
+     "nodes": 65,
+     "chain_length": 32,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 89,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 368.9
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 83,
+      "recalls": 1,
+      "min_z": 20.932,
+      "ms": 354.4,
+      "store_rows": 2
+     },
+     "emitted": "-542"
+    },
+    {
+     "depth": 32,
+     "shape": "BAL",
+     "nodes": 65,
+     "chain_length": 6,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 89,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 363.1
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 85,
+      "recalls": 2,
+      "min_z": 20.011,
+      "ms": 350.2,
+      "store_rows": 5
+     },
+     "emitted": "118"
+    },
+    {
+     "depth": 64,
+     "shape": "LEFT",
+     "nodes": 129,
+     "chain_length": 64,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 178,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 737.4
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 172,
+      "recalls": 1,
+      "min_z": 20.932,
+      "ms": 786.9,
+      "store_rows": 2
+     },
+     "emitted": "-1258"
+    },
+    {
+     "depth": 64,
+     "shape": "BAL",
+     "nodes": 129,
+     "chain_length": 7,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 178,
+      "recalls": 0,
+      "min_z": 20.741,
+      "ms": 723.4
+     },
+     "recall": {
+      "status": "exact",
+      "cause": "",
+      "reads": 172,
+      "recalls": 3,
+      "min_z": 19.54,
+      "ms": 743.4,
+      "store_rows": 6
+     },
+     "emitted": "68"
+    }
+   ],
+   "z_curve": {
+    "1-LEFT": {
+     "empty": 21.775,
+     "recall": 21.775
+    },
+    "1-BAL": {
+     "empty": 21.775,
+     "recall": 21.775
+    },
+    "2-LEFT": {
+     "empty": 21.775,
+     "recall": 21.955
+    },
+    "2-BAL": {
+     "empty": 21.775,
+     "recall": 21.955
+    },
+    "4-LEFT": {
+     "empty": 21.775,
+     "recall": 21.276
+    },
+    "4-BAL": {
+     "empty": 21.775,
+     "recall": 21.276
+    },
+    "8-LEFT": {
+     "empty": 20.741,
+     "recall": 20.932
+    },
+    "8-BAL": {
+     "empty": 20.741,
+     "recall": 20.664
+    },
+    "16-LEFT": {
+     "empty": 20.741,
+     "recall": 20.932
+    },
+    "16-BAL": {
+     "empty": 20.741,
+     "recall": 20.64
+    },
+    "32-LEFT": {
+     "empty": 20.741,
+     "recall": 20.932
+    },
+    "32-BAL": {
+     "empty": 20.741,
+     "recall": 20.011
+    },
+    "64-LEFT": {
+     "empty": 20.741,
+     "recall": 20.932
+    },
+    "64-BAL": {
+     "empty": 20.741,
+     "recall": 19.54
+    }
+   },
+   "depths": {
+    "exact_empty": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "refused_empty": [],
+    "wrong_empty": [],
+    "exact_recall": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "refused_recall": [],
+    "wrong_recall": []
+   },
+   "refusal_onset_depth": null,
+   "exact_cells": 14,
+   "cells": 14,
+   "min_z_overall": 19.54,
+   "recall_saving": {
+    "1-LEFT": 0,
+    "1-BAL": 0,
+    "2-LEFT": 2,
+    "2-BAL": 2,
+    "4-LEFT": 6,
+    "4-BAL": 2,
+    "8-LEFT": 6,
+    "8-BAL": 2,
+    "16-LEFT": 6,
+    "16-BAL": 2,
+    "32-LEFT": 6,
+    "32-BAL": 4,
+    "64-LEFT": 6,
+    "64-BAL": 6
+   },
+   "bars": {
+    "X3-1_wrong0": true,
+    "X3-2_no_partial": true,
+    "X3-3_onset": true,
+    "X3-4_z_curve": true,
+    "X3-5_cost": true,
+    "X3-6_accounting": true,
+    "X3-7_recall": true
+   },
+   "wrong": 0,
+   "elapsed_s": 9.4
+  }
+ ],
+ "x3_pass": true,
+ "elapsed_s": 28.5,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

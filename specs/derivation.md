@@ -2258,3 +2258,101 @@ decoded value.
 | 2026-10-14 | **X2-11's UNIT CORRECTED MID-RUN** (the bar was failing 51/70, then 4/70). Counting *logical* expression nodes against *clay reads* is unfalsifiable in the other direction: a multi-digit number is one pair per digit position, so it is several reads. X2-11 is therefore stated in **cued clay reads**, and the **recall path expects the stored width** (a prior result is ONE shape, not one read per node — which is precisely the saving A4(b) measures). Accounting closes at **0 violations of 70**. Disclosed because the unit changed mid-run | unit fixed to clay reads |
 | 2026-10-14 | **TWO MORE RUNNER BUGS FOUND AND FIXED**, both silent-wrong risks rather than cosmetic: (i) the warm-up stored a prior result by `int()`-truncating an exact `Fraction` (a `fdiv` answer) into a digit row, so two A1 queries then refused on a mis-widthed recalled row — the store now takes **only integral, non-negative** answers and publishes the skip count (1 of 5); (ii) `negated` was in the three-clay word cycle although the compose step uses the binary `OP_ARITH` table, which is a shape mismatch, not a measurement. | runner repaired, disclosed |
 | 2026-10-14 | **RAN: FAIL AS MEASURED, REFUTED ON MODE B ALONE — 10 of 13 bars PASS, identically on 3 seeds.** `experiments/x2_math.py` (exit 1, 67.5 s; `results/x2_math.json`, ledger `goal_gates.X2`, box ticked in clay.md 6.6). **Passing:** A0 **30/30**; A1 **30/30** + A2 **20/20** + A3 **20/20** = **210/210 exact, 0 wrong, 0 refused** against an independent `int`/`Fraction` recompute; bridge **10/10** bridged exact + **10/10 unbridged refused AT THE SEAM with zero MClay cues**; three-clay **45/45** across **two** clay boundaries; vacuity **24/seed, 0 false accepts** over all three clays; cue discipline 0 violations, **0 non-string hops** of 40/seed; accounting **0/70**; X2-8 hand-in-hand **all three sub-bars non-zero** — control **answered 4** unbound-symbol expressions the clay **refused 4**, recall served **4** as single-shape reads, and **3/3 tampered prior results caught in BOTH A and C with 0 wrong emitted**; X2-12 erase refused exactly its dependent, digest **bit-identical**. Min z 17.4-19.6 vs the 5.0 bar. **Failing: X2-1, X2-4, X2-5 — all mode B.** B1 8 exact / 2 wrong; B2 4 exact / 4 refused / 2 wrong. **The mechanism, measured not argued:** the probe score doubles from **1.0056** on a single write to **2.0107** on two writes — the clay really does hold the elementwise sum — but only **15 of 20** single-write controls avoided falsely reporting a sum, because **the sum vector CONTAINS its operands**: 3+4 reported `sumval:6` (true sum 7), 8+7 reported 16 (true sum 15). **A codebook closed under addition is not separable from its own components, so the clay cannot READ the sum it can HOLD.** Verdict: **mode B is refuted on this substrate at D = 65,536; mode A + the exact kernel is the load-bearing design.** PLAN 6.4's named carry risk is settled with evidence instead of left as a worry. No bar moved after this run | outcome |
+
+## 34. Pre-registration: X3 -- DEPTH. Does the third clay stay exact-or-refuse as expression DAGs deepen, and does the addressed prior-result store buy anything at depth?
+
+Frozen 2026-10-14, BEFORE `experiments/x3_depth.py` exists. This is
+`PLAN.md` section 6.4's sharpest open CACE question ("Depth: expression trees
+are deep and G-R2 failed on a single z-margin refusal"), and section 7's
+pending item. X2's trees were **shallow by construction** (max 16 nodes), so X2
+deliberately did not close this.
+
+### 34.1 Why depth, and what is actually new
+
+G-R2 already answered this for the **pure clay read**: uncapped 100% exact
+through depth 16, one refusal of 11,904 walks at depth 1 (z 6.474 vs 6.5,
+margin -0.026), `first_break_depth = 1` by rule. What is new here is depth
+through **mode A on the third clay** -- where the kernel computes and the clay
+supplies addressing -- and the second thing X2 made possible but did not
+measure: **the addressed prior-result store as a DAG-compression mechanism.**
+
+### 34.2 Population (frozen)
+
+- **Leaf pool, fixed and small:** literals `(12, 47, 9, 128, 7, 89, 3, 5)` and
+  variables `x, y, z` (values 7, 12, 47). Fixed so **depth is the only axis**:
+  the distinct-shape count of `MClay` does not grow with depth, which is what
+  keeps the load constant and isolates chain length.
+- **Operators: `add` and `sub` only, alternating by node index.** Declared, not
+  accidental: `mul` would explode values to hundreds of digits by depth 64 and
+  `fdiv` would introduce a zero-divisor axis. So **operator variety at depth is
+  out of scope** and the depth axis is pure chain length.
+- **Depths** `n` in `{1, 2, 4, 8, 16, 32, 64}` -- **two shapes each**:
+  - **LEFT** a left-deep spine `op(...op(a,b)..., c)`: one chain of length n, so
+    chain length == depth;
+  - **BAL** a balanced binary tree of n internal nodes: the same node count,
+    **chain length ~ log n**.
+  Publishing both is the point: if depth hurts, it should hurt the spine and
+  not the balanced tree, because what a read chain costs is its length.
+- **Seeds** 1/2/3 (the leaf pool and op sequence are seed-drawn offsets, so the
+  three seeds are three different expressions at each depth).
+- 14 expressions per seed (7 depths x 2 shapes), full population.
+
+### 34.3 Two arms per expression (frozen)
+
+- **Arm EMPTY-STORE:** no prior results stored. The pure depth measurement.
+- **Arm RECALL:** the store is pre-populated with the results of the **strictly
+  shallower** depths (a real DAG relationship: the LEFT depth-n spine *contains*
+  the depth-k spine as a subtree). The driver walks the DAG and, for every
+  **maximal** subtree whose canonical signature is in the store, reads that one
+  shape instead of descending into it. **Recursive prior-result recall**, and
+  that is the new mechanism.
+
+### 34.4 Bars -- X3 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X3-1** | **wrong 0** at every depth and both shapes, in **both** arms. This is the standing law (PLAN 6.5) and the whole point of the gate: if wrong can ever be non-zero at depth, the design is wrong, not the bar |
+| **X3-2** | no partial emission: every non-exact result is a **refusal with a declared cause**, never a wrong, in both arms |
+| **X3-3** | the refusal onset is **located and published** -- either no onset through depth 64, or the depth at which refusals first appear. Above any onset, **refusal-only**: no wrong |
+| **X3-4** | the **z curve against depth** is published per shape (G-R2's margin question answered for mode A), at z\* = 5.0 with 4.5 and 6.5 as disclosed diagnostics only |
+| **X3-5** | cost vs depth is **measured**: clay reads and ms per query per depth per arm. Recorded, never barred |
+| **X3-6** | accounting holds at every depth and in both arms: reads == expected reads, where expected = the cued clay reads the driver actually issued (never a count that is true by construction) |
+| **X3-7** | recursive recall **never increases wrong and never increases reads** versus EMPTY-STORE at the same depth; the read saving is published per depth. **RECORDED, not barred** -- a saving of 0 at some depth is a finding, not a failure, and would say the store does not help there |
+
+### 34.5 Honest-outcome rules
+
+- **wrong is never traded for a refusal.** Any wrong fails the gate.
+- A refusal never counts as an answerable result.
+- Depth, shapes, leaf pool, op set, seeds and arms are frozen; nothing moves
+  after data. Full population, never a sample.
+- If recall produced a wrong, that is X3-7 failing AND X3-1 failing; it is not
+  excusable as "the store is experimental".
+- Ledger: `results/results.json :: goal_gates.X3`.
+
+### 34.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X3 runner | `experiments/x3_depth.py` (with `--smoke` -> `results/x3_depth_smoke.json`) |
+| results | `results/x3_depth.json` |
+| ledger | `results/results.json :: goal_gates.X3` |
+
+### 34.7 What X3 still will NOT have measured (frozen honesty list)
+
+- **Depth beyond 64**, and depth with `mul` / `fdiv` (declared out in 34.2).
+- **Operator variety at depth** -- the op axis and the depth axis are not crossed.
+- **Negative literals**, still out since X2 (`digits_of` takes abs).
+- **Cross-clay at depth** -- every depth query is single-clay `MClay`; the two
+  handoffs measured in X2 are not repeated at depth.
+- **Whether the recall store keeps pace**: a store that holds every depth's
+  result is unbounded in practice. X3 populates it only from strictly shallower
+  depths precisely so the compression is real rather than memorising the answer
+  it is about to be asked.
+
+### 34.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; leaf pool of 8 literals + 3 vars FIXED so depth is the only axis; ops `add`/`sub` only by declared choice (mul explodes values at depth 64, fdiv adds a zero-divisor axis — both declared out); depths {1,2,4,8,16,32,64} x shapes {LEFT spine, BALanced}; two arms per expression (EMPTY-STORE vs RECALL from strictly shallower depths); recursive prior-result recall as the new mechanism; bars X3-1..X3-7 with X3-7 recorded-not-barred and X3-3 requiring the onset to be located either way | pre-registration, no runner exists yet |
+| 2026-10-14 | **ONE PRE-VERDICT RUNNER REPAIR**: the `balanced` builder over-counted nodes (its loop condition paired unevenly), so smoke caught 3 of 14 checks failing the "same node count" assertion. Rewritten to pair adjacent leaves repeatedly, carrying an odd one up unchanged — exactly one operator per pairing, so the node count is n and the chain length is ceil(log2(n+1)). Smoke 14/14 after the fix; bars untouched | runner repaired, disclosed |
+| 2026-10-14 | **RAN: PASS, all seven bars, 3 seeds.** `experiments/x3_depth.py` (exit 0, 28.5 s; `results/x3_depth.json`, ledger `goal_gates.X3`, box ticked in clay.md 6.6). **42/42 cells exact, wrong 0, and NO refusal onset through depth 64** — the direct answer to PLAN 6.4's named depth risk, and the first depth-free result in the program. Depths {1,2,4,8,16,32,64} x {LEFT, BAL}, both arms, z\* 5.0. **Three findings, all structural rather than incidental:** (1) **z is FLAT with depth** — 21.775 at depth 1 to 20.741 at depth 64, overall min 19.288-19.54 against the 5.0 bar — so **G-R2's z-margin worry does NOT reproduce in mode A**, and the reason is that depth adds *reads*, not *load*: a fixed leaf pool keeps MClay's distinct-shape count constant. (2) **Reads are governed by NODE COUNT, not chain length** — LEFT and BALANCED have identical read counts at every depth (5/7/11/20/40/78/156 at seed 1), so a 64-long chain costs exactly what a 7-long chain costs; latency tracks reads at ~4.5 ms/read (704 ms at 156 reads). (3) **Recursive recall's saving is structural, not uniform**: on the LEFT spine the largest cached subtree **subsumes** the smaller ones, so one maximal recall replaces the whole tail — **176 -> 91 reads at depth 64 on seed 2** (48% cut, 833 -> 417 ms) — while on the BALANCED tree the smaller balanced trees are **not** subtrees of the larger one, so it saves only ~6 reads. X3-7 held everywhere: recall never increased reads and never produced a wrong. Disclosures: add/sub only by declared choice, so the depth axis is pure chain length; depth beyond 64, operator variety crossed with depth, cross-clay at depth, negative literals and unbounded-store pacing all remain out per 34.7 | outcome |
