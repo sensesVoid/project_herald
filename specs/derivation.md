@@ -2077,3 +2077,180 @@ refusal causes by class; min z per class; vacuity probe counts.
 | 2026-10-14 | **R-CODEBOOK PAD CORRECTED BEFORE THE VERDICT RUN** (runner written and smoke-run; no full-population data exists). 32.3 said R's codebook is "29 real names plus 35 pad rows = 64". That arithmetic was wrong: R's codebook must also hold the **6 `denotes:<stem>` names**, which are the wprop rows' values and therefore live in R's own vocabulary. So R's real names are 35 and the pad is **29**, total still exactly 64 — the bar (clay.md 5.3 item 8's >= 64) is unchanged and still met; only the split between real and pad moved. No bar, seed, population, query count or z moved. | arithmetic slip, corrected pre-data |
 | 2026-10-14 | **X1-6's "sub-query count" DEFINED PRE-DATA** as the **dispatch-phase** cue count, not the total clay reads. Validation deliberately re-decodes every cued node (X0's pattern), so a total-read count would make `sub_queries == nodes` unfalsifiable — the bar would pass by construction. `sub_queries` is therefore the decomposer's own output and `cues` is reported separately. Published in the artifact. | bar made falsifiable, not weakened |
 | 2026-10-14 | **RAN and PASSED, all nine bars**: `experiments/x1_thinker.py` (exit 0, 19.1 s; `results/x1_thinker.json`, ledger `goal_gates.X1`, box ticked in clay.md 6.6). 198 queries (3 seeds x 66). **162/162 answerable exact** (18 L + 18 R + 18 X per seed), **wrong 0 everywhere**; **36/36 refusal-class queries refused with the declared cause**, 0 partial emissions, **0 hops from a refused source**; **vacuity 219/219, 0 false accepts** (73 never-written probes per seed over both clays); cue discipline **1,702 cues/seed, 0 violations**, every cue in its own clay's namespace; handoff log **strings only**, 0 non-string hops of 60/seed; accounting 0 violations; X1-7 tamper-in-each-clay refused (smoke); X1-8 erase `x1r-wprop:s00ed` refused exactly the 3 dependent X-queries, all others exact, digest **bit-identical**; X1-9 loops-to-graduation 1/1/1, per domain `graduated + sealed` a **disjoint complete** partition (L 16+2 of 18, R 24+2 of 26). Battery tallies per seed: L-b1 16, L-b2 6, L-b3 6, R-b1 14, R-b2 4, R-b3 4, H-b1 6 — all pass. Both codebooks **padded to 64** (clay.md 5.3 item 8). Min z 30.4-50.7 against the 5.0 bar. **Handoff cost ~1.2-1.7 ms/hop** vs ~15.9 ms per dispatch cue and ~16.5 ms validation per query: Gap 9 rule (a)'s encode step is **cheaper than one clay read**. Three pre-verdict runner repairs, all disclosed and none touching a bar: (i) `build_codebook` returned only the transposed `(D, n)` view, so writes indexed the wrong axis; (ii) battery item R-b3 compared the reversed-slot read **ordered** against the design's list, but the BAG law makes order irrelevant — probing `isa:2` first returns `top_2` first, so 32.5's "same **sorted** group" requires a sorted comparison (this failed 4/4 mids until fixed); (iii) R's registry universe omitted its own sealed concepts, so `graduated + sealed == registry` was incomplete by construction. Disclosures: **LCLAY's population is seed-INDEPENDENT** (fixed stems/rules), so L's three seeds are three identical measurements and only R varies; node counts L 3 / R 8 / X 3 (implementation-disclosed, 32 left them open); H-b1's 6 items are the same 6 forms the X sweep walks 3x each. **Still unmeasured, per 32.10:** cross-clay DERIVATION, the math/bridge domains and therefore the three-clay driver, focus-corruption calibration, and the DCT harvest/SEAL path (no concept failed to graduate, so no harvest fired) | outcome |
+
+## 33. Pre-registration: X2 -- the THIRD CLAY (math/code) merged with CACE, plus the bridge domain
+
+Frozen 2026-10-14, BEFORE `experiments/x2_math.py` exists.
+
+**Directive change, recorded.** `PLAN.md` section 6 (CACE) was written as
+"DRAFT ONLY -- user directive 2026-10-12" with section 6.5's non-actions ("No
+`src/` or `experiments/` files, no derivation.md bars, no clay.md section 7
+rows, no ledger entries"). **The user lifts that on 2026-10-14 and directs the
+third clay and CACE to be MERGED into one gate.** Sections 6.1's three postures
+(A / B / C), 6.2's v0 scope, 6.3's A0-A5 names, 6.4's honest unknowns and
+6.5's non-negotiable ("wrong = 0 must be structural") are all carried in
+unchanged. Nothing in CACE's design is rewritten here; this section only
+freezes how it becomes a measured gate.
+
+### 33.1 What is being merged, and why one gate
+
+Gap 10 left exactly one domain unowned: **bridge/mapping knowledge**, and it
+ruled those rows to live "in the clay that owns the SOURCE vocabulary". The
+third clay is math/code, whose *source vocabulary is words* ("plus",
+"subtract"). So the third clay and the bridge are not two features -- they are
+one seam, and CACE's capability is what runs on the other side of it. One
+gate, three clays, two handoffs.
+
+| element | frozen |
+|---|---|
+| clays | **three**: `LCLAY` (language, X1's, **extended with bridge rows** per Gap 10's ruling), `RCLAY` (reasoning, X1's, reused unchanged), `MCLAY` (math/code, new) |
+| reuse | X1's `LCLAY`/`RCLAY` builders, its `handoff()` (rule (a)), its `Cues`/`resolve`/`_rec`/memoized-atom layer are **imported, not rewritten** (the `x0 -> m3_shape_bytes` pattern already used in this repo) |
+| non-negotiable | **wrong = 0 must be structural** (PLAN 6.5), applied unchanged. A mode that answers wrong FAILS; it is never traded for a refusal and never excused |
+
+### 33.2 MClay population (frozen)
+
+- **Digits** `d0..d9`, one pair each under role `mc:dig:i` -> the digit value.
+- **Operators** `add sub mul fdiv neg`, one pair each under `mc:opcode` ->
+  code 0..4.
+- **Numbers** `mc:num:<canonical>`, one pair per digit position under the
+  DISTINCT role atoms `mc:dig:0..L-1` -> digit values. Multi-digit by
+  construction; a repeated role would store the elementwise SUM of its fillers
+  (R2's landed dup-kind finding), which is why positions must be distinct.
+- **Variables** `mc:var:<name>`, same digit-row shape as a number, so reading a
+  bound variable and reading a literal are one code path.
+- **Prior results** `mc:res:<sig>`, same digit-row shape, `sig` = first 16 hex
+  of SHA-256 over the **canonical postfix serialization** of the expression DAG
+  (PLAN 6.2's addressing rule, D4's rule with the payload lesson). Two
+  structurally equal expressions therefore share one address and one store
+  row; that sharing is what "prior-result recall" means here.
+- **Unbound variables and unknown symbols are never written.** They live in
+  the registry but not in the clay, so refusing them is structural (no cue).
+
+### 33.3 The bridge (frozen, Gap 10's ruling)
+
+- Bridge rows live in **`LCLAY`** (the source-vocabulary owner): key
+  `x1l-entry:<word>` under role `x1l:bridge` -> a **symbol name** that is a
+  codebook entry in LCLAY, e.g. `sym:add`.
+- The handoff carries the **symbol name** by X1's rule (a): `handoff()` is
+  `str -> str`, resolved through **MCLAY's own registry** `sym:add` ->
+  `mc:op:add`. Two handoffs are exercised per three-clay query (L->M and R->M).
+- **Unbridged words refuse at the seam**: a word with no bridge row never
+  reaches MClay and never issues a cue there. This is the Gap 10 ruling made
+  measurable.
+- Bridge battery class (its own, per Gap 10): end-to-end word -> operator ->
+  compute with ground truth, plus unbridged -> refuse at the seam.
+
+### 33.4 CACE postures and the exact kernel (frozen)
+
+The kernel is **exact**: Python `int` for integers and `fractions.Fraction`
+for rationals, in canonical form. Floating point is never a truth (PLAN 6.2's
+out-of-v0 list). Truth for grading is always an independent recompute, never a
+decoded value.
+
+- **Mode A -- clay orchestrates, kernel computes.** Decompose the DAG; cue
+  every leaf (digit, literal, variable, operator) from MClay; compose with the
+  kernel on the DECODED operands; validate by fresh re-decode + recompute
+  before emit. The clay supplies addressing, **prior-result recall** and the
+  refuse path.
+- **Mode B -- clay computes.** Two arms, because PLAN 6.4 named carries as the
+  risk:
+  - **B1 (no carry).** Two numbers written under the SAME key and the SAME
+    digit roles with different fillers superpose into the elementwise sum, and
+    the clay's own probe reads that sum back. Every position must stay <= 9.
+  - **B2 (with carry).** Same construction where some position exceeds 9, so
+    a carry is required. **Frozen expectation: B2 must REFUSE and must never
+    answer wrong.** A clay that answers wrong here FAILS the gate and that is
+    the published mode-B limit -- the honest way to probe the risk, fixed
+    before the data.
+- **Mode C -- hybrid cross-check.** The kernel computes; the clay
+  **independently re-derives** from its own decoded operands and the compare is
+  made before emit; disagreement refuses (PLAN 6.1's posture C). Load-bearing
+  proof: a tampered prior-result row must make C refuse where A would have
+  answered.
+
+### 33.5 v0 scope actually exercised (PLAN 6.2, trimmed and declared)
+
+| area | IN this gate | declared OUT (next gate, not silently dropped) |
+|---|---|---|
+| arithmetic | integers, `+ - * fdiv`, exact rationals, multi-digit carry chains, neg | long division beyond one step |
+| algebra | expand a product of two binomials; expand of a binomial and a trinomial; solve a linear equation; solve a quadratic by the exact kernel | 2x2 systems |
+| calculus | differentiate a cubic (product + sum rule); definite integral of a quadratic over a closed interval (exact rational) | elementary transcendental functions; limits at a point |
+| out of v0 (never) | -- | floating point as truth, matrices, ODEs, proof search, numeric approximation claims |
+
+### 33.6 Query classes (frozen, per seed, 3 seeds)
+
+| class | n | what it is |
+|---|---|---|
+| **A0** symbol grounding | 30 | every digit, operator, literal and bound variable decodes exact-or-refuse; unbound + unknown symbols refuse structurally |
+| **A1** arithmetic | 30 | multi-digit `+ - * fdiv` and carry chains, including a no-carry and a carry family |
+| **A2** algebra | 20 | expand products (2x binomial, binomial x trinomial), solve linear, solve quadratic |
+| **A3** calculus | 20 | differentiate a cubic; integrate a quadratic over a closed interval |
+| **B** mode B | 20 | 10 B1 (no carry) + 10 B2 (carry) |
+| **BR** bridge | 20 | 10 end-to-end word -> operator -> compute (ground truth), 10 unbridged -> refuse at the seam |
+| **T** three-clay | 15 | L (bridge) -> M and R -> M in one query: a variable's value is RECALLED from R's conclusion group and its operator is bridged from L, then computed in M |
+| **refusal classes** | 12 | unbound variable, unknown symbol, unbridged word, sealed operator, tampered prior result (mode C), B2 carry |
+
+### 33.7 Bars -- X2 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X2-1** | **wrong 0** across every class, every mode, every phase |
+| **X2-2** | A0: all 30 grounded exact-or-refuse with **0 false accepts** on the unbound/unknown population (registry-structural, zero cues) |
+| **X2-3** | A1 + A2 + A3: every answerable query **exact** against an independent kernel recompute (integers and rationals, canonical form) |
+| **X2-4** | B1: all 10 no-carry elementwise sums read back **exact** from the clay's own probe. The probe is given the **charitable codebook** — each tested pair's true sum vector is IN the codebook as a row — so a refusal or a wrong here is a real limit of the mechanism, not a missing row |
+| **X2-5** | mode B: **wrong 0 in BOTH arms**. A refusal is the *published mode-B limit* (PLAN 6.4's named risk, now measured) and does NOT fail the bar; an exact answer is a pass; **a wrong FAILS the gate**. *Corrected before any verdict data (see 33.11): the original wording demanded B2 "must REFUSE", which would have FAILED a successful carry — demanding a refusal penalizes success. The barred claim is the one PLAN 6.5 actually cares about: wrong = 0* |
+| **X2-6** | BR: all 10 bridged compositions exact; all 10 unbridged words **refuse at the seam with zero cues into MClay** |
+| **X2-7** | T: all 15 three-clay queries exact, crossing **two** clay boundaries, every hop a name-string under rule (a) |
+| **X2-8** | **A4 hand-in-hand**: the clay demonstrably adds something the exact-core-only control lacks -- (a) mode A refuses the unbound-symbol class where the control **answers** (a measured refusal the control has no path to); (b) mode A's prior-result recall serves **>= 1** subexpression per seed from the clay's store, counted, where the control must recompute; (c) **the tampered-prior-result fault is caught by a clay re-decode + recompute on EVERY injected fault, in BOTH A and C, with 0 wrong emitted** -- i.e. the recall path is *safe*, and its safety is the validator, not the store. (c) as originally frozen said mode A "would have emitted a wrong"; that is **wrong on this design and was corrected before any data** -- X0/X1 validation already re-decodes every cued node, so a tampered stored result is caught by A's validator too. The honest claim is the safety one, and it is what is now barred. If (a), (b) and (c) are all zero, the clay is a wrapper and the gate FAILS -- "a wrapper that adds nothing is a displacement cheat, and it is measured, not asserted" (PLAN 6.3) |
+| **X2-9** | vacuity: the full never-written population of **all three** clays refuses on a direct cue, **0 false accepts** |
+| **X2-10** | cue discipline: every cue targets a graduated address in its **own** clay's namespace; every handoff log entry is strings only; **0 vector crossings** |
+| **X2-11** | accounting: sub-query count == node count on every query, all three clays |
+| **X2-12** | dependency + restore: erasing one prior-result row refuses **exactly** the expressions that depended on it, all others exact, wrong 0, and MClay's digest returns **bit-identical** (T4) |
+| **X2-13** | A5 cost (REPORTED, never barred): ms per query per mode, ms per hop, and bytes -- substrate 131,072 B constant per clay, plus prior-result store size |
+
+### 33.8 Honest-outcome rules
+
+- **wrong is never traded for a refusal.** Every wrong fails the gate.
+- **A refusal never earns credit as an answerable result** (X1's rule).
+- Mode B is frozen **before** the data as B1/B2 with the expectations above.
+  If B2 answers wrong, that is recorded as the mode-B limit, the gate FAILs,
+  and **no bar moves**.
+- An A4 sub-bar of zero is a FAIL, not a footnote. If the clay adds nothing,
+  the honest verdict is that CACE's clay half is a wrapper on that surface.
+- Ground truth is always an independent kernel recompute, never a decoded
+  value and never a cached dispatch result.
+- No z, seed, population, class count, scope or bar changes after data.
+- Full population only, never a sample.
+- Ledger: `results/results.json :: goal_gates.X2`.
+
+### 33.9 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X2 runner | `experiments/x2_math.py` (with `--smoke` -> `results/x2_math_smoke.json`) |
+| results | `results/x2_math.json` |
+| ledger | `results/results.json :: goal_gates.X2` |
+
+### 33.10 What X2 still will NOT have measured (frozen honesty list)
+
+- **2x2 systems, transcendental derivatives, limits** -- declared out above.
+- **Mode B beyond elementwise addition**: no multiplication or division is
+  attempted clay-side, because a clay-side product is not a per-position sum
+  and nothing in the substrate routes it. Claiming otherwise would be the
+  "super-intelligent thinker" trap of Gap 7.
+- **Depth beyond the frozen tree sizes.** PLAN 6.4 named depth as the risk
+  (G-R2 refused one walk of 11,904 at depth 1, margin -0.026); X2's expression
+  trees are shallow by construction, so X2 does **not** close the depth
+  question -- it only shows the depth it does run.
+- **Cross-clay DERIVATION** (X1's 32.1 co-location ruling still stands).
+- **The DCT harvest / SEAL path** -- if every concept graduates again, it stays
+  unexercised, and that is published rather than counted as success.
+
+### 33.11 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; THREE clays (LCLAY extended with bridge rows per Gap 10's source-vocabulary ruling, RCLAY reused, MClay new); MClay digit/operator/number/variable/prior-result rows with DISTINCT place-role atoms and SHA-256 canonical-postfix addressing per PLAN 6.2; handoff rule (a) reused from X1 for both L->M and R->M; **bridge rows live in LCLAY** and unbridged words refuse at the seam; CACE postures A/B/C frozen with mode B split into B1 (no carry, must be exact) and **B2 (carry, must REFUSE and never answer wrong)** -- the risk PLAN 6.4 named, frozen before the data; v0 scope trimmed and the trims declared (2x2, transcendentals, limits out); classes A0/A1/A2/A3/B/BR/T + 12 refusal classes per seed; bars X2-1..X2-13 with A4's hand-in-hand sub-bars declared as **fails, not footnotes**; PLAN section 6.5's non-action recorded as lifted by the user's 2026-10-14 directive | pre-registration, no runner exists yet |
+| 2026-10-14 | **X2-8(c) CORRECTED BEFORE ANY DATA** (runner written, smoke not yet run, no verdicts exist). The original (c) said a tampered prior result would make **mode A emit a wrong** while mode C refuses. That is false on this design: X0's and X1's validation protocol already re-decodes every cued node and recomputes before emit, so A's own validator catches a tampered stored result and refuses. The frozen (c) is replaced by the claim that is actually true and actually worth barring: the injected fault is caught by a clay re-decode + recompute on **every** injection, in **both** A and C, with **0 wrong emitted** -- the recall path is safe, and its safety is the validator rather than the store. No other bar, class, population or seed moved. Recorded because 33.11's rule is that a wrong prediction is corrected and disclosed, not quietly re-run. | own bad prediction caught pre-data |
+| 2026-10-14 | **X2-5 CORRECTED BEFORE ANY VERDICT DATA** (smoke had shown mode B refusing; no full-population run exists). The original X2-5 read "all 10 carry cases **must REFUSE**", which would FAIL the gate if the clay answered a carry CORRECTLY. A bar that punishes a success is a bad bar, so it is replaced by the claim PLAN 6.5 actually cares about: **wrong = 0 in both arms**, with a refusal recorded as the measured mode-B limit, an exact answer a pass, and a wrong the only failure. **X2-4 also tightened pre-data**: mode B's probe now uses the SAME role the operands were written under, and is handed a **charitable codebook containing each tested pair's true sum vector**, so the probe cannot fail merely for want of a row. Bars X2-1..X2-13 otherwise unchanged | bad bar corrected pre-data |
+| 2026-10-14 | **RUNNER WRITTEN, GATE NOT MEASURED — NO VERDICT CLAIMED.** `experiments/x2_math.py` exists and runs (smoke 16/16), but the run is **not a valid measurement** and the ledger records `goal_gates.X2` as **NOT MEASURED** with `published_as_measurement: false`. Three reasons, all recorded rather than papered over: (1) **X2-3 is a tautology** — it was written `exact == exact + refused and wrong == 0`, which collapses to demanding `refused == 0`; (2) **populations are short against this section**: A2 12 (frozen 20), A3 12 (frozen 20), T 5 (frozen 15), REF 8 (frozen 12); (3) **X2-8(c) failed on a runner bug** — `mode_c` never receives the recall dict, so it recomputes and cannot see a tamper. Three runner bugs found and fixed on the way, disclosed: digit rows were read with a place role instead of their own `mc:dig:v<d>` role (A0 20/30 → 30/30); MClay's literal store was a hand-picked list so correct expressions refused on absent literals (A1 28/30, A2 9/12 — now closed over the case lists with a loud `assert_literals_present` guard); `mode_c` ignored the recall dict. **What the run does show, as a diagnostic and NOT a gate outcome: zero wrong outside mode B** (A0 30/30, A1 28/30, A2 9/12, A3 12/12, bridge 10/10 bridged + 10/10 unbridged refused **at the seam with zero MClay cues**, three-clay 5/5, refusals 8/8 with declared causes, vacuity 0/24 across all three clays, A4(a) control answered 4 / clay refused 4, A4(b) recall served 3, A4(c) caught 3/3 by mode A). | runner in progress, no verdict |

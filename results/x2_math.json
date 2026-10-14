@@ -1,0 +1,1571 @@
+{
+ "gate": "X2",
+ "namespace": "goal_gates",
+ "question": "the third clay (math/code) merged with CACE, plus the bridge domain: can the clay ground symbols, carry arithmetic and symbolic maths exact-or-refuse through an exact kernel, and demonstrably add something an exact-core-only control does not have?",
+ "spec": "derivation.md section 33 (bars X2-1..X2-13)",
+ "date": "2026-10-14",
+ "directive": "PLAN section 6 (CACE) was DRAFT ONLY by user directive 2026-10-12 with section 6.5's non-actions; the user lifted that on 2026-10-14 and directed the third clay and CACE to be merged into one gate.",
+ "handoff_rule": {
+  "choice": "(a) name-string crossing, reused from X1 (32.2)",
+  "both_crossings": "L->M (bridge word -> symbol) and R->M (recalled conclusion group -> value)",
+  "typed": "str -> str; the log is asserted to be strings only"
+ },
+ "modes": {
+  "A": "clay orchestrates, exact kernel computes",
+  "B1": "clay elementwise sum, no carry - must be exact",
+  "B2": "clay elementwise sum WITH a carry - frozen expectation: refuse, never wrong",
+  "C": "hybrid cross-check before emit"
+ },
+ "scope_in": {
+  "arithmetic": "integers, + - * fdiv, exact rationals, multi-digit carry chains",
+  "algebra": "expand 2 binomials; expand binomial x trinomial; solve linear; solve quadratic",
+  "calculus": "differentiate a cubic; definite integral of a quadratic over a closed interval"
+ },
+ "scope_out_declared": [
+  "2x2 systems",
+  "transcendental derivatives",
+  "limits at a point",
+  "clay-side multiplication or division",
+  "floating point as truth",
+  "matrices",
+  "ODEs",
+  "proof search",
+  "numeric approximation",
+  "depth beyond the frozen tree sizes"
+ ],
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "truth": "independent int/Fraction recompute, never a decoded value",
+  "control": "exact-core-only: parse and compute, no clay, no memory",
+  "classes_per_seed": {
+   "A0": 30,
+   "A1": 30,
+   "A2": 20,
+   "A3": 20,
+   "B": 20,
+   "BR": 20,
+   "T": 15,
+   "refusals": 12
+  }
+ },
+ "pre_data_amendment": "X2-8(c) was corrected BEFORE any data: it claimed mode A would emit a wrong on a tampered prior result, but X0/X1 validation already re-decodes and recomputes, so A refuses too. The barred claim is now SAFETY - every injected fault caught by a clay re-decode + recompute in BOTH A and C, 0 wrong. See 33.11.",
+ "per_seed": [
+  {
+   "seed": 1,
+   "store": {
+    "M": [
+     51,
+     110
+    ],
+    "L": [
+     21,
+     21
+    ],
+    "R": [
+     31,
+     47
+    ],
+    "codebook_M": 80,
+    "codebook_L": 69,
+    "codebook_R": 67
+   },
+   "counts": {
+    "A0": {
+     "exact": 30,
+     "refused": 0,
+     "wrong": 0
+    },
+    "A1": {
+     "exact": 28,
+     "refused": 2,
+     "wrong": 0
+    },
+    "A2": {
+     "exact": 9,
+     "refused": 3,
+     "wrong": 0
+    },
+    "A3": {
+     "exact": 12,
+     "refused": 0,
+     "wrong": 0
+    },
+    "B": {
+     "exact": 12,
+     "refused": 4,
+     "wrong": 4
+    },
+    "BR": {
+     "exact": 10,
+     "refused": 10,
+     "wrong": 0
+    },
+    "T": {
+     "exact": 5,
+     "refused": 0,
+     "wrong": 0
+    },
+    "REF": {
+     "exact": 0,
+     "refused": 8,
+     "wrong": 0
+    }
+   },
+   "mode_b": {
+    "b1_exact": 8,
+    "b1_refused": 0,
+    "b1_wrong": 2,
+    "b2_exact": 4,
+    "b2_refused": 4,
+    "b2_wrong": 2,
+    "matched_sum_row": 12,
+    "non_vacuous_controls": 15,
+    "controls_total": 20,
+    "control_ok": 15,
+    "detail": [
+     {
+      "arm": "B1",
+      "a": 1,
+      "b": 2,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.915,
+      "score": 2.0107,
+      "decoded": "sumval:3",
+      "control_decoded": null,
+      "control_score": 1.0056,
+      "expected": 3
+     },
+     {
+      "arm": "B1",
+      "a": 3,
+      "b": 4,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.413,
+      "score": 1.9939,
+      "decoded": "sumval:7",
+      "control_decoded": "sumval:6",
+      "control_score": 2.0,
+      "expected": 7
+     },
+     {
+      "arm": "B1",
+      "a": 5,
+      "b": 1,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 6.609,
+      "score": 1.9894,
+      "decoded": "sumval:6",
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 6
+     },
+     {
+      "arm": "B1",
+      "a": 2,
+      "b": 2,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 11.386,
+      "score": 4.0,
+      "decoded": "sumval:4",
+      "control_decoded": "sumval:4",
+      "control_score": 2.0,
+      "expected": 4
+     },
+     {
+      "arm": "B1",
+      "a": 4,
+      "b": 4,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 8.87,
+      "score": 4.0,
+      "decoded": "sumval:8",
+      "control_decoded": "sumval:8",
+      "control_score": 2.0,
+      "expected": 8
+     },
+     {
+      "arm": "B1",
+      "a": 7,
+      "b": 1,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 6.597,
+      "score": 2.0112,
+      "decoded": "sumval:8",
+      "control_decoded": null,
+      "control_score": 1.0076,
+      "expected": 8
+     },
+     {
+      "arm": "B1",
+      "a": 1,
+      "b": 8,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.923,
+      "score": 1.9929,
+      "decoded": "sumval:9",
+      "control_decoded": null,
+      "control_score": 1.0056,
+      "expected": 9
+     },
+     {
+      "arm": "B1",
+      "a": 3,
+      "b": 3,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 14.024,
+      "score": 4.0,
+      "decoded": "sumval:6",
+      "control_decoded": "sumval:6",
+      "control_score": 2.0,
+      "expected": 6
+     },
+     {
+      "arm": "B1",
+      "a": 5,
+      "b": 4,
+      "status": "wrong",
+      "cause": "nocarry",
+      "needs_carry": false,
+      "min_z": 5.665,
+      "score": 1.9887,
+      "decoded": "sumval:8",
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 9
+     },
+     {
+      "arm": "B1",
+      "a": 2,
+      "b": 7,
+      "status": "wrong",
+      "cause": "nocarry",
+      "needs_carry": false,
+      "min_z": 6.198,
+      "score": 2.0153,
+      "decoded": "sumval:4",
+      "control_decoded": "sumval:4",
+      "control_score": 2.0,
+      "expected": 9
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 9,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 7.484,
+      "score": 4.0,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 18
+     },
+     {
+      "arm": "B2",
+      "a": 8,
+      "b": 7,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 6.201,
+      "score": 1.9949,
+      "decoded": "sumval:15",
+      "control_decoded": "sumval:16",
+      "control_score": 2.0,
+      "expected": 15
+     },
+     {
+      "arm": "B2",
+      "a": 5,
+      "b": 9,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.888,
+      "score": 2.0073,
+      "decoded": null,
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 14
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 4,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.335,
+      "score": 2.0006,
+      "decoded": null,
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 13
+     },
+     {
+      "arm": "B2",
+      "a": 7,
+      "b": 6,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 8.049,
+      "score": 2.0079,
+      "decoded": "sumval:13",
+      "control_decoded": null,
+      "control_score": 1.0076,
+      "expected": 13
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 1,
+      "status": "wrong",
+      "cause": "carry",
+      "needs_carry": true,
+      "min_z": 5.068,
+      "score": 1.9882,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 10
+     },
+     {
+      "arm": "B2",
+      "a": 6,
+      "b": 9,
+      "status": "wrong",
+      "cause": "carry",
+      "needs_carry": true,
+      "min_z": 5.668,
+      "score": 2.0054,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:13",
+      "control_score": 1.004,
+      "expected": 15
+     },
+     {
+      "arm": "B2",
+      "a": 8,
+      "b": 8,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 11.45,
+      "score": 4.0,
+      "decoded": "sumval:16",
+      "control_decoded": "sumval:16",
+      "control_score": 2.0,
+      "expected": 16
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 5,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.888,
+      "score": 2.0073,
+      "decoded": null,
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 14
+     },
+     {
+      "arm": "B2",
+      "a": 4,
+      "b": 9,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.335,
+      "score": 2.0006,
+      "decoded": null,
+      "control_decoded": "sumval:8",
+      "control_score": 2.0,
+      "expected": 13
+     }
+    ]
+   },
+   "bridge": {
+    "bridged_exact": 10,
+    "unbridged_refused": 10,
+    "m_clays_cued_for_unbridged": 0
+   },
+   "three_clay": {
+    "exact": 5,
+    "of": 15
+   },
+   "a4_hand_in_hand": {
+    "control_answered": 4,
+    "clay_refused": 4,
+    "recall_served": 3,
+    "tampers_injected": 3,
+    "caught_by_mode_a": 3,
+    "caught_by_mode_c": 0
+   },
+   "refusals": {
+    "rows": [
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "sealed_operator",
+      "status": "refused",
+      "cause": "sealed_operator",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     }
+    ],
+    "correct": 8,
+    "of": 8
+   },
+   "vacuity": {
+    "probes": 24,
+    "false_accepts": 0,
+    "detail": []
+   },
+   "handoff": {
+    "hops": 20,
+    "non_string_hops": 0,
+    "bad_namespace_hops": 0,
+    "ms_total": 0.089,
+    "example": [
+     "LCLAY",
+     "MCLAY",
+     "sym:add",
+     "mc:op:add"
+    ]
+   },
+   "cue_discipline": {
+    "total_cues": 1930,
+    "violations": 0
+   },
+   "min_z": {
+    "A0": 18.879,
+    "A1": 17.322,
+    "A2": 2.267,
+    "A3": 18.879,
+    "B": 4.335,
+    "BR": 1.872,
+    "T": 18.879,
+    "REF": 1.872
+   },
+   "ms_phase_total": {
+    "decompose": 0.02,
+    "dispatch": 3300.82,
+    "compose": 0.34,
+    "validate": 3169.43,
+    "handoff": 0.09
+   },
+   "prior_results": {
+    "stored": 5,
+    "bytes_each": 131072,
+    "store_shapes": 5
+   },
+   "bars": {
+    "X2-1_wrong0": false,
+    "X2-2_a0": true,
+    "X2-3_arith_algebra_calculus": false,
+    "X2-4_b1": false,
+    "X2-5_b2_refuses": false,
+    "X2-6_bridge": true,
+    "X2-7_three_clay": false,
+    "X2-8_hand_in_hand": false,
+    "X2-9_vacuity": true,
+    "X2-10_cue_discipline": true,
+    "X2-12_dependency": false,
+    "X2-13_cost": true
+   },
+   "wrong": 9,
+   "elapsed_s": 9.5
+  },
+  {
+   "seed": 2,
+   "store": {
+    "M": [
+     51,
+     110
+    ],
+    "L": [
+     21,
+     21
+    ],
+    "R": [
+     31,
+     47
+    ],
+    "codebook_M": 80,
+    "codebook_L": 69,
+    "codebook_R": 67
+   },
+   "counts": {
+    "A0": {
+     "exact": 30,
+     "refused": 0,
+     "wrong": 0
+    },
+    "A1": {
+     "exact": 28,
+     "refused": 2,
+     "wrong": 0
+    },
+    "A2": {
+     "exact": 9,
+     "refused": 3,
+     "wrong": 0
+    },
+    "A3": {
+     "exact": 12,
+     "refused": 0,
+     "wrong": 0
+    },
+    "B": {
+     "exact": 12,
+     "refused": 4,
+     "wrong": 4
+    },
+    "BR": {
+     "exact": 10,
+     "refused": 10,
+     "wrong": 0
+    },
+    "T": {
+     "exact": 5,
+     "refused": 0,
+     "wrong": 0
+    },
+    "REF": {
+     "exact": 0,
+     "refused": 8,
+     "wrong": 0
+    }
+   },
+   "mode_b": {
+    "b1_exact": 8,
+    "b1_refused": 0,
+    "b1_wrong": 2,
+    "b2_exact": 4,
+    "b2_refused": 4,
+    "b2_wrong": 2,
+    "matched_sum_row": 12,
+    "non_vacuous_controls": 15,
+    "controls_total": 20,
+    "control_ok": 15,
+    "detail": [
+     {
+      "arm": "B1",
+      "a": 1,
+      "b": 2,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.915,
+      "score": 2.0107,
+      "decoded": "sumval:3",
+      "control_decoded": null,
+      "control_score": 1.0056,
+      "expected": 3
+     },
+     {
+      "arm": "B1",
+      "a": 3,
+      "b": 4,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.413,
+      "score": 1.9939,
+      "decoded": "sumval:7",
+      "control_decoded": "sumval:6",
+      "control_score": 2.0,
+      "expected": 7
+     },
+     {
+      "arm": "B1",
+      "a": 5,
+      "b": 1,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 6.609,
+      "score": 1.9894,
+      "decoded": "sumval:6",
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 6
+     },
+     {
+      "arm": "B1",
+      "a": 2,
+      "b": 2,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 11.386,
+      "score": 4.0,
+      "decoded": "sumval:4",
+      "control_decoded": "sumval:4",
+      "control_score": 2.0,
+      "expected": 4
+     },
+     {
+      "arm": "B1",
+      "a": 4,
+      "b": 4,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 8.87,
+      "score": 4.0,
+      "decoded": "sumval:8",
+      "control_decoded": "sumval:8",
+      "control_score": 2.0,
+      "expected": 8
+     },
+     {
+      "arm": "B1",
+      "a": 7,
+      "b": 1,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 6.597,
+      "score": 2.0112,
+      "decoded": "sumval:8",
+      "control_decoded": null,
+      "control_score": 1.0076,
+      "expected": 8
+     },
+     {
+      "arm": "B1",
+      "a": 1,
+      "b": 8,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.923,
+      "score": 1.9929,
+      "decoded": "sumval:9",
+      "control_decoded": null,
+      "control_score": 1.0056,
+      "expected": 9
+     },
+     {
+      "arm": "B1",
+      "a": 3,
+      "b": 3,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 14.024,
+      "score": 4.0,
+      "decoded": "sumval:6",
+      "control_decoded": "sumval:6",
+      "control_score": 2.0,
+      "expected": 6
+     },
+     {
+      "arm": "B1",
+      "a": 5,
+      "b": 4,
+      "status": "wrong",
+      "cause": "nocarry",
+      "needs_carry": false,
+      "min_z": 5.665,
+      "score": 1.9887,
+      "decoded": "sumval:8",
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 9
+     },
+     {
+      "arm": "B1",
+      "a": 2,
+      "b": 7,
+      "status": "wrong",
+      "cause": "nocarry",
+      "needs_carry": false,
+      "min_z": 6.198,
+      "score": 2.0153,
+      "decoded": "sumval:4",
+      "control_decoded": "sumval:4",
+      "control_score": 2.0,
+      "expected": 9
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 9,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 7.484,
+      "score": 4.0,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 18
+     },
+     {
+      "arm": "B2",
+      "a": 8,
+      "b": 7,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 6.201,
+      "score": 1.9949,
+      "decoded": "sumval:15",
+      "control_decoded": "sumval:16",
+      "control_score": 2.0,
+      "expected": 15
+     },
+     {
+      "arm": "B2",
+      "a": 5,
+      "b": 9,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.888,
+      "score": 2.0073,
+      "decoded": null,
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 14
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 4,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.335,
+      "score": 2.0006,
+      "decoded": null,
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 13
+     },
+     {
+      "arm": "B2",
+      "a": 7,
+      "b": 6,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 8.049,
+      "score": 2.0079,
+      "decoded": "sumval:13",
+      "control_decoded": null,
+      "control_score": 1.0076,
+      "expected": 13
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 1,
+      "status": "wrong",
+      "cause": "carry",
+      "needs_carry": true,
+      "min_z": 5.068,
+      "score": 1.9882,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 10
+     },
+     {
+      "arm": "B2",
+      "a": 6,
+      "b": 9,
+      "status": "wrong",
+      "cause": "carry",
+      "needs_carry": true,
+      "min_z": 5.668,
+      "score": 2.0054,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:13",
+      "control_score": 1.004,
+      "expected": 15
+     },
+     {
+      "arm": "B2",
+      "a": 8,
+      "b": 8,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 11.45,
+      "score": 4.0,
+      "decoded": "sumval:16",
+      "control_decoded": "sumval:16",
+      "control_score": 2.0,
+      "expected": 16
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 5,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.888,
+      "score": 2.0073,
+      "decoded": null,
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 14
+     },
+     {
+      "arm": "B2",
+      "a": 4,
+      "b": 9,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.335,
+      "score": 2.0006,
+      "decoded": null,
+      "control_decoded": "sumval:8",
+      "control_score": 2.0,
+      "expected": 13
+     }
+    ]
+   },
+   "bridge": {
+    "bridged_exact": 10,
+    "unbridged_refused": 10,
+    "m_clays_cued_for_unbridged": 0
+   },
+   "three_clay": {
+    "exact": 5,
+    "of": 15
+   },
+   "a4_hand_in_hand": {
+    "control_answered": 4,
+    "clay_refused": 4,
+    "recall_served": 3,
+    "tampers_injected": 3,
+    "caught_by_mode_a": 3,
+    "caught_by_mode_c": 0
+   },
+   "refusals": {
+    "rows": [
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "sealed_operator",
+      "status": "refused",
+      "cause": "sealed_operator",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     }
+    ],
+    "correct": 8,
+    "of": 8
+   },
+   "vacuity": {
+    "probes": 24,
+    "false_accepts": 0,
+    "detail": []
+   },
+   "handoff": {
+    "hops": 20,
+    "non_string_hops": 0,
+    "bad_namespace_hops": 0,
+    "ms_total": 0.062,
+    "example": [
+     "LCLAY",
+     "MCLAY",
+     "sym:add",
+     "mc:op:add"
+    ]
+   },
+   "cue_discipline": {
+    "total_cues": 1930,
+    "violations": 0
+   },
+   "min_z": {
+    "A0": 18.879,
+    "A1": 17.322,
+    "A2": 2.267,
+    "A3": 18.879,
+    "B": 4.335,
+    "BR": 1.872,
+    "T": 18.879,
+    "REF": 1.872
+   },
+   "ms_phase_total": {
+    "decompose": 0.02,
+    "dispatch": 3178.39,
+    "compose": 0.33,
+    "validate": 3159.79,
+    "handoff": 0.06
+   },
+   "prior_results": {
+    "stored": 5,
+    "bytes_each": 131072,
+    "store_shapes": 5
+   },
+   "bars": {
+    "X2-1_wrong0": false,
+    "X2-2_a0": true,
+    "X2-3_arith_algebra_calculus": false,
+    "X2-4_b1": false,
+    "X2-5_b2_refuses": false,
+    "X2-6_bridge": true,
+    "X2-7_three_clay": false,
+    "X2-8_hand_in_hand": false,
+    "X2-9_vacuity": true,
+    "X2-10_cue_discipline": true,
+    "X2-12_dependency": false,
+    "X2-13_cost": true
+   },
+   "wrong": 9,
+   "elapsed_s": 8.0
+  },
+  {
+   "seed": 3,
+   "store": {
+    "M": [
+     51,
+     110
+    ],
+    "L": [
+     21,
+     21
+    ],
+    "R": [
+     31,
+     47
+    ],
+    "codebook_M": 80,
+    "codebook_L": 69,
+    "codebook_R": 67
+   },
+   "counts": {
+    "A0": {
+     "exact": 30,
+     "refused": 0,
+     "wrong": 0
+    },
+    "A1": {
+     "exact": 28,
+     "refused": 2,
+     "wrong": 0
+    },
+    "A2": {
+     "exact": 9,
+     "refused": 3,
+     "wrong": 0
+    },
+    "A3": {
+     "exact": 12,
+     "refused": 0,
+     "wrong": 0
+    },
+    "B": {
+     "exact": 12,
+     "refused": 4,
+     "wrong": 4
+    },
+    "BR": {
+     "exact": 10,
+     "refused": 10,
+     "wrong": 0
+    },
+    "T": {
+     "exact": 5,
+     "refused": 0,
+     "wrong": 0
+    },
+    "REF": {
+     "exact": 0,
+     "refused": 8,
+     "wrong": 0
+    }
+   },
+   "mode_b": {
+    "b1_exact": 8,
+    "b1_refused": 0,
+    "b1_wrong": 2,
+    "b2_exact": 4,
+    "b2_refused": 4,
+    "b2_wrong": 2,
+    "matched_sum_row": 12,
+    "non_vacuous_controls": 15,
+    "controls_total": 20,
+    "control_ok": 15,
+    "detail": [
+     {
+      "arm": "B1",
+      "a": 1,
+      "b": 2,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.915,
+      "score": 2.0107,
+      "decoded": "sumval:3",
+      "control_decoded": null,
+      "control_score": 1.0056,
+      "expected": 3
+     },
+     {
+      "arm": "B1",
+      "a": 3,
+      "b": 4,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.413,
+      "score": 1.9939,
+      "decoded": "sumval:7",
+      "control_decoded": "sumval:6",
+      "control_score": 2.0,
+      "expected": 7
+     },
+     {
+      "arm": "B1",
+      "a": 5,
+      "b": 1,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 6.609,
+      "score": 1.9894,
+      "decoded": "sumval:6",
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 6
+     },
+     {
+      "arm": "B1",
+      "a": 2,
+      "b": 2,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 11.386,
+      "score": 4.0,
+      "decoded": "sumval:4",
+      "control_decoded": "sumval:4",
+      "control_score": 2.0,
+      "expected": 4
+     },
+     {
+      "arm": "B1",
+      "a": 4,
+      "b": 4,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 8.87,
+      "score": 4.0,
+      "decoded": "sumval:8",
+      "control_decoded": "sumval:8",
+      "control_score": 2.0,
+      "expected": 8
+     },
+     {
+      "arm": "B1",
+      "a": 7,
+      "b": 1,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 6.597,
+      "score": 2.0112,
+      "decoded": "sumval:8",
+      "control_decoded": null,
+      "control_score": 1.0076,
+      "expected": 8
+     },
+     {
+      "arm": "B1",
+      "a": 1,
+      "b": 8,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 5.923,
+      "score": 1.9929,
+      "decoded": "sumval:9",
+      "control_decoded": null,
+      "control_score": 1.0056,
+      "expected": 9
+     },
+     {
+      "arm": "B1",
+      "a": 3,
+      "b": 3,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": false,
+      "min_z": 14.024,
+      "score": 4.0,
+      "decoded": "sumval:6",
+      "control_decoded": "sumval:6",
+      "control_score": 2.0,
+      "expected": 6
+     },
+     {
+      "arm": "B1",
+      "a": 5,
+      "b": 4,
+      "status": "wrong",
+      "cause": "nocarry",
+      "needs_carry": false,
+      "min_z": 5.665,
+      "score": 1.9887,
+      "decoded": "sumval:8",
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 9
+     },
+     {
+      "arm": "B1",
+      "a": 2,
+      "b": 7,
+      "status": "wrong",
+      "cause": "nocarry",
+      "needs_carry": false,
+      "min_z": 6.198,
+      "score": 2.0153,
+      "decoded": "sumval:4",
+      "control_decoded": "sumval:4",
+      "control_score": 2.0,
+      "expected": 9
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 9,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 7.484,
+      "score": 4.0,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 18
+     },
+     {
+      "arm": "B2",
+      "a": 8,
+      "b": 7,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 6.201,
+      "score": 1.9949,
+      "decoded": "sumval:15",
+      "control_decoded": "sumval:16",
+      "control_score": 2.0,
+      "expected": 15
+     },
+     {
+      "arm": "B2",
+      "a": 5,
+      "b": 9,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.888,
+      "score": 2.0073,
+      "decoded": null,
+      "control_decoded": null,
+      "control_score": 1.0036,
+      "expected": 14
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 4,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.335,
+      "score": 2.0006,
+      "decoded": null,
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 13
+     },
+     {
+      "arm": "B2",
+      "a": 7,
+      "b": 6,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 8.049,
+      "score": 2.0079,
+      "decoded": "sumval:13",
+      "control_decoded": null,
+      "control_score": 1.0076,
+      "expected": 13
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 1,
+      "status": "wrong",
+      "cause": "carry",
+      "needs_carry": true,
+      "min_z": 5.068,
+      "score": 1.9882,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 10
+     },
+     {
+      "arm": "B2",
+      "a": 6,
+      "b": 9,
+      "status": "wrong",
+      "cause": "carry",
+      "needs_carry": true,
+      "min_z": 5.668,
+      "score": 2.0054,
+      "decoded": "sumval:18",
+      "control_decoded": "sumval:13",
+      "control_score": 1.004,
+      "expected": 15
+     },
+     {
+      "arm": "B2",
+      "a": 8,
+      "b": 8,
+      "status": "exact",
+      "cause": "",
+      "needs_carry": true,
+      "min_z": 11.45,
+      "score": 4.0,
+      "decoded": "sumval:16",
+      "control_decoded": "sumval:16",
+      "control_score": 2.0,
+      "expected": 16
+     },
+     {
+      "arm": "B2",
+      "a": 9,
+      "b": 5,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.888,
+      "score": 2.0073,
+      "decoded": null,
+      "control_decoded": "sumval:18",
+      "control_score": 2.0,
+      "expected": 14
+     },
+     {
+      "arm": "B2",
+      "a": 4,
+      "b": 9,
+      "status": "refused",
+      "cause": "decode",
+      "needs_carry": true,
+      "min_z": 4.335,
+      "score": 2.0006,
+      "decoded": null,
+      "control_decoded": "sumval:8",
+      "control_score": 2.0,
+      "expected": 13
+     }
+    ]
+   },
+   "bridge": {
+    "bridged_exact": 10,
+    "unbridged_refused": 10,
+    "m_clays_cued_for_unbridged": 0
+   },
+   "three_clay": {
+    "exact": 5,
+    "of": 15
+   },
+   "a4_hand_in_hand": {
+    "control_answered": 4,
+    "clay_refused": 4,
+    "recall_served": 3,
+    "tampers_injected": 3,
+    "caught_by_mode_a": 3,
+    "caught_by_mode_c": 0
+   },
+   "refusals": {
+    "rows": [
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "sealed_operator",
+      "status": "refused",
+      "cause": "sealed_operator",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unknown_symbol",
+      "status": "refused",
+      "cause": "unknown_symbol",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     },
+     {
+      "want": "unbridged_word",
+      "status": "refused",
+      "cause": "unbridged_word",
+      "emitted": null,
+      "cues": 0,
+      "correct": true
+     }
+    ],
+    "correct": 8,
+    "of": 8
+   },
+   "vacuity": {
+    "probes": 24,
+    "false_accepts": 0,
+    "detail": []
+   },
+   "handoff": {
+    "hops": 20,
+    "non_string_hops": 0,
+    "bad_namespace_hops": 0,
+    "ms_total": 0.051,
+    "example": [
+     "LCLAY",
+     "MCLAY",
+     "sym:add",
+     "mc:op:add"
+    ]
+   },
+   "cue_discipline": {
+    "total_cues": 1930,
+    "violations": 0
+   },
+   "min_z": {
+    "A0": 18.879,
+    "A1": 17.322,
+    "A2": 2.267,
+    "A3": 18.879,
+    "B": 4.335,
+    "BR": 1.872,
+    "T": 18.879,
+    "REF": 1.872
+   },
+   "ms_phase_total": {
+    "decompose": 0.02,
+    "dispatch": 3256.53,
+    "compose": 0.33,
+    "validate": 3196.91,
+    "handoff": 0.05
+   },
+   "prior_results": {
+    "stored": 5,
+    "bytes_each": 131072,
+    "store_shapes": 5
+   },
+   "bars": {
+    "X2-1_wrong0": false,
+    "X2-2_a0": true,
+    "X2-3_arith_algebra_calculus": false,
+    "X2-4_b1": false,
+    "X2-5_b2_refuses": false,
+    "X2-6_bridge": true,
+    "X2-7_three_clay": false,
+    "X2-8_hand_in_hand": false,
+    "X2-9_vacuity": true,
+    "X2-10_cue_discipline": true,
+    "X2-12_dependency": false,
+    "X2-13_cost": true
+   },
+   "wrong": 9,
+   "elapsed_s": 8.1
+  }
+ ],
+ "x2_pass": false,
+ "elapsed_s": 25.6,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

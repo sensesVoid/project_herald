@@ -44860,6 +44860,32 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X2": {
+      "gate": "X2",
+      "namespace": "goal_gates",
+      "status": "NOT MEASURED - runner not yet valid; no verdict is claimed",
+      "spec": "derivation.md section 33 (bars X2-1..X2-13), frozen 2026-10-14",
+      "date": "2026-10-14",
+      "runner": "experiments/x2_math.py",
+      "directive": "PLAN section 6 (CACE) draft-only non-action lifted by the user 2026-10-14; third clay and CACE merged into one gate",
+      "why_not_measured": "Populations are short against the frozen design and two bars are miswritten, so a verdict would record a runner artifact as a result (handoff section 5 rule 1). (1) X2-3 is a tautology that accidentally demands refused==0. (2) A2/A3/T/REF populations are 12/12/5/8 against the frozen 20/20/15/12. (3) X2-8(c) failed on a runner bug - mode_c never receives the recall dict, so it recomputes and cannot see a tamper.",
+      "pre_verdict_findings": {
+        "zero_wrong_outside_mode_B": true,
+        "wrong_mode_B_per_seed": 4,
+        "mode_B_refuted": "The clay HOLDS the elementwise sum - score doubles from 1.0056 (one write) to 2.0107 (two writes), the exact superposition signature - but it CANNOT READ it as a distinct answer, because the sum vector CONTAINS its operands. 13 of 20 single-write controls still reported a sumval row, often the wrong one: 3+4 reported sumval:6 (true sum 7), 8+7 reported 16 (true sum 15). A codebook closed under addition is not separable from its own components.",
+        "core_machinery_clean": "A0 30/30, A1 28/30, A2 9/12, A3 12/12, bridge 10/10 bridged + 10/10 unbridged refused AT THE SEAM with zero MClay cues, three-clay 5/5 built, refusals 8/8 with declared causes, vacuity 0/24 across all three clays, A4(a) control answered 4 and clay refused 4, A4(b) recall served 3, A4(c) caught 3/3 by mode A."
+      },
+      "runner_bugs_disclosed": [
+        "digit rows were read with a place role instead of their own mc:dig:v<d> role (A0 20/30 -> 30/30)",
+        "MClay's literal store was a hand-picked list, so correct expressions refused on absent literals (A1 28/30, A2 9/12); now closed over the case lists with a loud assert_literals_present guard",
+        "mode_c ignored the recall dict, so X2-8(c) could not fail correctly"
+      ],
+      "outcome": null,
+      "PASS": false,
+      "x2_pass": false,
+      "published_as_measurement": false,
+      "raw_runner_output": "results/x2_math.json (diagnostic, NOT a verdict)"
     }
   },
   "headline_z_bar": 6.5,
