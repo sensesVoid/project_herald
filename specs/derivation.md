@@ -2851,3 +2851,157 @@ corpus pairs are same-synset; this gate asks whether that structure is
 | date | change | why |
 |---|---|---|
 | 2026-10-14 | section created; the ruling's **forbidden** case stated first (`has-synonym` as a stored edge, because that is the conflation the exclusion was grounded on); trigger declared as a *derivation* over the clay's own decoded definition rows so it cannot shortcut; SYN-5 added as the anti-conflation bar (graph distance may not shorten), which is the property an edge would have destroyed; SYN-7 added so introducing a relation cannot smuggle back the id-table growth D4 was adopted to avoid; antonyms excluded on the same grounding test | pre-registration, no runner exists yet |
+
+## 40. Pre-registration: X7 -- DEPTH x OPERATOR (`mul` with a frozen width representation; `fdiv` with its zero-divisor axis)
+
+Frozen 2026-10-15, BEFORE `experiments/x7_opdepth.py` exists. Closes X3's
+34.7 first two declared-out items (depth with `mul`/`fdiv`; the operator axis
+crossed with depth) and PLAN section 7's "Depth x operator axes crossed" row.
+Scope ruled by the user 2026-10-15: **ONE gate for both operators**, a frozen
+width representation for `mul`, and the landed `zero_divisor` refusal carried
+to depth for `fdiv`. X4's warning is honoured by keeping the two questions in
+separate arms of one gate rather than one blended population.
+
+### 40.1 What is new, and what machinery is imported unchanged
+
+Imported unchanged: X3's builders (`left_spine`/`balanced`, `leaf_for`
+offset rule, LEFT-vs-BAL shape design), its two store arms (EMPTY-STORE vs
+RECALL from strictly shallower depths, maximal-subtree recall), X2's MClay,
+exact kernel, canonical postfix SHA-256 addressing and read primitives, and
+X4's sign representation (sign pair under `mc:sign`, reader REQUIRES the sign
+row for a negative). z\* = 5.0 verdict bar with 4.5 / 6.5 diagnostics only.
+
+What no gate has measured, and why it needs one:
+
+- **`mul` at depth changes value WIDTH, not just value size.** A depth-64 mul
+  spine over X3's pool reaches hundreds of digits. Width is not structurally
+  bounded (digit rows use name-keyed roles), so one wide stored number costs
+  `width` pairs and `width` reads -- silently converting X3's structural
+  finding ("depth adds reads, not load") into load. The value-representation
+  decision this gate freezes is the width rule in 40.2.
+- **`fdiv` at depth brings the zero-divisor axis**, which X3 declared out.
+  `mode_a` already refuses with cause `zero_divisor` (`ev` raises
+  `ZeroDivisionError`), but the mechanism has **never had a depth instance**
+  -- handoff 5 rule 9: a gate with zero instances is not evidence.
+
+### 40.2 The width representation (frozen): W = 64 digits
+
+- A number **wider than 64 digits may not be written to the prior-result
+  store.** The store-write path refuses with cause `width`, the clay is not
+  touched (digest check), and the query falls back to descent and must still
+  answer **exact**.
+- **The cap binds the STORE only.** Answers are kernel-side `int`/`Fraction`
+  values and **emit exact at any width** -- the cap is a storage rule, not an
+  emission rule. Stated plainly so it cannot later be read as either.
+- The refusal lives in the store-write path (`store_result`), the only path
+  that writes prior results; the substrate itself has no width notion -- the
+  same shape as the landed integral-only rule ("a Fraction still is not a
+  digit row"). Disclosed as such.
+- Analytic rationale, pre-data: 9^65 = 6.2e62 (63 digits) so the capability
+  arm's worst case fits under W; X3's full pool breaches W inside the ladder
+  (128^6 = 10^13 already at depth 6 for a full-128 spine), so the wall arm's
+  onset is guaranteed to exist. Exact per-cell widths and onsets are computed
+  analytically from the frozen pools BEFORE any runner (no clay, no verdicts)
+  and recorded in 40.8.
+- Store eligibility is otherwise the landed rules: **integral only**, and
+  since X4 **signed-capable**. A stored negative gets its digit rows plus a
+  sign pair under the SAME `m_res` key, and the recall read REQUIRES the sign
+  row (cause `missing_sign` if absent) -- X4's load-bearing clause transplanted
+  to the `m_res` address, where the recall dict already knows the stored
+  value's sign.
+
+### 40.3 Population (frozen)
+
+- Depths `{1, 2, 4, 8, 16, 32, 64}` x shapes `{LEFT, BAL}` (X3's builders
+  verbatim) x seeds `1/2/3`.
+- **Arm MUL-CAP (capability):** ops = `mul` only (pure product spines); leaf
+  pool = literals `(3, 5, 7, 9)`, **no variables** -- disclosed narrowing:
+  X3's vars carry values 12 and 47 (12^64 ~= 70 digits > W), so including
+  them would break the frozen worst case the capability claim rests on.
+  Worst case 9^65 = 63 digits: every result fits, so every store write must
+  succeed and every query must be exact through depth 64.
+- **Arm MUL-WALL (onset):** ops = `mul` only; leaf pool = `(999, 9973,
+  24701, 1000003, 9999999)` plus vars x, y, z (7, 12, 47) -- **AMENDED
+  2026-10-15 pre-runner, see 40.8**: X3's full pool breaches W only at
+  depth 64, which is never a store target, so the wall could not fire.
+  Locates where the width refusal begins; onset depth published per seed
+  and shape.
+- **Arm FDIV:** ops alternate `fdiv` / `sub` by node index (X3's `kind_for`
+  with `OPS = ("fdiv", "sub")`); leaf pool = X3's full pool plus vars.
+  Exercises exact rationals, negative intermediates (X4's representation at
+  depth), and the integral-only store at depth. **0 is deliberately not in
+  the pool** (40.7).
+- **Class ZD (zero-divisor, dedicated):** per seed at depths
+  `{1, 4, 16, 64}` x `{LEFT, BAL}`: `fdiv(build(seed, d, shape), sub(B, B))`
+  where `B` is one pool literal reused as BOTH operands (the same node
+  object), so the denominator is structurally 0. **24 instances**
+  (4 depths x 2 shapes x 3 seeds). The depth label is the base depth; the
+  graft adds two internal nodes (accounting walks the actual node set).
+- Store arms exactly as X3: EMPTY-STORE, and RECALL populated by re-solving
+  the same arm's same-shape shallower depths; a result is stored iff it is
+  exact, integral, and <= 64 digits -- otherwise the skip is logged with its
+  cause (`not_exact` / `non_integral` / `width`), and a skip is never a query
+  refusal.
+- Verdict counts (frozen): per seed CAP 14 cells, WALL 14, FDIV 14, ZD 8 =
+  50 cells; each graded in both store arms -> **100 verdicts per seed, 300
+  total**, plus the store-attempt log and the probes of 40.4.
+
+### 40.4 Bars -- X7 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X7-1** | **wrong 0** across every arm, class, depth, shape and both store arms (standing law, PLAN 6.5) |
+| **X7-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`decode` / `wrong_leaf` / `zero_divisor` / `missing_sign`), `emitted` is null on every refusal, and wrong never appears as a silent answer |
+| **X7-3** | **capability:** every MUL-CAP query EXACT at every depth and both shapes, both store arms -- through depth 64 inside the cap; the CAP store log contains **0 `width` skips** (by construction); recall reads <= empty reads on every cell |
+| **X7-4** | **width, structurally:** boundary control -- a 64-digit value stores (digest MOVES) and a 65-digit value is refused with cause `width` (digest UNCHANGED), and erasing the 64-digit row restores the baseline digest bit-identical; every over-wide store attempt in MUL-WALL logs `width` and writes nothing (invariant: every stored row's width <= 64); the onset depth is published per seed and shape, refusal-only above it, and the refusal fires **at least once per seed** (rule 9 non-vacuity) |
+| **X7-5** | **the fallback is lossless:** every MUL-WALL query answers EXACT in both store arms regardless of store skips -- a store skip is not a query refusal -- with reads published in both arms -- the recall-vs-descent cost at width is a REPORTED comparison, not a bar (40.8: at these widths a wide recall can cost MORE reads than descent, so the never-increases clause survives only in X7-3, where CAP's analytic widths keep it true) |
+| **X7-6** | **zero-divisor, non-vacuous:** all 24 dedicated ZD instances REFUSE with cause `zero_divisor` in both store arms (48 verdicts), 0 partial emissions, wrong 0 -- >= 1 instance per seed guaranteed by construction (rule 9); any NATURAL zero-divisor cell found in FDIV is classified pre-runner (40.8) and its refusals published as a count |
+| **X7-7** | **FDIV capability:** every non-ZD FDIV cell EXACT in both store arms (the pre-runner classification in 40.8 fixes which cells these are); z curve per arm x depth published at z\* = 5.0 (4.5 / 6.5 diagnostics only) |
+| **X7-8** | **store discipline at depth:** 0 non-integral and 0 over-wide rows ever written (invariant + skip log); the negative probe -- a stored integral negative under `m_res` reads back exact, then erasing its sign pair makes the recall REFUSE `missing_sign` (never the positive magnitude), and restoring the sign pair returns it to exact; natural FDIV negative-integral instance counts published (the probe guarantees >= 1 instance regardless, rule 9) |
+| **X7-9** | cue discipline (every cue in the gate's own log is `("MCLAY", "mc:...")`), reads > 0 on every query, X2's full three-clay vacuity population has 0 false accepts, and 24 fresh never-written `mc:res:` probes per seed all refuse (0 false accepts) |
+
+### 40.5 Verification vs discovery, stated pre-data (D4-2's 38.7 lesson)
+
+- The CAP worst-case width, the WALL onset depths, and the FDIV natural-ZD
+  classification are **analytic functions of the frozen pools** -- computed
+  in 40.8 before any runner exists, with no clay and no verdicts. Those
+  tables are **verification of the mechanism, not discovery**.
+- The bars whose content can genuinely fail: X7-1 (wrong 0 under wide-value
+  store load), X7-3 (capability through 64), X7-5 (lossless fallback), X7-6
+  (the ZD refusal path at depth), X7-7 (FDIV exactness), X7-8 (the sign
+  requirement at the `m_res` address), and the z curves.
+
+### 40.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x7_opdepth.py` (with `--smoke` -> `results/x7_opdepth_smoke.json`) |
+| results | `results/x7_opdepth.json` |
+| ledger | `results/results.json :: goal_gates.X7` |
+
+### 40.7 What X7 still will NOT measure (frozen honesty list)
+
+- **Rational prior results:** a `Fraction` is still not a digit row; the
+  store stays integral-only. Representing rationals is a future representation
+  decision, not this gate.
+- **Depth beyond 64**, cross-clay at depth, and `neg`/`add`/`sub` as spine
+  operators in the mul arms (spines are single-operator or alternating by
+  construction; `sub` appears only inside FDIV spines and the ZD graft).
+- **0 is not in any capability pool** -- it would manufacture unpredictable
+  natural zero-divisor refusals inside capability cells; the dedicated ZD
+  class supplies the instances instead. Any natural ZD the algebra still
+  produces is classified pre-runner and published (40.8, X7-6).
+- **Mode B stays refuted** (X2) -- this gate is mode A only: the kernel
+  computes, the clay orchestrates.
+- MUL-CAP's capability claim is over literals `{3,5,7,9}` spines only --
+  X3's variables are excluded by the width arithmetic (40.3), disclosed.
+
+### 40.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; scope ruled by the user the same day (one gate, both operators); W = 64 frozen with the store-only binding and the 9^65 = 63-digit rationale; arms MUL-CAP / MUL-WALL / FDIV / ZD with pools, op sequences and the 24-instance ZD graft frozen; bars X7-1..X7-9; verification-vs-discovery split declared (40.5); runners named in 40.6 | pre-registration, no runner exists yet |
+| 2026-10-15 | **TWO SELF-CRITIQUES, CAUGHT BY THE 40.8 ANALYSIS BEFORE ANY RUNNER.** (i) The drafted MUL-WALL pool (X3's full pool) breaches W = 64 only at depth 64 -- but stores hold STRICTLY SHALLOWER depths, so a depth-64 result is never a store target and the width refusal could never fire: a vacuous bar (rule 9), caught with pure design arithmetic. (ii) At heavy widths a wide recall costs MORE reads than descent (width vs node count), so X7-5's 'recall never increases reads' would fail by construction -- a bar that fails by construction is the wrong bar (38.7's lesson). Fixes, both pre-data: MUL-WALL's pool revised to `(999, 9973, 24701, 1000003, 9999999)` + vars so onsets land inside the ladder among store targets; X7-5's recall-reads clause demoted to a published comparison (the never-increases bar survives only in X7-3, where CAP's 49-digit worst case keeps it true); X7-4 gains an explicit rule-9 requirement that the refusal fire at least once per seed | self-critique + bar correction, pre-data |
+| 2026-10-15 | **REVISED ANALYTICS (still pre-runner: no clay, no codebooks, no verdicts).** CAP: widths 2/3/4/7/13/25/49 over depths 1..64, max 49 <= 64 on all seeds, 0 violations -- and 49 <= 64 keeps every CAP recall read cheaper than the descent it replaces (2d+1 reads), which is what X7-3's reads bar rests on. WALL with the revised pool: onsets seed1 = 16, seed2 = 32, seed3 = 16 (identical across shapes); over-wide store targets = {16, 32} on seeds 1/3 and {32} on seed 2, i.e. **14 `width` skips expected across the gate, >= 2 per seed**. FDIV: 0 natural zero-divisors in 42 cells, 1 integral result, 0 integral negatives (so X7-8's constructed probe carries the negative instances; natural counts publish as 0). ZD: all 24 grafts raise ZeroDivisionError | analytic, pre-runner |
+| 2026-10-15 | **ONE PRE-VERDICT RUNNER REPAIR.** The first smoke reached an FDIV solve and died on `NameError: m_var is not defined` -- the module-level alias was dropped while the runner was being assembled. Added `m_var = X2.m_var`. Smoke 13/13 after the fix, including both 40.8 analytic anchors (CAP d64 width == 49, WALL s3 d16 > 64), all 24 ZD grafts raising, the 64/65 boundary digest control, and the negative probe's full missing_sign cycle. Bars untouched; no verdict data exists at the time of this row | runner repaired, disclosed, pre-verdict |
+| 2026-10-15 | **RAN: PASS, all nine bars, 3 seeds.** `experiments/x7_opdepth.py` (exit 0, 103.8 s; `results/x7_opdepth.json`, ledger `goal_gates.X7`, box in clay.md 6.6; smoke 13/13 after the pre-verdict repair above). **300 query verdicts (50 cells x 2 store arms x 3 seeds): wrong 0 everywhere.** MUL-CAP: every cell exact in both arms through depth 64, widths 2 -> 49 <= W, 0 width skips, recall reads <= empty reads on every cell. MUL-WALL: onsets seed1 = 16, seed2 = 32, seed3 = 16 (LEFT and BAL identical) -- **exactly the pre-runner analytic table -- and 14 `width` skips total against the analytic 14**; boundary control (64-digit store moves the digest, 65-digit refused `width` with the digest unchanged, erase restores bit-identical); every WALL query still EXACT in both arms, so a store skip is never a query refusal. FDIV: all cells exact both arms, natural zero-divisors 0 (the pre-runner classification held), store skips published by cause (seed 1 stored the single integral cell's value 3x across deeper cells; seeds 2/3 stored none -- the constructed probe carries X7-8's negative instances). ZD: all 24 dedicated grafts refused `zero_divisor` in both arms (48 verdicts), emitted null. Negative probe: -4711 under `m_res` reads exact, sign-pair erasure refuses `missing_sign` (never the magnitude), restoration returns exact, final erase restores the baseline digest. Discipline: cue log 100% (MCLAY, mc:...), reads > 0 on all 300 verdicts, X2 vacuity 24/24 probes 0 false accepts, 24/24 fresh mc:res: probes refused per seed; min z 14.76 / 12.86 / 15.43 against the 5.0 bar. Disclosures per 40.7: the cap binds the STORE only, MUL-CAP excludes X3's variables, rational store / depth beyond 64 / cross-clay at depth still out, mode B stays refuted | outcome |

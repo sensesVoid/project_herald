@@ -410,8 +410,7 @@ prior-result recall works and its saving is **structural**: on the spine the
 largest cached subtree subsumes the smaller ones (depth 64 dropped **176 → 91
 reads** on seed 2, 833 → 417 ms), while on the balanced tree the smaller
 balanced trees are not subtrees of the larger one and it saves ~6 reads. Still
-open: depth beyond 64 and the depth × operator cross (`mul`, `fdiv`), which need
-a value-representation decision before a bigger grid.
+open: depth beyond 64. The depth × operator cross (`mul`, `fdiv`) **closed 2026-10-15 as gate X7** (`derivation.md` §40): the value-representation decision the row owed was ruled by the user (W = 64 digits, store-only binding) and the cross measured wrong 0 through depth 64 with onsets matching the pre-runner analysis exactly.
 
 **What X2 still does not cover** (`derivation.md` §33.10): 2×2 systems,
 transcendental derivatives, limits at a point, **negative literals** (deliberately
@@ -526,13 +525,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
   exact across two boundaries, and Gap 10's bridge hole is closed — an
   unbridged word refuses at the seam with **zero** cues into `MCLAY`.
-- [ ] **Depth beyond 64, and the depth x operator axes crossed** — **depth is
-  now measured** (gate X3, `derivation.md` §34: 42/42 exact, **wrong 0, no
-  refusal onset through depth 64**, z flat at 19.3–21.8 against the 5.0 bar),
-  but only with `add`/`sub`. The open part is the **cross**: `mul` and `fdiv`
-  at depth, which X3 declared out because mul explodes values to hundreds of
-  digits by depth 64 and `fdiv` adds a zero-divisor axis. That needs a value
-  representation decision first, not just a bigger grid.
+- [x] ~~**Depth beyond 64, and the depth x operator axes crossed**~~ — **the CROSS half is CLOSED 2026-10-15 by gate X7** (`derivation.md` §40, `experiments/x7_opdepth.py`, `results/x7_opdepth.json`, PASS 3 seeds, wrong 0 across 300 verdicts): the value-representation decision this row owed was ruled by the user (W = 64 digits binding the store only), mul capability holds through depth 64 (widths ≤ 49), the width wall landed at onsets 16/32/16 exactly matching the pre-runner analysis (14 width skips = analytic 14), and fdiv crossed the depth axis with all 24 zero-divisor instances refusing under their declared cause. **Depth beyond 64 remains open** — it now lives with §34.7's honesty list.
 - [ ] **Recursive recall's two measured properties, now worth using.**
   Reads scale with **node count, not chain length** (LEFT and BALANCED cost
   identical reads), and a **maximal** cached subtree subsumes the smaller ones,
@@ -550,12 +543,8 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   closed by mutation (21/21 each): erasing the sign pair refuses with
   `missing_sign`, and a bare-digit write refuses too. 72/72 signed literals
   round-trip; negative prior results now store and recall. **What is still out
-  is the depth × operator cross**, which this unblocks.
-- [ ] **Depth × operator axes crossed** — depth is measured (X3, no wall through
-  64) but only with `add`/`sub`. X4's signed representation removes the value
-  explosion that made `mul` at depth impractical **only if the literal pool
-  stays small**; `fdiv` still needs a zero-divisor policy at depth. Not run in
-  X4 on purpose: mixing a capability gate into a safety gate dilutes both.
+  is the depth × operator cross**, which this unblocks — **now CLOSED by X7 (2026-10-15)**.
+- [x] ~~**Depth × operator axes crossed**~~ **CLOSED 2026-10-15 — gate X7**, run as one gate with the two questions in separate arms (X4's dilution warning honoured): MUL-CAP/MUL-WALL carry the capability and width-representation question (small-pool arm demanded exact through 64; wall arm located the refusal onset), FDIV carries the zero-divisor question with the landed `mode_a` refusal given 24 real depth instances. fdiv's zero-divisor policy is answer-as-refuse with the declared cause; rational prior results stay out (integral-only store, disclosed §40.7).
 - [ ] **`2×2` systems, transcendental derivatives, limits at a point** — the
   declared out-of-scope remainder of PLAN §6.2, plus rational prior results
   (a `Fraction` is still not a digit row, so it refuses).
