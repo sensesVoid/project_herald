@@ -1,0 +1,124 @@
+{
+ "gate": "C3",
+ "spec": "derivation.md section 30 (bars C3-1..C3-5)",
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "trials_per_seed": 25,
+  "session_a": "20 rows + 5 overwrites + 5 evictions",
+  "session_b": "15 rows",
+  "z_verdict": 5.0,
+  "leak_acceptance": "every role z >= z* (partial z published only)",
+  "digest_check": "T4 bit-exact vs H0"
+ },
+ "bars": {
+  "C3_1_h0_digest": "start and both session ends == H0",
+  "C3_2_overwrite": "new fields only, old truth never accepted",
+  "C3_3_evict": "evicted refuse, retained exact, wrong 0",
+  "C3_4_leak": "0 session addresses accepted after session end",
+  "C3_5_cross_session": "B exact live; A+B refuse after B ends"
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "trials": 25,
+   "wrong": 0,
+   "leak_accepted": 0,
+   "h0_mismatch": 0,
+   "live_refused": 0,
+   "b_wrong": 0,
+   "log_violations": 0,
+   "log_entries_max": 15,
+   "log_entries_mean": 15.0,
+   "log_bytes_naive_tensor": 31457760,
+   "log_bytes_derived_name_fields": 960,
+   "leak_probe_max_raw_z": 0.0,
+   "mid_b_bleed_report_only": {
+    "accepted": 0,
+    "max_raw_z": 4.9992,
+    "note": "report-only, not a bar (post-verdict disclosure)"
+   },
+   "ms_per_trial": {
+    "a_query": 234.596,
+    "overwrite": 313.464,
+    "evict": 118.477,
+    "a_end": 121.838,
+    "probe_a": 237.63,
+    "b_query": 187.212,
+    "b_end": 530.353,
+    "mid_b_probe": 228.485
+   },
+   "digest_final_is_h0": true
+  },
+  {
+   "seed": 2,
+   "trials": 25,
+   "wrong": 0,
+   "leak_accepted": 0,
+   "h0_mismatch": 0,
+   "live_refused": 0,
+   "b_wrong": 0,
+   "log_violations": 0,
+   "log_entries_max": 15,
+   "log_entries_mean": 15.0,
+   "log_bytes_naive_tensor": 31457760,
+   "log_bytes_derived_name_fields": 960,
+   "leak_probe_max_raw_z": 0.0,
+   "mid_b_bleed_report_only": {
+    "accepted": 0,
+    "max_raw_z": 5.3961,
+    "note": "report-only, not a bar (post-verdict disclosure)"
+   },
+   "ms_per_trial": {
+    "a_query": 232.106,
+    "overwrite": 307.555,
+    "evict": 127.668,
+    "a_end": 117.801,
+    "probe_a": 233.664,
+    "b_query": 186.688,
+    "b_end": 545.702,
+    "mid_b_probe": 229.807
+   },
+   "digest_final_is_h0": true
+  },
+  {
+   "seed": 3,
+   "trials": 25,
+   "wrong": 0,
+   "leak_accepted": 0,
+   "h0_mismatch": 0,
+   "live_refused": 0,
+   "b_wrong": 0,
+   "log_violations": 0,
+   "log_entries_max": 15,
+   "log_entries_mean": 15.0,
+   "log_bytes_naive_tensor": 31457760,
+   "log_bytes_derived_name_fields": 960,
+   "leak_probe_max_raw_z": 0.0,
+   "mid_b_bleed_report_only": {
+    "accepted": 0,
+    "max_raw_z": 4.8343,
+    "note": "report-only, not a bar (post-verdict disclosure)"
+   },
+   "ms_per_trial": {
+    "a_query": 233.012,
+    "overwrite": 311.329,
+    "evict": 124.875,
+    "a_end": 125.298,
+    "probe_a": 240.668,
+    "b_query": 192.093,
+    "b_end": 566.265,
+    "mid_b_probe": 232.607
+   },
+   "digest_final_is_h0": true
+  }
+ ],
+ "c3_pass": true,
+ "elapsed_s": 174.1,
+ "env": {
+  "python": "3.11.9"
+ }
+}
