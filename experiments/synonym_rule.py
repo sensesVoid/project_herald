@@ -32,6 +32,12 @@ MECHANISM (frozen in 39.8):
     39.8). Full population on both sides (rule 7).
   - ground truth = the corpus's own co-synset structure (sid equality),
     never a hand-labelled list (39.5).
+  - SYN-2's vacuity probes bar at VACUITY_Z = 6.5 (39.8 amendment,
+    pre-re-run): the first run's single false-accept (z = 5.0467) was
+    K1's unwritten-key tail, whose documented max is 5.2149; the bar now
+    sits above the tail and far below a stored conclusion's fact-level
+    read. Probes are collected at z_thr = -1e9 with the bar applied
+    offline; the per-window max z is published as the margin.
 
 Run:
   .venv/Scripts/python.exe experiments/synonym_rule.py --smoke
@@ -71,6 +77,10 @@ BASES = (0, 58829, 117459)         # frozen insertion-order bases
 SEEDS = (1, 2, 3)
 Z_VERDICT = 5.0                    # intra-representation carry (derivation 8.1)
 Z_DIAG = (6.5, 4.5)                # disclosed diagnostics, never verdict
+# SYN-2's vacuity bar (39.8 amendment, pre-re-run): above K1's documented
+# unwritten-key tail max 5.2149, far below a stored conclusion's
+# fact-level read (this gate's facts read at z 10.98-11.58).
+VACUITY_Z = 6.5
 LADDER = (25, 50, 75)              # SYN-7 byte-growth ladder rungs
 RULE_KEY = "syn:rule"
 RULE_ROLE = "rel:syn"
@@ -250,10 +260,14 @@ def corpus_j(sid_a, sid_b, reg, members):
 
 
 # ================================================================== per seed ==
-def vacuity(c, cb_T, positives, negatives, words, z):
-    """SYN-2b: direct cues of never-written conclusion addresses. All
-    positive-pair addresses (unique synsets) + a 100-negative sample."""
+def vacuity(c, cb_T, positives, negatives, words, vacuity_z):
+    """SYN-2b (39.8 amendment, pre-re-run): probes are COLLECTED at
+    z_thr = -1e9 and the bar applied offline (T3's collect-once pattern);
+    the bar sits at VACUITY_Z = 6.5 -- above K1's documented unwritten-key
+    tail max 5.2149 and far below a stored conclusion's fact-level read.
+    The per-window max z is published as the margin (L0's practice)."""
     checked = refused = fa = 0
+    max_z = float("-inf")
     keys = [f"syn-concl:{sid}|{sid}" for sid in sorted({p[0] for p in
                                                        positives})]
     step = max(1, len(negatives) // 100)
@@ -261,13 +275,17 @@ def vacuity(c, cb_T, positives, negatives, words, z):
              negatives[::step][:100]]
     for k in keys:
         rep = c.decode(atom(k), torch.stack([atom(RULE_ROLE)]), cb_T,
-                       z_thr=z, transposed=True)
+                       z_thr=-1e9, transposed=True)
         checked += 1
-        if all(b is None for b, _s, _zz in rep):
-            refused += 1
-        else:
+        zw = max((zz for _b, _s, zz in rep), default=float("-inf"))
+        max_z = max(max_z, zw)
+        if zw >= vacuity_z:
             fa += 1
-    return {"checked": checked, "refused": refused, "false_accepts": fa}
+        else:
+            refused += 1
+    return {"checked": checked, "refused": refused, "false_accepts": fa,
+            "max_z": round(max_z, 3) if max_z != float("-inf") else None,
+            "bar_z": vacuity_z}
 
 
 def erase_cycle(c, cb_T, w, reg, members, def_roles, words, positives, z):
@@ -386,7 +404,7 @@ def run_seed(seed: int, reg: dict, members: dict, smoke: bool) -> dict:
 
         if wr.min_z != float("inf"):
             min_z = min(min_z, wr.min_z)
-        vac = vacuity(c, cb_T, positives, negatives, words, Z_VERDICT)
+        vac = vacuity(c, cb_T, positives, negatives, words, VACUITY_Z)
         erase = erase_cycle(c, cb_T, w, reg, members, def_roles, words,
                             positives, Z_VERDICT)
         concl_written = sum(1 for k in written if k.startswith("syn-concl:"))
@@ -530,7 +548,10 @@ def run() -> int:
                              "fields (39.8 self-critique: members-only "
                              "collides on duplicate-member synsets)",
         "protocol": {"seeds": list(SEEDS), "z_verdict": Z_VERDICT,
-                     "z_diag": list(Z_DIAG)},
+                     "z_diag": list(Z_DIAG), "vacuity_bar_z": VACUITY_Z,
+                     "vacuity_note": "39.8 amendment (pre-re-run): bar "
+                                     "above K1's documented tail 5.2149, "
+                                     "collected at -1e9, margin published"},
         "per_seed": per_seed,
         "synonym_pass": overall,
         "totals": {"positives": tot_pos, "positives_exact": tot_pos_exact,

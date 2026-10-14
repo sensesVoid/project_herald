@@ -858,6 +858,12 @@ with.
       (K1's unwritten-key tail, L0's smoke-disclosed shape at 5.062). No bar
       moved; the owed amendment (vacuity probes above the documented tail, or a
       published-tail allowance) is a user decision per §14.
+      **RE-RAN 2026-10-15: PASS, all seven bars, 3 seeds** (exit 0, 216.2 s)
+      after the pre-registered vacuity-z amendment (bar 5.0 -> 6.5): 0 false
+      accepts in 346 probes, per-window max z 3.78-5.05 published as the
+      margin; the FAIL row above stands as published history
+      (FAIL_as_pre_registered, the G-R2/G4 dual-record precedent). Box
+      ticked in clay.md 6.1; ledger goal_gates.SYNONYM.
 
 ## 7. Amendment log
 

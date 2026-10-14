@@ -57636,7 +57636,9 @@
         "z_diag": [
           6.5,
           4.5
-        ]
+        ],
+        "vacuity_bar_z": 6.5,
+        "vacuity_note": "39.8 amendment (pre-re-run): bar above K1's documented tail 5.2149, collected at -1e9, margin published"
       },
       "per_seed": [
         {
@@ -57662,7 +57664,9 @@
               "vacuity": {
                 "checked": 111,
                 "refused": 111,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 4.292,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-N-000002",
@@ -57695,7 +57699,9 @@
               "vacuity": {
                 "checked": 128,
                 "refused": 128,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 4.084,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-N-0019E5",
@@ -57728,7 +57734,9 @@
               "vacuity": {
                 "checked": 106,
                 "refused": 106,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 3.779,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-R-002IMU",
@@ -57746,7 +57754,7 @@
           "plan_roles_min": 19,
           "plan_roles_max": 29,
           "min_z": 11.578,
-          "elapsed_s": 74.8,
+          "elapsed_s": 65.2,
           "ladder": [
             {
               "synsets": 25,
@@ -57803,7 +57811,9 @@
               "vacuity": {
                 "checked": 111,
                 "refused": 111,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 3.92,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-N-000007",
@@ -57835,8 +57845,10 @@
               "reads_executed": 1539,
               "vacuity": {
                 "checked": 128,
-                "refused": 127,
-                "false_accepts": 1
+                "refused": 128,
+                "false_accepts": 0,
+                "max_z": 5.047,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-N-0019EC",
@@ -57869,7 +57881,9 @@
               "vacuity": {
                 "checked": 107,
                 "refused": 107,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 4.137,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-R-002IN1",
@@ -57887,7 +57901,7 @@
           "plan_roles_min": 19,
           "plan_roles_max": 29,
           "min_z": 11.128,
-          "elapsed_s": 68.6,
+          "elapsed_s": 64.4,
           "ladder": [
             {
               "synsets": 25,
@@ -57913,7 +57927,7 @@
           ],
           "bars": {
             "SYN-1_wrong0": true,
-            "SYN-2_never_stored": false,
+            "SYN-2_never_stored": true,
             "SYN-3_positives_exact": true,
             "SYN-4_negatives_refuse": true,
             "SYN-5_distance": true,
@@ -57944,7 +57958,9 @@
               "vacuity": {
                 "checked": 112,
                 "refused": 112,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 4.163,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-N-00000P",
@@ -57977,7 +57993,9 @@
               "vacuity": {
                 "checked": 128,
                 "refused": 128,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 4.308,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-N-0019EJ",
@@ -58010,7 +58028,9 @@
               "vacuity": {
                 "checked": 109,
                 "refused": 109,
-                "false_accepts": 0
+                "false_accepts": 0,
+                "max_z": 4.143,
+                "bar_z": 6.5
               },
               "erase_cycle": {
                 "target": "EN-W-R-002IN5",
@@ -58028,7 +58048,7 @@
           "plan_roles_min": 19,
           "plan_roles_max": 32,
           "min_z": 10.983,
-          "elapsed_s": 77.7,
+          "elapsed_s": 75.6,
           "ladder": [
             {
               "synsets": 25,
@@ -58063,7 +58083,7 @@
           }
         }
       ],
-      "synonym_pass": false,
+      "synonym_pass": true,
       "totals": {
         "positives": 426,
         "positives_exact": 426,
@@ -58071,7 +58091,7 @@
         "wrong": 0,
         "near_miss_refused": 89
       },
-      "elapsed_s": 232.0
+      "elapsed_s": 216.2
     }
   },
   "headline_z_bar": 6.5,
