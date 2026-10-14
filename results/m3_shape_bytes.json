@@ -1,0 +1,2076 @@
+{
+ "gate": "M3",
+ "spec": "derivation.md section 28 (bars B1-B6; clay.md section 6.2 lists M3)",
+ "protocol": {
+  "z_verdict": 5.0,
+  "z_diagnostics": [
+   6.5,
+   4.5
+  ],
+  "collect_once": true,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "grid": [
+   0,
+   25,
+   50,
+   75,
+   100,
+   150,
+   200
+  ],
+  "population": "all 200 rows x 8 fields, every row graded, never sampled",
+  "pair_unit": "one role-filler binding written into the clay",
+  "routing": "scan classification (never the plant flag)",
+  "grading": "against the planted table, never projection output",
+  "arm_b": "RECORD only, no pass/fail"
+ },
+ "bars": {
+  "B1": "Arm S wrong = 0 every (seed, E)",
+  "B2": "conforming exact = 200 - E every (seed, E)",
+  "B3": "exceptions exact (E<=75) / exact-or-refused (E>=100)",
+  "B4": "pairs = 8E + 1 from write() calls; 0 conforming addresses",
+  "B5": "131,072 B at every (arm, seed, E); single file (Arm S)",
+  "B6": "law erase / law tamper structural checks (see --smoke)",
+  "b5_interpretation": "section 28's 'answers the whole table from ONE file' is published per E as arm_s.whole_table_answered and not barred at E>=100, where B3 allows refusals (reading disclosed here, bar unchanged)"
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "law_slot": 5,
+   "rows": [
+    {
+     "E": 0,
+     "pairs_s": 1,
+     "pairs_formula": 1,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "2fc389254f874a8eb45da5ce536444912a4d9edf1044fd90acabdedb3beefe13",
+     "bytes_b": 131072,
+     "digest_b": "86654c644ea1c18f4ca7aeaffa6108232af5e6db3007f640f8a74cd920d1c5f1",
+     "arm_s": {
+      "conforming": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 0,
+       "exact": 0,
+       "refused": 0,
+       "wrong": 0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7231,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 259.051
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 100,
+       "refused": 100,
+       "wrong": 0,
+       "exact_rate": 0.5
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1600.0,
+     "ms_both_arms": 7729.3
+    },
+    {
+     "E": 25,
+     "pairs_s": 201,
+     "pairs_formula": 201,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "1a51d4ad4a796a2fff9ea5a3a90e9803504280711b9f939a2640e0a1e33c75a9",
+     "bytes_b": 131072,
+     "digest_b": "2ee3d0545242c0268e28277d9219a99d9ece50cfc79f5d260daa5f920b9d8860",
+     "arm_s": {
+      "conforming": {
+       "n": 175,
+       "exact": 175,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 25,
+       "exact": 25,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 175,
+         "exact": 175,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 25,
+         "exact": 25,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 175,
+         "exact": 175,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 25,
+         "exact": 25,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7873,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 19.6329
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 93,
+       "refused": 107,
+       "wrong": 0,
+       "exact_rate": 0.465
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 7.9602,
+     "ms_both_arms": 6125.8
+    },
+    {
+     "E": 50,
+     "pairs_s": 401,
+     "pairs_formula": 401,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "be6f58384548d036bc09f50616ceca6591a301dc99f9407a073e3b5c99a3296a",
+     "bytes_b": 131072,
+     "digest_b": "97dd70aed250a877d4f27dc88a27aed8ef9eabe02155eff781453f64792fe176",
+     "arm_s": {
+      "conforming": {
+       "n": 150,
+       "exact": 150,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 50,
+       "exact": 50,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 150,
+         "exact": 150,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 150,
+         "exact": 150,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7907,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 11.6942
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 94,
+       "refused": 106,
+       "wrong": 0,
+       "exact_rate": 0.47
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 3.99,
+     "ms_both_arms": 6623.7
+    },
+    {
+     "E": 75,
+     "pairs_s": 601,
+     "pairs_formula": 601,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "53d364340390f14d4d7f8fb88cd658c21fc2924a212ba66ac9f32120404a2b1a",
+     "bytes_b": 131072,
+     "digest_b": "570c2d170be9b077c23765bbc93131763bdf629db2bbcfdfc25d67606c999d6c",
+     "arm_s": {
+      "conforming": {
+       "n": 125,
+       "exact": 125,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 75,
+       "exact": 75,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 125,
+         "exact": 125,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 75,
+         "exact": 75,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 125,
+         "exact": 125,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 75,
+         "exact": 75,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.9904,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 9.3865
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 96,
+       "refused": 104,
+       "wrong": 0,
+       "exact_rate": 0.48
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 2.6622,
+     "ms_both_arms": 6894.4
+    },
+    {
+     "E": 100,
+     "pairs_s": 801,
+     "pairs_formula": 801,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "d3642498f60956376d093028501d9a652f4b53141617070b4fa894ed70a24b8a",
+     "bytes_b": 131072,
+     "digest_b": "51078ee11194891afdbb6974e37be80e42d42a60441212143b4da9cd2b22c64e",
+     "arm_s": {
+      "conforming": {
+       "n": 100,
+       "exact": 100,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 100,
+       "exact": 100,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 100,
+         "exact": 94,
+         "refused": 6,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 194,
+         "refused": 6,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 5.2149,
+      "unwritten_addr_fa_over_z5": 1,
+      "whole_table_answered": true,
+      "law_z": 8.8282
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 97,
+       "refused": 103,
+       "wrong": 0,
+       "exact_rate": 0.485
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1.9975,
+     "ms_both_arms": 7049.2
+    },
+    {
+     "E": 150,
+     "pairs_s": 1201,
+     "pairs_formula": 1201,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "b500a9cbf5f6da61620ffaaf725b8b873f2a5cb8399e0b32057b1013ff2ada2d",
+     "bytes_b": 131072,
+     "digest_b": "0d6f04e830ea501f9584952faddcc8742f60e7b0cd814f4a389b73cd52169bc6",
+     "arm_s": {
+      "conforming": {
+       "n": 50,
+       "exact": 50,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 150,
+       "exact": 143,
+       "refused": 7,
+       "wrong": 0,
+       "exact_rate": 0.9533
+      },
+      "all": {
+       "n": 200,
+       "exact": 193,
+       "refused": 7,
+       "wrong": 0,
+       "exact_rate": 0.965
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 50,
+         "exact": 0,
+         "refused": 50,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 150,
+         "exact": 26,
+         "refused": 124,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 26,
+         "refused": 174,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 150,
+         "exact": 147,
+         "refused": 3,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 197,
+         "refused": 3,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7234,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": false,
+      "law_z": 6.0195
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 102,
+       "refused": 98,
+       "wrong": 0,
+       "exact_rate": 0.51
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1.3322,
+     "ms_both_arms": 7641.4
+    },
+    {
+     "E": 200,
+     "pairs_s": 1601,
+     "pairs_formula": 1601,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "75bba340883a4ab335f911454e6240ec69613b1545b2ba64a41197d834723304",
+     "bytes_b": 131072,
+     "digest_b": "f9b1f64eb70759c6b17ede6e9617c376abc68d23f92b14519cb095c297196bbe",
+     "arm_s": {
+      "conforming": {
+       "n": 0,
+       "exact": 0,
+       "refused": 0,
+       "wrong": 0
+      },
+      "exception": {
+       "n": 200,
+       "exact": 103,
+       "refused": 97,
+       "wrong": 0,
+       "exact_rate": 0.515
+      },
+      "all": {
+       "n": 200,
+       "exact": 103,
+       "refused": 97,
+       "wrong": 0,
+       "exact_rate": 0.515
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 200,
+         "exact": 0,
+         "refused": 200,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 0,
+         "refused": 200,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 200,
+         "exact": 154,
+         "refused": 46,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 154,
+         "refused": 46,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": null,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": false,
+      "law_z": 4.6497
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 106,
+       "refused": 94,
+       "wrong": 0,
+       "exact_rate": 0.53
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 0.9994,
+     "ms_both_arms": 7676.6
+    }
+   ],
+   "capacity_onset_E": 150,
+   "saving_break_E": 100,
+   "bars": {
+    "B1_wrong_zero": true,
+    "B2_conforming_exact": true,
+    "B3_exception_policy": true,
+    "B4_pairs_and_addresses": true,
+    "B5_constant_bytes_one_file": true
+   }
+  },
+  {
+   "seed": 2,
+   "law_slot": 0,
+   "rows": [
+    {
+     "E": 0,
+     "pairs_s": 1,
+     "pairs_formula": 1,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "519f8a4c939c025efb7d0fba6604c005b2860d621b4d784fdcb381c654e234f5",
+     "bytes_b": 131072,
+     "digest_b": "f038b8c9ea9ec4d8bb20278b4882257148f176da0f4c1789b6748f06aceddee9",
+     "arm_s": {
+      "conforming": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 0,
+       "exact": 0,
+       "refused": 0,
+       "wrong": 0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.9705,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 252.7676
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 98,
+       "refused": 102,
+       "wrong": 0,
+       "exact_rate": 0.49
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1600.0,
+     "ms_both_arms": 6097.7
+    },
+    {
+     "E": 25,
+     "pairs_s": 201,
+     "pairs_formula": 201,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "534af6c1708b1fbdb8b3072db7f9d3b8805ff421f49ed260936e625f0613074a",
+     "bytes_b": 131072,
+     "digest_b": "30bd8641f7d1db2f404375ff2be2787946b8c599d005fdb5a81fd4706c0a0e6d",
+     "arm_s": {
+      "conforming": {
+       "n": 175,
+       "exact": 175,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 25,
+       "exact": 25,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 175,
+         "exact": 175,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 25,
+         "exact": 25,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 175,
+         "exact": 175,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 25,
+         "exact": 25,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 5.0278,
+      "unwritten_addr_fa_over_z5": 2,
+      "whole_table_answered": true,
+      "law_z": 18.7078
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 107,
+       "refused": 93,
+       "wrong": 0,
+       "exact_rate": 0.535
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 7.9602,
+     "ms_both_arms": 6352.2
+    },
+    {
+     "E": 50,
+     "pairs_s": 401,
+     "pairs_formula": 401,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "2045f124d41257244fab377d1d2eee1af7f7920e076aefc140f21ab4f9533825",
+     "bytes_b": 131072,
+     "digest_b": "63fcf2c91e7d541e4c67e201755a78c8bf84aebd86cd79289e8338d77aced2bf",
+     "arm_s": {
+      "conforming": {
+       "n": 150,
+       "exact": 150,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 50,
+       "exact": 50,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 150,
+         "exact": 150,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 150,
+         "exact": 150,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.8887,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 13.8069
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 102,
+       "refused": 98,
+       "wrong": 0,
+       "exact_rate": 0.51
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 3.99,
+     "ms_both_arms": 7072.6
+    },
+    {
+     "E": 75,
+     "pairs_s": 601,
+     "pairs_formula": 601,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "47c09b084b353e763dc0ec2e756730e3329a751d542195645ffa1f14dcbccc00",
+     "bytes_b": 131072,
+     "digest_b": "306a36ca2369761abdf03d287091250f8fa84ffcd78a958543e1d506909e6c4c",
+     "arm_s": {
+      "conforming": {
+       "n": 125,
+       "exact": 125,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 75,
+       "exact": 75,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 125,
+         "exact": 125,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 75,
+         "exact": 75,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 125,
+         "exact": 125,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 75,
+         "exact": 75,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.6584,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 11.3044
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 102,
+       "refused": 98,
+       "wrong": 0,
+       "exact_rate": 0.51
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 2.6622,
+     "ms_both_arms": 7401.3
+    },
+    {
+     "E": 100,
+     "pairs_s": 801,
+     "pairs_formula": 801,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "eef6dd91621aff036fd99bc326f0c9e9b3f60e786698f27fdb373e2d3e7ce7e2",
+     "bytes_b": 131072,
+     "digest_b": "f782f3ef132d351d8d0a368727f2ee7034fcba0f42d6b5faaf7171cffbeb92fd",
+     "arm_s": {
+      "conforming": {
+       "n": 100,
+       "exact": 100,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 100,
+       "exact": 100,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 100,
+         "exact": 96,
+         "refused": 4,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 196,
+         "refused": 4,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 5.0518,
+      "unwritten_addr_fa_over_z5": 1,
+      "whole_table_answered": true,
+      "law_z": 10.3145
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 107,
+       "refused": 93,
+       "wrong": 0,
+       "exact_rate": 0.535
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1.9975,
+     "ms_both_arms": 7692.5
+    },
+    {
+     "E": 150,
+     "pairs_s": 1201,
+     "pairs_formula": 1201,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "3df0ff2246a0367e5695b5f7096b7dfc6be359ea586d14dd14047a5138d9a506",
+     "bytes_b": 131072,
+     "digest_b": "54278a21f5e30bb6b27f7247792678866ed8d57d09a162ef0f99a219d684377d",
+     "arm_s": {
+      "conforming": {
+       "n": 50,
+       "exact": 50,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 150,
+       "exact": 141,
+       "refused": 9,
+       "wrong": 0,
+       "exact_rate": 0.94
+      },
+      "all": {
+       "n": 200,
+       "exact": 191,
+       "refused": 9,
+       "wrong": 0,
+       "exact_rate": 0.955
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 150,
+         "exact": 29,
+         "refused": 121,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 79,
+         "refused": 121,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 150,
+         "exact": 148,
+         "refused": 2,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 198,
+         "refused": 2,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.4811,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": false,
+      "law_z": 8.5377
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 109,
+       "refused": 91,
+       "wrong": 0,
+       "exact_rate": 0.545
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1.3322,
+     "ms_both_arms": 8279.4
+    },
+    {
+     "E": 200,
+     "pairs_s": 1601,
+     "pairs_formula": 1601,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "d6e9a8694d59d5107698ace2b44d4beb3c8bb22af385ab01caf9eb85d68ef513",
+     "bytes_b": 131072,
+     "digest_b": "c76e3634a78e4f6736632d6b252001a5ef27c2d50a4a2fcff0aa8b244132eb7e",
+     "arm_s": {
+      "conforming": {
+       "n": 0,
+       "exact": 0,
+       "refused": 0,
+       "wrong": 0
+      },
+      "exception": {
+       "n": 200,
+       "exact": 103,
+       "refused": 97,
+       "wrong": 0,
+       "exact_rate": 0.515
+      },
+      "all": {
+       "n": 200,
+       "exact": 103,
+       "refused": 97,
+       "wrong": 0,
+       "exact_rate": 0.515
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 200,
+         "exact": 0,
+         "refused": 200,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 0,
+         "refused": 200,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 200,
+         "exact": 161,
+         "refused": 38,
+         "wrong": 1
+        },
+        "all": {
+         "n": 200,
+         "exact": 161,
+         "refused": 38,
+         "wrong": 1
+        }
+       }
+      },
+      "unwritten_addr_z_max": null,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": false,
+      "law_z": 6.9449
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 105,
+       "refused": 95,
+       "wrong": 0,
+       "exact_rate": 0.525
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 0.9994,
+     "ms_both_arms": 8088.3
+    }
+   ],
+   "capacity_onset_E": 150,
+   "saving_break_E": 100,
+   "bars": {
+    "B1_wrong_zero": true,
+    "B2_conforming_exact": true,
+    "B3_exception_policy": true,
+    "B4_pairs_and_addresses": true,
+    "B5_constant_bytes_one_file": true
+   }
+  },
+  {
+   "seed": 3,
+   "law_slot": 5,
+   "rows": [
+    {
+     "E": 0,
+     "pairs_s": 1,
+     "pairs_formula": 1,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "2fc389254f874a8eb45da5ce536444912a4d9edf1044fd90acabdedb3beefe13",
+     "bytes_b": 131072,
+     "digest_b": "72fdcd2d40edb653c4a56bb544ce69ab1f2393f07c17cb5ec44ca2f173794063",
+     "arm_s": {
+      "conforming": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 0,
+       "exact": 0,
+       "refused": 0,
+       "wrong": 0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7231,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 259.051
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 103,
+       "refused": 97,
+       "wrong": 0,
+       "exact_rate": 0.515
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1600.0,
+     "ms_both_arms": 6707.1
+    },
+    {
+     "E": 25,
+     "pairs_s": 201,
+     "pairs_formula": 201,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "40142fca0a86cf079368a0d21ca232d2ca3751928683ea31f57a2c6551eab4f8",
+     "bytes_b": 131072,
+     "digest_b": "72fa72adabbdf1ca3efbab4f91c547040d6601ba1556037330400b711461caa7",
+     "arm_s": {
+      "conforming": {
+       "n": 175,
+       "exact": 175,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 25,
+       "exact": 25,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 175,
+         "exact": 175,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 25,
+         "exact": 25,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 175,
+         "exact": 175,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 25,
+         "exact": 25,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.5836,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 18.9032
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 98,
+       "refused": 102,
+       "wrong": 0,
+       "exact_rate": 0.49
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 7.9602,
+     "ms_both_arms": 7829.8
+    },
+    {
+     "E": 50,
+     "pairs_s": 401,
+     "pairs_formula": 401,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "90a0f5babf191cb3996f2b7d5fa8b42ac7100c97319cec80f303bd9f46547f9c",
+     "bytes_b": 131072,
+     "digest_b": "523b9e731f0e077f618797a0c442539293d98c4a2917e319595eebbecbbbac2d",
+     "arm_s": {
+      "conforming": {
+       "n": 150,
+       "exact": 150,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 50,
+       "exact": 50,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 150,
+         "exact": 150,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 150,
+         "exact": 150,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7411,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 14.0821
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 102,
+       "refused": 98,
+       "wrong": 0,
+       "exact_rate": 0.51
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 3.99,
+     "ms_both_arms": 7220.4
+    },
+    {
+     "E": 75,
+     "pairs_s": 601,
+     "pairs_formula": 601,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "35a48eb0c24ecda05b6aa7e8b79fc01d8ea449f8b348f307c37feb945092a89b",
+     "bytes_b": 131072,
+     "digest_b": "1dbefca1be2e5bbd93485efe0d51d5ea69a2381c1e8271f1cb2069c044ad1fc4",
+     "arm_s": {
+      "conforming": {
+       "n": 125,
+       "exact": 125,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 75,
+       "exact": 75,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 125,
+         "exact": 125,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 75,
+         "exact": 75,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 125,
+         "exact": 125,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 75,
+         "exact": 75,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 5.0952,
+      "unwritten_addr_fa_over_z5": 1,
+      "whole_table_answered": true,
+      "law_z": 11.8857
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 109,
+       "refused": 91,
+       "wrong": 0,
+       "exact_rate": 0.545
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 2.6622,
+     "ms_both_arms": 7783.4
+    },
+    {
+     "E": 100,
+     "pairs_s": 801,
+     "pairs_formula": 801,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "18b1b9e006938925997a0cb05dd52928bb3ffdaac542f125e0504a2c61278dc4",
+     "bytes_b": 131072,
+     "digest_b": "d15a2810ad0b9a4d82bb1e8b93b1289d358b9dfd0e5e1e9ea40a09a471e6b837",
+     "arm_s": {
+      "conforming": {
+       "n": 100,
+       "exact": 100,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 100,
+       "exact": 100,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 100,
+         "exact": 97,
+         "refused": 3,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 197,
+         "refused": 3,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 100,
+         "exact": 100,
+         "refused": 0,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 200,
+         "refused": 0,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.9904,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": true,
+      "law_z": 10.6062
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 106,
+       "refused": 94,
+       "wrong": 0,
+       "exact_rate": 0.53
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1.9975,
+     "ms_both_arms": 7743.2
+    },
+    {
+     "E": 150,
+     "pairs_s": 1201,
+     "pairs_formula": 1201,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "dc371d5a3eecb5388bcb02ad8d94de404c6cfe9f599067c2cffac167eb0f75bf",
+     "bytes_b": 131072,
+     "digest_b": "ad3f3694533173e6b71b4bc3ee0bdca7ccd7c660a68df243dde42c5004833cd5",
+     "arm_s": {
+      "conforming": {
+       "n": 50,
+       "exact": 50,
+       "refused": 0,
+       "wrong": 0,
+       "exact_rate": 1.0
+      },
+      "exception": {
+       "n": 150,
+       "exact": 144,
+       "refused": 6,
+       "wrong": 0,
+       "exact_rate": 0.96
+      },
+      "all": {
+       "n": 200,
+       "exact": 194,
+       "refused": 6,
+       "wrong": 0,
+       "exact_rate": 0.97
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 150,
+         "exact": 35,
+         "refused": 115,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 85,
+         "refused": 115,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 50,
+         "exact": 50,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 150,
+         "exact": 148,
+         "refused": 2,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 198,
+         "refused": 2,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": 4.7176,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": false,
+      "law_z": 9.3254
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 112,
+       "refused": 88,
+       "wrong": 0,
+       "exact_rate": 0.56
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 1.3322,
+     "ms_both_arms": 10055.9
+    },
+    {
+     "E": 200,
+     "pairs_s": 1601,
+     "pairs_formula": 1601,
+     "pairs_match_formula": true,
+     "written_addrs_ok": true,
+     "conforming_addresses_written": 0,
+     "scan_plant_mismatch": [],
+     "bytes_s": 131072,
+     "digest_s": "8366d8e1201ed613c60d5f33a5c7ba9db39297be92a47ed7b17e68ae9aa02840",
+     "bytes_b": 131072,
+     "digest_b": "8ca308315820a9cd222db1f6269082a5cb5ca4107b0caeed3044bcd3f2c0101d",
+     "arm_s": {
+      "conforming": {
+       "n": 0,
+       "exact": 0,
+       "refused": 0,
+       "wrong": 0
+      },
+      "exception": {
+       "n": 200,
+       "exact": 99,
+       "refused": 101,
+       "wrong": 0,
+       "exact_rate": 0.495
+      },
+      "all": {
+       "n": 200,
+       "exact": 99,
+       "refused": 101,
+       "wrong": 0,
+       "exact_rate": 0.495
+      },
+      "diagnostics": {
+       "6.5": {
+        "conforming": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 200,
+         "exact": 0,
+         "refused": 200,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 0,
+         "refused": 200,
+         "wrong": 0
+        }
+       },
+       "4.5": {
+        "conforming": {
+         "n": 0,
+         "exact": 0,
+         "refused": 0,
+         "wrong": 0
+        },
+        "exception": {
+         "n": 200,
+         "exact": 161,
+         "refused": 39,
+         "wrong": 0
+        },
+        "all": {
+         "n": 200,
+         "exact": 161,
+         "refused": 39,
+         "wrong": 0
+        }
+       }
+      },
+      "unwritten_addr_z_max": null,
+      "unwritten_addr_fa_over_z5": 0,
+      "whole_table_answered": false,
+      "law_z": 7.1124
+     },
+     "arm_b_record": {
+      "all": {
+       "n": 200,
+       "exact": 100,
+       "refused": 100,
+       "wrong": 0,
+       "exact_rate": 0.5
+      },
+      "pairs": 1600
+     },
+     "saving_vs_flat": 0.9994,
+     "ms_both_arms": 8066.4
+    }
+   ],
+   "capacity_onset_E": 150,
+   "saving_break_E": 100,
+   "bars": {
+    "B1_wrong_zero": true,
+    "B2_conforming_exact": true,
+    "B3_exception_policy": true,
+    "B4_pairs_and_addresses": true,
+    "B5_constant_bytes_one_file": true
+   }
+  }
+ ],
+ "m3_pass": true,
+ "checks": {
+  "B1_wrong_zero_everywhere": true,
+  "B2_conforming_exact_everywhere": true,
+  "B3_exception_policy": true,
+  "B4_pairs_and_addresses": true,
+  "B5_constant_bytes": true,
+  "scan_plant_mismatch_zero": true,
+  "saving_break_matches_frozen_prediction": true
+ },
+ "record_arm_b_wrong_total": 0,
+ "record_bytes_arm_files_needed": 2,
+ "record_bytes_arm_bytes": 262144,
+ "record_shape_arm_bytes": 131072,
+ "elapsed_s": 156.1,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "D": 65536
+ }
+}

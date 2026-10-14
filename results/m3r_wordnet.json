@@ -1,0 +1,342 @@
+{
+ "gate": "M3R",
+ "spec": "derivation.md section 29 (bars B1'-B6'; clay.md section 6.2 lists M3R)",
+ "protocol": {
+  "data": ".artifacts/e0_registry.json (WordNet 3.0 via E0)",
+  "population": "3 frozen 200-row windows, every row graded, no sampling",
+  "windows": [
+   "rows[0:200]",
+   "rows[103000:103200]",
+   "rows[206778:206978]"
+  ],
+  "law": "L2 same-synset projection (frozen); L1 morphology RECORD only",
+  "z_verdict": 5.0,
+  "z_diagnostics": [
+   6.5,
+   4.5
+  ],
+  "routing": "scan grouping by id, recomputed, never assumed",
+  "grading": "against the real 8-field pointer table",
+  "arm_b": "RECORD only"
+ },
+ "bars": {
+  "B1": "Arm S wrong = 0, every row, both paths, every window",
+  "B2": "derived exact = derived count (empty-set rule: rate omitted if 0)",
+  "B3": "base exact while pairs <= 970; else exact-or-refused",
+  "B4": "pairs = 8*base + 1 from write() calls; 0 derived addresses",
+  "B5": "131,072 B every build, single file",
+  "B6": "erase-base specificity + tampered-decode (see --smoke)",
+  "B2_interpretation": "evaluated with section 29's frozen qualifier (derived exact whenever its base row reads exact; a dependent of a refused base refuses). The strict equal-count reading is published per window as derived_exact_strict and is incompatible with B3' past the 970-pair ceiling - reading disclosed here, bar unchanged"
+ },
+ "corpus_record": {
+  "rows_total": 206978,
+  "l2_derived_globally": 89319,
+  "l2_fraction_globally": 0.4315,
+  "note": "global = partners anywhere in the corpus; the clay law requires the partner IN-WINDOW, which is the stricter number the windows measure"
+ },
+ "per_window": [
+  {
+   "window": "W0 = rows[0:200]",
+   "base": 123,
+   "derived": 77,
+   "derived_fraction": 0.385,
+   "pairs_s": 985,
+   "pairs_formula": 985,
+   "pairs_match_formula": true,
+   "written_addrs_ok": true,
+   "derived_addresses_written": 0,
+   "derived_grade_matches_base": true,
+   "derived_with_exact_base": 76,
+   "derived_exact_strict": false,
+   "bytes_s": 131072,
+   "digest_s": "caee547be666ce2f5cb1b9d5c57d05491a68d93e813a5b7d715bffc0a069a4d5",
+   "bytes_b": 131072,
+   "arm_s": {
+    "all": {
+     "n": 200,
+     "exact": 197,
+     "refused": 3,
+     "wrong": 0,
+     "exact_rate": 0.985
+    },
+    "base": {
+     "n": 123,
+     "exact": 121,
+     "refused": 2,
+     "wrong": 0,
+     "exact_rate": 0.9837
+    },
+    "derived": {
+     "n": 77,
+     "exact": 76,
+     "refused": 1,
+     "wrong": 0,
+     "exact_rate": 0.987
+    },
+    "diagnostics": {
+     "6.5": {
+      "all": {
+       "n": 200,
+       "exact": 122,
+       "refused": 78,
+       "wrong": 0
+      },
+      "base": {
+       "n": 123,
+       "exact": 78,
+       "refused": 45,
+       "wrong": 0
+      },
+      "derived": {
+       "n": 77,
+       "exact": 44,
+       "refused": 33,
+       "wrong": 0
+      }
+     },
+     "4.5": {
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0
+      },
+      "base": {
+       "n": 123,
+       "exact": 123,
+       "refused": 0,
+       "wrong": 0
+      },
+      "derived": {
+       "n": 77,
+       "exact": 77,
+       "refused": 0,
+       "wrong": 0
+      }
+     }
+    },
+    "law_z": 9.399
+   },
+   "arm_b_record": {
+    "all": {
+     "n": 200,
+     "exact": 100,
+     "refused": 100,
+     "wrong": 0,
+     "exact_rate": 0.5
+    },
+    "pairs": 1600
+   },
+   "l1_morphology_hits": 0,
+   "saving_vs_flat": 1.6244,
+   "ms_both_arms": 19341.5
+  },
+  {
+   "window": "W1 = rows[103000:103200]",
+   "base": 79,
+   "derived": 121,
+   "derived_fraction": 0.605,
+   "pairs_s": 633,
+   "pairs_formula": 633,
+   "pairs_match_formula": true,
+   "written_addrs_ok": true,
+   "derived_addresses_written": 0,
+   "derived_grade_matches_base": true,
+   "derived_with_exact_base": 121,
+   "derived_exact_strict": true,
+   "bytes_s": 131072,
+   "digest_s": "79aea31a3495600e0312a537f4c088404c35df8ffd2486d7c6274a88f4b73cac",
+   "bytes_b": 131072,
+   "arm_s": {
+    "all": {
+     "n": 200,
+     "exact": 200,
+     "refused": 0,
+     "wrong": 0,
+     "exact_rate": 1.0
+    },
+    "base": {
+     "n": 79,
+     "exact": 79,
+     "refused": 0,
+     "wrong": 0,
+     "exact_rate": 1.0
+    },
+    "derived": {
+     "n": 121,
+     "exact": 121,
+     "refused": 0,
+     "wrong": 0,
+     "exact_rate": 1.0
+    },
+    "diagnostics": {
+     "6.5": {
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0
+      },
+      "base": {
+       "n": 79,
+       "exact": 79,
+       "refused": 0,
+       "wrong": 0
+      },
+      "derived": {
+       "n": 121,
+       "exact": 121,
+       "refused": 0,
+       "wrong": 0
+      }
+     },
+     "4.5": {
+      "all": {
+       "n": 200,
+       "exact": 200,
+       "refused": 0,
+       "wrong": 0
+      },
+      "base": {
+       "n": 79,
+       "exact": 79,
+       "refused": 0,
+       "wrong": 0
+      },
+      "derived": {
+       "n": 121,
+       "exact": 121,
+       "refused": 0,
+       "wrong": 0
+      }
+     }
+    },
+    "law_z": 10.4517
+   },
+   "arm_b_record": {
+    "all": {
+     "n": 200,
+     "exact": 107,
+     "refused": 93,
+     "wrong": 0,
+     "exact_rate": 0.535
+    },
+    "pairs": 1600
+   },
+   "l1_morphology_hits": 0,
+   "saving_vs_flat": 2.5276,
+   "ms_both_arms": 18087.9
+  },
+  {
+   "window": "W2 = rows[206778:206978]",
+   "base": 157,
+   "derived": 43,
+   "derived_fraction": 0.215,
+   "pairs_s": 1257,
+   "pairs_formula": 1257,
+   "pairs_match_formula": true,
+   "written_addrs_ok": true,
+   "derived_addresses_written": 0,
+   "derived_grade_matches_base": true,
+   "derived_with_exact_base": 38,
+   "derived_exact_strict": false,
+   "bytes_s": 131072,
+   "digest_s": "8117293c07146c0eccd2248c6f3127e4b50a4c2752e6073cb2ba93003ef411a0",
+   "bytes_b": 131072,
+   "arm_s": {
+    "all": {
+     "n": 200,
+     "exact": 181,
+     "refused": 19,
+     "wrong": 0,
+     "exact_rate": 0.905
+    },
+    "base": {
+     "n": 157,
+     "exact": 143,
+     "refused": 14,
+     "wrong": 0,
+     "exact_rate": 0.9108
+    },
+    "derived": {
+     "n": 43,
+     "exact": 38,
+     "refused": 5,
+     "wrong": 0,
+     "exact_rate": 0.8837
+    },
+    "diagnostics": {
+     "6.5": {
+      "all": {
+       "n": 200,
+       "exact": 20,
+       "refused": 180,
+       "wrong": 0
+      },
+      "base": {
+       "n": 157,
+       "exact": 18,
+       "refused": 139,
+       "wrong": 0
+      },
+      "derived": {
+       "n": 43,
+       "exact": 2,
+       "refused": 41,
+       "wrong": 0
+      }
+     },
+     "4.5": {
+      "all": {
+       "n": 200,
+       "exact": 193,
+       "refused": 7,
+       "wrong": 0
+      },
+      "base": {
+       "n": 157,
+       "exact": 152,
+       "refused": 5,
+       "wrong": 0
+      },
+      "derived": {
+       "n": 43,
+       "exact": 41,
+       "refused": 2,
+       "wrong": 0
+      }
+     }
+    },
+    "law_z": 7.3191
+   },
+   "arm_b_record": {
+    "all": {
+     "n": 200,
+     "exact": 94,
+     "refused": 106,
+     "wrong": 0,
+     "exact_rate": 0.47
+    },
+    "pairs": 1600
+   },
+   "l1_morphology_hits": 2,
+   "saving_vs_flat": 1.2729,
+   "ms_both_arms": 19410.1
+  }
+ ],
+ "m3r_pass": true,
+ "checks": {
+  "B1_wrong_zero": true,
+  "B2_derived_exact": true,
+  "B3_base_policy": true,
+  "B4_pairs_and_addresses": true,
+  "B5_constant_bytes": true
+ },
+ "record_derived_total_in_windows": 241,
+ "record_bytes_arm_files_needed": 2,
+ "elapsed_s": 58.2,
+ "env": {
+  "python": "3.11.9",
+  "clay_D": 65536
+ }
+}
