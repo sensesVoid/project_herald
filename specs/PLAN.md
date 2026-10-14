@@ -80,12 +80,13 @@ specified but no gate exists yet — not that it failed.
 **Eleven criteria pass (1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), one fails as measured (5).** The project's
 actual risk lives in 5's mechanism; every other criterion is now measured.
 
-**Today's added evidence (2026-10-14):** ten new gates landed, all pre-registered in `derivation.md`
+**Today's added evidence (2026-10-14):** eleven new gates landed, all pre-registered in `derivation.md`
 before the runner existed (freeze-first, the GAP-10 close-out discipline). Nine PASS at exit 0;
 **X2 (the third clay + CACE) FAILS AS MEASURED, refuted on mode B alone** — see §6, which is now a
 verdict rather than a draft. **X3 measured depth and found no wall through 64** (closing §6.4's named
-risk), **X4 closed the latent negative-literal silent wrong** structurally, and **X5 ran the harvest
-and SEAL path for the first time by putting the concept core in the clay**.
+risk), **X4 closed the latent negative-literal silent wrong** structurally, **X5 ran the harvest
+and SEAL path for the first time by putting the concept core in the clay**, and **X6 exercised the
+revocation path** — so every mechanism in `PROPOSED_THINKER` §3.3 now has a measurement.
 
 | gate | spec (frozen) | what it answers | headline result |
 |---|---|---|---|
@@ -513,9 +514,9 @@ gates are NOT listed; boxes in `clay.md` with `[x]` and every ledger
 entry in `results/results.json :: goal_gates.*` are done.
 
 **Landed 2026-10-13 → 2026-10-14, now closed:** P0 (run 2), L0, M3, M3R,
-C3, X0, **P1**, **X1**, **X3**, **X4**, **X5** — all PASS at exit 0 — plus **X2**,
-which FAILS AS MEASURED on mode B alone (§6). Pre-registrations in
-`derivation.md` §25–36. The gate queue for the *existing* architecture is
+C3, X0, **P1**, **X1**, **X3**, **X4**, **X5**, **X6** — all PASS at exit 0 — plus
+**X2**, which FAILS AS MEASURED on mode B alone (§6). Pre-registrations in
+`derivation.md` §25–37. The gate queue for the *existing* architecture is
 empty; what is open is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
@@ -566,6 +567,25 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style
   gate of its own — it cannot be inherited from L0.
+- [ ] **The revocation path (§3.3 step 7)** — **DONE 2026-10-14, gate X6**
+  (`derivation.md` §37, PASS). It was the last mechanism in §3.3 no gate had
+  exercised, and it was decomposed into **four separable claims** because
+  "it revokes and re-tilts" hides three different things: **C1** a
+  query-time validation failure revokes exactly the concept whose leaf failed;
+  **C2** a revoked concept is never cued again (**0 cues**) and dependent
+  queries refuse whole with **0 partial emissions and zero clay reads**;
+  **C3** the queue is **inert** (queued exactly once, no harvest counter
+  advances while it is live); **C4** resolution only via the **pre-registered**
+  re-calibration pass, which drained the queue to **0** with both concepts
+  re-graduating and correct. Two bars make it more than bookkeeping:
+  **X6-3, revocation moves ZERO clay bytes** (the anti-ad-hoc-retilt bar — an
+  in-query re-tilt could not pass it), and **X6-6, the revoked concept's clay
+  data is INTACT**, so the refusal is provably the registry's doing and not
+  coincidental breakage. **Still open per §37.7:** X6 shows revocation is
+  safe and mechanical, **not that it is the RIGHT response** (that needs a real
+  error stream); queue exhaustion / scheduling policy; revocation by a
+  non-validation cause; any gradient comparison (3.3 calls the re-calibration
+  "still not a gradient step"); and cross-clay revocation.
 - [ ] ~~**DCT harvest / SEAL path.**~~ **DONE 2026-10-14 — gate X5**
   (`derivation.md` §36, PASS). They had never fired, because every concept
   graduated at loop 1. X5 puts the core **in the clay** and they now work:
@@ -574,10 +594,11 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   that failed on a *threshold* **graduating after 6 harvests at loops 4 and 7**;
   every sealed concept refusing structurally when cued (0 emissions); and
   **erasing a retilted concept's pairs returning the digest bit-identical**, so a
-  clay-side retilt is reversible under T4. **Still open per §36.6:** the
-  **revocation path** (§3.3 step 7), harvesting **under the capacity wall**, a
-  merely *slow* seal seed, and G-R5's gloss battery semantics (X5's shared-role
-  conflicts are a different stressor, so G-R5's numbers do not transfer).
+  clay-side retilt is reversible under T4. **Still open per §36.6:** harvesting
+  **under the capacity wall**, a merely *slow* seal seed, and G-R5's gloss
+  battery semantics (X5's shared-role conflicts are a different stressor, so
+  G-R5's numbers do not transfer). The **revocation path** moved out of this
+  list when gate X6 landed — see above.
 
 - [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
   ratified): **T-1** set vs ordered definitions (default: set), **T-2**

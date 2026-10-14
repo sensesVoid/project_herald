@@ -1,0 +1,400 @@
+{
+ "gate": "X6",
+ "namespace": "goal_gates",
+ "question": "does a query-time validation failure revoke a graduated concept, make it refuse structurally, queue its battery item INERTLY, and resolve only through a pre-registered re-calibration pass?",
+ "spec": "derivation.md section 37 (bars X6-1..X6-7)",
+ "date": "2026-10-14",
+ "claims": {
+  "C1_revoke": "a query-time validation failure revokes the concept",
+  "C2_refuse": "revoked means not cued; dependent queries refuse whole",
+  "C3_inert_queue": "the failing item is queued and the queue does NOT retilt during the query path",
+  "C4_vehicle": "resolution only via a pre-registered re-calibration"
+ },
+ "mechanism": {
+  "revocation": "a REGISTRY-state change that must move zero clay bytes - the anti-ad-hoc-retilt bar (X6-3)",
+  "tamper": "the clay is changed BETWEEN dispatch and validation, because clay decode is deterministic and a fresh re-decode cannot otherwise disagree (X0's X0-4 probe, X2's A4(c))",
+  "recalibration": "pre-registered in section 37, which is what authorises it to retilt; it runs OUTSIDE any query",
+  "reuse": "X5's Concept / install / uninstall / score_raw / grade / graduates / harvest, and G-R5's ternarize + seal"
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_star": 5.0,
+  "concepts_per_seed": 8,
+  "archetype": "all OK (all m == 1) so every concept graduates at loop 1 and is revocable",
+  "tamper_trials": 2,
+  "control_queries": 6
+ },
+ "not_measured": [
+  "whether revocation is the RIGHT response (X6 shows it is safe and mechanical, not that it is correct - that needs a real error stream)",
+  "queue exhaustion / scheduling policy / collapsing duplicate revocations",
+  "revocation by a non-validation cause (a plain cue refusal, a capacity wall, an operator mis-transcription)",
+  "any gradient-like comparison - 3.3 calls the re-calibration 'still not a gradient step' and X6 confirms it is a queued re-run, but does not argue the point against a gradient",
+  "cross-clay revocation"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "concepts": 8,
+   "trials": [
+    {
+     "tag": "c0",
+     "emitted": null,
+     "cause": "validation",
+     "cues_issued": 1,
+     "revoked": true
+    },
+    {
+     "tag": "c1",
+     "emitted": null,
+     "cause": "validation",
+     "cues_issued": 1,
+     "revoked": true
+    }
+   ],
+   "revocations": [
+    {
+     "tag": "c0",
+     "digest_unchanged": true,
+     "harvests_unchanged": true,
+     "events_unchanged": true,
+     "queued": [
+      "c0",
+      0
+     ],
+     "cue_mark": 1
+    },
+    {
+     "tag": "c1",
+     "digest_unchanged": true,
+     "harvests_unchanged": true,
+     "events_unchanged": true,
+     "queued": [
+      "c1",
+      0
+     ],
+     "cue_mark": 2
+    }
+   ],
+   "revoked_refusals": [
+    {
+     "tag": "c0",
+     "emitted": null,
+     "cause": "not_graduated",
+     "reads": 0,
+     "cues_issued": 0
+    },
+    {
+     "tag": "c1",
+     "emitted": null,
+     "cause": "not_graduated",
+     "reads": 0,
+     "cues_issued": 0
+    }
+   ],
+   "clay_intact_after_revocation": [
+    {
+     "tag": "c0",
+     "graduates_on_own": true,
+     "verdicts": [
+      "exact",
+      "exact",
+      "exact"
+     ]
+    },
+    {
+     "tag": "c1",
+     "graduates_on_own": true,
+     "verdicts": [
+      "exact",
+      "exact",
+      "exact"
+     ]
+    }
+   ],
+   "recalibration": [
+    {
+     "tag": "c0",
+     "status": "graduated",
+     "correct": true,
+     "harvests": 0,
+     "events": 0
+    },
+    {
+     "tag": "c1",
+     "status": "graduated",
+     "correct": true,
+     "harvests": 0,
+     "events": 0
+    }
+   ],
+   "cues_to_revoked_after_revocation": 0,
+   "control_queries_emitted": 6,
+   "remaining_queue": 0,
+   "emission": {
+    "emitted": 8,
+    "wrong": 0,
+    "partial": 0
+   },
+   "undo": {
+    "digest_matches_baseline": true
+   },
+   "bars": {
+    "X6-1_wrong0": true,
+    "X6-2_revoke_exactly": true,
+    "X6-3_zero_clay_bytes": true,
+    "X6-4_refuses_whole": true,
+    "X6-5_queue_inert": true,
+    "X6-6_data_intact": true,
+    "X6-7_recalibration": true
+   },
+   "emission_wrong": 0,
+   "elapsed_s": 2.1
+  },
+  {
+   "seed": 2,
+   "concepts": 8,
+   "trials": [
+    {
+     "tag": "c0",
+     "emitted": null,
+     "cause": "validation",
+     "cues_issued": 1,
+     "revoked": true
+    },
+    {
+     "tag": "c1",
+     "emitted": null,
+     "cause": "validation",
+     "cues_issued": 1,
+     "revoked": true
+    }
+   ],
+   "revocations": [
+    {
+     "tag": "c0",
+     "digest_unchanged": true,
+     "harvests_unchanged": true,
+     "events_unchanged": true,
+     "queued": [
+      "c0",
+      0
+     ],
+     "cue_mark": 1
+    },
+    {
+     "tag": "c1",
+     "digest_unchanged": true,
+     "harvests_unchanged": true,
+     "events_unchanged": true,
+     "queued": [
+      "c1",
+      0
+     ],
+     "cue_mark": 2
+    }
+   ],
+   "revoked_refusals": [
+    {
+     "tag": "c0",
+     "emitted": null,
+     "cause": "not_graduated",
+     "reads": 0,
+     "cues_issued": 0
+    },
+    {
+     "tag": "c1",
+     "emitted": null,
+     "cause": "not_graduated",
+     "reads": 0,
+     "cues_issued": 0
+    }
+   ],
+   "clay_intact_after_revocation": [
+    {
+     "tag": "c0",
+     "graduates_on_own": true,
+     "verdicts": [
+      "exact",
+      "exact",
+      "exact"
+     ]
+    },
+    {
+     "tag": "c1",
+     "graduates_on_own": true,
+     "verdicts": [
+      "exact",
+      "exact",
+      "exact"
+     ]
+    }
+   ],
+   "recalibration": [
+    {
+     "tag": "c0",
+     "status": "graduated",
+     "correct": true,
+     "harvests": 0,
+     "events": 0
+    },
+    {
+     "tag": "c1",
+     "status": "graduated",
+     "correct": true,
+     "harvests": 0,
+     "events": 0
+    }
+   ],
+   "cues_to_revoked_after_revocation": 0,
+   "control_queries_emitted": 6,
+   "remaining_queue": 0,
+   "emission": {
+    "emitted": 8,
+    "wrong": 0,
+    "partial": 0
+   },
+   "undo": {
+    "digest_matches_baseline": true
+   },
+   "bars": {
+    "X6-1_wrong0": true,
+    "X6-2_revoke_exactly": true,
+    "X6-3_zero_clay_bytes": true,
+    "X6-4_refuses_whole": true,
+    "X6-5_queue_inert": true,
+    "X6-6_data_intact": true,
+    "X6-7_recalibration": true
+   },
+   "emission_wrong": 0,
+   "elapsed_s": 2.0
+  },
+  {
+   "seed": 3,
+   "concepts": 8,
+   "trials": [
+    {
+     "tag": "c0",
+     "emitted": null,
+     "cause": "validation",
+     "cues_issued": 1,
+     "revoked": true
+    },
+    {
+     "tag": "c1",
+     "emitted": null,
+     "cause": "validation",
+     "cues_issued": 1,
+     "revoked": true
+    }
+   ],
+   "revocations": [
+    {
+     "tag": "c0",
+     "digest_unchanged": true,
+     "harvests_unchanged": true,
+     "events_unchanged": true,
+     "queued": [
+      "c0",
+      0
+     ],
+     "cue_mark": 1
+    },
+    {
+     "tag": "c1",
+     "digest_unchanged": true,
+     "harvests_unchanged": true,
+     "events_unchanged": true,
+     "queued": [
+      "c1",
+      0
+     ],
+     "cue_mark": 2
+    }
+   ],
+   "revoked_refusals": [
+    {
+     "tag": "c0",
+     "emitted": null,
+     "cause": "not_graduated",
+     "reads": 0,
+     "cues_issued": 0
+    },
+    {
+     "tag": "c1",
+     "emitted": null,
+     "cause": "not_graduated",
+     "reads": 0,
+     "cues_issued": 0
+    }
+   ],
+   "clay_intact_after_revocation": [
+    {
+     "tag": "c0",
+     "graduates_on_own": true,
+     "verdicts": [
+      "exact",
+      "exact",
+      "exact"
+     ]
+    },
+    {
+     "tag": "c1",
+     "graduates_on_own": true,
+     "verdicts": [
+      "exact",
+      "exact",
+      "exact"
+     ]
+    }
+   ],
+   "recalibration": [
+    {
+     "tag": "c0",
+     "status": "graduated",
+     "correct": true,
+     "harvests": 0,
+     "events": 0
+    },
+    {
+     "tag": "c1",
+     "status": "graduated",
+     "correct": true,
+     "harvests": 0,
+     "events": 0
+    }
+   ],
+   "cues_to_revoked_after_revocation": 0,
+   "control_queries_emitted": 6,
+   "remaining_queue": 0,
+   "emission": {
+    "emitted": 8,
+    "wrong": 0,
+    "partial": 0
+   },
+   "undo": {
+    "digest_matches_baseline": true
+   },
+   "bars": {
+    "X6-1_wrong0": true,
+    "X6-2_revoke_exactly": true,
+    "X6-3_zero_clay_bytes": true,
+    "X6-4_refuses_whole": true,
+    "X6-5_queue_inert": true,
+    "X6-6_data_intact": true,
+    "X6-7_recalibration": true
+   },
+   "emission_wrong": 0,
+   "elapsed_s": 2.1
+  }
+ ],
+ "x6_pass": true,
+ "elapsed_s": 6.2,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

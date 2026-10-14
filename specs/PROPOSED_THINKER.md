@@ -265,6 +265,32 @@ That is the thinker's model of its own expertise — a table, not a weight matri
    recalibration only via a future pre-registration (the §5   vehicle). Still
    **not** a gradient step.
 
+   **Status: MEASURED 2026-10-14 — gate X6** (`derivation.md` §37, PASS). This
+   step was decomposed into **four separable claims**, each barred separately,
+   because "it revokes and re-tilts" hides three different things:
+   - **C1 revoke** — a query-time validation failure revokes *exactly* the
+     concept whose leaf failed (2/seed; the other 6 stay graduated).
+   - **C2 refuse** — a revoked concept is never cued again (**0 cues** across
+     the whole post-revocation sweep) and a query needing it refuses *whole*,
+     **0 partial emissions, zero clay reads**.
+   - **C3 inert queue** — the failing item is queued exactly once and the queue
+     is **inert**: no harvest counter advances while it is live.
+   - **C4 vehicle** — resolution only through the **pre-registered**
+     re-calibration pass, which drained the queue to **0** with both concepts
+     re-graduating *and correct when cued*.
+
+   The bar that makes this more than bookkeeping is **X6-3: revocation moves
+   ZERO clay bytes.** The digest is bit-identical immediately before and after
+   every revocation — which is exactly what an in-query re-tilt could not do.
+   And **X6-6 makes the refusal meaningful rather than lucky**: the revoked
+   concept's clay data is **INTACT** (a direct read of its key still graduates
+   it), so the refusal is provably the registry's doing and not coincidental
+   breakage. **Honest limit:** X6 shows revocation is safe and mechanical, **not
+   that it is the right response** — that needs a real error stream. Queue
+   exhaustion and scheduling policy, revocation by a non-validation cause, any
+   comparison against a gradient, and cross-clay revocation all remain open
+   (§37.7).
+
 ### 3.4 Context and temporal state — the context clay (design)
 
 **Why a clay, not ad-hoc RAM.** goal.md's success criteria demand *temporal

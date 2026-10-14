@@ -2562,3 +2562,112 @@ that no ternary core satisfies all of them) to force the SEAL path. Plus 1
 | 2026-10-14 | **POPULATION CORRECTED BEFORE ANY VERDICT DATA** (runner written, smoke failed 0/6 — no full-population run has happened). The frozen "k items all bind the SAME role" construction is **not expressible**: `Clay.decode` returns **one row per role**, so a concept with k items on one role yields a single row, not k probes. Two consequences, both folded into the frozen population: (i) a concept is a list of **GROUPS**, a group being one role atom with `m` targets bound to it, and grading is per item off that group's single row; (ii) **`m == 1` is satisfiable and `m > 1` is a genuine conflict** — with one row, at most one of an `m > 1` group's targets can be exact, so such a concept cannot satisfy GC = 1.0 and must go to the seal path. Three archetypes are therefore frozen: **OK** (all `m == 1`, a control that must graduate at loop 1), **CONFLICT** (an `m > 1` group, which must fail at loop 1 and drive harvest then seal), and **THIN** (all `m == 1` but a deliberately **high `m0`**, so the ternarized core is sparse and the item's z lands under the bar — a **threshold** failure the harvest can actually repair, which is what gives X5-5 non-zero instances). Bars X5-1..X5-7 unchanged; X5-5 is additionally declared **vacuity-safe**: if no concept graduates after a harvest, that is **published as zero instances and is not evidence**, per handoff rule 9 | population corrected pre-data |
 | 2026-10-14 | **TWO MORE PRE-VERDICT RUNNER REPAIRS, both found in smoke and both about the clay's semantics rather than about calibration.** (i) **`Clay.decode(key, roles)` returns the FILLER**, because bind is self-inverse: it computes `M (x) key (x) role` and a stored pair `key (x) role (x) filler` comes back as `filler`. So the filler must be `role (x) core` for the probe to be G-R5's `role (x) core`; storing `core` directly made every probe score ~0 (z **2.57**) and every item refuse. After the fix an all-`m==1` control reads z **167.9 / 173.76** and graduates at loop 1. (ii) **`uninstall` must erase the core that is CURRENTLY in the clay**, which after a harvest is not `self.core`; erasing the new core over the old one left residue (max abs M = 2) and would have failed X5-6 spuriously. The installed core is now tracked explicitly. Both disclosed because X5-6 is a safety bar and neither should be reached by accident | runner repaired, disclosed |
 | 2026-10-14 | **RAN: PASS, all seven bars, 3 seeds.** `experiments/x5_harvest.py` (exit 0, ~5 s; `results/x5_harvest.json`, ledger `goal_gates.X5`, box ticked in clay.md 6.6). Per seed **4 graduated / 3 sealed / 1 battery_empty** (published and excluded from the denominator), a **disjoint complete partition**. **The harvest fires and does real work**: 5 concepts fail at loop 1, harvests **147-152** across **49-50 events**, and the two **THIN** concepts — which failed on a *threshold* (z under bar) rather than a conflict — **graduated after 6 harvests at loops 4 and 7**, so X5-5 has real instances instead of being vacuous. **Emission wrong 0** across every cued concept, with calibration-internal `wrong` (350/seed) counted as the harvest's FUEL. **X5-4: every sealed concept refuses structurally when cued and never emits** (0 partial emissions) — only graduated concepts are ever cued (3.3 step 3). **X5-6, the reason the core lives in the clay: erasing every concept's final pairs returns the digest BIT-IDENTICAL to before the concept existed (max abs M = 0)**, so a clay-side retilt is fully reversible under T4. Conflicts behave exactly as the mechanism predicts: an `m > 1` shared-role group yields one decode row, so at most one of its targets can be exact, GC can never reach 1.0, and the harvest can only resolve a conflict into a *winner* — sealed masked fractions **0.875-0.940**, i.e. the strict majority masks most dims off. Disclosures per 36.6: the revocation path (3.3 step 7), harvesting under the capacity wall, G-R5's gloss-surface battery semantics, a merely SLOW seal seed, and `battery_empty` beyond a count all remain unmeasured | outcome |
+
+## 37. Pre-registration: X6 -- the REVOCATION path (3.3 step 7), and the queue that must stay inert
+
+Frozen 2026-10-14, BEFORE `experiments/x6_revoke.py` exists. The last
+mechanism in `PROPOSED_THINKER.md` section 3.3 that no gate has exercised.
+
+### 37.1 The claim, quoted and decomposed
+
+Section 3.3 step 7: *"Where a leaf failed, **revoke** that concept's graduated
+status first (query-time validation failure means it is no longer graduated),
+then queue its battery item for a **pre-registered** re-calibration pass —
+never an ad-hoc re-tilt: `TRAINING.md` section 4 freezes graduated cores are
+never re-tilted ... Still **not** a gradient step."*
+
+That is four separable claims, and the gate exists to separate them:
+
+| # | claim |
+|---|---|
+| C1 | a query-time validation failure **revokes** the concept's graduated status |
+| C2 | revoked means the concept **refuses** — it is no longer cued, and any query needing it refuses whole |
+| C3 | the failing battery item is **queued**, and the queue is **inert during the query path** — no ad-hoc re-tilt, no gradient step |
+| C4 | resolution happens only through a **pre-registered re-calibration pass** (the section 5 vehicle) |
+
+### 37.2 Mechanism (frozen)
+
+Reuses X5's landed machinery wholesale: `Concept`, the clay-side install /
+uninstall, `score_raw`, `grade`, `graduates`, `harvest`, and G-R5's `ternarize`
+and seal. A concept's status moves in the registry only:
+
+```
+graduated --(query-time validation failure)--> revoked --(re-calibration)--> graduated | sealed
+```
+
+- **Revocation is a registry-state change and MUST move zero clay bytes.** The
+  concept's pairs are left exactly as they were; the digest is asserted
+  bit-identical across the revocation.
+- **The query driver** dispatches the concept, and a tamper hook changes the
+  clay **between dispatch and validation** — the only honest way to make the
+  validation re-decode disagree with the dispatch read, because clay decode is
+  deterministic (X0's X0-4 probe, X2's A4(c)). The mismatch refuses; nothing is
+  emitted.
+- **The queue** records the failing battery item. It is asserted **inert**:
+  during the query path the concept's `harvests`/`harvest_events` counters do not
+  advance and the digest does not move.
+
+### 37.3 Population (frozen)
+
+8 concepts per seed, **all X5 `OK` archetype** (all-`m == 1`, `m0` scale 4) so
+every one **graduates at loop 1** and is therefore revocable. Per seed: **6
+control queries** (uncued-tamper, must emit exactly) and **2 tamper trials** on
+two distinct concepts. 3 seeds. The tamper trials are run FIRST, so a
+non-revoked concept is provable as a control.
+
+### 37.4 Bars -- X6 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X6-1** | **emission wrong 0** across every query of every phase |
+| **X6-2** | a query-time validation failure revokes **exactly** the concept whose leaf failed — count checked, and the other 6 keep `graduated` |
+| **X6-3** | **revocation moves zero clay bytes**: the digest is bit-identical immediately before and immediately after the revocation, for every revocation. This is the anti-ad-hoc-retilt bar — an in-query re-tilt would move it |
+| **X6-4** | a revoked concept is **never cued again** (cue-log assertion over the whole post-revocation sweep) and any query needing it **refuses whole** with **0 partial emissions** |
+| **X6-5** | the queue is **inert during the query path**: the failing item is queued exactly once per revocation, and no harvest counter advances and no digest change occurs while the queue is live |
+| **X6-6** | the revoked concept's **clay data is INTACT** — a direct read of its own key still returns its true target — so the refusal is **provably the registry's doing** and not coincidental breakage of the clay |
+| **X6-7** | the pre-registered re-calibration pass resolves the queue: every queued concept ends **re-graduated or sealed**, never both and never neither, the partition is disjoint, and a re-graduated concept is **correct** when cued |
+
+### 37.5 Honest-outcome rules
+
+- wrong is never traded for a refusal; any emitted wrong fails.
+- Revoking a concept **may not** mutate the clay. If a future design needs that,
+  it is a different gate.
+- Revocation is a **status change, not a repair**: X6 does not claim the concept
+  is still *correct*, only that it is no longer *asserted*.
+- The re-calibration pass is **pre-registered here**, which is what authorises it
+  to retilt; running it inside a query would violate `TRAINING.md` section 4 and
+  is exactly what X6-3 and X6-5 detect.
+- Nothing moves after data. Full population, never a sample.
+- Ledger: `results/results.json :: goal_gates.X6`.
+
+### 37.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X6 runner | `experiments/x6_revoke.py` (with `--smoke` -> `results/x6_revoke_smoke.json`) |
+| results | `results/x6_revoke.json` |
+| ledger | `results/results.json :: goal_gates.X6` |
+
+### 37.7 What X6 still will NOT have measured (frozen honesty list)
+
+- **Whether revocation is the RIGHT response.** X6 shows it is safe and
+  mechanical; it does not show a revoked concept *should* be revoked, which
+  needs a real error stream.
+- **Queue exhaustion / policy**: what happens when the queue is full, whether
+  re-calibration is scheduled or lazy, and whether two revocations of the same
+  concept collapse into one.
+- **Revocation triggered by a non-validation cause** (a cue that simply
+  refuses, a capacity wall, an operator mis-transcription).
+- **Any gradient-like behaviour** — 3.3 calls the re-calibration "still not a
+  gradient step", and X6 confirms the mechanism is a queued re-run, but X6 does
+  not compare it against a gradient to argue the point.
+- **Cross-clay revocation** (a leaf failing in one clay revoking a concept
+  addressed in another).
+
+### 37.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; the four separable claims of 3.3 step 7 (C1 revoke, C2 refuse, C3 inert queue, C4 pre-registered resolution) frozen as X6-2, X6-4, X6-5 and X6-7; X5's landed machinery reused wholesale; revocation declared a **registry-state change that must move zero clay bytes**, which is the anti-ad-hoc-retilt bar; X6-6 added so the refusal is provably structural rather than coincidental breakage; population 8 all-`OK` concepts per seed (all revocable), 2 tamper trials first then 6 controls | pre-registration, no runner exists yet |
+| 2026-10-14 | **ONE PRE-VERDICT COUNTER REPAIR.** The first full run failed X6-4 with `cues-to-revoked-after = 2` per seed while the mechanism was visibly correct (every revoked refusal logged `reads = 0`). The counter re-classified **historical** cue-log entries by each concept's **current** status, so a cue legitimately issued *before* its concept was revoked counted as a post-revocation violation. Fixed by recording a cue mark at each revocation and counting only cues appended after it: **0**. Disclosed because the bar is a safety bar and it must fail for the right reason | counter repaired, disclosed |
+| 2026-10-14 | **RAN: PASS, all seven bars, 3 seeds.** `experiments/x6_revoke.py` (exit 0, ~2 s; `results/x6_revoke.json`, ledger `goal_gates.X6`, box ticked in clay.md 6.6). Per seed: 2 tamper trials, 6 controls. **C1**: a query-time validation failure revokes **exactly** the concept whose leaf failed, the other 6 stay `graduated`. **C2**: **0 cues to a revoked address** across the whole post-revocation sweep, and a query needing one refuses **whole with 0 partial emissions and ZERO clay reads**. **C3**: the failing item is queued exactly once and the queue is **inert** — no harvest counter advances while it is live. **C4**: the pre-registered re-calibration pass drained the queue to **0**, both revoked concepts re-graduating **and correct when cued**. **X6-3, the anti-ad-hoc-retilt bar: revocation moves ZERO clay bytes** — the digest is bit-identical immediately before and after every revocation, which is precisely what an in-query re-tilt could not do. **X6-6 makes the refusal meaningful rather than lucky: the revoked concept's clay data is INTACT** — a direct read of its own key still graduates it on its own — so the refusal is provably the registry's doing and not coincidental breakage. A validation failure is produced honestly by changing the clay **between dispatch and validation** (decode is deterministic, so a fresh re-decode cannot otherwise disagree); nothing is emitted because validation precedes emit. **Emission wrong 0**, 6 controls emitted per seed, and the episode's undo returns the baseline digest bit-identically. Disclosures per 37.7: X6 shows revocation is **safe and mechanical, not that it is the RIGHT response** — that needs a real error stream; queue exhaustion/scheduling, revocation by a non-validation cause, any gradient comparison, and cross-clay revocation all remain unmeasured | outcome |
