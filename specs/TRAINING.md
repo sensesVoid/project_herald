@@ -784,13 +784,32 @@ verdict re-run on 1–3, no criterion tuned to the observed event.
 
 ## 6. Open decisions
 
-- [ ] **T-1.** Is a definition an unordered set (BAG law) or an ordered
-      sequence? Default: **set**. Ordering costs a parser and buys little, but
-      it is a real choice and it changes the representation's collision profile.
-- [ ] **T-2.** Circular definitions. Wiktionary has real cycles
+All five are now closed (2026-10-14). T-1, T-2 and T-5 were **user rulings**;
+T-4 turned out to be a **stale line**, not an open question, and is reconciled
+against what the artifacts already measured; T-3 was answered 2026-10-08. Each
+ruling below records the **faithfulness argument**, not just the outcome --
+i.e. which goal.md criterion, landed law, or measured result it is consistent
+with.
+
+- [x] **T-1.** Is a definition an unordered set (BAG law) or an ordered
+      sequence? **RATIFIED 2026-10-14 (user): SET.** *Faithfulness:* the BAG
+      law is a landed law, and X5's battery item **R-b3** **measured** that
+      reading a recipe through **reversed** role slots yields the same
+      **sorted** group -- so order is **not load-bearing at read time**. An
+      ordered representation would therefore buy nothing on reads while
+      adding a parser and changing the collision profile. Ordering stays
+      available if a future measurement needs it; ratified now so it stops
+      being re-litigated.
+- [x] **T-2.** Circular definitions. Wiktionary has real cycles
       (`dog → animal → living thing → thing`). Does the clay detect a cycle and
-      refuse, or follow it until MAX_DEPTH? Default: **detect and refuse**,
-      because a silently-truncated chain looks like an answer.
+      refuse, or follow it until MAX_DEPTH? **RATIFIED 2026-10-14 (user):
+      DETECT AND REFUSE.** *Faithfulness:* MAX_DEPTH truncation returns the
+      partial chain's last hop **as if it were the definition** -- a confident
+      non-answer, i.e. a **wrong**, not a refusal -- and handoff §5 rule 2 holds a
+      wrong to be worse than a refusal. G-R2 separately measured depth-based
+      cutoffs producing exactly the -0.026 margin failures this project
+      distrusts. The recorded default is ratified on its merits, not adopted
+      for convenience.
 - [x] **T-3.** The K in G-R1. This is the single number that decides whether
       the regress runs over a real vocabulary or a toy one, and it is bounded
       by RAM, not by taste. **Blocks G-R2 through G-R6.** — **answered
@@ -798,16 +817,37 @@ verdict re-run on 1–3, no criterion tuned to the observed event.
       on all 3 seeds at the calibrated z = 5.0. Larger K score higher top-1
       but break exact-or-refuse (§4 result table). G-R2…G-R6 unblocked at
       K = 1,024.
-- [ ] **T-4.** Does a *definition reconstructed by walking the graph* count as
-      "remembered"? This is clay.md's **D1** and it still blocks the honesty
-      semantics: a derived answer was never written.
-- [ ] **T-5.** Which relation set beyond `defined-by`? Synonyms and antonyms are
-      excluded from edges on principle (§1) but their *absence* means `cat` and
-      `feline` are linked only through shared definition tokens. Whether
-      `has-synonym` deserves an edge type is a separate call, and adding one
-      re-opens the shortcut question §1 rejected.
-
----
+- [x] **T-4.** Does a *definition reconstructed by walking the graph* count as
+      "remembered"? **RECONCILED 2026-10-14 — THIS LINE WAS STALE, NOT
+      OPEN.** It said the question "still blocks the honesty semantics", but
+      `clay.md` D1 was **decided 2026-10-09** and **amended 2026-10-11**, and M1
+      landed the measurement: labels **{derived: 180, remembered: 0}** on all 3
+      seeds, read from the entry's own provenance flag, with **0** `shape_id`
+      involvement. **The semantics are settled by measurement, not by
+      preference: a graph-walked reconstruction is DERIVED, not remembered.**
+      "Remembered" means *written in the clay*; a reconstructed value was never
+      written, so calling it remembered would make the label false -- which is
+      the entire point of the flag. Per D1's amendment the flag is
+      **registry-side**, never the address, so this settles the label semantics
+      without re-opening D1. **No user ruling was needed**; the doc now says
+      what the artifacts already measured. Ties to D4-2's provenance read path
+      (`derivation.md` §38).
+- [x] **T-5.** Which relation set beyond `defined-by`? **RATIFIED 2026-10-14
+      (user): synonymy is admitted as a DERIVATION RULE, not as a primitive
+      edge.** *Faithfulness, and this is the substance of the ruling:* the
+      exclusion above rests on the ground that *"`synonym` is a different
+      relation from `defined-by`, and conflating them would let the graph
+      shortcut its own regress"*. A primitive `has-synonym` edge would commit
+      exactly that conflation and is therefore **rejected**. A rule over
+      shared-definition-set membership **does not conflate**: `defined-by`
+      remains the only **stored** edge and synonymy is a *conclusion derived at
+      readout* (the M0/L0 pattern), so both endpoints must be grounded in
+      shared structure and the regress cannot be shortcut. Trigger for
+      revisiting now: **M3R measured same-synset conformance at 43%
+      corpus-wide** (89,319/206,978), so the structure is real and now gets a
+      first-class home instead of being merely published. **Antonyms are NOT
+      included** — they fail the same grounding test a rule requires, since
+      nothing is shared. Pre-registration: `derivation.md` §39.
 
 ## 7. Amendment log
 

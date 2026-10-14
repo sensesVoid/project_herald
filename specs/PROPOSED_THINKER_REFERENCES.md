@@ -130,6 +130,133 @@ attach a one-line "what it supports / what it does not" note per reference:
   performance, to ground E-i-style "attempt not abstain" discipline with external
   cites.
 
+## F. Verified addendum (2026-10-14) — capacity, decoding, and the D question
+
+*Added 2026-10-14 under the same rule: context, never a bar moved.* Every
+entry below was **found by search and then opened/verified** — see the process
+note at the end, because getting this wrong is the whole lesson.
+
+These were sought because **§E's own follow-up list** named them: capacity of
+bundling, role-binding vs plain bundling, and the refusal/decode question. Four
+of them bear on gates that already landed, so the note on each says which.
+
+**F1. Plate, "Holographic Reduced Representations," IEEE Trans. Neural Networks
+6(3):623–641, 1995.**
+- Verified: https://ieeexplore.ieee.org/document/377968 (PubMed ID 18263348);
+  public copy at https://redwood.berkeley.edu/wp-content/uploads/2020/08/Plate-HRR-IEEE-TransNN.pdf
+- **Used for:** the origin of the elementwise/circular-convolution **binding**
+  operation and of the clean-up-memory idea — i.e. that a superposition needs a
+  separate mechanism to be read back rather than being directly readable.
+- **Does NOT support:** anything about *this* substrate. The clay binds
+  elementwise into int16 counters and reads with a z-gated argmax, which is not
+  Plate's convolution or his clean-up memory.
+
+**F2. Plate, "Holographic Reduced Representation: Distributed Representation for
+Cognitive Structures" (CSLI Lecture Notes 150, 2003).**
+- Verified: http://d-reps.org/papers/plate-hrr-book-2003.pdf
+- **Used for:** the canonical **capacity** treatment — and specifically its
+  Appendices **B** ("The capacity of a superposition memory", incl. B.2
+  "similarity among the vectors" and B.3 "Limitations"), **C** (a lower bound
+  for superposition memories) and **D** (capacity of convolution-based
+  associative memories, incl. D.3 "comments on the variable-binding memory with
+  similarity"). This is the reference §E was asking for.
+- **Does NOT support:** importing a numeric capacity constant. B.2/D.3 are
+  precisely about the case where the stored vectors are **not** mutually
+  orthogonal, which is the clay's regime; read them for the *shape* of the
+  argument, not for a bound that transfers.
+
+**F3. Frady, Kleyko, Sommer, "Theory of the superposition principle for
+randomized connectionist representations in neural networks," arXiv:1707.01429
+(2017).**
+- Verified: https://arxiv.org/pdf/1707.01429v1
+- **Used for:** the most decision-relevant external statement of this project's
+  central tension — *"crosstalk noise limits the accuracy of retrieval and
+  information capacity"* — with a channel-capacity analysis of superposition
+  (§3.2). It also states the superposition/binding division of labour the
+  proposal inherits.
+- **Does NOT support:** our headline z-bar or cap numbers, which are measured
+  here at 75 shapes / 600 pairs and by G-R2/G-R8's own curves.
+
+**F4. "Decoding Superpositions of Bound Symbols Represented by Distributed
+Representations," CEUR-WS Vol-3432 (2023).**
+- Verified: https://ceur-ws.org/Vol-3432/paper25.pdf
+- **Used for:** **external corroboration of X2's mode-B refutation.** It states
+  that after binding and superposing, *"decoding such an additive-multiplicative
+  vector to the atomic symbols from which it is built is not a trivial task"*, and
+  solves it with **sequential decoding by explaining-away steps** rather than a
+  single similarity test. That is the same obstacle X2 hit and measured: the
+  clay **holds** the elementwise sum (score doubled 1.0056 → 2.0107) but cannot
+  **read** it, because the sum vector contains its summands (only 15 of 20
+  non-vacuity controls passed). The field's answer is extra decomposition
+  machinery, which is exactly the thing mode B declined to assume.
+- **Does NOT support:** any claim that our refutation is universal — it is a
+  result about *nearest-neighbour decode against a sum vocabulary on this
+  substrate*, and an explain-away decoder is untested here.
+
+**F5. Sommer, "Resonator networks, 1: An efficient solution for factoring
+high-dimensional, distributed representations of data structures," Neural
+Computation 32:2311–2331 (2020).**
+- Verified via the CEUR-WS 2023 reference list above (F4 cites it); not
+  independently fetched, so it is recorded as a **lead with a verified
+  citation**, not a read paper.
+- **Used for:** `handoff.md` §7 records that *"resonator network on a shared
+  clay failed (31/40 with nothing else loaded, 3/40 with 100 background
+  shapes)"*. A named, published solution to factoring superposed distributed
+  structures is therefore the obvious thing to read before anyone retries that
+  experiment. It also bears on X5's finding that a **shared-role conflict can
+  never satisfy GC = 1.0** — factoring is a different operation from scoring.
+- **Does NOT support:** retrying the resonator in this build. Nothing here
+  changes the measured 31/40.
+
+**F6. Ganesan et al., "Learning with Holographic Reduced Representations,"
+NeurIPS 2021.**
+- Verified: https://proceedings.neurips.cc/paper/2021/file/d71dd235287466052f1630f31bde7932-Paper.pdf
+- **Used for:** bears directly on the **D-expansion ruling** of 2026-10-14.
+  Its opening observation is that *"Plate's original theory indicated binding
+  capacity would increase linearly with dimension size d, which we found did
+  **not** hold for naive HRRs"*. That is consistent with keeping D expansion
+  deferred rather than re-registering it — bigger D is not a free capacity win.
+- **Does NOT override** our own **D0**, which stands FAIL as measured (caps
+  131k 150/125/150 and 262k 300/325/275 against bars 128/255, wrong 0). The clay
+  is not a naive HRR — elementwise product, int16 counters, z-gated
+  exact-or-refuse — so this is context, not a refutation, and it moves no bar.
+
+**F7. Frady, Kleyko, Sommer, "Variable Binding for Sparse Distributed
+Representations: Theory and Applications," IEEE Trans. Neural Networks and
+Learning Systems 34(5):2191–2204 (2023).**
+- Verified as a citation record via
+  https://ieeexplore.ieee.org/document/377968/citations (not independently
+  fetched; recorded as a **verified citation, unread paper**).
+- **Used for:** the sparse-coding route to binding, i.e. an alternative to the
+  dense-MAP route this substrate uses. Relevant if ternary cores are ever
+  questioned as the wrong sparsity regime.
+- **Does NOT support:** switching regimes. That would be a substrate change
+  requiring its own pre-registration.
+
+**F8. Rachkovskij & Kussul, "Binding and normalization of binary sparse
+distributed representations."**
+- Verified: https://redwood.berkeley.edu/wp-content/uploads/2021/08/RachkovskijKussul.pdf
+- **Used for:** the normalization-based binding procedure for *sparse binary*
+  codevectors, i.e. a second alternative to elementwise binding on dense ±1
+  vectors.
+- **Does NOT support:** any claim about the clay's elementwise product, which
+  is exact and self-inverse here by T0.
+
+### F.9 Process note — a lesson worth recording
+
+The first attempt at this addendum **guessed three arXiv identifiers** and
+fetched them blind. Two were wrong papers (`2005.00815` is a paper on
+eco-routing for connected vehicles; `2205.14111` is on optimal polynomial
+meshes); only `1706.03762` resolved to the intended paper. The two wrong hits
+would have been cited as if relevant.
+
+**Rule adopted for this file: no reference enters here without being found by
+search and then opened.** A guessed identifier is indistinguishable from a
+correct one until it is read, and the whole point of a reference list is that a
+reader can trust the pointer. This is the same discipline as the project's
+"never cite an archive claim without reproducing it" — applied to *my own* output
+rather than the archive's.
+
 ---
 
 *End of reference appendix.*

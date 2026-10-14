@@ -2671,3 +2671,180 @@ non-revoked concept is provable as a control.
 | 2026-10-14 | section created; the four separable claims of 3.3 step 7 (C1 revoke, C2 refuse, C3 inert queue, C4 pre-registered resolution) frozen as X6-2, X6-4, X6-5 and X6-7; X5's landed machinery reused wholesale; revocation declared a **registry-state change that must move zero clay bytes**, which is the anti-ad-hoc-retilt bar; X6-6 added so the refusal is provably structural rather than coincidental breakage; population 8 all-`OK` concepts per seed (all revocable), 2 tamper trials first then 6 controls | pre-registration, no runner exists yet |
 | 2026-10-14 | **ONE PRE-VERDICT COUNTER REPAIR.** The first full run failed X6-4 with `cues-to-revoked-after = 2` per seed while the mechanism was visibly correct (every revoked refusal logged `reads = 0`). The counter re-classified **historical** cue-log entries by each concept's **current** status, so a cue legitimately issued *before* its concept was revoked counted as a post-revocation violation. Fixed by recording a cue mark at each revocation and counting only cues appended after it: **0**. Disclosed because the bar is a safety bar and it must fail for the right reason | counter repaired, disclosed |
 | 2026-10-14 | **RAN: PASS, all seven bars, 3 seeds.** `experiments/x6_revoke.py` (exit 0, ~2 s; `results/x6_revoke.json`, ledger `goal_gates.X6`, box ticked in clay.md 6.6). Per seed: 2 tamper trials, 6 controls. **C1**: a query-time validation failure revokes **exactly** the concept whose leaf failed, the other 6 stay `graduated`. **C2**: **0 cues to a revoked address** across the whole post-revocation sweep, and a query needing one refuses **whole with 0 partial emissions and ZERO clay reads**. **C3**: the failing item is queued exactly once and the queue is **inert** — no harvest counter advances while it is live. **C4**: the pre-registered re-calibration pass drained the queue to **0**, both revoked concepts re-graduating **and correct when cued**. **X6-3, the anti-ad-hoc-retilt bar: revocation moves ZERO clay bytes** — the digest is bit-identical immediately before and after every revocation, which is precisely what an in-query re-tilt could not do. **X6-6 makes the refusal meaningful rather than lucky: the revoked concept's clay data is INTACT** — a direct read of its own key still graduates it on its own — so the refusal is provably the registry's doing and not coincidental breakage. A validation failure is produced honestly by changing the clay **between dispatch and validation** (decode is deterministic, so a fresh re-decode cannot otherwise disagree); nothing is emitted because validation precedes emit. **Emission wrong 0**, 6 controls emitted per seed, and the episode's undo returns the baseline digest bit-identically. Disclosures per 37.7: X6 shows revocation is **safe and mechanical, not that it is the RIGHT response** — that needs a real error stream; queue exhaustion/scheduling, revocation by a non-validation cause, any gradient comparison, and cross-clay revocation all remain unmeasured | outcome |
+
+## 38. Pre-registration: D4-2 -- the BYTE-GROWTH RULE (what "0 bytes of learning" actually claims)
+
+Frozen 2026-10-14, BEFORE any runner exists. Authorised by the **D4-remaining
+ruling** of 2026-10-14 (TRAINING.md §6 T-5 ratification pass; see also the D4
+scope call recorded in PLAN.md §7).
+
+### 38.1 What is and is not already measured
+
+D4 claims *"learning with 0 bytes, aside from its vocabulary"*, addressed by a
+clay-like layer keyed on a shape's **signature** rather than an id token.
+
+- **D4-0** measured the registry at **one** point: n = 117,659, packed artifact
+  **2,662,959 B**, 0 stored address strings, fresh-process byte-identical
+  regeneration.
+- **D4-1** measured erase-from-decoded-fields: digest restored 150/150, wrong 0.
+- **G8** measured the *clay substrate* at a **single** 131,072 B across
+  10² → 10⁶, and **G6** did the explicit byte accounting.
+
+So the **word "growth" in the claim is currently unfalsified**: it is one measured
+point plus an extrapolation, while goal.md §10 and §11 explicitly demand that
+generator/address bytes be **reported**, not asserted.
+
+### 38.2 The frozen measurement
+
+- **The axis is n, the number of corpus entries.** Points at
+  n in {10², 10³, 10´, 10⁵, 10⁶} -- evenly spaced over the sorted
+  registry keys, exactly G8's population rule (`sorted(lemma_index)[i*total//n]`),
+  so the ladder is reproducible from the corpus alone.
+- **Every component is measured separately**, because §11 names them: lemma
+  floor, payload-source pointers, provenance bitset, header. The report must
+  give **bytes per entry** for each, so a reader can see which component, if
+  any, is not flat.
+- **The bar is on the SLOPES, not the total.** Per-component bytes/entry must be
+  **flat within a stated tolerance** for every non-vocabulary component; the
+  total may grow, and does, because the vocabulary grows. That is the claim.
+
+### 38.3 Bars -- D4-2 PASSES iff
+
+| # | bar |
+|---|---|
+| **D4-2-1** | **wrong 0** and the fresh-process check holds at **every** n: a child process regenerates every signature and atom digest **byte-identically** (D4-0's property, re-checked across the ladder rather than at one point) |
+| **D4-2-2** | **0 stored address strings** at every n -- structurally, not by scan-and-hope: the packed artifact contains no id-string, so removing the id table leaves nothing address-shaped (D4-0's clause (ii), now per-point) |
+| **D4-2-3** | **non-vocabulary components are flat**: pointers, provenance bitset and header are each **within 0 B/entry slope** across the ladder (the bitset's predicted +1/8 B per entry is a declared exception and must be **reported as exactly that**, not hidden in an average) |
+| **D4-2-4** | bytes/entry for every component is **published per point**, and the vocabulary floor is reported alongside so §11's full byte list is satisfied |
+| **D4-2-5** | the signature/collision guard holds at every n (duplicate-payload refusal, no silent overwrite) |
+
+### 38.4 Honest-outcome rules
+
+- wrong is never traded for a refusal.
+- **A slope that is not flat is a FAIL and is published**, not averaged away. If
+  some component turns out to grow with knowledge, that is precisely the
+  finding the criterion exists to surface (goal.md falsification 5: *"the
+  generator must not store essentially the same information as the expanded
+  representations"*).
+- No n, tolerance or component list moves after data. Full ladder, never a
+  sample.
+- Ledger: `results/results.json :: goal_gates.D4_2`.
+
+### 38.5 Not measured (frozen honesty list)
+
+- **Nothing about latency or D expansion.** §10.7 already frames D expansion
+  as a ship-time action to be measured with G-R6/G-R7 at scale; this gate does
+  not touch it.
+- **No claim about the expanded-vector comparison** beyond the §11 byte list
+  -- G6 owns the 10× advantage figure.
+- **Provenance read semantics.** The bitset's bytes are measured here; *using*
+  it to label derived/remembered is T-4's settled semantics and is a read-path
+  question, deliberately not bundled into a byte gate.
+
+### 38.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| D4-2 runner | `experiments/d4_growth.py` (with `--smoke` -> `results/d4_growth_smoke.json`) |
+| results | `results/d4_growth.json` |
+| ledger | `results/results.json :: goal_gates.D4_2` |
+
+### 38.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; the claim's *growth* word identified as the unfalsified part (D4-0 = one point at n = 117,659 plus an extrapolation, while goal.md 10/11 require generator/address bytes to be **reported**); ladder n in {10²…10⁶} on G8's population rule; bars on per-component **slopes** rather than totals, because the total must grow (the vocabulary grows) and only the non-vocabulary components are claimed flat; the provenance bitset's +1/8 B/entry declared as a reported exception rather than averaged away | pre-registration, no runner exists yet |
+
+## 39. Pre-registration: SYNONYM -- synonymy as a DERIVATION RULE (T-5)
+
+Frozen 2026-10-14, BEFORE any runner exists. Authorised by the **T-5
+ratification** (TRAINING.md §6, 2026-10-14).
+
+### 39.1 The ruling, and what it forbids
+
+**Synonymy is admitted as a derivation rule, not as a primitive edge.** The
+exclusion of synonyms from the edge set rests on one ground (TRAINING.md §1):
+*"`synonym` is a different relation from `defined-by`, and conflating them
+would let the graph shortcut its own regress."* Therefore:
+
+- **`has-synonym` as a stored edge is FORBIDDEN.** It would commit the
+  conflation and let the graph shortcut its own regress -- the exact failure
+  the ground names.
+- **`defined-by` remains the only stored edge.** Synonymy is a *conclusion
+  derived at readout*, the M0/L0 pattern: a rule recipe lives in the clay,
+  the conclusion is composed from the clay's own decoded facts and is **never
+  written**.
+- **Antonyms are NOT included.** They fail the grounding test a rule requires
+  -- nothing is structurally shared, so there is no derivation to make.
+
+### 39.2 The mechanism (frozen)
+
+- **Trigger:** two concepts whose **definition-token sets overlap above a
+  declared threshold** are candidate synonyms. Overlap is computed from the
+  clay's own decoded definition rows, not from a stored table -- so the trigger
+  is a derivation and cannot shortcut anything.
+- **Rule form:** the M0/L0 pattern — one rule pair binding the rule to a
+  signature row, co-located with the facts it operates on (32.1's co-location
+  ruling still governs). Conclusions are composed at readout.
+- **Provenance:** every synonym conclusion is **derived, never remembered** —
+  T-4's settled semantics, and the conclusion is **never stored** as an address,
+  so M1's "derived, not remembered" label test applies directly.
+- **Erase-ability:** erasing a premise makes the derived synonym refuse, by the
+  dependency law L0/R3 already measured. It cannot silently survive its
+  premises.
+
+### 39.3 What is being claimed, stated narrowly
+
+**Not** "the clay knows cat and feline are synonyms." The claim is: **a
+same-definition-set pair can be DERIVED as a synonym conclusion at readout,
+exact-or-refuse, with the conclusion never stored.** M3R measured that 43% of
+corpus pairs are same-synset; this gate asks whether that structure is
+*derivable* rather than merely *present*.
+
+### 39.4 Bars -- SYNONYM PASSES iff, on every seed
+
+| # | bar |
+|---|---|
+| **SYN-1** | **wrong 0**; a synonym conclusion is either exact or refused |
+| **SYN-2** | every derived synonym is **not stored**: a direct cue of the conclusion address **refuses**, and the address appears in **no** written set (M1's provenance test, both halves) |
+| **SYN-3** | **exact on the true positive set**: concepts whose definition-token overlap exceeds the declared threshold derive their partner **exactly**, full population |
+| **SYN-4** | **refuse on the true negative set**: pairs below the threshold **refuse**, never emit — including the near-miss band just under the threshold, which is where a shortcut implementation would leak |
+| **SYN-5** | **the regress is not shortcutted**: the graph-distance to a conclusion is **≥** its distance under `defined-by` alone, checked on the full population. This is the anti-conflation bar and it is what (b) above could not give |
+| **SYN-6** | erase a premise → the derived synonym **refuses**; restore → it derives again, with the digest **bit-identical** (T4) |
+| **SYN-7** | **stored bytes do not grow with the synonym set**: the rule adds a fixed number of pairs regardless of how many synonyms are derivable — otherwise this gate would be introducing the id-table growth D4 was adopted to avoid |
+
+### 39.5 Honest-outcome rules
+
+- wrong is never traded for a refusal.
+- **A stored synonym edge is an automatic FAIL** of SYN-2 and SYN-7, whatever
+  the numbers say — the ruling is structural, not empirical.
+- Ground truth for SYN-3/SYN-4 is the corpus's own co-synset structure (M3R's
+  measured 43%), never a hand-labelled list produced by this runner.
+- The threshold is frozen before any data, and a threshold moved after seeing
+  separation is a FAIL of the whole gate.
+- Ledger: `results/results.json :: goal_gates.SYNONYM`.
+
+### 39.6 Not measured (frozen honesty list)
+
+- **No claim about synonymy quality.** That the derived set *matches* WordNet's
+  own synonym lists is out of scope; the gate measures exact-or-refuse on
+  structure the corpus already defines.
+- **No antonym, hypernym or any other relation.** One relation, one gate.
+- **No semantic similarity.** A rule over shared definition tokens is a
+  structural derivation, not an embedding.
+- **Multi-hop synonymy** (A~B, B~C ⇒ A~C) — transitive closure is a separate
+  question and would need its own bar.
+
+### 39.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/synonym_rule.py` (with `--smoke` -> `results/synonym_rule_smoke.json`) |
+| results | `results/synonym_rule.json` |
+| ledger | `results/results.json :: goal_gates.SYNONYM` |
+
+### 39.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-14 | section created; the ruling's **forbidden** case stated first (`has-synonym` as a stored edge, because that is the conflation the exclusion was grounded on); trigger declared as a *derivation* over the clay's own decoded definition rows so it cannot shortcut; SYN-5 added as the anti-conflation bar (graph distance may not shorten), which is the property an edge would have destroyed; SYN-7 added so introducing a relation cannot smuggle back the id-table growth D4 was adopted to avoid; antonyms excluded on the same grounding test | pre-registration, no runner exists yet |

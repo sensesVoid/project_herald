@@ -604,6 +604,39 @@ goal statement, not a result. Say so.
 
 ### Gap 8 — External literature is not yet grounded
 
+**Status: PARTIALLY CLOSED 2026-10-14.** The reference appendix now carries a
+verified section F (`specs/PROPOSED_THINKER_REFERENCES.md`) covering the gaps
+§E itself named: superposed-memory **capacity** (Plate 1995; Plate 2003 book
+appendices B–E), a channel-capacity treatment of crosstalk (Frady, Kleyko,
+Sommer 2017), **decoding** a superposition (CEUR-WS 2023), **factoring** /
+resonator networks (Sommer 2020), and the **D-scaling** question (Ganesan et
+al. 2021). Each note says what it supports and what it does not, and **no bar
+in this repo moves on a literature number.**
+
+Two entries bear on gates that already landed, which is the point of having
+done it: the CEUR-WS decoding paper is **external corroboration of X2's mode-B
+refutation** (decoding a superposed bind is "not a trivial task" and is solved
+by explain-away steps, not a single similarity test), and Ganesan et al.
+finding that binding capacity does **not** scale linearly in dimension is
+consistent with the ruling to keep **D expansion deferred**. Neither overrides
+a measured result here — D0 stands FAIL as measured, and the mode-B finding is
+a result about *this* substrate.
+
+**Still open per §E:** gradient-free / verification-driven correction
+specifically *within* VSA or neuro-symbolic systems, and the "refusal engine"
+failure mode in evaluation design — where high abstention inflates reported
+performance. The latter matters directly to how this repo's exact-or-refuse
+numbers should be read by someone else.
+
+**A process lesson is recorded with it.** The first attempt at this scan
+**guessed arXiv identifiers and fetched them blind**; two of three were
+unrelated papers and would have been cited as if relevant. The rule now adopted:
+**no reference enters the appendix without being found by search and then
+opened.** A guessed identifier is indistinguishable from a correct one until
+read.
+
+**Original gap text, kept for the record.**
+
 **What's missing:** the request asked to also search online for references, and the
 proposal currently has no external citations (the archive had none usable).
 

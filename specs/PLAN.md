@@ -507,7 +507,7 @@ A0's bar in derivation.md, then writing its runner.
 
 ---
 
-## 7. Pending tasks checklist (snapshot 2026-10-14, after X1 + X2 + X3 + X4)
+## 7. Pending tasks checklist (snapshot 2026-10-14, after X1–X6 + the \u00a76 ruling pass)
 
 Single list of everything still open or deferred, with its state. Landed
 gates are NOT listed; boxes in `clay.md` with `[x]` and every ledger
@@ -600,14 +600,23 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   G-R5's numbers do not transfer). The **revocation path** moved out of this
   list when gate X6 landed — see above.
 
-- [ ] **Open decisions in `TRAINING.md` §6** (defaults chosen, none
-  ratified): **T-1** set vs ordered definitions (default: set), **T-2**
-  circular definitions - detect and refuse vs MAX_DEPTH (default:
-  refuse), **T-4** does a graph-walked definition count as "remembered"
-  (D1 honesty semantics; likely already answered by M1's landed
-  {derived, remembered} label test - needs a doc verdict), **T-5**
-  whether `has-synonym` deserves an edge type (re-opens the §1 shortcut
-  question). Each is a user decision; ratify or close them in one pass.
+- [x] ~~**Open decisions in `TRAINING.md` §6.**~~ **ALL CLOSED 2026-10-14
+  (user), each with its faithfulness argument recorded in place.** **T-1
+  RATIFIED set** (X5's R-b3 *measured* that reversed-slot reads give the same
+  sorted group, so order is not load-bearing at read time). **T-2 RATIFIED
+  detect-and-refuse** (MAX_DEPTH truncation returns a partial chain's last hop
+  as if it were the definition — a confident non-answer, i.e. a wrong, and a
+  wrong is worse than a refusal per handoff §5 rule 2). **T-4 RECONCILED,
+  not ruled** — the line was **stale**: D1 was decided 2026-10-09 and amended
+  2026-10-11, and M1 landed **{derived: 180, remembered: 0}** on 3 seeds, so a
+  graph-walked reconstruction is **derived, not remembered** by measurement.
+  **T-5 RATIFIED as a DERIVATION RULE, never a stored edge** — the exclusion
+  rests on *"`synonym` is a different relation from `defined-by`, and
+  conflating them would let the graph shortcut its own regress"*, so an edge
+  would commit exactly that conflation; a rule over shared-definition-set
+  membership does not. Trigger: M3R's measured **43%** corpus-wide same-synset
+  conformance. Antonyms excluded — they fail the same grounding test.
+  **D4-2 frozen** (`derivation.md` §38) and **SYNONYM frozen** (§39).
 
 - [ ] **D4 remainder - flat adaptive model.** Adopted 2026-10-11
   (`clay.md` D4 row): claim "learning with 0 bytes, aside from its
@@ -622,11 +631,28 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   (`derivation.md` §33). Postures **A** and **C** pass and are measured;
   posture **B** is **refuted**. See §6 for the verdict, which now replaces this
   entry rather than describing a future resume path.
-- [ ] **D expansion (D = 131k/262k+.** Ships post-PoC; D0 stands FAIL as
-  measured (seed-2 miss) unless the user re-registers a revision.
-- [ ] **S1 box 2 re-check at the 6.5 headline** (~100 shapes/shard load
-  wall, currently a RECORD with the box unticked). Any change of shard
-  count or per-representation z is a user decision, per §14 precedent.
+- [ ] **D expansion (D = 131k/262k+).** **RULED 2026-10-14 (user): stays
+  DEFERRED, explicitly NOT re-registered.** *Faithfulness:* D0 stands FAIL as
+  measured (seed-2 miss, caps 131k 150/125/150 and 262k 300/325/275 against
+  bars 128/255, **wrong 0 everywhere** — a capacity miss, not an error), and
+  goal.md falsification 1 (crosstalk capacity) is the live constraint, not
+  dimensionality. Nothing in the current program needs a larger D: the third
+  clay, depth, harvest and revocation all passed at D = 65,536, and G8 already
+  showed the *substrate* constant across 10²→10⁶. `derivation.md` §10.7
+  already frames this correctly as a ship-time action to be measured at scale
+  with G-R6/G-R7, so reopening it now would be motion without a consumer and
+  would risk re-opening a measured FAIL for no gain.
+- [x] ~~**S1 box 2 re-check at the 6.5 headline.**~~ **RULED 2026-10-14
+  (user): CLOSE THE ROW AS RECORD — do not re-check.** *Faithfulness:* the
+  `clay.md` §6.4 box stays **unticked as measured** (the ~100 shapes/shard wall
+  at the 6.5 headline is a real RECORD and the box keeps saying so); what is
+  closed is the *pending to-do*, which had **no consumer** — S0 and W0 both
+  PASS at 16 shards, and per-representation z is carried at 5.0 by §8.1's rule.
+  §14 reserves bar and shard changes for the user precisely so they do not
+  move for cosmetic reasons, and this is the cosmetic case: nothing is blocked
+  by it. **Recorded so it is not re-litigated:** if a future gate needs >100
+  shapes per shard, this reopens with a pre-registration, not by editing the
+  bar.
 - [ ] **Track B / cue-driven reshaping** - not being done, reasons in
   §5; redesign sketch in derivation.md §4.
 
