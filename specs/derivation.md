@@ -4134,3 +4134,181 @@ Passing means the comparison was executed honestly, not that revocation won.
 | 2026-10-15 | **PASS, all eight bars, 3 seeds** (`experiments/x16_real_errors.py`, `results/x16_real_errors.json`, exit 0, 459.6 s; smoke 15/15; ledger `goal_gates.X16`). **X16-1**: wrong **0** in both barred arms; **0 partial emissions**; the NO-ACTION control's **892 wrongs** (298/298/296) are the measured cost of asserting and are sandbox-counted, never in this bar. **X16-2 — the stream is real: 300/300 on every seed.** The explicit-address control answers the OTHER sense **exactly, 300/300 per seed (rate 1.0)**, so the knowledge is PRESENT and only the ACTIVATION fails; had this come back below 0.95 the gate would have failed rather than reinterpreted. **X16-3**: error coverage **300/300** in both REVOKE and SCOPE. **X16-4 — the quantity this gate exists to produce**: REVOKE's collateral refusals on CORRECT-sense queries are **300/300/300, every one of them policy-caused** (a revoked concept answers nothing at all, and the refusal costs ZERO clay reads), while SCOPE's are **0/0/2 policy-caused** plus 2/2/2 honest substrate declines (concepts whose own read lands under the bar at z 2.291/2.312/2.621). The seed-3 pair of SCOPE policy refusals coincide with lemmas used more than once in that seed's stream (4 such lemmas vs 2 in seeds 1-2), where an exclusion recorded for one item's other sense also blocks a sibling item's correct-sense query. **X16-5 — the decision rule fires: `TIE` on all three seeds, and the two axes disagree.** Coverage is equal (both 300/300), so the rule turns on collateral and cost: SCOPE is **strictly better on collateral** (0/0/2 policy-caused vs 300) and REVOKE is **strictly cheaper** (cost **2,424 / 2,424 / 2,408** = reads 1,848 + concepts lost 288 + queue depth 288, against SCOPE's **3,886 / 3,886 / 3,874** = reads 3,588 + exclusions 298), because a revoked concept is free to refuse while a scoped concept keeps paying to answer. The frozen rule declares an arm right only when it wins BOTH axes, so neither does and the verdict is TIE — recorded as TIE, never read as "revocation won". **The finding, stated plainly: revocation and scoping both stop the wrong answer on this stream, but revocation achieves it by destroying the concept, and it buys that safety with free refusals rather than with clay reads.** **X16-6 — X6's safety invariants all hold on REAL errors**: revocation moved **ZERO clay bytes** on every revocation, the queue was inert, **0 cues to a revoked concept while revoked**, the revoked concept's clay data was intact on a direct read (298/298, 296/296), and all 10 re-calibrated concepts per seed re-graduated **and were correct when cued**. **X16-7**: reads 9,036/9,036/9,012, min z over ANSWERED reads **81.327 / 77.066 / 81.116** vs the 5.0 bar (declined reads published separately at 2.291/2.312/2.621 — the substrate refusing, not a thin read), cue-namespace violations **0** across 2,402-2,406 cues. **X16-8 — THE GATE-RUNNING MUTATION FLIPS**: with the policy switch bypassed the stream emits **298/298/296 wrongs with coverage collapsing to 2/2/4** — a policy that is never consulted cannot be the right response. **Four runner repairs, all smoke-caught, all aligning the runner to the FROZEN bars (no bar text changed)**: (1) NO-ACTION and the bypassed switch were still validating against the gold sense, so the "do nothing" arm emitted nothing and could not measure its own cost — a do-nothing policy must now assert what the clay knows, which is the whole point of the control; (2) the revoked-cue counter re-classified HISTORICAL cues by current status, failing a bar X6 had already failed once — fixed with X6's cue-mark, and the mark is now closed at revocation so that only cues issued WHILE revoked count (a cue after re-calibration re-graduated the concept is legitimate); (3) the counter also carried a condition the freeze never stated (`leftover_queue == 0`) — the frozen X16-6 lists zero bytes, inertness, no-cue-while-revoked, 0 partial emissions and data intact, and queue depth is a COST input; (4) `min_z` was measured over declined reads as well as answered ones, which is the same measurement flaw X15 fixed and disclosed — z is now measured over ANSWERED reads with the declined ones published apart. The cost model also dropped an invented x10 weighting that the freeze never specified: each component is now counted once, and the verdict is unchanged under it (the cost axis favours REVOKE at any symmetric weighting). **One hypothesis of mine was wrong and is recorded as such**: the seed-3 SCOPE refusals were first attributed to duplicated lemmas before being measured; the split by cause is what established it. **Not measured** per 49.9 (the error rate of any deployed system, context disambiguation, whether multi-sense teaching removes the errors, 37.7's remaining list, sense-pairs that are annotation noise). |
 | 2026-10-15 | **RAN and PASSED, all nine bars**: `experiments/x13_crossclay_depth.py` (smoke 25/25 first — the gate-running mutation FLIPS: crossing-bypassed CROSSED reads == DIRECT reads, crossing-on strictly greater; verdict exit 0, 135.0 s; `results/x13_crossclay_depth.json`, ledger `goal_gates.X13`). **X13-1/2**: wrong 0 and no partial emissions across both families, four arms, six cells (24 arm-records per seed; diagnostics at z 6.5/4.5 wrong 0, every family unchanged). **X13-3**: CROSSED exact at every (depth, shape); CROSSED-RECALL serves ≥ 1 hit at every depth ≥ 32 on LEFT (rule 9 liveness, instances present every seed). **X13-4 (claim bar) HELD on 2 of 3 seeds** (bar: ≥ 1 seed) at the frozen cell (64, LEFT): CROSSED-RECALL vs DIRECT wall ms **642.3 vs 687.3** (reads 156 → 139, store 4 rows, seed 1) and **353.3 vs 654.6** (176 → 92, store 5, seed 2); **seed 3 is a wall-time loss, published** (706.7 vs 705.5) with reads still saved (178 → 173, store 2) — the hop cost eats the saving when the store is thin, the exact refutation path 46.3 froze. **X13-5**: the F1 seam refuses exactly the queries containing the frozen seam value (22/16/16 instances per seed), every other cell exact, R's digest bit-identical after restore. **X13-6**: both F2 directions — R bridge erased → `bridge_read` refusal (never a stale or other value), M res row erased → `decode` refusal, restore → exact, both clays' digests bit-identical. **X13-7**: hops == the query's leaf count on every crossed exact query, every hop a 4-tuple of strings, cue-namespace violations 0, reads > 0 everywhere, min z 19.288/19.500/19.540 vs the 5.0 bar, ms/query median 335.4–348.6 published. **X13-8**: DIRECT and LOCAL-RECALL bit-match X3's stored ledger rows on status/cause/reads/recalls/**min_z** at all 6 cells × 3 seeds (the noise is name-keyed — `manual_seed(seed_of(name))` — so the comparison is independent of arm ordering). **X13-9**: vacuity 6/6 bridge keys and 6/6 unmapped target names refused, 0 false accepts (probe z 1.85–3.22, K1 tail published). Store: X3's populate policy verbatim — negatives skipped **3/9/9 per seed, published**; 10 store sigs per seed. **Disclosures (all runner-to-freeze alignment; no bar text was ever changed):** verdict attempt 1 **FAILED X13-3/4/6/8** — the runner had restricted populate sources to the gate ladder {16, 32, 64} instead of X3's own full shallower ladder (1, 2, 4, 8, 16, 32), so depth-16 cells had no store sources (anchor mismatch on every seed) and the frozen negative-skip emptied the claim cell's store in seeds 1/3 (cascade into X13-3/4/6); fixed to X3.DEPTHS verbatim — 46.2's own words — and the failed run is preserved at `.artifacts/x13_run1_fail.json` (gitignored working copy). Attempt 2 **FAILED X13-6 in seeds 1/2** — the seam erased `sorted(recall)[0]` while the driver recalls the MAXIMAL stored subtree (the deepest stored LEFT prefix, a real DAG prefix per §34); fixed to erase the hit sig. The anchor initially compared only status/cause/reads/recalls while 46.3's frozen text also requires **min_z** — the comparison now includes it (it matched everywhere, as the name-keyed noise predicts). One naming disclosure: 46.2's parenthetical names `build_world_x7` as the world builder; the runner's builder is `build_world_x13` (X7's builder is not the three-clay one — the world is X2's three-clay build plus the three declared additions, exactly as 46.1 requires; the freeze's parenthetical was a naming slip, noted here rather than amended after data) | outcome recorded |
 
+
+## 50. Pre-registration: X17 -- KNOWLEDGE AT SCAN vs KNOWLEDGE AT WRITE (the two-arm comparison)
+
+Frozen 2026-10-15, BEFORE `experiments/x17_scan_vs_write.py` exists.
+
+**Owner ruling (2026-10-15):** the north-star's world-knowledge and generation
+axes are now CONTESTED, and the representation change is **not a replacement** --
+"let's have the current version and the knowledge-at-scan so we can have
+comparison". So the landed way becomes the BASELINE ARM of a two-arm gate, and
+every capacity number already in the ledger keeps its meaning as that arm's
+measurement.
+
+### 50.1 The question, and what is actually new
+
+The rotation law (handoff 6) already grants *"durable memory is the generator;
+generate -> write -> use -> erase-by-name -> regenerate"*. So AT_SCAN is not a new
+idea -- it is that law taken to its conclusion and **measured as an axis**:
+
+- **Arm A -- AT_WRITE (the landed way, baseline).** Learning writes pairs into
+  the clay. Knowledge is STORED. Learning consumes finite capacity (T3's ~800-pair
+  wall); the file stays 131,072 B but the pairs inside it are spent.
+- **Arm B -- AT_SCAN (proposed).** Learning writes NOTHING into the clay: it
+  registers a spec (name -> generator/procedure) in the generator-side registry,
+  which is where D1 already put harvested shape ids. At query time the shape is
+  **materialized transiently** (write -> decode -> erase), and T4's exact undo
+  returns the digest after every scan.
+
+**The substantive difference is the unit of accounting.** In A, learning spends
+capacity; in B, capacity is the *concurrent working set of a scan*, not the
+lifetime memory. Whether that is worth paying for is exactly what this gate
+measures.
+
+### 50.2 Arms (frozen)
+
+| arm | learning writes | at rest after learning | per query |
+|---|---|---|---|
+| **A** AT_WRITE | clay pairs | pairs resident | decode |
+| **B** AT_SCAN | registry spec only | **nothing** (digest bit-identical) | materialize -> decode -> erase |
+
+### 50.3 Population (frozen)
+
+Identical frozen corpora on both arms; the same codebook, the same queries, the
+same seeds. Learned-item ladder **K in {8, 32, 64, 128, 256, 512, 1024}**, every
+K run to exhaustion (no sampling), 3 seeds. Queries are the full population of
+learned items plus never-written probes (rule 9: a gate with zero instances is
+not evidence).
+
+### 50.4 Bars -- X17 PASSES iff, on EVERY seed and EVERY K
+
+| # | bar |
+|---|---|
+| **X17-1** | **wrong 0** on BOTH arms, at every K and every query |
+| **X17-2** | **bytes at rest after learning**: arm B's clay digest is **bit-identical** to its pre-learning digest (learning consumed **zero clay bytes**); arm A's pair count grows with K and is published per K. This is the headline claim and it is a digest comparison, not an estimate |
+| **X17-3** | **exactness at scan**: every arm-B query decodes to truth, and the clay returns to the pre-scan digest after **every** scan (T4-exact erase, not best-effort) |
+| **X17-4** | **the wall moves, it does not vanish**: arm A's cap (the K at which recall stops being exact) is measured and published; arm B's limit is **transient peak pairs per scan**, published; B's peak must stay inside the measured capacity at the frozen concurrency |
+| **X17-5** | **honest accounting** -- the anti-slogan bar: total bytes per learned item published for BOTH arms **including the registry spec** (A: pair bytes; B: spec bytes). "0-byte learning" is a claim about CLAY bytes only and is never quotable without this number beside it |
+| **X17-6** | latency published per arm: ms/learn and ms/query. B's per-query materialization cost is the price of the capacity win and may not be hidden |
+| **X17-7** | undo: A's erase restores the digest exactly (T4 replayed); B has nothing at rest to erase and its transient erase restores the digest exactly on every scan |
+| **X17-8** | **generation legality** -- the axis this exists to unlock: a shape composed at scan time from **>= 2 stored specs**, validated by a fresh re-decode BEFORE emission, is emitted exact; **0** emissions occur without that validation. Rule 3 ("a shape never written is never evoked") is satisfied by construction -- a transiently materialized, validated shape WAS written before it was emitted -- not bent |
+
+### 50.5 Honest-outcome rules
+
+- The **comparison is the deliverable**. If arm B loses on exactness anywhere, or
+  its spec bytes exceed A's pair bytes at small K, or its latency is worse at
+  every K, that is recorded as measured and the axis is not claimed.
+- No bar moves after data; full population, never a sample.
+- Arm A is the control for every already-landed number: if this gate's arm A does
+  not reproduce T3's wall at the same K, that is a **regression report**, not a
+  licence to re-fit.
+- Ledger: `results/results.json :: goal_gates.X17`.
+
+### 50.6 What X17 will NOT measure (frozen)
+
+- Whether arm B's spec registry can itself be *derived* rather than written (D4
+  already proved addresses can be; content is out of scope here).
+- Knowledge-at-scan at real-corpus scale (BM-B's scale) -- the ladder is
+  synthetic by construction.
+- Composition from more than 2 specs; recursive specs; spec conflict.
+- Any claim that B beats A on anything except clay-bytes-at-rest.
+- The 131,072 B constant itself (criterion 1) is untouched by both arms and is
+  not re-litigated here.
+
+### 50.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X17 runner | `experiments/x17_scan_vs_write.py` (with `--smoke` -> `results/x17_scan_vs_write_smoke.json`) |
+| results | `results/x17_scan_vs_write.json` |
+| ledger | `results/results.json :: goal_gates.X17` |
+
+### 50.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created. Owner ruling recorded verbatim in intent: contest both previously-uncontested axes, and keep the CURRENT version alongside knowledge-at-scan **for comparison** -- so the landed representation is arm A (baseline), never deleted. Two-arm design frozen; X17-5 added as the ANTI-SLOGAN bar requiring total bytes (spec included) beside every "0 clay bytes" claim; X17-8 added because generation legality under rule 3 is the real reason to want this, and it must be measured rather than assumed. | pre-registration, no runner exists yet |
+
+## 51. Pre-registration: X18 -- INTERNET TOOL USE (retrieve-and-cite, and dictionary growth proven by 3-5 independent sources)
+
+Frozen 2026-10-15, BEFORE `experiments/x18_internet.py` exists.
+
+**Owner ruling (2026-10-15):** the internet shape is **retrieve-and-cite**, and
+unknown words may be added to the dictionary from the internet **but only when
+proven by 3 to 5 valid internet sources**.
+
+### 51.1 Precedent, and a correction
+
+The capability is **not** in HD_MOE (checked 2026-10-15: zero files matching
+search/internet/web/tool/crawl/retriev/index, no doc mention). It is in the
+**archived KGM**: `kgm/research/sq/validate_web.py`, "the HL-2 internet
+validation tool", which queries the **Wiktionary REST definition API** and the
+**Wikidata API**. That shape -- external lookup used to VALIDATE a claim -- is the
+one adopted here, because it keeps the standing **no-absorption** law intact: the
+internet is read, the clay does not ingest.
+
+### 51.2 Tools (two, both declared)
+
+| tool | does | writes to the clay |
+|---|---|---|
+| **T1 RETRIEVE_AND_CITE** | an unknown fact is fetched from the pinned sources and answered **with its citation** | **0 bytes** |
+| **T2 DICTIONARY_GROWTH** | an unknown word is admitted as a dictionary entry **only if 3 to 5 independent valid sources agree**, with the whole source set carried on the entry | the entry only, after admission |
+
+### 51.3 Reproducibility (frozen, and non-negotiable)
+
+Live networks are not deterministic, so they cannot be a gate's data source. The
+gate runs on a **frozen response snapshot**: every retrieved payload pinned by
+sha256, hash-verified at load, mismatch = refuse to run. A **live-network probe**
+runs alongside and is **published, never barred** -- it is evidence that the tool
+works against the real service, not the gate's data.
+
+### 51.4 Bars -- X18 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X18-1** | **wrong 0**: a retrieved answer that **disagrees** with what the clay already answers REFUSES (it never overwrites the clay's answer); a retrieved answer the clay cannot supply is emitted only under T2's admission rule |
+| **X18-2** | **provenance**: **100%** of internet-derived answers carry a citation (source identity + pinned response id). Zero uncited external claims |
+| **X18-3** | **no absorption**: pure T1 retrieval moves **zero clay bytes** -- the digest is bit-identical before and after. The internet reads; the clay does not learn |
+| **X18-4** | **admission threshold**: T2 admits a word only with **>= 3 agreeing sources** (cap 5, per the owner's ruling); every admitted entry carries its full source set; a word with fewer than 3 agreeing sources is **REFUSED with a declared cause**, never admitted |
+| **X18-5** | **independence**: the 3-5 sources must be **independent** -- distinct origins, not mirrors of one another. Mirror-family collapse is detected and counted, and a collapsed set does not satisfy the threshold |
+| **X18-6** | **offline after admission**: once admitted, the clay answers the word with **zero network calls**; the entry is a clay fact, not a live lookup |
+| **X18-7** | the gate **refuses to run** on an unpinned snapshot (hash mismatch = no run, no partial numbers) |
+| **X18-8** | **gate-running mutation**: with the source-count rule BYPASSED, a 1-source word is admitted (the flip). A provenance rule never consulted cannot be a truth law |
+
+### 51.5 Honest-outcome rules
+
+- wrong is never traded for a refusal; refusals are declared-cause and count.
+- The threshold (3-5) is the owner's ruling, frozen here; it is **not** tuned
+  after seeing admission rates.
+- Mirror-detection is published with its own counts; a weak independence check is
+  disclosed rather than assumed sound.
+- Ledger: `results/results.json :: goal_gates.X18`.
+
+### 51.6 What X18 will NOT measure (frozen honesty list)
+
+- **Whether the web is TRUE.** The gate measures provenance, thresholds and
+  refusal -- never the correctness of the world's content. Three agreeing sources
+  can be confidently wrong; that is a limit of the law, not a defect of the gate.
+- Crawling, open-web scale, ranking quality, result relevance.
+- Multi-hop retrieval, tool *selection* or planning (that is metacognition over
+  tools -- a separate gate).
+- Revoking or re-sourcing an entry after a later contradiction (X16's policy
+  applies but is out of scope here; declared as follow-on).
+- Any absorption into the clay; the no-absorption law is a constraint here, not a
+  finding.
+
+### 51.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X18 runner | `experiments/x18_internet.py` (with `--smoke` -> `results/x18_internet_smoke.json`) |
+| results | `results/x18_internet.json` |
+| ledger | `results/results.json :: goal_gates.X18` |
+| pinned source snapshot (read-only) | `bench_data/` + response sha256 manifest, built once at harness time, never edited after pinning |
+
+### 51.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created. Owner ruling recorded: retrieve-and-cite (never absorb), plus dictionary admission for unknown words **proven by 3 to 5 valid internet sources**. Precedent corrected in 51.1: the capability is KGM's HL-2 internet validation (Wiktionary REST + Wikidata), NOT HD_MOE's, which has none -- so the reuse verdict is a port of KGM's tool shape, not a re-use of HD_MOE's. Reproducibility rule added before any runner (51.3): live networks cannot be gate data, so responses are pinned by sha256 and the live probe is published not barred. X18-4/5 split the owner's "3 to 5 valid sources" into a threshold bar and an INDEPENDENCE bar, because three mirrors of one page are not three sources. | pre-registration, no runner exists yet |

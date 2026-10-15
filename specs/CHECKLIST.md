@@ -49,21 +49,23 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 
 ## 2. OPEN — real pending work
 
-> **STATE (as of 2026-10-15). ZERO open items remain.** Every named gate has
-> run and landed — **including the three that were defined-with-full-bars but
-> never run (T5, T6, T7), which the audit caught and which have now been run**,
-> and **cross-clay derivation, closed by census** after its own precondition was
-> tested rather than assumed. The mul/div row closed separately by argument.
-> The last conditional row is resolved: its trigger ("the topology needs rules
-> separated from their facts") has **0 instances across every landed gate**, so
-> the row is closed by evidence rather than preference — with the re-open
-> condition recorded in PLAN §7.
+> **STATE (owner ruling 2026-10-15, second amendment).** Every named gate has
+> run and landed — including the three that were defined-with-bars but never run
+> (T5/T6/T7), and cross-clay derivation, closed by census. **The owner has since
+> ruled that ALL axes are contested**, which re-opens the program deliberately:
+> the generation and world-knowledge axes move from "not contested today" to
+> contested, tool use (retrieve-and-cite internet) and self-learning join, and
+> the representation change is **a comparison, not a replacement**. Two gates are
+> **pre-registered with runners named and absent**:
 >
-> **The parked benchmark phase (§3) now has no open deliverable in front of it.**
-> Its ruling condition — "runs ONLY after every other deliverable closes" — is
-> met. Un-parking still needs a **user ruling**; harness task **BM-0.2** is the
-> first unit of work when it does (per `specs/BENCHMARK.md`, frozen before any of
-> these closed). **That ruling is the only decision left in this project.**
+> | gate | what | where | next step |
+> |---|---|---|---|
+> | **X17** | knowledge at scan vs at write, two arms, landed way as baseline | `derivation.md` §50 | build `experiments/x17_scan_vs_write.py` against frozen §50 |
+> | **X18** | internet retrieve-and-cite + dictionary admission proven by 3–5 independent sources | `derivation.md` §51 | build the pinned response snapshot, then `experiments/x18_internet.py` |
+>
+> **The mul/div row closed by argument; the benchmark phase stays parked** and its
+> amendment waits until a gate actually lands (`BENCHMARK.md` §6 is not loosened
+> on the strength of a ruling).
 
 | Task | Where | What would close it |
 |---|---|---|

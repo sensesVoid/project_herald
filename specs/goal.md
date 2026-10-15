@@ -412,3 +412,62 @@ LLM-class suites possible later (see `specs/BENCHMARK.md` §6 and
 fluency contest is conceded by design (mode A). Any future claim of
 rivalry must name its axis, its artifact, and its wrong-0 count, or it
 is not this program's claim.
+
+## Amendment 2026-10-15 (second user ruling) — ALL AXES CONTESTED, and the representation is a comparison, not a replacement
+
+**Ruling (verbatim intent, recorded by the owner):** *"I want all contested ...
+I also want to include self-learning capability, metacognition and tool use,
+especially internet ... Let's have the current version and the knowledge-at-scan so
+we can have comparison. Internet shape is for retrieve and cite, and maybe
+dictionary addition source for unknown words (novel words only that should be
+proven by 3 to 5 valid internet sources)."*
+
+This amendment **does not overwrite** the amendment above; it changes three
+things in it and leaves the twelve criteria untouched.
+
+**1. The two "not contested today" axes are now CONTESTED.** The table above
+says generation and world knowledge are *"the LLM's home ground"* and *"not
+contested today"*. **As of this ruling they are contested.** The honesty clause is
+unchanged and still binds: a rivalry claim must name its axis, its artifact and
+its wrong-0 count, and a fluency contest remains conceded by design (mode A).
+What changes is that the program now *tries* on those axes and must publish what
+it measures — including, if it turns out, what it cannot do.
+
+**2. The representation change is a COMPARISON, never a replacement.** The landed
+knowledge-at-write representation is retained as the **baseline arm** of a
+two-arm gate (`derivation.md` §50, gate X17) so that every capacity number
+already in the ledger keeps its meaning and the new one has to earn its place.
+"0-byte learning" is defined in §50 as a claim about **clay** bytes only, and
+§50's X17-5 bars any use of the phrase without the total-bytes figure (spec
+bytes included) published beside it.
+
+**3. Two capabilities are added to the program, with their shapes fixed.**
+- **Tool use, especially the internet: RETRIEVE-AND-CITE, never absorb.** The
+  standing no-absorption law is unchanged and becomes a constraint on the tool
+  (§51): the internet is read, the clay does not ingest, and every
+  internet-derived answer must carry its citation.
+- **Self-learning via source-proven admission:** a novel word may enter the
+  dictionary from the internet **only when 3 to 5 valid INDEPENDENT sources
+  agree** (§51.4, §51.5). Three mirrors of one page are not three sources.
+- **Metacognition** is named as a contested axis; the machinery largely exists
+  already (X5's calibration battery, X6/X16's revocation and scoping, X9's
+  harvest) and what is missing is the *claim*, not the code.
+
+**Pre-registered, runners named and absent** (freeze-first, per GAP-10):
+`derivation.md` §50 = gate **X17** (knowledge at scan vs at write, two arms,
+`experiments/x17_scan_vs_write.py`, absent at freeze); §51 = gate **X18**
+(internet retrieve-and-cite + source-proven dictionary growth,
+`experiments/x18_internet.py`, absent at freeze).
+
+**Correction of record, made during this ruling's research:** the internet
+capability is **not** in HD_MOE — a full search of that project (files matching
+search/internet/web/tool/crawl/retriev/index, and every doc) returns nothing. It
+is in the **archived KGM** (`kgm/research/sq/validate_web.py`, the HL-2 internet
+validation tool, querying the Wiktionary REST definition API and the Wikidata
+API). The reuse verdict in `BENCHMARK.md` §1 therefore stands corrected: the tool
+shape ports from **KGM**, not HD_MOE.
+
+**What this ruling does not do:** it does not make any axis won, and it does not
+license a benchmark number. Benchmarks stay CALIBRATION-labelled until
+`BENCHMARK.md` §5's exit condition is met, and §6's honesty list is amended only
+when a gate has actually landed — not on the strength of this ruling.
