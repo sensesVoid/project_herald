@@ -671,10 +671,78 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   path)**; min z 18.756 vs 5.0, namespace violations 0, and the read-only
   diagnostics at z 6.5 and 4.5 wrong 0 with every family unchanged.
 
-- [ ] **Clay-side multiplication or division.** Mode B is refuted for addition
-  because the sum vector contains its operands. Multiplication is not a
-  per-position operation at all, so nothing in this substrate routes it — worth
-  an argument, not an experiment.
+- [x] **Clay-side multiplication or division.** *Row closed 2026-10-15 with an
+  ARGUMENT, not an experiment, exactly as the row itself specified.* **The claim
+  (the row's words):** mode B is refuted for addition because the sum vector
+  contains its operands; multiplication is not a per-position operation at all,
+  so nothing in this substrate routes it. **The argument, in this repo's own
+  terms:**
+  1. **Addition is ROUTED because it is CONTAINED.** The only arithmetic the
+     substrate performs is what `Clay._accumulate` does:
+     `M += Σ_i role_i ⊙ filler_i`. That is a *sum* of operand vectors, and the
+     counter array therefore literally contains the summands — recovering
+     `a + b` is not a computation over the clay, it is the residue of having
+     stored it. That is X2's refutation of mode B on the addition arm, and it
+     is why mode A (the kernel computes, the clay orchestrates) is the only
+     surviving reading: for addition the two modes are not even distinguishable.
+  2. **Multiplication is not routed, and the reason is the primitive inventory.**
+     Every clay operation is elementwise-or-matmul over the D-dimensional
+     vector: `activate` is `M ⊙ key` (Θ(D)), `_project` is `Σ role ⊙ filler`
+     (Θ(D) per write), `decode` is `probe @ cb / D` (Θ(D·n), the handoff's
+     45.6 ms at 8 × 1,024). `bind` is **elementwise**, so it computes
+     position-wise products of two *vectors* (`bind(a,b)_i = a_i·b_i`) — never a
+     product of two *values*. A product of two values needs cross-position
+     interaction: every coordinate of `a` against every coordinate of `b`, i.e.
+     Θ(D²) terms (4.3 × 10⁹ at D = 65,536) against primitives that are all
+     Θ(D) or Θ(D·n). **No combination of the existing primitives produces it.**
+  3. **Multiplication is DERIVABLE only as repeated addition** — accumulate one
+     operand once per unit of the other, cost proportional to the multiplier's
+     magnitude. That is a host loop, i.e. the kernel, wearing the clay's
+     address as a hat. It is why X7's `mul` is real and exact and still not a
+     clay computation: its own artifact says so in `width_rule.binds` — *"the
+     store only; emission is kernel-side int/Fraction at any width"* — and
+     `experiments/x7_opdepth.py` line 366 is literally `return a * b` on decoded
+     Python values, with the clay's whole contribution being that it decodes
+     `op:mul` (line 358) and stores the result under the W = 64-digit width
+     rule.
+  4. **Division is strictly worse: it needs an INVERSE, and the substrate has
+     none.** The clay's only inverse is the exact subtraction of the *same
+     stored pair* — `erase` inverts `write` for identical fillers, which is
+     T4's law. That inverts a *write*; it does not invert an *accumulation*.
+     No clay operation takes the reciprocal of anything, so division is not
+     merely unrouted, it is underivable at any finite cost. The one
+     clay-visible consequence is the **refusal** axis, and that is measured:
+     X7's ZD arm refuses **24/24** dedicated zero-divisor instances (8 cells ×
+     3 seeds, `X7-6_zero_divisor` true), `x7_opdepth.py` line 368 returns
+     `zero_divisor` rather than a value; X11 independently refuses its singulars
+     (`2/2`, `zero_divisor`) and its poles (`2/2`, `pole`) with all nine bars
+     green.
+  5. **What the landed gates therefore prove, stated exactly.** X7: wrong 0,
+     `mul` exact through depth 64 (cap arm), the width wall at the analytic
+     onsets 16/16 with `onset_matches_analytic: true` and width-refused targets
+     `[16, 32]`, boundary `at_64 = stored` / `at_65 = width` with the erase
+     restoring the digest, min z 14.756; X11: Fractions exact plus every
+     singular and pole refused. **Those results are statements about the
+     register and its refusal discipline, not about clay-side arithmetic** —
+     the runner says so itself. That is the whole point: the honest reading of
+     "the clay does multiplication" is that the clay *routes* `op:mul` and
+     *stores* its result, and a competent host performs the product.
+  6. **Why no experiment could have closed this row, and what would change it.**
+     An experiment here would measure the kernel wearing a clay address — which
+     is precisely what X7 already did, and its artifact self-declares the
+     kernel-side boundary. The conclusion is not "arithmetic is impossible in
+     the clay": it is **ROUTED vs DERIVED**. Addition is routed because the
+     accumulation *is* the addition; multiplication would need a learned
+     cross-term primitive (Θ(D²) dense, or Θ(D log D) via a transform) that
+     does not exist here, and adding one is a *substrate change* with new
+     structure, not a fact to be discovered — against `clay.md`'s fixed-size,
+     parameter-free vote array. On cost alone the clay-side route would lose:
+     4.3 × 10⁹ interactions per product against a decode measured at 45.6 ms.
+  **Honest limits of this argument:** it is an argument about the primitive set
+  as built, proved by the inventory in (2); it is not a proof that a substrate
+  with an explicit cross-term primitive could not route products, and it
+  claims nothing about neural hardware, where multiply-accumulate is native and
+  this inventory does not apply.
 - [x] **X13 — cross-clay at depth.** **PRE-REGISTERED 2026-10-15**
   (`derivation.md` §46, bars X13-1..X13-9; runner
   `experiments/x13_crossclay_depth.py` named, **none written** at freeze): the depth
