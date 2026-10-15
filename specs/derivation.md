@@ -3612,11 +3612,9 @@ Imported, not reinvented:
 - from **X3** (`x3_depth.py`, §34): the ladder (LEFT/BAL, add/sub, fixed
   leaf pool, `leaf_for`), the DepthDriver solve shape, z\* = 5.0 with
   6.5/4.5 diagnostics, and the stored ledger rows as the ANCHOR for the
-  direct/local arms;
-- from **X10** (`x10_signed_store.py`) / X7: the signed prior-result store
-  verbatim (`store_result` / `_write_res` / `erase_res` /
-  `read_res_value`) and `build_world_x7` (X2's three-clay world + `sign:neg`
-  in M's codebook), so F2's store handles negatives.
+  direct/local arms — **including X3's store-populate policy verbatim**
+  (`write_number` / `erase_number`, non-integral and negative results
+  skipped with counts published; see the 46.7 pre-runner amendment);
 
 New — three additions only:
 
@@ -3655,8 +3653,10 @@ New — three additions only:
   LOCAL-RECALL (X3's shallower-depth store policy, in-M — the ANCHOR),
   CROSSED-RECALL (the same store with every hit resolved through R's res
   bridge);
-- the F2 store populates strictly-shallower same-shape results through
-  X10's signed path (so depth 16 has an empty store, published);
+- the F2 store populates strictly-shallower same-shape results under
+  **X3's own populate policy verbatim** (skip counts published; depth 16
+  has an empty store, published), so LOCAL-RECALL IS X3's arm and the
+  crossing is the only delta between LOCAL-RECALL and CROSSED-RECALL;
 - seam batteries per seed: (F1) erase one frozen pool value's `x13v:` row
   — exactly the queries containing that value must refuse, the rest exact,
   restore → exact and R's digest bit-identical; (F2) both directions —
@@ -3715,4 +3715,5 @@ non-flipping on the mutation = **the gate does not run**.
 | date | change | why |
 |---|---|---|
 | 2026-10-15 | section created; X1's handoff rule, X2's three-clay world/bridge shape/m_reg, X3's ladder and ledger rows, X10's signed store all imported verbatim; three declared additions (the `x13v:` leaf-value bridge set + m_reg extension, the `x13res:` store bridge + m_reg extension, the crossing-bypass smoke mutation); bars X13-1..X13-9 with a rule-9 clause on X13-3, the cost claim bar with the refutation path frozen, seam batteries in both directions, and the X3-row anchor. Scope ruled by the user the same day (both crossings as families, cost claim bar, depths {16,32,64}) | pre-registration, no runner exists yet |
+| 2026-10-15 | **pre-runner amendment (no runner exists yet)**: F2's store population is X3's policy verbatim (`write_number`, skip non-integral/negative with counts published), NOT X10's signed path. Self-critique — X13-8's anchor demands LOCAL-RECALL be X3's arm bit-for-bit, and a signed store could hold rows X3 skipped, making the store set differ; the crossing must be the ONLY delta between LOCAL-RECALL and CROSSED-RECALL. Negatives-at-depth were landed by X10 and are not this gate's question; skip counts are still published | pre-runner amendment, before any runner exists |
 
