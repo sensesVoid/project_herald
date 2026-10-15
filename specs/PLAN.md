@@ -675,6 +675,20 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   because the sum vector contains its operands. Multiplication is not a
   per-position operation at all, so nothing in this substrate routes it — worth
   an argument, not an experiment.
+- [ ] **X13 — cross-clay at depth.** **PRE-REGISTERED 2026-10-15**
+  (`derivation.md` §46, bars X13-1..X13-9; runner
+  `experiments/x13_crossclay_depth.py` named, **none written**): the depth
+  ladder under the frozen GAP-9 handoff rule — the gap named as out in the
+  honesty lists of X3, X8, X10, X11 and X12. Scope ruled by the user the
+  same day: **both crossings as separate families** (F1: every leaf value
+  crosses R→M through an `x13v:` bridge row + `handoff` into `m_reg`; F2:
+  the prior-result store resolves through an `x13res:` bridge) on X3's
+  cells {16, 32, 64} × {LEFT, BAL}, four arms per cell (DIRECT / CROSSED /
+  LOCAL-RECALL / CROSSED-RECALL) with DIRECT and LOCAL-RECALL **bit-matched
+  against X3's ledger rows**; **cost claim bar** at (64, LEFT):
+  CROSSED-RECALL wall time strictly below NO-RECALL on ≥ 1 seed, refutation
+  path frozen (X10-6 precedent); seam batteries erase-then-restore in both
+  directions with exact dependent counts; crossing-bypass smoke mutation.
 - [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style

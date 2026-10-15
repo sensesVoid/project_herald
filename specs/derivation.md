@@ -3585,3 +3585,134 @@ exercising every arm and both families, plus the mutation and the probe:
 | 2026-10-15 | **pre-verdict population note** (the loud duplicate-sig guard aborted the first verdict attempt at population build — **zero data produced, nothing surfaced**): `leaf_for`'s residue is seed mod 24 (8 literals x 3 vars), so at a fixed n only 24 structurally distinct balanced subtrees exist; LOW's 36-member library now wraps those classes with members 24–35 at n = 7. HIGH's 8 members stay n = 6; the distinct-sig guard stays and every read/hit bar is unchanged (the bars never depended on exact node counts) | pre-verdict, before any verdict data exists |
 | 2026-10-15 | **RAN and PASSED, all nine bars**: `experiments/x12_interned_recall.py` (smoke 19/19 first — the gate-running mutation FLIPS: recall-disabled reads == EMPTY reads, recall-on strictly fewer; the tamper probe changes the served value and grades `wrong` exactly as 45.7 predicts; verdict exit 0, 229.5 s; `results/x12_interned_recall.json`, ledger `goal_gates.X12`). **X12-1/2**: wrong 0 and no partial emissions across every family/arm/depth (81 query records per seed; diagnostics at z 6.5/4.5 wrong 0, every family unchanged). **X12-3**: F2 INTERNED exact at every depth with ≥ 2 served hits (recalls 2 everywhere). **X12-4 (claim bar) held on all 3 seeds at both frozen cells**: dag depth-64 INTERNED 7/5/5 reads vs CONTROL 305/349/351; HIGH scale-3 INTERNED 87/87/87 vs CONTROL 444/448/434 (24 hits per seed). **X12-5**: HIGH end-to-end 266/268/266 vs EMPTY 654/658/644 — populate (8 solves, ~140 reads) amortizes over the battery; LOW end-to-end 785 vs EMPTY 681 — populate 657 reads for 36 rows outweighs the query-phase saving, **published with no win claimed**; query-phase reads are the same shape in both regimes (127/128 interned). **X12-6**: CONTROL hits 0 on every cell of both families; control query-phase reads byte-identical to EMPTY; the frozen disjoint index tables are checked structurally per seed. **X12-7**: reads > 0 on every query, min z 13.558/14.140/14.641 vs the 5.0 bar (identical under the read-only diagnostics), cue-namespace violations 0, ms/query median 139.6–147.7 published. **X12-8**: store skips 0 anywhere; negatives stored 3/3 LOW members per seed through the signed path; post-cell digest bit-identical after every erase sweep and after the probe sweep. **X12-9**: vacuity 24/24 refused, 0 false accepts, probe z 1.973–3.000 published (K1 tail). **Published probes**: the signed probe (−40 stores/reads back exact) and the tamper probe (wrong/grade, changed vs truth — the store is trusted, not validated; the per-value checksum row stays the named follow-on). Disclosures: the two 45.7 amendments (pre-runner mutation swap; pre-verdict mod-24 population wrap) and the LOW-share no-win result — all pre-data | outcome recorded |
 
+## 46. Pre-registration: X13 -- CROSS-CLAY AT DEPTH (the depth ladder under the frozen handoff rule)
+
+Frozen 2026-10-15, BEFORE `experiments/x13_crossclay_depth.py` exists. This
+is PLAN §7's open row "cross-clay at depth", named as OUT in the honesty
+lists of X3 (§34.7), X8 (§41.5), X10 (§43.5), X11 (§44.5) and X12 (§45.5)
+— every depth gate so far was single-clay by construction. Scope ruled by
+the user 2026-10-15: BOTH crossings as separate families (F1 leaf/value
+crossings, F2 the prior-result store crossing), a cost claim bar with the
+refutation path frozen, depths {16, 32, 64}.
+
+### 46.1 What is imported unchanged, and what is new
+
+Imported, not reinvented:
+
+- from **X1** (`x1_thinker.py`, §32): the GAP-9 handoff rule (a) verbatim —
+  the ONLY crossing value is a NAME STRING, `handoff(str, target_reg) ->
+  str`, resolved in the TARGET clay's own registry; the hop log of string
+  tuples `(source, target, name, target_address)` with the every-entry-is-a-
+  string assertion; sealed/unknown refusal discipline;
+- from **X2** (`x2_math.py`, §33): the three-clay world (LCLAY, RCLAY,
+  MCLAY with R's `r2m` bridge rows and the `m_reg` name → M-address map),
+  `run_three_clay`'s crossing shape (cue R's bridge row, decode the `mval:`
+  NAME, `handoff` into `m_reg`, then cue M in M's own namespace), MClay
+  put/read/erase, canonical postfix SHA-256 addressing, the exact kernel;
+- from **X3** (`x3_depth.py`, §34): the ladder (LEFT/BAL, add/sub, fixed
+  leaf pool, `leaf_for`), the DepthDriver solve shape, z\* = 5.0 with
+  6.5/4.5 diagnostics, and the stored ledger rows as the ANCHOR for the
+  direct/local arms;
+- from **X10** (`x10_signed_store.py`) / X7: the signed prior-result store
+  verbatim (`store_result` / `_write_res` / `erase_res` /
+  `read_res_value`) and `build_world_x7` (X2's three-clay world + `sign:neg`
+  in M's codebook), so F2's store handles negatives.
+
+New — three additions only:
+
+1. **a leaf-value bridge set (F1)**: 8 rows `x13v:<value>` in RCLAY under
+   role `x1r:r2m`, each carrying the `mval:<value>` NAME for one distinct
+   value of X3's leaf pool ({3, 5, 7, 9, 12, 47, 89, 128}); R's codebook
+   gains any `mval:` names it does not already hold (X2 added its own set
+   the same way, §33); X13's `m_reg` is X2's map extended with
+   `mval:<value> -> mc:num:<value>` (the pool values are already stored —
+   X3's loud literal guard carries). A crossed leaf read = cue R's row →
+   decode the NAME → `handoff` → read the digits in M. Operators and op
+   rows stay M-side (X2 measured L→M operator bridging SHALLOWLY; depth
+   crossing of operators is declared out in 46.5).
+2. **an R-side res bridge (F2)**: alongside every stored subtree result
+   (X10's signed path), one row `x13res:<i>` in RCLAY carrying
+   `mres:<sig>`, and X13's `m_reg` gains `mres:<sig> -> m_res(sig)`. A
+   crossed recall hit = cue R's bridge row → decode the NAME → `handoff` →
+   `read_res_value(signed=...)` in M. Both rows are written together at
+   populate and erased together after the cell; both clays' digests are
+   checked.
+3. **one gate-running smoke mutation**: with the crossing BYPASSED (leaves
+   read directly in M as X3 does), the CROSSED arm's reads must EQUAL the
+   direct arm's reads — proving the crossing is what the crossed arm pays
+   for (non-flipping = the gate does not run, §45.4's rule carried), plus
+   the seam probes below exercised in smoke.
+
+### 46.2 Population and protocol (frozen)
+
+- seeds 1/2/3, z\* = 5.0, diagnostics 6.5/4.5, one three-clay world per
+  seed (`build_world_x7`), full population (never sampled), three
+  namespaces (L/R/M) with every cue inside its own clay's namespace;
+- **both families on the same cells**: depths {16, 32, 64} × shapes
+  {LEFT, BAL}, X3's builders and leaf pool verbatim;
+- **arms per cell**: DIRECT (X3's empty-store solve — the ANCHOR),
+  CROSSED (every leaf read goes through R's bridge + `handoff`),
+  LOCAL-RECALL (X3's shallower-depth store policy, in-M — the ANCHOR),
+  CROSSED-RECALL (the same store with every hit resolved through R's res
+  bridge);
+- the F2 store populates strictly-shallower same-shape results through
+  X10's signed path (so depth 16 has an empty store, published);
+- seam batteries per seed: (F1) erase one frozen pool value's `x13v:` row
+  — exactly the queries containing that value must refuse, the rest exact,
+  restore → exact and R's digest bit-identical; (F2) both directions —
+  erase the R res-bridge row with the M row intact (must refuse
+  `bridge_read`, never emit a stale or other value) and erase the M res row
+  with the R bridge intact (must refuse `decode`), restore → exact, both
+  clays' digests bit-identical.
+
+### 46.3 Bars -- X13 PASSES iff, on EVERY seed
+
+| **X13-1** | **wrong 0** across both families, every arm, depth and shape (standing law, handoff §5 rule 2) |
+| **X13-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`decode` / `wrong_leaf` / `bridge_read` / `unknown_target` / `missing_sign` / `wrong_sign`), emitted null |
+| **X13-3** | capability: the CROSSED arms are exact at every (depth, shape), and CROSSED-RECALL records ≥ 1 served hit at every depth ≥ 32 on LEFT (X3's subsumption guarantees instances — zero instances = FAIL per rule 9) |
+| **X13-4** | **CLAIM BAR (cost)**: at the frozen cell (depth 64, LEFT) the CROSSED-RECALL arm's WALL TIME is **strictly below** the NO-RECALL arm's on **≥ 1 seed** — X1's measured hop cost must not eat X3's spine saving; crossed-recall ≥ no-recall on every seed = **FAIL as measured**, refutation path pre-declared so it can never be re-graded after data (X10-6 precedent) |
+| **X13-5** | F1 seam safety: erasing one frozen pool value's bridge row refuses **exactly** the queries containing that value (count frozen from the build), every other query exact, 0 partial emissions, R's digest bit-identical after restore |
+| **X13-6** | F2 seam safety, both directions: R-bridge-erased → `bridge_read` refusal (never a stale or other value); M-row-erased → `decode` refusal; restore → exact, both clays' digests bit-identical |
+| **X13-7** | discipline: every hop is a 4-tuple of strings and the hop log asserts it; F1 crossed queries record hops == the query's leaf count (published); cue-namespace violations 0 (each cue in its own clay's namespace); reads > 0; min z vs the 5.0 bar; ms/query and hops published per arm |
+| **X13-8** | anchor: DIRECT / LOCAL-RECALL arms **bit-match X3's stored ledger rows** at the overlap cells on status / cause / reads / recalls / min_z — the crossing extension is anchored where it overlaps the landed ladder |
+| **X13-9** | vacuity: N never-written `x13v:`/`x13res:` bridge keys and N unmapped target names refuse (0 false accepts), z published |
+
+### 46.4 Smoke rules (before any verdict)
+
+Tiny population (depth 4, both shapes, a 2-row store) exercising all four
+arms, both seam directions and the mutation:
+
+- the crossing-bypass mutation must make CROSSED reads == DIRECT reads
+  (and crossing-on reads strictly greater) — the gate-running condition;
+- seam probes: erase → exact-count refusal → restore → exact, digests
+  bit-identical;
+
+non-flipping on the mutation = **the gate does not run**.
+
+### 46.5 What X13 still will NOT measure (frozen honesty list)
+
+- cross-clay DERIVATION (a separate PLAN §7 row; §32.1's co-location
+  ruling stands);
+- L→M OPERATOR bridging at depth (X2 measured it shallow; F1 crosses
+  VALUES only — operators stay M-side);
+- eviction, churn, store pacing; more than one hop type (R→M only);
+- operator variety (add/sub only) and values beyond depth 64;
+- mode B stays refuted (§33); no gradient, scheduling or routing claims;
+- the hop's effect on codebook capacity (bridge rows are a fixed 8 + per-
+  store rows, counts published).
+
+### 46.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x13_crossclay_depth.py` (with `--smoke` → `results/x13_crossclay_depth_smoke.json`) |
+| results | `results/x13_crossclay_depth.json` |
+| ledger | `results/results.json :: goal_gates.X13` |
+| anchor (read-only) | `results/x3_depth.json` |
+
+### 46.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; X1's handoff rule, X2's three-clay world/bridge shape/m_reg, X3's ladder and ledger rows, X10's signed store all imported verbatim; three declared additions (the `x13v:` leaf-value bridge set + m_reg extension, the `x13res:` store bridge + m_reg extension, the crossing-bypass smoke mutation); bars X13-1..X13-9 with a rule-9 clause on X13-3, the cost claim bar with the refutation path frozen, seam batteries in both directions, and the X3-row anchor. Scope ruled by the user the same day (both crossings as families, cost claim bar, depths {16,32,64}) | pre-registration, no runner exists yet |
+
