@@ -129,8 +129,17 @@ TABLES = {
 
 
 def derive(seed: int, regime: str, i: int) -> int:
-    """Distinct builder seed for library member i of a regime."""
-    return seed * 100000 + _REGIME_SALT[regime] + i
+    """Builder seed for library member i. leaf_for's residue is effectively
+    seed mod 24 (8 literals x 3 vars), so only 24 structurally distinct
+    balanced trees exist at a fixed n; the seed wraps at 24 and
+    `lib_member_n` varies n past the wrap (disclosed, 45.7)."""
+    return seed * 100000 + _REGIME_SALT[regime] + (i % 24)
+
+
+def lib_member_n(i: int) -> int:
+    """Library member size: LIB_N for the first 24 members, +1 per wrap of
+    the 24 distinct seed-residue classes (LOW needs 36 distinct sigs)."""
+    return LIB_N + (i // 24)
 
 
 # ============================================================== the driver ==
@@ -217,7 +226,8 @@ def build_library(seed: int, regime: str) -> list:
     member has a distinct canonical signature (LOW-share's uniqueness claim
     and the store's row count both rest on it)."""
     tab = TABLES[regime]
-    lib = [balanced(derive(seed, regime, i), LIB_N) for i in range(tab["size"])]
+    lib = [balanced(derive(seed, regime, i), lib_member_n(i))
+           for i in range(tab["size"])]
     sigs = [sig_of(nd) for nd in lib]
     if len(set(sigs)) != len(sigs):
         raise SystemExit(f"FATAL: duplicate library sigs in {regime} "
