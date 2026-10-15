@@ -3188,3 +3188,119 @@ impression.
 | date | change | why |
 |---|---|---|
 | 2026-10-15 | section created; X5's mechanism / archetypes / z* / loop cap imported verbatim rather than reinvented; the load ladder {0, 38, 56, 75} shapes frozen with pairs {0, 304, 448, 600} anchored on T3's measured cap as a reference; the paired NO-HARVEST control arm added so "helps or hurts once loaded" is a comparison; X9-5 frozen at the 304-pair point with the rule-9 zero-paired-instances = FAIL clause so the gate cannot pass vacuously; X9-8 full-manifest background probe published as context with wrong 0 barred | pre-registration, no runner exists yet |
+
+## 43. Pre-registration: X10 -- THE SIGNED STORE (revisiting the spine-recall saving X8's guard blocked)
+
+Frozen 2026-10-15, BEFORE `experiments/x10_signed_store.py` exists. X8
+closed 2026-10-15 with its own named limitation: the recall saving extended
+but was **limited by the pre-X4 non-negative store guard** (`x8_beyond64.py`
+skips any prior result with `emitted < 0` — 9–15 skips per seed), so "the
+deepest cached subtree often misses a LEFT spine" and seeds 1/3 saved only
+6–18 reads where seed 2 saved 348. X8's own disclosure says a signed store
+(X4's representation) would revisit it. This gate is that revisit: **remove
+the guard, store negatives through X7's signed `m_res` path, and measure
+whether the saving actually comes back.**
+
+### 43.1 What is imported unchanged, and what is new
+
+Imported, not reinvented:
+
+- from **X3** (`x3_depth.py`): the builders (leaf pool, alternating add/sub,
+  LEFT vs BAL), `ALL_DEPTHS` = {1,2,4,8,16,32,64,128,256}, `CELL_DEPTHS` =
+  {64,128,256}, the two store arms (EMPTY / RECALL-from-strictly-shallower),
+  the z\* = 5.0 verdict with 6.5/4.5 diagnostics, `sig_of`, `width_of`;
+- from **X7** (`x7_opdepth.py`): the signed store itself — `store_result`
+  (frozen width/integral gate returning `stored | width | non_integral`,
+  refusing BEFORE any clay write), `_write_res` / `erase_res` (digits plus the
+  `mc:sign → sign:neg` pair when negative, erased symmetrically),
+  `read_res_value` (the load-bearing clause: a negative's sign pair is
+  REQUIRED, `missing_sign` / `wrong_sign` enforced, never the magnitude), and
+  `build_world_x7` (X2's world + `sign:neg` in MClay's codebook, padded ≥ 64);
+- from **X4**: `SIGN_NEG` / `MC_SIGN` (via X7's re-export).
+
+**New, and the only three changes X10 makes:**
+
+1. the store-population guard drops its `negative` skip — a prior result is
+   stored iff `store_result` says `stored` (so `not_exact`, `non_integral`
+   and `width` remain the ONLY skip causes, and the `negative` cause must be
+   **0 by construction**);
+2. the recall read goes through the sign-requiring path: X10 carries
+   `solve_signed`, a verbatim copy of `DepthDriver.solve` with exactly one
+   call-site difference — the recall-hit branch calls
+   `X7.read_res_value(..., signed=hit["signed"])` instead of `read_res`, and
+   the declared-cause set gains `missing_sign` / `wrong_sign` (X7's
+   precedent). The smoke **source-diffs** `solve_signed` against X3's `solve`
+   and asserts the difference is that call site only (disclosed);
+3. the anchor for replication moves from X3's rows to **X8's stored rows**
+   (`results/x8_beyond64.json`), because X8 is the gate whose numbers this
+   changes.
+
+### 43.2 Population and protocol (frozen)
+
+- cells: CELL_DEPTHS {64, 128, 256} × shapes {LEFT, BAL} × both arms ×
+  seeds 1/2/3 — identical to X8, so every row is directly comparable;
+- store population per cell: solve every strictly-shallower `ALL_DEPTHS`
+  depth with no recall, then `store_result` each exact integral value — now
+  INCLUDING negatives — building `recall[sig] = {value, width, signed}`;
+- after each cell, every stored row is erased with `erase_res` (sign pair
+  included) and the clay digest checked against the post-baseline (X10-8);
+- one world per seed (`build_world_x7`), z\* 5.0, full population, 3 seeds.
+
+### 43.3 Bars -- X10 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X10-1** | **wrong 0** at every depth, shape and both arms (standing law, PLAN 6.5) |
+| **X10-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`decode` / `wrong_leaf` / `missing_sign` / `wrong_sign`), emitted null |
+| **X10-3** | **the sign rule is live in THIS driver**: `negative_stored` ≥ 1 per seed (X8 published 9–15 skips, so instances exist — zero instances = FAIL per rule 9), AND a mutation probe on one stored negative — erase its sign pair, the recall read must refuse `missing_sign` (never the magnitude), restore the pair, exact again |
+| **X10-4** | **empty-arm structural replication against X8**: X10's EMPTY cells match X8's stored rows on `status`, `cause`, `reads`, `recalls`, `emitted` for every cell × seed. **`min_z` is published side-by-side with its delta but NOT barred** — `build_world_x7` adds one codebook row by design, and barring an unchanged-in-meaning z would be barring the mechanism's own footprint (disclosed in 43.6) |
+| **X10-5** | recall discipline (X8-6 carried): recall reads ≤ empty reads on every cell, and recall never produces a wrong |
+| **X10-6** | **the claim bar**: for **≥ 1 seed**, X10's (depth 256, LEFT) cell has **strictly fewer recall reads** than X8's stored row for the same seed × shape × depth. Zero strict improvement on every seed = **FAIL as measured** — the "the guard was the limit" claim refuted, recorded as such (G-R3's negative-record precedent). All per-cell Δs published either way |
+| **X10-7** | accounting: reads > 0 on every query; ms/read, min z vs the 5.0 bar, and per-seed skip causes {`not_exact`, `non_integral`, `width`} published; the `negative` skip count is **0 by construction** and shown as such |
+| **X10-8** | post-cell cleanup: after each cell's `erase_res` sweep the clay digest returns **bit-identical** to the post-baseline — an unswept sign pair would otherwise accumulate across cells and silently load the next one |
+
+### 43.4 Honest-outcome rules
+
+- wrong is never traded for a refusal; any wrong at any cell = FAIL as
+  measured (X8's rule carried).
+- a refusal onset is a RECORD, published with its depth (G-R2 precedent).
+- X10-4's min_z delta is published whatever its size; a replication
+  mismatch on the BARED fields is runner/design drift and fails X10-4.
+- X10-6 is an efficacy bar with a pre-declared refutation path: no
+  improvement anywhere = FAIL as measured, never re-graded as "the guard
+  was not the limit after all, so the gate did its job" — that sentence may
+  appear in the DISCUSSION row, never in the verdict.
+- bars, cells, world and driver-diff rule are frozen; nothing moves after
+  data. Full population, never a sample. 3 seeds minimum (rule 6).
+- Ledger: `results/results.json :: goal_gates.X10`.
+
+### 43.5 What X10 still will NOT have measured (frozen honesty list)
+
+- **min_z equality with X8** — explicitly not claimed: the signed world adds
+  `sign:neg` to MClay's codebook, so the z standardization differs by
+  construction; deltas are published, not barred (that is what X10-4's
+  structural fields are for).
+- `mul` / `fdiv` with the signed depth-store: X7 crossed operators to 64 in
+  its own driver; X10 is add/sub on X8's ladder only.
+- Non-integral prior results still skip (`non_integral`) — a `Fraction` is
+  not a digit row (X2/X4 standing); rational prior results stay out.
+- Cross-clay at depth and unbounded store pacing — carried from §41.5.
+- The store is rebuilt per cell: no eviction, churn or scheduling policy is
+  exercised.
+- Whether signed storage helps BAL cells as much as LEFT (published per cell,
+  barred only where 43.3 says).
+
+### 43.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x10_signed_store.py` (with `--smoke` -> `results/x10_signed_store_smoke.json`) |
+| results | `results/x10_signed_store.json` |
+| ledger | `results/results.json :: goal_gates.X10` |
+| replication anchor (read-only) | `results/x8_beyond64.json` |
+
+### 43.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; X3's builders/ladder/arms and X7's signed store path (`store_result` / `_write_res` / `erase_res` / `read_res_value` / `build_world_x7`) imported verbatim; only three changes declared (drop the `negative` skip, sign-requiring recall read via `solve_signed` with a smoke source-diff, anchor moved to X8's rows); bars X10-1..X10-8 with X10-6's pre-declared refutation path (no improvement = FAIL as measured, never re-graded) and X10-4's explicit non-claim on min_z (codebook +1 row by design); X10-8 added because sign pairs are a new residue class across cells | pre-registration, no runner exists yet |

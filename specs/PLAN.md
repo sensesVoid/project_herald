@@ -535,6 +535,25 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   (wrong 0) so the harvest numbers are interpretable. A graduation decline
   with load is a RECORD unless it breaks X9-5 or a safety bar.
 
+- [ ] **X10 — the signed store (X8's named limitation: the pre-X4
+  non-negative guard blocked the spine-recall saving).** **PRE-REGISTERED
+  2026-10-15** (`derivation.md` §43, bars X10-1..X10-8; runner
+  `experiments/x10_signed_store.py` named, **none written**): remove the
+  `emitted < 0` skip (X8 measured 9–15 of them per seed), store negatives
+  through **X7's signed `m_res` path verbatim** (`store_result` / `_write_res`
+  / `erase_res` / `read_res_value` / `build_world_x7`), and read them through
+  a sign-requiring recall path (`solve_signed`, a source-diffed one-call-site
+  copy of X3's `solve`). Cells identical to X8's ({64,128,256} × LEFT/BAL ×
+  both arms × 3 seeds) so every row is comparable. **X10-6 is the claim bar:
+  ≥1 seed must show strictly fewer recall reads than X8's stored (256, LEFT)
+  row; zero improvement anywhere = FAIL as measured, with the refutation
+  path pre-declared so it can never be re-graded after data.** X10-4
+  replicates X8's empty arm on the structural fields (status/cause/reads/
+  recalls/emitted) while **explicitly not barring min_z** — the signed world
+  adds one codebook row by design. Safety: missing_sign mutation probe
+  (X10-3) and post-cell digest identity so unswept sign pairs cannot
+  accumulate (X10-8).
+
 - [ ] **Three-clay driver: math/code + the bridge domain.** **DONE 2026-10-14**
   as gate X2 (`derivation.md` §33): three clays live, the bridge rows sit in
   `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
