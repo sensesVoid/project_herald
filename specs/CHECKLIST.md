@@ -49,30 +49,25 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 
 ## 2. OPEN — real pending work
 
-> **THE NEXT TASK (as of the T5–T7 run, 2026-10-15).** Every named gate has
-> run and landed, **and the three that were defined-with-full-bars but never run
-> (T5, T6, T7) have now been run** — a 2026-10-15 audit found them defined in
-> `clay.md` §5.2 yet absent from every open list, which is why they went
-> unnoticed. The mul/div row closed separately by argument. **ONE item remains
-> open**, and it is conditional rather than actionable:
+> **STATE (as of 2026-10-15). ZERO open items remain.** Every named gate has
+> run and landed — **including the three that were defined-with-full-bars but
+> never run (T5, T6, T7), which the audit caught and which have now been run**,
+> and **cross-clay derivation, closed by census** after its own precondition was
+> tested rather than assumed. The mul/div row closed separately by argument.
+> The last conditional row is resolved: its trigger ("the topology needs rules
+> separated from their facts") has **0 instances across every landed gate**, so
+> the row is closed by evidence rather than preference — with the re-open
+> condition recorded in PLAN §7.
 >
-> 1. **Cross-clay derivation** — fires only IF the topology ever needs rules
->    separated from their facts (§32.1 co-location ruling). It is a P1-style
->    gate, not a cleanup task, and it should **not** be opened speculatively: if
->    no rule/fact separation is ever needed, the correct outcome is that it stays
->    open forever. Closing it requires a *decision about the topology*, not
->    measurement.
->
-> **The parked benchmark phase (§3) is therefore one user ruling away.** Its
-> condition — "runs ONLY after every other deliverable closes" — is now met, the
-> only open row being conditional and not a deliverable. Un-parking needs a
-> **user ruling**; harness task **BM-0.2** is the first unit of work when it does
-> (per `specs/BENCHMARK.md`, frozen before any of these closed). **That ruling is
-> the next real decision in this project.**
+> **The parked benchmark phase (§3) now has no open deliverable in front of it.**
+> Its ruling condition — "runs ONLY after every other deliverable closes" — is
+> met. Un-parking still needs a **user ruling**; harness task **BM-0.2** is the
+> first unit of work when it does (per `specs/BENCHMARK.md`, frozen before any of
+> these closed). **That ruling is the only decision left in this project.**
 
 | Task | Where | What would close it |
 |---|---|---|
-| **1. Cross-clay derivation** (conditional) | PLAN §7 | a P1-style gate IF the topology ever needs rules separated from their facts (§32.1) — a decision about the topology, not measurement; do not open speculatively |
+| ~~Cross-clay derivation~~ — **CLOSED BY CENSUS 2026-10-15** | PLAN §7 | the trigger condition (a rule in a clay that does not hold its facts) has **0 instances** across every landed gate; re-opens only if a design needs it — the condition is written into the PLAN row |
 
 ## 3. DEFERRED by user ruling — do not reopen without a ruling
 

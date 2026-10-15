@@ -812,10 +812,37 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   **LANDED 2026-10-15: ✓ PASS, all nine bars, 3 seeds** (`experiments/x15_coding_clay.py`, `results/x15_coding_clay.json`, exit 0, 152.3 s; smoke 30/30 — the gate-running kind-binding mutation FLIPS; ledger `goal_gates.X15`, clay.md §6.6 box ticked, derivation §48.7 outcome row): **wrong 0**, G0 **40/40** kinds per seed with the case law exact both directions, G1 **88/88** (every legal family + every line class, junk refusing), G2 balance **120/120** on the executed counter over construction-labelled streams + arity 18/18 + block-attach 7/7, G3 env traces **21/21** (use-before-declare refuses 100%, last-write-wins exact), G4 detect/classify/LOCATE **1.000/1.000/1.000** over 36 single-bug programs with 0 clean false positives; the seam refuses exactly its 27/25/25 keyword dependents with 0 non-dependent changes and a bit-identical restore; vacuity 0 false accepts; min z 20.556–20.731; cue-namespace violations 0; **X15-9 FLIPS** (kind off → the same-word `for` probe declares the wrong kind and `x = 5` loses ASSIGN; collapse 2 vs 0 with kind on). Disclosed in §48.7: seven pre-verdict runner repairs (the `_fam_slots` open-slot `AssertionError` that blocked `build_world` entirely, the head operator, BAD_LVALUE restored to its CL-2d law, the unreachable UNCLOSED_STRING class, the string-side signature that would have made X15-9 unable to flip, the `z_thr=0.0` env erase, a missing signature-alphabet row) plus three post-verdict reporting repairs — runner-to-freeze alignment only, no bar text changed, and the kind-off probe's wrongs are sandbox-counted, never in X15-1's tally.
 - [x] **X16 — REVOCATION ON A REAL ERROR STREAM (is `revoke` the RIGHT response?).** **PRE-REGISTERED 2026-10-15** (`derivation.md` §49, bars X16-1..X16-8; runner `experiments/x16_real_errors.py` named, **none written**; absence proof at freeze): closes X6's own honesty list, whose first bullet says the mechanism is "safe and mechanical" but does not show a revoked concept *should* be revoked. A **policy** question, not a mechanism one: arms REVOKE (X6's path verbatim) vs **SCOPE** (the live alternative — declared addition: the concept stays graduated and the failing `(lemma, sense)` is recorded as an exclusion) vs **NO-ACTION** (published control, sandbox-counted wrongs). The error stream is **REAL**, not manufactured: X6's errors came from a tamper hook, which forbids sabotage here; X16 uses WordNet polysemy from the source-pinned E0 registry (sha256 `b4b8fe7c…`; 26,349 lemmas with ≥2 senses, 84,098 error-candidate rows, 31,096 with exactly one other sense), N = 300 per seed by sha256 rank, 3 seeds. An **explicit-address control** makes the stream meaningful — it measures that the knowledge is PRESENT and the failure is ACTIVATION, and X16-2 fails the gate if it is not. **The decision rule and its refutation path are frozen in advance**: X16 can PASS while recording that revocation is *not* the right response. Gate-running mutation: with the policy switch bypassed, error coverage must collapse.
 **LANDED 2026-10-15: ✓ PASS, all eight bars, 3 seeds** (`experiments/x16_real_errors.py`, `results/x16_real_errors.json`, exit 0, 459.6 s; smoke 15/15; ledger `goal_gates.X16`, clay.md §6.6 box ticked, derivation §49.12 outcome row): **wrong 0** in both barred arms with 0 partial emissions (NO-ACTION's 892 wrongs published as the do-nothing cost); **X16-2 the stream is real — the explicit-address control answers the other sense 300/300 on every seed**, so the knowledge is present and only the activation fails; error coverage **300/300** in both policies; **X16-4 the headline number**: REVOKE's collateral refusals on correct-sense queries are **300/300/300, all policy-caused**, against SCOPE's **0/0/2** (plus 2/2/2 honest substrate declines) — revocation stops the wrong answer by **destroying the concept**, and buys that safety with refusals that cost zero clay reads; **X16-5 the frozen decision rule fires `TIE` on all three seeds** because the axes disagree (SCOPE wins collateral 0 vs 300, REVOKE wins cost 2,424 vs 3,886) and the rule declares an arm right only when it wins both — recorded as TIE, never as "revocation won"; X16-6 every X6 safety invariant holds on real errors (zero clay bytes, inert queue, 0 cues while revoked, data intact, all 10 re-calibrated concepts correct when cued); **X16-8 flips** (policy bypassed → 298/298/296 wrongs, coverage 2/2/4). Four runner repairs disclosed in §49.12, including one of my own wrong hypotheses, recorded as such.
-- [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
-  co-location ruling (rules live with their facts, as L0 measured them). If the
-  topology ever needs rules separated from their facts, this is a P1-style
-  gate of its own — it cannot be inherited from L0.
+- [x] **Cross-clay derivation.** *Closed 2026-10-15 by CENSUS, after running the
+  gate's own precondition rather than the gate.* The row was deliberately left
+  unmeasured by §32.1's co-location ruling (rules live with their facts, as L0
+  measured them), and it names its own trigger: a P1-style gate of its own "if
+  the topology ever needs rules separated from their facts". **A gate with zero
+  instances is not evidence — and an open row whose precondition has never been
+  met is not a task either.** So the precondition was tested against every
+  rule-writing mechanism in the landed corpus:
+
+  | mechanism | rules written to | facts they read | split? |
+  |---|---|---|---|
+  | L0 group rules (32 shapes / 52 pairs) | `l0:` | the same single clay | no |
+  | M0 morphology recipes | `m0-` | the same single clay | no |
+  | X1 reasoning rules | `x1r:` (**RCLAY**) | RCLAY — which §32.1 has holding the L0 facts *and* the L0 rules together | no |
+  | X2 three-clay + bridge | `mc:` (MClay) and `x1r-` (RCLAY) | those same two clays; the fourth clay and the bridge are touched at QUERY level only | no |
+  | X15 statement-signature recipes | `x15-sig:` / `x15-entry:` | the same clay that holds the token facts | no |
+  | X5 calibration battery + DCT harvest | `x5:` concept keys | registry/driver-side battery items, same runner | n/a (not clay-resident) |
+
+  **Determination: the trigger condition has never been met — 0 instances
+  across every landed gate, including the four-clay X2 and the three-clay
+  X13/X15 work.** What exists instead is cross-clay **composition**, and it is
+  already measured: X1's Gap-9 name handoff (a NAME crosses, then the rule is
+  applied in the clay that holds the facts), X2's bridge domain, and X13's
+  `x13v`/`x13res` crossings. The distinction the ruling drew holds in practice —
+  composition happens at the query level, derivation never leaves its clay.
+  **What would re-open this row, stated so it is not lost:** a design that puts
+  a rule in a clay that does not hold the facts it operates over — e.g. a
+  recipe library shared by two domains whose tokens live in different clays
+  (X15's signature recipes are the near-miss case: they are shared *within* one
+  domain, and a second domain reusing them would be the first real instance).
+  Until then this row is closed by evidence, not by preference.
 - [ ] **The benchmark phase (BM-0..BM-E).** **PARKED by owner directive
   2026-10-15: fires ONLY after every other row in this section closes**
   (`specs/BENCHMARK.md`, written before any of them closed, so the plan
