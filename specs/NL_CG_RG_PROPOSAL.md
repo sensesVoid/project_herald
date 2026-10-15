@@ -1,196 +1,207 @@
-# NL / CG / RG PROPOSAL â€” Natural Language, Code Generation, System-2 Thinking
+# SYSTEM-1 / SYSTEM-2 PROPOSAL — Generalized Deliberate Reasoning for the Clay Model
 
-Proposed capability expansion for the Clay model. All three sections are **pre-registered but not yet landed**: runners named but absent at freeze, bars frozen, no data exists. Each section follows the GAP-10 pre-registration discipline (frozen before any runner exists).
+Proposed capability expansion for the Clay model. All sections are **pre-registered but not yet landed**: runners named but absent at freeze, bars frozen, no data exists. Each section follows the GAP-10 pre-registration discipline (frozen before any runner exists).
 
 ---
 
-## Â§1 â€” NL-1 NATURAL LANGUAGE GENERATION (sentences, paragraphs, poems, books via compositional shapes)
+## §1 — SYSTEM-1: CALIBRATED FAST DECISIONS (domain-general)
 
-**Status:** PRE-REGISTERED â€” runner `experiments/nl1_nlg.py` named, absent at freeze.
+**Status:** PRE-REGISTERED — runner experiments/s1_decision.py named, absent at freeze.
 
-**Owner ruling (2026-10-16):** *produce sentences, paragraphs, poems, books accurately and rule-bound; creativity has a rule set; refusal is a discovery trigger, not a dead end.* Discovery may be supercharged by internet use exactly as X18: retrieve-and-cite, never absorb, 3â€“5 agreeing INDEPENDENT sources, sha256-pinned snapshot, 100% cited answers.
+**Core insight:** Clay's z-threshold decode **is** a System-1 decision model — one bounded computation, calibrated confidence via min_z, exact-or-refuse. When z >= 6.5, the model acts (emits an answer). When z < 6.5, the model refuses — that refusal is the escalation trigger, not a dead end. This maps directly to JEV/LAYA's "act/escalate" cascade: decide fast, or escalate to System-2.
 
-### Â§1.1 The policy (frozen)
+System-1 is **domain-general**: it applies to language comprehension, math problem-solving, fact verification, code reading — anything that goes through clay decode.
 
-- **Generation is shape composition**: a meaning decomposes into slots (subject, verb, object, modifier, tense, meter role, rhyme role), each resolved from clay entries, then rendered as a surface string. Every render is clay-validated: exact-or-refuse, emitted null on any failure.
-- **Rules are clay entries**: grammar (agreement, word order), meter (iambic tetrameter), rhyme (ABAB), paragraph structure (topic + support), book hierarchy (chapter â†’ scene â†’ paragraph â†’ sentence) are all clay pairs/roles enforced at generation time. A rule violation refuses the whole output.
-- **Lexicon is teachable**: headwords, parts of speech, inflections, semantic neighbors are W0-style dictionary entries. Adding a word = writing a clay entry. No training, no weights.
-- **Refusal is discovery**: on an unknown word/concept, search related clay concepts, synthesize a candidate, present for user validation, write to clay on acceptance. Never a dead end.
-- **Internet for discovery (X18 pattern)**: retrieve-and-cite, never absorb; 3â€“5 independent sources; sha256-pinned snapshot; 100% cited answers; mirrors are not extra voices.
-- **Gap-9 handoff**: only a NAME STRING crosses a clay boundary, resolved through the target's own registry.
+### §1.1 The policy (frozen)
 
-### Â§1.2 Population (frozen)
+- **One bounded computation**: every query goes through a single clay decode pass. No autoregressive sampling, no gradient descent, no weights. Exact-or-refuse.
+- **Calibrated confidence**: min_z is the calibrated confidence score. min_z >= 6.5 → act; min_z < 6.5 → refuse/escalate.
+- **Typed verdicts**: every answer carries {status, cause, emitted, min_z, reads, ms} — consumed by software, not read by humans.
+- **Refusal is escalation**: a refused query is not a dead end. It triggers System-2 deliberation, discovery-on-refusal, or internet citation (X18 pattern).
+- **No guessing**: a wrong answer is worse than a refusal (handoff §5 rule 2). System-1 never fabricates.
 
-Seeds: (1, 2, 3), worlds built as in X14/X15/X2. Frozen lexicon: expanded P0 vocabulary plus W0 headwords. Frozen templates: sentence, paragraph, poem-stanza, book-chapter templates keyed by intent type. Frozen prompts: "explain why the sky is blue", "write a quatrain about clay", "summarize photosynthesis in one paragraph", "tell a three-sentence story about a seed". Never-written probes throughout (rule 9).
-### Â§1.3 Bars â€” NL PASSES iff, on EVERY seed
+### §1.2 Population (frozen)
+
+Seeds: (1, 2, 3). Frozen query populations per domain:
+- **Language**: X14 comprehension surfaces (150 sentences per seed)
+- **Math**: X2 arithmetic/algebra/calculus cases (30+20+20 expressions per seed)
+- **Facts**: W0 dictionary headwords (800 per seed) + E0 registry lemmas
+- **Code**: X15 program lines (legal + violation + junk populations)
+
+Never-written probes throughout (rule 9).
+
+### §1.3 Bars — S1 PASSES iff, on EVERY seed, on EVERY domain
 
 | # | bar |
 |---|---|
-| **NL-1** | **Sentence synthesis**: compose a well-formed sentence from frozen meaning slots; surface exact, wrong 0, min z â‰¥ 5.0. |
-| **NL-2** | **Paragraph synthesis**: topic sentence + 2â€“4 supporting sentences, each clay-validated, paragraph digest bit-identical across re-render, wrong 0. |
-| **NL-3** | **Poem synthesis**: quatrain meeting frozen meter (iambic tetrameter) and rhyme (ABAB) rules stored as clay entries; any violation refuses the whole poem, wrong 0. |
-| **NL-4** | **Book/chapter synthesis**: hierarchical composition chapter â†’ scene â†’ paragraph â†’ sentence; character/plot state in clay; cross-chapter references via name strings (Gap-9), wrong 0. |
-| **NL-5** | **Discovery-on-refusal**: unknown word triggers related-concept search, candidate synthesis, user validation, clay write on acceptance; never a dead-end refusal. |
-| **NL-6** | **Internet citation**: unknown concepts via X18 retrieve-and-cite; 3â€“5 independent sources, sha256-pinned, never absorbed; 100% cited; mirrors not extra voices. |
-| **NL-7** | **Digest bit-identity**: non-writing generation leaves `clay.digest()` bit-identical; an accepted discovery write changes digest only by the intended entry. |
-| **NL-8** | **Cue discipline**: every clay read logged; only `nl-entry:` / `nl-shape:` cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
+| **S1-1** | **Calibrated refusal**: every refused query has min_z < 6.5; every answered query has min_z >= 6.5. No answered query below threshold, no refused query above. |
+| **S1-2** | **Wrong 0**: every answered query is exact; every non-exact result is a refusal with a DECLARED cause, emitted null. |
+| **S1-3** | **Domain-general**: all four domains (language, math, facts, code) pass S1-1 and S1-2 on every seed. |
+| **S1-4** | **Latency published**: per-query ms published per domain against X17's own numbers (arm A 35-38 ms, arm B 79-85 ms). System-1 is not claimed to beat either; it is measured against both. |
+| **S1-5** | **Digest bit-identity**: System-1 queries that do not write to clay leave clay.digest() bit-identical before and after. |
+| **S1-6** | **Cue discipline**: every clay read logged; only domain-appropriate address prefixes cued; 0 cue-namespace violations. |
 
-### Â§1.4 Honest-outcome rules
+### §1.4 Honest-outcome rules
 
-Generation slower than a direct clay read is recorded as measured, not claimed. Discovery-by-internet cost vs coverage is the finding, not hidden. Discovery requires explicit user acceptance before any clay write; auto-learning from internet is forbidden (X18 no-absorption law). Ledger: `results/results.json :: goal_gates.NL1`.
+System-1 slower than a direct clay read is recorded as measured, not claimed. Wrong answers would be published data (none expected — wrong 0 is a bar). Ledger: esults/results.json :: goal_gates.S1.
 
-### Â§1.5 What NL will NOT measure (frozen)
+### §1.5 What S1 will NOT measure (frozen)
 
-Free conversation/dialogue beyond single-turn prompts; essay coherence beyond book/chapter hierarchy; probabilistic fluency; changes to `clay.py` for gradient descent or weights.
+Multi-step reasoning (that is System-2); free-form conversation; probabilistic sampling; changes to src/clay.py.
 
-### Â§1.6 Runners and artifacts (named before they exist)
+### §1.6 Runners and artifacts (named before they exist)
 
 | item | path |
 |---|---|
-| NL runner | `experiments/nl1_nlg.py` (with `--smoke` -> `results/nl1_nlg_smoke.json`) |
-| results | `results/nl1_nlg.json` |
-| ledger | `results/results.json :: goal_gates.NL1` |
+| S1 runner | experiments/s1_decision.py (with --smoke -> esults/s1_decision_smoke.json) |
+| results | esults/s1_decision.json |
+| ledger | esults/results.json :: goal_gates.S1 |
 
-### Â§1.7 Amendment log
-
-| date | change | why |
-|---|---|---|
-| 2026-10-16 | section created. Owner ruling: compositional NL generation, discovery-on-refusal, internet-supercharged discovery per X18 pattern, refusal never a dead end. Bars NL-1..NL-8 frozen; runner absent. | pre-registration, no runner exists yet |
-
----
-
-## Â§2 â€” CG-2 CODE GENERATION (compositional code shapes from intent)
-
-**Status:** PRE-REGISTERED â€” runner `experiments/cg2_code_gen.py` named, absent at freeze.
-
-**Owner ruling (2026-10-16):** *the model should produce actual code, not just read it; code generation follows the same rule-bound discipline as NL generation â€” validity enforced by clay, refusal on invalid shapes, discovery on unknown patterns.* Code generation may be supercharged by internet per X18 pattern for discovering new APIs/libraries: retrieve-and-cite, never absorb, sha256-pinned, 100% cited.
-
-### Â§2.1 The policy (frozen)
-
-- **Code generation is shape composition**: an intent decomposes into code slots (function name, parameters, statements, return, indentation level), each resolved from clay code lexicon entries, then rendered as surface code. Every render is clay-validated: exact-or-refuse, emitted null on any failure.
-- **Syntax rules are clay entries**: X15's violation taxonomy (8 line classes + 2 block classes) stored as clay recipes, used **in reverse** â€” generation must produce shapes that pass every class, never a silent-invalid verdict.
-- **Execution semantics are clay entries**: X15's env register (ASSIGN/COPY, literal write, read-then-write, unbound refusal, last-write-wins) stored as clay entries; generated code must execute within these semantics.
-- **Code lexicon is teachable**: keywords, operators, builtins, variable names, API calls are W0-style dictionary entries. Adding a code capability = writing clay entries. No training, no weights.
-- **Refusal is discovery**: on an unknown code pattern/API, search related clay code shapes, synthesize a candidate, present for user validation, write to clay on acceptance. Never emit broken code.
-- **Internet for discovery (X18 pattern)**: unknown APIs/libraries resolved via retrieve-and-cite, never absorb, 3â€“5 independent sources, sha256-pinned, 100% cited answers.
-- **Gap-9 handoff**: only a NAME STRING crosses a clay boundary (code clay â†” NL clay â†” reasoning clay).
-
-### Â§2.2 Population (frozen)
-
-Seeds: (1, 2, 3). Frozen code lexicon: keywords, operators, builtins, variable names, API signatures. Frozen templates: function, class, loop, conditional, expression templates keyed by intent type. Frozen intents: "write a function that adds two numbers", "sort a list of integers", "compute factorial recursively", "read a file line by line", "validate an email address". Never-written probes throughout (rule 9).
-### Â§2.3 Bars â€” CG PASSES iff, on EVERY seed
-
-| # | bar |
-|---|---|
-| **CG-2-1** | **Code statement synthesis**: compose a single well-formed statement (assignment, expression, return); surface exact, wrong 0, min z â‰¥ 5.0. |
-| **CG-2-2** | **Code block synthesis**: compose a multi-statement block with proper indentation and scope; every statement clay-validated; block digest bit-identical across re-render; wrong 0. |
-| **CG-2-3** | **Syntax validity**: generated code passes all 8 X15 violation classes (BAD_MISSING_OPERAND, BAD_DOUBLE_OP, BAD_KEYWORD_FIRST, BAD_UNCLOSED_STRING, BAD_LVALUE, BAD_TRAILING_OP, BAD_INDENT, BAD_ORPHAN_INDENT); wrong 0. |
-| **CG-2-4** | **Execution trace**: generated code executes through X15's `execute_trace` with correct register state; unbound name refuses; last-write-wins exact; wrong 0. |
-| **CG-2-5** | **Semantic equivalence**: refactored code produces identical register state to original; digest bit-identical for equivalent refactors; wrong 0. |
-| **CG-2-6** | **Discovery-on-refusal**: unknown code pattern â†’ related-code search â†’ candidate synthesis â†’ user validation â†’ clay write on acceptance; never emits broken code. |
-| **CG-2-7** | **Digest bit-identity**: non-writing generation leaves `clay.digest()` bit-identical; an explicit discovery write changes digest only by intended entry. |
-| **CG-2-8** | **Cue discipline**: every clay read logged; only `cg-entry:` / `cg-shape:` cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
-
-### Â§2.4 Honest-outcome rules
-### Â§3.3 Bars â€” RG PASSES iff, on EVERY seed
-
-| # | bar |
-|---|---|
-| **RG-2-1** | **Problem decomposition**: break a task into sub-problems; each sub-problem clay-validated; decomposition digest bit-identical across re-runs; wrong 0. |
-| **RG-2-2** | **Deliberative derivation**: multi-step derivation chain with intermediate thought shapes; each step clay-validated; chain digest bit-identical; wrong 0. |
-| **RG-2-3** | **Backtracking**: dead-end path erased via T4 restore; new path attempted; final digest bit-identical to pre-backtracking state; wrong 0. |
-| **RG-2-4** | **Candidate comparison**: multiple derivation paths compared by min_z; best path selected by calibrated confidence; ties refuse; wrong 0. |
-| **RG-2-5** | **Final answer derivation**: conclusion clay-validated against all premises; wrong 0; min z â‰¥ 5.0. |
-| **RG-2-6** | **Discovery-on-refusal**: unknown reasoning concept â†’ related-concept search â†’ candidate derivation â†’ user validation â†’ clay write on acceptance; never emits unjustified conclusion. |
-| **RG-2-7** | **Digest bit-identity**: thinking-only paths leave `clay.digest()` bit-identical; an accepted discovery write changes digest only by intended entry. |
-| **RG-2-8** | **Cue discipline**: every clay read logged; only `rg-entry:` / `rg-shape:` / `rg-thought:` cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
-
-### Â§3.4 Honest-outcome rules
-
-Deliberation slower than direct clay read is recorded as measured, not claimed. Discovery-by-internet cost vs coverage is the finding. Discovery requires explicit user acceptance before any clay write; auto-learning from internet is forbidden (X18 no-absorption law). Ledger: `results/results.json :: goal_gates.RG2`.
-
-### Â§3.5 What RG will NOT measure (frozen)
-
-Free-form conversation; unbounded open-ended reasoning beyond taught templates; probabilistic chain-of-thought sampling; changes to `clay.py` for reasoning-specific weights.
-
-### Â§3.6 Runners and artifacts (named before they exist)
-
-| item | path |
-|---|---|
-| RG runner | `experiments/rg2_system2_think.py` (with `--smoke` -> `results/rg2_system2_think_smoke.json`) |
-| results | `results/rg2_system2_think.json` |
-| ledger | `results/results.json :: goal_gates.RG2` |
-
-### Â§3.7 Amendment log
+### §1.7 Amendment log
 
 | date | change | why |
 |---|---|---|
-| 2026-10-16 | section created. Owner ruling: System-2 thinking as deliberative composition, backtracking via T4, candidate comparison by min_z, refusal never emits unjustified conclusion, internet-supercharged discovery per X18 pattern. Bars RG-2-1..RG-2-8 frozen; runner absent. | pre-registration, no runner exists yet |
+| 2026-10-16 | section created. Owner ruling: System-1 is Clay's z-threshold decode, domain-general across language/math/facts/code. Bars S1-1..S1-6 frozen; runner absent. | pre-registration, no runner exists yet |## §2 — SYSTEM-2: DELIBERATE MULTI-STEP REASONING (domain-general)
 
----
+**Status:** PRE-REGISTERED — runner experiments/s2_think.py named, absent at freeze.
 
-## §3 — RG-2 SYSTEM-2 THINKING (deliberate multi-step reasoning with session clay working memory)
+**Core insight:** System-2 is deliberate thinking: decompose a problem into sub-problems, write intermediate thoughts to session clay, backtrack on dead ends via T4 erase/restore, compare candidate solutions by calibrated confidence (min_z), derive conclusions step by step. Clay does not "think" via chain-of-thought sampling; it orchestrates deliberate derivation under enforced rules, exact-or-refuse.
 
-```
-User prompt
-   â”‚
-   â”œâ”€â–º NL-1: language generation (sentences, paragraphs, poems, books)
-   â”œâ”€â–º CG-2: code generation (functions, blocks, expressions)
-   â””â”€â–º RG-2: System-2 thinking (deliberate multi-step reasoning)
-   â”‚
-   â”œâ”€â–º unknown word/concept/code/reasoning?
-   â”‚       â”œâ”€â–º discovery-on-refusal:
-   â”‚       â”‚   related-concept search â†’ candidate synthesis â†’ user validation â†’ clay write
-   â”‚       â””â”€â–º internet citation (X18 pattern):
-   â”‚           retrieve-and-cite, 3â€“5 independent sources, sha256-pinned, 100% cited
-   â”‚
-   â”œâ”€â–º digest bit-identity (unless explicit write)
-   â””â”€â–º cue discipline (0 namespace violations, 0 non-string hops)
-```
+System-2 is **domain-general**: it applies to language understanding, math word problems, fact chains, code design — anything requiring deliberate multi-step reasoning.
 
-**All three share:** exact-or-refuse, no gradient/weights/next-token sampling, teachable lexicon via clay entries, discovery-on-refusal, internet-supercharged discovery per X18, Gap-9 name-string handoff between clays.
-
-**Sequencing:** NL-1 â†’ CG-2 â†’ RG-2 â†’ BM-0.2 (benchmark harness). Each gate lands independently with its own runner, smoke test, 3-seed run, and ledger entry.
-
-Code generation slower than direct clay read is recorded as measured, not claimed. Discovery-by-internet cost vs coverage is the finding. Discovery requires explicit user acceptance before any clay write; auto-learning from internet is forbidden (X18 no-absorption law). Ledger: `results/results.json :: goal_gates.CG2`.
-
-### Â§2.5 What CG will NOT measure (frozen)
-
-Code generation beyond taught syntax templates; free-form API design without taught library entries; probabilistic code sampling; changes to `src/clay.py` for code-specific weights.
-
-### Â§2.6 Runners and artifacts (named before they exist)
-
-| item | path |
-|---|---|
-| CG runner | `experiments/cg2_code_gen.py` (with `--smoke` -> `results/cg2_code_gen_smoke.json`) |
-| results | `results/cg2_code_gen.json` |
-| ledger | `results/results.json :: goal_gates.CG2` |
-
-### Â§2.7 Amendment log
-
-| date | change | why |
-|---|---|---|
-| 2026-10-16 | section created. Owner ruling: code generation as compositional shapes, X15 violation rules in reverse, refusal never emits broken code, internet-supercharged discovery per X18 pattern. Bars CG-2-1..CG-2-8 frozen; runner absent. | pre-registration, no runner exists yet |
-
----
-
-## Â§3 â€” RG-2 SYSTEM-2 THINKING (deliberate multi-step reasoning with session clay working memory)
-
-**Status:** PRE-REGISTERED â€” runner `experiments/rg2_system2_think.py` named, absent at freeze.
-
-**Owner ruling (2026-10-16):** *the model should think before it answers; System-2 thinking follows the same rule-bound discipline as generation â€” deliberation enforced by clay, refusal on invalid reasoning paths, discovery on unknown concepts.* System-2 may be supercharged by internet per X18 pattern for discovering new facts: retrieve-and-cite, never absorb, sha256-pinned, 100% cited.
-
-### Â§3.1 The policy (frozen)
+### §2.1 The policy (frozen)
 
 - **Thinking is deliberative composition**: a problem decomposes into thought slots (sub-problem, intermediate conclusion, derivation step, confidence check), each written to session clay as a thought shape, then composed into a final conclusion. Every step is clay-validated: exact-or-refuse, emitted null on any failure.
-- **Reasoning rules are clay entries**: L0's derivation rules (`isa`, `has_prop`) and X2's structural validation stored as clay entries; thinking must produce shapes that pass every rule, never a silent-invalid conclusion.
+- **Reasoning rules are clay entries**: L0's derivation rules (isa, has_prop) and X2's structural validation stored as clay entries; thinking must produce shapes that pass every rule, never a silent-invalid conclusion.
 - **Backtracking is T4 erase/restore**: a dead-end derivation path is erased exactly (bit-identical restore) and a new path attempted; no partial accumulation masks failure.
-- **Candidate comparison is by min_z**: multiple derivation paths compared by calibrated confidence; best z â‰¥ 6.5 wins; ties refuse (no arbitrary choice).
-- **Thought lexicon is teachable**: reasoning primitives, inference patterns, domain axioms are W0-style dictionary entries. Adding a reasoning capability = writing clay entries. No training, no weights.
-- **Refusal is discovery**: on an unknown reasoning concept, search related clay concepts, synthesize a candidate derivation, present for user validation, write to clay on acceptance. Never emit an unjustified conclusion.
-- **Internet for discovery (X18 pattern)**: unknown facts resolved via retrieve-and-cite, never absorb, 3â€“5 independent sources, sha256-pinned, 100% cited answers.
-- **Gap-9 handoff**: only a NAME STRING crosses a clay boundary (reasoning clay â†” code clay â†” NL clay).
+- **Candidate comparison is by min_z**: multiple derivation paths compared by calibrated confidence; best z >= 6.5 wins; ties refuse (no arbitrary choice).
+- **Refusal is escalation**: if no candidate path meets threshold, the model refuses and offers discovery (unknown concept → related-concept search → candidate synthesis → user validation → clay write).
+- **Internet for discovery (X18 pattern)**: unknown facts resolved via retrieve-and-cite, never absorb, 3–5 independent sources, sha256-pinned, 100% cited answers.
 
-### Â§3.2 Population (frozen)
+### §2.2 Population (frozen)
 
-Seeds: (1, 2, 3). Frozen reasoning lexicon: inference primitives, axioms, domain rules. Frozen thought templates: decomposition, derivation chain, candidate comparison, backtracking templates keyed by problem type. Frozen problems: "sort a list of numbers", "prove transitivity of isa relation", "solve a word problem with two unknowns", "verify consistency of a rule set", "plan a multi-step task". Never-written probes throughout (rule 9).
+Seeds: (1, 2, 3). Frozen problem populations per domain:
+- **Language**: sentence comprehension chains (resolve pronouns, track references across sentences)
+- **Math**: multi-step word problems (two-unknown algebra, multi-operation arithmetic)
+- **Facts**: multi-hop fact chains (A is B, B is C, therefore A is C; transitive reasoning)
+- **Code**: program tracing (execute multi-line programs, track register state across statements)
+
+Never-written probes throughout (rule 9).
+
+### §2.3 Bars — S2 PASSES iff, on EVERY seed, on EVERY domain
+
+| # | bar |
+|---|---|
+| **S2-1** | **Problem decomposition**: every problem breaks into sub-problems; each sub-problem clay-validated; decomposition digest bit-identical across re-runs; wrong 0. |
+| **S2-2** | **Deliberative derivation**: multi-step derivation chain with intermediate thought shapes; each step clay-validated; chain digest bit-identical; wrong 0. |
+| **S2-3** | **Backtracking**: dead-end path erased via T4 restore; new path attempted; final digest bit-identical to pre-backtracking state; wrong 0. |
+| **S2-4** | **Candidate comparison**: multiple derivation paths compared by min_z; best path selected by calibrated confidence; ties refuse; wrong 0. |
+| **S2-5** | **Final answer derivation**: conclusion clay-validated against all premises; wrong 0; min z >= 5.0. |
+| **S2-6** | **Discovery-on-refusal**: unknown reasoning concept → related-concept search → candidate derivation → user validation → clay write on acceptance; never emits unjustified conclusion. |
+| **S2-7** | **Digest bit-identity**: thinking-only paths leave clay.digest() bit-identical; an accepted discovery write changes digest only by intended entry. |
+| **S2-8** | **Cue discipline**: every clay read logged; only s2-thought: / s2-shape: cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
+
+### §2.4 Honest-outcome rules
+
+Deliberation slower than a direct clay read is recorded as measured, not claimed. Discovery-by-internet cost vs coverage is the finding. Discovery requires explicit user acceptance before any clay write; auto-learning from internet is forbidden (X18 no-absorption law). Ledger: esults/results.json :: goal_gates.S2.
+
+### §2.5 What S2 will NOT measure (frozen)
+
+Free-form conversation; unbounded open-ended reasoning beyond taught templates; probabilistic chain-of-thought sampling; changes to clay.py.
+
+### §2.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| S2 runner | experiments/s2_think.py (with --smoke -> esults/s2_think_smoke.json) |
+| results | esults/s2_think.json |
+| ledger | esults/results.json :: goal_gates.S2 |
+
+### §2.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-16 | section created. Owner ruling: System-2 is deliberate multi-step reasoning, domain-general across language/math/facts/code, with backtracking via T4 and candidate comparison by min_z. Bars S2-1..S2-8 frozen; runner absent. | pre-registration, no runner exists yet |## §3 — NL-1 NATURAL LANGUAGE GENERATION (application of System-1 + System-2)
+
+**Status:** PRE-REGISTERED — runner experiments/nl1_nlg.py named, absent at freeze.
+
+NL generation is an **application** of System-1 + System-2: System-1 parses input and retrieves facts fast; System-2 composes sentences, paragraphs, poems, books under enforced rules (grammar, meter, rhyme, paragraph structure, book hierarchy).
+
+**Owner ruling (2026-10-16):** *produce sentences, paragraphs, poems, books accurately and rule-bound; creativity has a rule set; refusal is a discovery trigger, not a dead end.* Discovery may be supercharged by internet use exactly as X18: retrieve-and-cite, never absorb, 3–5 agreeing INDEPENDENT sources, sha256-pinned snapshot, 100% cited answers.
+
+### §3.1 Bars — NL PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **NL-1** | **Sentence synthesis**: compose a well-formed sentence from frozen meaning slots; surface exact, wrong 0, min z >= 5.0. |
+| **NL-2** | **Paragraph synthesis**: topic sentence + 2–4 supporting sentences, each clay-validated, paragraph digest bit-identical across re-render, wrong 0. |
+| **NL-3** | **Poem synthesis**: quatrain meeting frozen meter (iambic tetrameter) and rhyme (ABAB) rules stored as clay entries; any violation refuses the whole poem, wrong 0. |
+| **NL-4** | **Book/chapter synthesis**: hierarchical composition chapter → scene → paragraph → sentence; character/plot state in clay; cross-chapter references via name strings (Gap-9), wrong 0. |
+| **NL-5** | **Discovery-on-refusal**: unknown word triggers related-concept search, candidate synthesis, user validation, clay write on acceptance; never a dead-end refusal. |
+| **NL-6** | **Internet citation**: unknown concepts via X18 retrieve-and-cite; 3–5 independent sources, sha256-pinned, never absorbed; 100% cited; mirrors not extra voices. |
+| **NL-7** | **Digest bit-identity**: non-writing generation leaves clay.digest() bit-identical; an accepted discovery write changes digest only by the intended entry. |
+| **NL-8** | **Cue discipline**: every clay read logged; only 
+l-entry: / 
+l-shape: cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
+
+### §3.2 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| NL runner | experiments/nl1_nlg.py (with --smoke -> esults/nl1_nlg_smoke.json) |
+| results | esults/nl1_nlg.json |
+| ledger | esults/results.json :: goal_gates.NL1 |## §4 — CG-2 CODE GENERATION (application of System-1 + System-2)
+
+**Status:** PRE-REGISTERED — runner experiments/cg2_code_gen.py named, absent at freeze.
+
+Code generation is an **application** of System-1 + System-2: System-1 validates syntax fast (X15's violation rules in reverse); System-2 composes multi-statement programs under execution semantics (X15's env register).
+
+**Owner ruling (2026-10-16):** *the model should produce actual code, not just read it; code generation follows the same rule-bound discipline as NL generation — validity enforced by clay, refusal on invalid shapes, discovery on unknown patterns.* Code generation may be supercharged by internet per X18 pattern for discovering new APIs/libraries: retrieve-and-cite, never absorb, sha256-pinned, 100% cited.
+
+### §4.1 Bars — CG PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **CG-2-1** | **Code statement synthesis**: compose a single well-formed statement (assignment, expression, return); surface exact, wrong 0, min z >= 5.0. |
+| **CG-2-2** | **Code block synthesis**: compose a multi-statement block with proper indentation and scope; every statement clay-validated; block digest bit-identical across re-render; wrong 0. |
+| **CG-2-3** | **Syntax validity**: generated code passes all 8 X15 violation classes (BAD_MISSING_OPERAND, BAD_DOUBLE_OP, BAD_KEYWORD_FIRST, BAD_UNCLOSED_STRING, BAD_LVALUE, BAD_TRAILING_OP, BAD_INDENT, BAD_ORPHAN_INDENT); wrong 0. |
+| **CG-2-4** | **Execution trace**: generated code executes through X15's execute_trace with correct register state; unbound name refuses; last-write-wins exact; wrong 0. |
+| **CG-2-5** | **Semantic equivalence**: refactored code produces identical register state to original; digest bit-identical for equivalent refactors; wrong 0. |
+| **CG-2-6** | **Discovery-on-refusal**: unknown code pattern → related-code search → candidate synthesis → user validation → clay write on acceptance; never emits broken code. |
+| **CG-2-7** | **Digest bit-identity**: non-writing generation leaves clay.digest() bit-identical; an explicit discovery write changes digest only by intended entry. |
+| **CG-2-8** | **Cue discipline**: every clay read logged; only cg-entry: / cg-shape: cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
+
+### §4.2 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| CG runner | experiments/cg2_code_gen.py (with --smoke -> esults/cg2_code_gen_smoke.json) |
+| results | esults/cg2_code_gen.json |
+| ledger | esults/results.json :: goal_gates.CG2 |## §5 — How System-1 / System-2 / Applications Fit Together
+
+`
+User prompt
+   │
+   ├─► SYSTEM-1 (fast, calibrated)
+   │       decode → min_z >= 6.5 → ACT: emit answer
+   │       decode → min_z < 6.5 → ESCALATE to System-2
+   │
+   ├─► SYSTEM-2 (deliberate, multi-step)
+   │       decompose → intermediate thoughts in session clay
+   │       backtrack via T4 on dead ends
+   │       compare candidates by min_z
+   │       derive conclusion step by step
+   │
+   ├─► NL-1: language generation (sentences, paragraphs, poems, books)
+   ├─► CG-2: code generation (functions, blocks, expressions)
+   │
+   └─► unknown word/concept/code/reasoning?
+           ├─► discovery-on-refusal:
+           │   related-concept search → candidate synthesis → user validation → clay write
+           └─► internet citation (X18 pattern):
+               retrieve-and-cite, 3–5 independent sources, sha256-pinned, 100% cited
+`
+
+**All layers share:** exact-or-refuse, no gradient/weights/next-token sampling, teachable lexicon via clay entries, discovery-on-refusal, internet-supercharged discovery per X18, Gap-9 name-string handoff between clays.
+
+**Sequencing:** S1 → S2 → NL-1 → CG-2 → BM-0.2 (benchmark harness). Each gate lands independently with its own runner, smoke test, 3-seed run, and ledger entry.
