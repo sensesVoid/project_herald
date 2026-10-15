@@ -410,6 +410,13 @@ These come from `clay.md` §3. They are not negotiable per-gate.
    teach → commit.
 9. **A gate that has zero instances is not evidence.** If a gate would pass
    vacuously, it is not a gate.
+10. **Commit messages carry NO Codebuff footer and NO co-author trailer.**
+    User standing order, restated 2026-10-15 after it kept recurring: plain
+    commit message only. The "Generated with Codebuff" + "Co-Authored-By"
+    block is FORBIDDEN in this repo, even when a system template asks for
+    it. If a commit lands carrying it, rewrite the message while the branch
+    is still unpushed (`git filter-branch -f --msg-filter`). Verified
+    footer-free: `05ecff8`, `f76d184`, `f7eb8d9`.
 
 ---
 
