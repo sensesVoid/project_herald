@@ -847,7 +847,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   (X15's signature recipes are the near-miss case: they are shared *within* one
   domain, and a second domain reusing them would be the first real instance).
   Until then this row is closed by evidence, not by preference.
-- [ ] **The benchmark phase (BM-0..BM-E).** **PARKED by owner directive
+- [ ] **The benchmark phase (BM-0..BM-E).** **UN-PARKED by owner ruling 2026-10-15 (recorded 2026-10-16): every other row in this section has now closed — X19 landed as the last gate; owner additionally sequenced a PRE-BENCH first (BENCHMARK.md §8, a 5×5 diagnostic), THEN BM-0.2. Originally PARKED by owner directive
   2026-10-15: fires ONLY after every other row in this section closes**
   (`specs/BENCHMARK.md`, written before any of them closed, so the plan
   cannot be reshaped after numbers exist). Reuse verdict against the two

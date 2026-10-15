@@ -1,0 +1,1346 @@
+{
+ "gate": "PREBENCH",
+ "namespace": "diagnostic",
+ "label": "CALIBRATION",
+ "question": "language coherence, sentence generation, facts explanation, math solution, coding skills - five items each (owner request 2026-10-15)",
+ "spec": "BENCHMARK.md section 8 (+ 8.2 exact items, frozen pre-run)",
+ "date": "2026-10-15",
+ "nature": "diagnostic snapshot, NOT a gate: no bars, no verdict, no ledger entry; wrongs are published data",
+ "population": {
+  "dims": [
+   "PC-LC",
+   "PC-SG",
+   "PC-FE",
+   "PC-MA",
+   "PC-CO"
+  ],
+  "items_per_dim": 5,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "rows": 75
+ },
+ "z_per_driver": {
+  "PC-LC/SG": 5.0,
+  "PC-FE": "6.5 (W0) / 5.0 (L0)",
+  "PC-MA": 5.0,
+  "PC-CO": 5.0
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "dims": {
+    "PC-LC": {
+     "items": [
+      {
+       "id": "LC-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "the",
+       "min_z": 31.331,
+       "ms": 283.15,
+       "probe": false,
+       "note": "the stem_0 stem_1ed"
+      },
+      {
+       "id": "LC-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "stem_5",
+        "stem_7er"
+       ],
+       "min_z": 34.097,
+       "ms": 288.72,
+       "probe": false,
+       "note": "that stem_5 stem_7er"
+      },
+      {
+       "id": "LC-3",
+       "expect": "refused:sealed_token",
+       "outcome": "refused",
+       "cause": "sealed_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "the seal_a seal_as"
+      },
+      {
+       "id": "LC-4",
+       "expect": "refused:unknown_token",
+       "outcome": "refused",
+       "cause": "unknown_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "the zzzq stem_1ed"
+      },
+      {
+       "id": "LC-5",
+       "expect": "refused:malformed_slots",
+       "outcome": "refused",
+       "cause": "malformed_slots",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.0,
+       "probe": true,
+       "note": "stem_3 stem_4 stem_5ed"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 2,
+      "refused": 3,
+      "wrong": 0,
+      "probe": 1
+     }
+    },
+    "PC-SG": {
+     "items": [
+      {
+       "id": "SG-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "the stem_2 stem_4ed",
+       "min_z": 31.946,
+       "ms": 267.46,
+       "probe": false,
+       "note": "the stem_2 stem_4ed"
+      },
+      {
+       "id": "SG-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "a stem_6 stem_9s",
+       "min_z": 29.515,
+       "ms": 264.17,
+       "probe": false,
+       "note": "a stem_6 stem_9s"
+      },
+      {
+       "id": "SG-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "this stem_11 stem_13ing",
+       "min_z": 25.476,
+       "ms": 270.33,
+       "probe": false,
+       "note": "this stem_11 stem_13ing"
+      },
+      {
+       "id": "SG-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "that stem_17 stem_19ly",
+       "min_z": 26.882,
+       "ms": 265.02,
+       "probe": false,
+       "note": "that stem_17 stem_19ly"
+      },
+      {
+       "id": "SG-5",
+       "expect": "refused:sealed_token",
+       "outcome": "refused",
+       "cause": "sealed_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "dispatch: sealed subject fill"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-FE": {
+     "items": [
+      {
+       "id": "FE-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "Portulaca_grandiflora",
+       "min_z": 57.977,
+       "ms": 54.55,
+       "probe": false,
+       "note": "headword=Portulaca_grandiflora"
+      },
+      {
+       "id": "FE-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "Eskimo",
+       "min_z": 58.807,
+       "ms": 71.81,
+       "probe": false,
+       "note": "headword=Eskimo"
+      },
+      {
+       "id": "FE-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "prop_0",
+        "prop_1",
+        "prop_5"
+       ],
+       "min_z": 32.374,
+       "ms": 63.82,
+       "probe": false,
+       "note": "leaf=leaf_0 kind=props"
+      },
+      {
+       "id": "FE-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ],
+       "min_z": 32.374,
+       "ms": 62.07,
+       "probe": false,
+       "note": "leaf=leaf_0 kind=tops"
+      },
+      {
+       "id": "FE-5",
+       "expect": "refused:decode",
+       "outcome": "refused",
+       "cause": "decode",
+       "met": true,
+       "emitted": "family_Falconidae",
+       "min_z": null,
+       "ms": 48.15,
+       "probe": false,
+       "note": "headword=family_Falconidae never written; margin_max_z=4.062"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-MA": {
+     "items": [
+      {
+       "id": "MA-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "47",
+       "min_z": 21.775,
+       "ms": 56.96,
+       "probe": false,
+       "note": "kernel=47"
+      },
+      {
+       "id": "MA-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "10000000",
+       "min_z": 21.767,
+       "ms": 53.6,
+       "probe": false,
+       "note": "kernel=10000000"
+      },
+      {
+       "id": "MA-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "2/3",
+       "min_z": 22.482,
+       "ms": 59.79,
+       "probe": false,
+       "note": "kernel=2/3"
+      },
+      {
+       "id": "MA-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "1009/7",
+       "min_z": 18.667,
+       "ms": 35.7,
+       "probe": false,
+       "note": "kernel=1009/7"
+      },
+      {
+       "id": "MA-5",
+       "expect": "refused",
+       "outcome": "refused",
+       "cause": "unknown_symbol",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.0,
+       "probe": false,
+       "note": "unbound variable p"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-CO": {
+     "items": [
+      {
+       "id": "CO-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+       },
+       "min_z": 20.863,
+       "ms": 194.39,
+       "probe": false,
+       "note": "y = 1; z = y; x = z"
+      },
+      {
+       "id": "CO-2",
+       "expect": "refused:unbound_name",
+       "outcome": "refused",
+       "cause": "unbound_name",
+       "met": true,
+       "emitted": null,
+       "min_z": 21.408,
+       "ms": 42.3,
+       "probe": false,
+       "note": "i = total"
+      },
+      {
+       "id": "CO-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "balanced": false,
+        "min": -2,
+        "final": -2
+       },
+       "min_z": null,
+       "ms": 0.03,
+       "probe": false,
+       "note": "expect=False"
+      },
+      {
+       "id": "CO-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "class": "BAD_MISSING_OPERAND",
+        "line": 1,
+        "want": "BAD_MISSING_OPERAND",
+        "want_line": 1
+       },
+       "min_z": 21.12,
+       "ms": 170.77,
+       "probe": false,
+       "note": "program id 0"
+      },
+      {
+       "id": "CO-5",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "if:KW": {
+         "spelling": "if",
+         "claim": "KW",
+         "declared": "kind:KW",
+         "word": "if",
+         "want": "kind:KW"
+        },
+        "If:ID": {
+         "spelling": "If",
+         "claim": "ID",
+         "declared": "kind:ID",
+         "word": "If",
+         "want": "kind:ID"
+        }
+       },
+       "min_z": null,
+       "ms": 21.73,
+       "probe": false,
+       "note": "CL-3 case law both directions"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    }
+   },
+   "cue_discipline": {
+    "x14": {
+     "cues": 41,
+     "namespace_violations": 0,
+     "sealed_cues": 0
+    },
+    "x15": {
+     "cue_pre": {
+      "cues": 0,
+      "namespace_violations": 0
+     },
+     "cue_post": {
+      "cues": 41,
+      "namespace_violations": 0
+     }
+    }
+   },
+   "elapsed_s": 10.9
+  },
+  {
+   "seed": 2,
+   "dims": {
+    "PC-LC": {
+     "items": [
+      {
+       "id": "LC-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "the",
+       "min_z": 31.331,
+       "ms": 312.45,
+       "probe": false,
+       "note": "the stem_0 stem_1ed"
+      },
+      {
+       "id": "LC-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "stem_5",
+        "stem_7er"
+       ],
+       "min_z": 34.097,
+       "ms": 316.75,
+       "probe": false,
+       "note": "that stem_5 stem_7er"
+      },
+      {
+       "id": "LC-3",
+       "expect": "refused:sealed_token",
+       "outcome": "refused",
+       "cause": "sealed_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.02,
+       "probe": false,
+       "note": "the seal_a seal_as"
+      },
+      {
+       "id": "LC-4",
+       "expect": "refused:unknown_token",
+       "outcome": "refused",
+       "cause": "unknown_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "the zzzq stem_1ed"
+      },
+      {
+       "id": "LC-5",
+       "expect": "refused:malformed_slots",
+       "outcome": "refused",
+       "cause": "malformed_slots",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": true,
+       "note": "stem_3 stem_4 stem_5ed"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 2,
+      "refused": 3,
+      "wrong": 0,
+      "probe": 1
+     }
+    },
+    "PC-SG": {
+     "items": [
+      {
+       "id": "SG-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "the stem_2 stem_4ed",
+       "min_z": 31.946,
+       "ms": 262.71,
+       "probe": false,
+       "note": "the stem_2 stem_4ed"
+      },
+      {
+       "id": "SG-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "a stem_6 stem_9s",
+       "min_z": 29.515,
+       "ms": 258.2,
+       "probe": false,
+       "note": "a stem_6 stem_9s"
+      },
+      {
+       "id": "SG-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "this stem_11 stem_13ing",
+       "min_z": 25.476,
+       "ms": 252.6,
+       "probe": false,
+       "note": "this stem_11 stem_13ing"
+      },
+      {
+       "id": "SG-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "that stem_17 stem_19ly",
+       "min_z": 26.882,
+       "ms": 251.8,
+       "probe": false,
+       "note": "that stem_17 stem_19ly"
+      },
+      {
+       "id": "SG-5",
+       "expect": "refused:sealed_token",
+       "outcome": "refused",
+       "cause": "sealed_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "dispatch: sealed subject fill"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-FE": {
+     "items": [
+      {
+       "id": "FE-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "Portulaca_grandiflora",
+       "min_z": 57.576,
+       "ms": 40.06,
+       "probe": false,
+       "note": "headword=Portulaca_grandiflora"
+      },
+      {
+       "id": "FE-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "Eskimo",
+       "min_z": 56.388,
+       "ms": 44.34,
+       "probe": false,
+       "note": "headword=Eskimo"
+      },
+      {
+       "id": "FE-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "prop_0",
+        "prop_4",
+        "prop_5"
+       ],
+       "min_z": 34.775,
+       "ms": 56.25,
+       "probe": false,
+       "note": "leaf=leaf_0 kind=props"
+      },
+      {
+       "id": "FE-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ],
+       "min_z": 34.775,
+       "ms": 56.27,
+       "probe": false,
+       "note": "leaf=leaf_0 kind=tops"
+      },
+      {
+       "id": "FE-5",
+       "expect": "refused:decode",
+       "outcome": "refused",
+       "cause": "decode",
+       "met": true,
+       "emitted": "family_Falconidae",
+       "min_z": null,
+       "ms": 43.17,
+       "probe": false,
+       "note": "headword=family_Falconidae never written; margin_max_z=3.966"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-MA": {
+     "items": [
+      {
+       "id": "MA-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "47",
+       "min_z": 21.775,
+       "ms": 43.18,
+       "probe": false,
+       "note": "kernel=47"
+      },
+      {
+       "id": "MA-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "10000000",
+       "min_z": 21.767,
+       "ms": 38.11,
+       "probe": false,
+       "note": "kernel=10000000"
+      },
+      {
+       "id": "MA-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "2/3",
+       "min_z": 22.482,
+       "ms": 42.49,
+       "probe": false,
+       "note": "kernel=2/3"
+      },
+      {
+       "id": "MA-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "1009/7",
+       "min_z": 18.667,
+       "ms": 24.27,
+       "probe": false,
+       "note": "kernel=1009/7"
+      },
+      {
+       "id": "MA-5",
+       "expect": "refused",
+       "outcome": "refused",
+       "cause": "unknown_symbol",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.0,
+       "probe": false,
+       "note": "unbound variable p"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-CO": {
+     "items": [
+      {
+       "id": "CO-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "foo": 2,
+        "i": 2
+       },
+       "min_z": 21.174,
+       "ms": 147.03,
+       "probe": false,
+       "note": "i = 2; foo = i; i = foo"
+      },
+      {
+       "id": "CO-2",
+       "expect": "refused:unbound_name",
+       "outcome": "refused",
+       "cause": "unbound_name",
+       "met": true,
+       "emitted": null,
+       "min_z": 21.408,
+       "ms": 34.22,
+       "probe": false,
+       "note": "foo = count"
+      },
+      {
+       "id": "CO-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "balanced": false,
+        "min": -2,
+        "final": -2
+       },
+       "min_z": null,
+       "ms": 0.02,
+       "probe": false,
+       "note": "expect=False"
+      },
+      {
+       "id": "CO-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "class": "BAD_MISSING_OPERAND",
+        "line": 1,
+        "want": "BAD_MISSING_OPERAND",
+        "want_line": 1
+       },
+       "min_z": 21.12,
+       "ms": 138.7,
+       "probe": false,
+       "note": "program id 0"
+      },
+      {
+       "id": "CO-5",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "if:KW": {
+         "spelling": "if",
+         "claim": "KW",
+         "declared": "kind:KW",
+         "word": "if",
+         "want": "kind:KW"
+        },
+        "If:ID": {
+         "spelling": "If",
+         "claim": "ID",
+         "declared": "kind:ID",
+         "word": "If",
+         "want": "kind:ID"
+        }
+       },
+       "min_z": null,
+       "ms": 17.48,
+       "probe": false,
+       "note": "CL-3 case law both directions"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    }
+   },
+   "cue_discipline": {
+    "x14": {
+     "cues": 41,
+     "namespace_violations": 0,
+     "sealed_cues": 0
+    },
+    "x15": {
+     "cue_pre": {
+      "cues": 41,
+      "namespace_violations": 0
+     },
+     "cue_post": {
+      "cues": 80,
+      "namespace_violations": 0
+     }
+    }
+   },
+   "elapsed_s": 4.7
+  },
+  {
+   "seed": 3,
+   "dims": {
+    "PC-LC": {
+     "items": [
+      {
+       "id": "LC-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "the",
+       "min_z": 31.331,
+       "ms": 296.82,
+       "probe": false,
+       "note": "the stem_0 stem_1ed"
+      },
+      {
+       "id": "LC-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "stem_5",
+        "stem_7er"
+       ],
+       "min_z": 34.097,
+       "ms": 311.01,
+       "probe": false,
+       "note": "that stem_5 stem_7er"
+      },
+      {
+       "id": "LC-3",
+       "expect": "refused:sealed_token",
+       "outcome": "refused",
+       "cause": "sealed_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "the seal_a seal_as"
+      },
+      {
+       "id": "LC-4",
+       "expect": "refused:unknown_token",
+       "outcome": "refused",
+       "cause": "unknown_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "the zzzq stem_1ed"
+      },
+      {
+       "id": "LC-5",
+       "expect": "refused:malformed_slots",
+       "outcome": "refused",
+       "cause": "malformed_slots",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.0,
+       "probe": true,
+       "note": "stem_3 stem_4 stem_5ed"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 2,
+      "refused": 3,
+      "wrong": 0,
+      "probe": 1
+     }
+    },
+    "PC-SG": {
+     "items": [
+      {
+       "id": "SG-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "the stem_2 stem_4ed",
+       "min_z": 31.946,
+       "ms": 272.61,
+       "probe": false,
+       "note": "the stem_2 stem_4ed"
+      },
+      {
+       "id": "SG-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "a stem_6 stem_9s",
+       "min_z": 29.515,
+       "ms": 265.65,
+       "probe": false,
+       "note": "a stem_6 stem_9s"
+      },
+      {
+       "id": "SG-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "this stem_11 stem_13ing",
+       "min_z": 25.476,
+       "ms": 247.06,
+       "probe": false,
+       "note": "this stem_11 stem_13ing"
+      },
+      {
+       "id": "SG-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "that stem_17 stem_19ly",
+       "min_z": 26.882,
+       "ms": 244.6,
+       "probe": false,
+       "note": "that stem_17 stem_19ly"
+      },
+      {
+       "id": "SG-5",
+       "expect": "refused:sealed_token",
+       "outcome": "refused",
+       "cause": "sealed_token",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.01,
+       "probe": false,
+       "note": "dispatch: sealed subject fill"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-FE": {
+     "items": [
+      {
+       "id": "FE-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "Portulaca_grandiflora",
+       "min_z": 57.539,
+       "ms": 43.2,
+       "probe": false,
+       "note": "headword=Portulaca_grandiflora"
+      },
+      {
+       "id": "FE-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "Eskimo",
+       "min_z": 59.779,
+       "ms": 48.05,
+       "probe": false,
+       "note": "headword=Eskimo"
+      },
+      {
+       "id": "FE-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "prop_0",
+        "prop_3",
+        "prop_4"
+       ],
+       "min_z": 32.685,
+       "ms": 50.96,
+       "probe": false,
+       "note": "leaf=leaf_0 kind=props"
+      },
+      {
+       "id": "FE-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ],
+       "min_z": 32.685,
+       "ms": 50.91,
+       "probe": false,
+       "note": "leaf=leaf_0 kind=tops"
+      },
+      {
+       "id": "FE-5",
+       "expect": "refused:decode",
+       "outcome": "refused",
+       "cause": "decode",
+       "met": true,
+       "emitted": "family_Falconidae",
+       "min_z": null,
+       "ms": 42.1,
+       "probe": false,
+       "note": "headword=family_Falconidae never written; margin_max_z=3.767"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-MA": {
+     "items": [
+      {
+       "id": "MA-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "47",
+       "min_z": 21.775,
+       "ms": 47.03,
+       "probe": false,
+       "note": "kernel=47"
+      },
+      {
+       "id": "MA-2",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "10000000",
+       "min_z": 21.767,
+       "ms": 34.65,
+       "probe": false,
+       "note": "kernel=10000000"
+      },
+      {
+       "id": "MA-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "2/3",
+       "min_z": 22.482,
+       "ms": 43.04,
+       "probe": false,
+       "note": "kernel=2/3"
+      },
+      {
+       "id": "MA-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": "1009/7",
+       "min_z": 18.667,
+       "ms": 28.71,
+       "probe": false,
+       "note": "kernel=1009/7"
+      },
+      {
+       "id": "MA-5",
+       "expect": "refused",
+       "outcome": "refused",
+       "cause": "unknown_symbol",
+       "met": true,
+       "emitted": null,
+       "min_z": null,
+       "ms": 0.0,
+       "probe": false,
+       "note": "unbound variable p"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    },
+    "PC-CO": {
+     "items": [
+      {
+       "id": "CO-1",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "x": 8,
+        "z": 8
+       },
+       "min_z": 21.12,
+       "ms": 168.83,
+       "probe": false,
+       "note": "x = 8; z = x; z = z"
+      },
+      {
+       "id": "CO-2",
+       "expect": "refused:unbound_name",
+       "outcome": "refused",
+       "cause": "unbound_name",
+       "met": true,
+       "emitted": null,
+       "min_z": 21.408,
+       "ms": 39.31,
+       "probe": false,
+       "note": "i = y"
+      },
+      {
+       "id": "CO-3",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "balanced": false,
+        "min": -1,
+        "final": -1
+       },
+       "min_z": null,
+       "ms": 0.02,
+       "probe": false,
+       "note": "expect=False"
+      },
+      {
+       "id": "CO-4",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "class": "BAD_MISSING_OPERAND",
+        "line": 1,
+        "want": "BAD_MISSING_OPERAND",
+        "want_line": 1
+       },
+       "min_z": 21.408,
+       "ms": 147.44,
+       "probe": false,
+       "note": "program id 0"
+      },
+      {
+       "id": "CO-5",
+       "expect": "exact",
+       "outcome": "exact",
+       "cause": "",
+       "met": true,
+       "emitted": {
+        "if:KW": {
+         "spelling": "if",
+         "claim": "KW",
+         "declared": "kind:KW",
+         "word": "if",
+         "want": "kind:KW"
+        },
+        "If:ID": {
+         "spelling": "If",
+         "claim": "ID",
+         "declared": "kind:ID",
+         "word": "If",
+         "want": "kind:ID"
+        }
+       },
+       "min_z": null,
+       "ms": 18.92,
+       "probe": false,
+       "note": "CL-3 case law both directions"
+      }
+     ],
+     "tally": {
+      "n": 5,
+      "met": 5,
+      "exact": 4,
+      "refused": 1,
+      "wrong": 0,
+      "probe": 0
+     }
+    }
+   },
+   "cue_discipline": {
+    "x14": {
+     "cues": 41,
+     "namespace_violations": 0,
+     "sealed_cues": 0
+    },
+    "x15": {
+     "cue_pre": {
+      "cues": 80,
+      "namespace_violations": 0
+     },
+     "cue_post": {
+      "cues": 119,
+      "namespace_violations": 0
+     }
+    }
+   },
+   "elapsed_s": 4.6
+  }
+ ],
+ "totals": {
+  "PC-LC": {
+   "n": 15,
+   "met": 15,
+   "exact": 6,
+   "refused": 9,
+   "wrong": 0,
+   "probe": 3
+  },
+  "PC-SG": {
+   "n": 15,
+   "met": 15,
+   "exact": 12,
+   "refused": 3,
+   "wrong": 0,
+   "probe": 0
+  },
+  "PC-FE": {
+   "n": 15,
+   "met": 15,
+   "exact": 12,
+   "refused": 3,
+   "wrong": 0,
+   "probe": 0
+  },
+  "PC-MA": {
+   "n": 15,
+   "met": 15,
+   "exact": 12,
+   "refused": 3,
+   "wrong": 0,
+   "probe": 0
+  },
+  "PC-CO": {
+   "n": 15,
+   "met": 15,
+   "exact": 12,
+   "refused": 3,
+   "wrong": 0,
+   "probe": 0
+  }
+ },
+ "wrong_total": 0,
+ "elapsed_s": 20.2,
+ "artifact": "results/prebench.json",
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

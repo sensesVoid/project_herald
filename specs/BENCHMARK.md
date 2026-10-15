@@ -168,3 +168,115 @@ EXIT CONDITION (all three, then the numbers become quotable):
 | BM-0.2 | harness + corpus copy + frozen configs/manifests | when CHECKLIST §2 empties | ~half a session |
 | BM-0.3 | dry run, CALIBRATION label, SCORECARD emitted | after BM-0.2 | ≤ 25 min |
 | BM-1 | refinement loop iterations (failing suite only) | post-deliverables | ≤ 25 min/battery |
+| BM-P | **pre-bench**: 5 dimensions × 5 items capability snapshot (diagnostic, §8) | owner sequencing 2026-10-15: **BEFORE BM-0.2** | minutes |
+
+**BM-P ran 2026-10-16 → DONE** (`experiments/prebench.py`, `results/prebench.json`):
+**75/75 rows met, wrong 0**, smoke 25/25, 20.2 s — CALIBRATION, no verdict, no
+ledger entry (§8's nature rule). One disclosed post-run reporting repair
+(CO-5 detail keys `if`/`If` → `if:KW`/`If:ID` for PowerShell's case-insensitive
+JSON reader; probe, expectation and grading unchanged; run-1 preserved at
+`.artifacts/prebench_run1_casekeys.json`). Sequencing now: **BM-0.2**.
+
+
+## 8. Pre-bench — the five-question capability snapshot (owner request; frozen BEFORE any runner exists)
+
+**Owner ruling (2026-10-15, recorded at un-parking):** *"before we proceed with
+proper benchmark, let's conduct a pre-bench to measure its language coherence
+response, it's sentence generation, facts explanation, math solution and coding
+skills... Maybe 5 items for each."* Sequencing: the pre-bench runs BEFORE
+BM-0.2. It does not un-park, amend or loosen anything by itself.
+
+**Nature (frozen):** a DIAGNOSTIC snapshot, **not a gate**: no goal.md bars, no
+PASS/FAIL verdict, no ledger `goal_gates` entry. Every number carries the
+**CALIBRATION** label (§4 G5) and its artifact path (G6). Wrong answers are
+**published data** (the NO-ACTION precedent: wrongs measured, never hidden),
+not gate failures. Anything this result motivates is repaired only as a
+pre-registered gate (§6's last law), never as a doc edit.
+
+**Freeze proof:** at freeze, `experiments/prebench.py` does not exist (absence
+proof, the GAP-10 form the gates use). §8 may be amended only until the first
+pre-bench run produces data; after that, amendments are forbidden.
+
+**Population (frozen):** exactly 5 dimensions × 5 items = 25 items; seeds
+(1, 2, 3) — worlds are seed-built exactly as in the gates; per-item
+expectations are frozen with the item (a no-bar diagnostic still freezes its
+questions before its answers exist).
+
+| dim | question | what is measured | machinery (imported verbatim — no suite-special code) | item rule (frozen) |
+|---|---|---|---|---|
+| **PC-LC** language coherence response | does it parse-and-answer well-formed input and REFUSE ill-formed input with the declared cause? | comprehension + refusal discipline on coherence probes | X14's comprehension path + frozen tokenizer (derivation 47.x), P0's dictionary clay | 2 well-formed novel sentences drawn from P0's closed grammar by sha256 rank (comprehension exact + one QA each from the four frozen Q forms); 2 ill-formed probes (a sealed name; a token outside the grammar) expected `sealed_token` / `unknown_token`; 1 determiner-law probe expected to refuse by the frozen det-law — **flagged PROBE**: its expectation comes from the tokenizer's frozen law, and if it comprehends instead, that is published data |
+| **PC-SG** sentence generation | can it produce a well-formed NOVEL sentence from frozen slots and validate its own output? | production + self round-trip | P0's compose path (the landed production law), X14's string round-trip validator | 4 novel fill-combinations composed through P0, each validated by fresh re-decode + exact surface round-trip; 1 refusal item (sealed/unknown fill refused at dispatch, 0 cues) |
+| **PC-FE** facts explanation | does it retrieve stored facts exactly and refuse unstored ones? | dictionary + rule-fact recall | W0's dictionary machinery (recipe/read path), L0's rule query | 2 dictionary lookups (headwords drawn from W0's 800 by sha256 rank, definition recall exact); 1 L0 rule-derived conclusion (leaf → mid → prop, exact); 1 refusal: a word outside the dictionary drawn from E0-minus-W0, expected `unknown` with 0 cues |
+| **PC-MA** math solution | does it solve short expressions exactly and refuse undeclared input? **Honest label: mode A — the kernel computes, the clay orchestrates.** | arithmetic/algebra pipeline exactness | X2's expression builders + `mode_a` (the landed driver, unchanged) | 1 order-of-operations arithmetic; 1 multi-digit addition with carry; 1 one-step algebra solve; 1 division/fraction evaluation; 1 refusal probe (sealed operator or unbound variable, declared cause); expected values by X2's own kernel truth |
+| **PC-CO** coding skills | does it read code correctly: kinds, balance, execution state, bugs? | program comprehension (X15's landed rungs) | X15's kind table, balance counter, env tracer, bug classifier | 1 predict-output of a 3-line env program (exact); 1 use-before-declare (declared `unbound_name`); 1 balance judgment on an unbalanced snippet (exact class); 1 single-bug program (class + LOCATE line exact, from the 8-class taxonomy); 1 dual-kind token case (`for` as KW and as ID, case law exact both directions) |
+
+**Grading (frozen):** exact-match per item against the frozen expectation;
+refusals graded by DECLARED CAUSE (never "refused-ish"); min z published per
+clay read; per-item row (status / cause / emitted / min z / ms) and a
+per-dimension tally (exact / refused / wrong / probe-flag) over 3 seeds; the
+score IS the table — **no aggregate threshold, no verdict**.
+
+**Not measured (frozen):** free-form prose beyond P0's closed grammar (no
+synthesis path exists — mode A); code generation beyond X15's landed line
+families (this snapshot measures READING, not writing); latency beyond ms
+published per item (no budget bar); truth of facts (exactness against the
+stored answer only); benchmark-suite statistics (BM-0.3's job, not this).
+
+**Runners and artifacts (named before they exist):**
+
+| item | path |
+|---|---|
+| pre-bench runner | `experiments/prebench.py` (with `--smoke` → `results/prebench_smoke.json`) |
+| results | `results/prebench.json` |
+| ledger | **NONE** — not a gate, by §8's nature rule |
+
+### 8.1 Amendment log (append before the first run, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created. Dimensions, 5-item counts, machinery, selection rules, grading, not-measured list and runner names all frozen; `experiments/prebench.py` absent. | owner request recorded at un-parking; no runner exists yet |
+
+### 8.2 Exact items (appended BEFORE any runner ran — no data existed to protect)
+
+**Four corrections, all pre-run:** (1) §8's FE row lists 2 lookups + 1 L0 + 1
+refusal = 4; the fifth FE item is the SECOND L0 conclusion kind, so FE = 2
+dictionary lookups + L0 `props` + L0 `tops` + 1 refusal = 5. (2) §8's CO-5
+example word corrected: the landed CL-3 dual-kind case law is **`if`(KW) /
+`If`(ID)** — the taught table gives `for` only its KW reading, so "both
+directions" runs on `if`/`If`. (3) FE runs on ONE in-memory clay holding only
+the drawn entries, through W0's entry recipe/write/read path verbatim
+(`content`, `fields_to_vectors`, `key:<headword>` addressing, raw decode at
+z 0.0 then `classify_offline` at 6.5); sharding is W0's own gate question, not
+this snapshot's. (4) SG's refusal item is graded through X14's string-side
+`dispatch` (zero cues by construction, asserted by cue-log delta) — the one
+deliberate SG↔LC crossover, declared.
+
+| dim | # | exact item (frozen) | expectation |
+|---|---|---|---|
+| PC-LC | LC-1 | `(det, subj, vstem, rule) = ("the", stems[0], stems[1], 0)`, verb-stem index bumped +1 (mod 40) until the tuple is NOT among the seed's 150 drawn sentences; `comprehend` at sid 9001, then QA `det_of` | comprehension exact AND QA exact = the determiner |
+| PC-LC | LC-2 | `("that", stems[5], stems[7], 3)` with the same novelty bump; comprehend sid 9002, QA `subj_verb` (qarg = subject) | comprehension exact AND QA exact = (subject, `stem_7er`-form verb) |
+| PC-LC | LC-3 | `the seal_a seal_as` | refused `sealed_token`, reads 0 |
+| PC-LC | LC-4 | `the zzzq stem_1ed` | refused `unknown_token` |
+| PC-LC | LC-5 | `stem_3 stem_4 stem_5ed` — **PROBE** | refused `malformed_slots` (det-law: known non-determiner in slot 1); if it comprehends instead, that is published data |
+| PC-SG | SG-1..4 | novel fills at `p0-sent:` ids 9501–9504: (`the`,`stem_2`,`stem_4`,rule 0), (`a`,`stem_6`,`stem_9`,rule 1), (`this`,`stem_11`,`stem_13`,rule 2), (`that`,`stem_17`,`stem_19`,rule 5), each verb-stem bumped for novelty vs the seed's 150; `produce` + string round-trip via `comprehend` | produce verdict exact, surface `[det, subj, stem+suffix]`, round-trip comprehension exact |
+| PC-SG | SG-5 | dispatch `the seal_b stem_1s` | refused `sealed_token`, cue-log delta 0 |
+| PC-FE | FE-1,2 | the two lowest `sha256("<h>\|prebench-fe")` ranks in W0's 800-headword population; entries written with W0's own recipe; raw decode vs `content(i,…)` truth | `classify_offline` exact at 6.5 |
+| PC-FE | FE-3 | L0 `props` conclusion for `leafs[0]` (20-leaf world, seed-drawn population) | query verdict exact |
+| PC-FE | FE-4 | L0 `tops` conclusion for `leafs[0]` | query verdict exact |
+| PC-FE | FE-5 | third-ranked headword, key NEVER written, decoded | refused, cause `decode`, margin (max z) published |
+| PC-MA | MA-1 | `add(mul(7,6),5)` | exact; emitted = kernel truth 47 |
+| PC-MA | MA-2 | `add(9999999,1)` (carry family) | exact; 10000000 |
+| PC-MA | MA-3 | `solve_linear(3,5,x)` = `fdiv(sub(x,5),3)` at x=7 | exact; kernel truth 2/3 |
+| PC-MA | MA-4 | `fdiv(1009,7)` | exact; 1009/7 |
+| PC-MA | MA-5 | `add(V(p),5)` — unbound variable | refused, declared cause published (structural-scan or `decode`) |
+| PC-CO | CO-1 | first 3-statement `copy` trace from `env_traces(seed)` | `execute_trace` returns the expected register exactly |
+| PC-CO | CO-2 | first `unbound` trace (`b = a`, `a` undeclared) | refused `unbound_name` |
+| PC-CO | CO-3 | first UNBALANCED stream from `balance_streams(seed,120)` (fallback: first balanced, flagged PROBE) | executed counter agrees (got == expect) |
+| PC-CO | CO-4 | first bugged program from `debug_programs(seed)` (id 0: `BAD_MISSING_OPERAND`) | verdict `bug`, class exact, LOCATE line exact |
+| PC-CO | CO-5 | case law both directions: `if`→KW, `If`→ID via `kind_of` + `read_token` | both exact |
+
+Z per driver (each module's landed verdict bar): LC/SG 5.0 (X14/P0), FE 6.5
+(W0) + 5.0 (L0), MA 5.0 (X2), CO 5.0 (X15). Truths for MA-1..4 are X2's own
+kernel `ev(node, VS)` (§8's frozen rule); MA-5 needs none (refusal expected).
+
+
