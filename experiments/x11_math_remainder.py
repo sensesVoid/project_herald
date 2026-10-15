@@ -850,13 +850,6 @@ def run() -> int:
                 "min_z": d["min_z_overall"]}
         s["diagnostics"] = diag
         per_seed.append(s)
-    for s in per_seed:
-        fails = [k for k, v in s["bars"].items() if not v]
-        print(f"  seed {s['seed']}: wrong {s['wrong']} | served "
-              f"{s['served_from_clay']} | neg_stored {s['neg_stored']} | "
-              f"min z {s['min_z_overall']} | flips diff/limit "
-              f"{s['diff_mutation_flips']}/{s['limit_mutation_flips']} | "
-              f"bars failing {fails or 0} | {s['elapsed_s']}s", flush=True)
     bars = {k: all(s["bars"][k] for s in per_seed)
             for k in per_seed[0]["bars"]}
     overall = all(bars.values())
@@ -912,6 +905,13 @@ def run() -> int:
     led["goal_gates"]["X11"] = result
     with open(ledger, "w", encoding="utf-8") as fh:
         json.dump(led, fh, indent=2)
+    # prints AFTER both writes: a formatting bug must never cost the run
+    for s in per_seed:
+        fails = [k for k, v in s["bars"].items() if not v]
+        print(f"  seed {s['seed']}: wrong {s['wrong']} | served "
+              f"{s['served_from_clay']} | neg_stored {s['neg_stored']} | "
+              f"min z {s['min_z_overall']} | bars failing "
+              f"{fails or 0} | {s['elapsed_s']}s", flush=True)
     print(f"\nX11 {'PASS' if overall else 'FAIL'} - bars failing "
           f"{[k for k, v in bars.items() if not v] or 0} | elapsed "
           f"{result['elapsed_s']}s")

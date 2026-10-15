@@ -556,7 +556,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   runner, which cues after uninstall and reads erased rows — X5's record is
   untouched and the ordering difference is published for the user to scope.
 
-- [ ] **X10 — the signed store (X8's named limitation: the pre-X4
+- [x] **X10 — the signed store (X8's named limitation: the pre-X4
   non-negative guard blocked the spine-recall saving).** **PRE-REGISTERED
   2026-10-15** (`derivation.md` §43, bars X10-1..X10-8; runner
   `experiments/x10_signed_store.py` named, **none written**): remove the
@@ -613,7 +613,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   round-trip; negative prior results now store and recall. **What is still out
   is the depth × operator cross**, which this unblocks — **now CLOSED by X7 (2026-10-15)**.
 - [x] ~~**Depth × operator axes crossed**~~ **CLOSED 2026-10-15 — gate X7**, run as one gate with the two questions in separate arms (X4's dilution warning honoured): MUL-CAP/MUL-WALL carry the capability and width-representation question (small-pool arm demanded exact through 64; wall arm located the refusal onset), FDIV carries the zero-divisor question with the landed `mode_a` refusal given 24 real depth instances. fdiv's zero-divisor policy is answer-as-refuse with the declared cause; rational prior results stay out (integral-only store, disclosed §40.7).
-- [ ] **X11 — `2×2` systems, transcendental derivatives, limits at a point**
+- [x] **X11 — `2×2` systems, transcendental derivatives, limits at a point**
   — the declared out-of-scope remainder of PLAN §6.2, plus rational prior
   results (a `Fraction` is still not a digit row, so it refuses).
   **PRE-REGISTERED 2026-10-15** (`derivation.md` §44, bars X11-1..X11-9;
@@ -630,8 +630,25 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   (SHA-addressed `fn:<name>` rows); rule sets are KERNEL-side (posture A —
   no clay-stored rules); the store is X7's signed path verbatim, never
   `write_number`. Smoke must mutation-flip both truth paths BEFORE any
-  verdict (non-flipping mutation = gate does not run); rule-9 zero-instance
-  clauses on the singular, pole and rational halves.
+  verdict (non-flipping mutation = gate does not run); rule-9 zero-instance  clauses on the singular, pole and rational halves.
+  **LANDED 2026-10-15: ✓ PASS, all nine bars, 3 seeds** (`experiments/x11_math_remainder.py`,
+  smoke 18/18 first with BOTH truth mutations flipping (DIFF 12/12, LIMIT
+  10/12 — the 2 poles correctly unaffected), verdict exit 0, 59.4 s;
+  `results/x11_math_remainder.json`, ledger `goal_gates.X11`, box ticked in
+  clay.md §6.6; derivation §44.7 outcome row). **wrong 0 and no partial
+  emissions** — the only non-exact verdicts across 174 records are the
+  declared `zero_divisor` (singulars 2/2 per seed) and `pole` (poles 2/2 per
+  seed), emitted null. **F1 10/10 exact per seed with the both-equations
+  substitution check 30/30** and ≥1 solution served from the store per seed;
+  **F2 12/12 sig-exact** (decoded reconstruction vs raw-tree DIFF, identical
+  canonical sigs); **F3 10/10 exact** as Fractions; **fn rows 3/3 grounded
+  (z 23.8+) with 4/4 unwritten names refusing, 0 false accepts** (probe z
+  2.089–3.128, K1 tail published); **rationals 4/4 refuse `non_integral` with
+  the digest bit-identical and the address probe-refusing, while 8/8 integral
+  candidates store and read back exact (2/2 negatives through the signed
+  path)**; min z 18.756 vs 5.0, namespace violations 0, and the read-only
+  diagnostics at z 6.5 and 4.5 wrong 0 with every family unchanged.
+
 - [ ] **Clay-side multiplication or division.** Mode B is refuted for addition
   because the sum vector contains its operands. Multiplication is not a
   per-position operation at all, so nothing in this substrate routes it — worth

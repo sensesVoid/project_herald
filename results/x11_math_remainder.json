@@ -1,0 +1,4172 @@
+{
+ "gate": "X11",
+ "namespace": "goal_gates",
+ "question": "does the math remainder of PLAN 6.2 hold exact-or-refuse: 2x2 systems, transcendental derivatives, limits at a point, and the standing refusal of rational prior results?",
+ "spec": "derivation.md section 44 (bars X11-1..X11-9)",
+ "date": "2026-10-15",
+ "population": {
+  "f1_solv": 10,
+  "f1_sing": 2,
+  "f2": 12,
+  "f3": 12,
+  "f4_integral": 8,
+  "f4_rational": 4,
+  "unwritten_fn": [
+   "tan",
+   "log",
+   "sqrt",
+   "ln"
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "z_diag": [
+   6.5,
+   4.5
+  ],
+  "diagnostics_note": "run read-only after the store population (writes happen once, at z*)",
+  "truth_independence": "F2 decoded-reconstruction vs raw-tree DIFF; F3 decoded DAG vs frozen coefficient vectors; smoke mutations flip cases or the gate does not run"
+ },
+ "not_measured": [
+  "symbolic integration, series, Taylor forms; derivatives evaluated as numbers at points",
+  "systems beyond 2x2 (matrices are out of v0), ODEs, proof search",
+  "clay-stored derivation rules (L0/T-5 territory, not here)",
+  "negative literals as ATOMS (landmine stays closed)",
+  "eviction, churn or scheduling (the store is rebuilt per run)",
+  "cross-clay anything (single-clay gate by construction)",
+  "mode_a's serve path is X2's imported code and reads plain digits: only non-negative stored values are ever served through it; negatives are read back through read_res_value(signed=...) in F4's own readback"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "z": 5.0,
+   "fn_rows": {
+    "sin": {
+     "ok": true,
+     "min_z": 23.829,
+     "cues": 1
+    },
+    "cos": {
+     "ok": true,
+     "min_z": 25.576,
+     "cues": 1
+    },
+    "exp": {
+     "ok": true,
+     "min_z": 25.08,
+     "cues": 1
+    }
+   },
+   "fn_probes": {
+    "tan": {
+     "refused": true,
+     "min_z": 2.304
+    },
+    "log": {
+     "refused": true,
+     "min_z": 3.128
+    },
+    "sqrt": {
+     "refused": true,
+     "min_z": 2.888
+    },
+    "ln": {
+     "refused": true,
+     "min_z": 2.089
+    }
+   },
+   "rational": [
+    {
+     "label": "fdiv_1009_7",
+     "status": "exact",
+     "emitted": "1009/7",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.714,
+     "sig": "177213e09075f11f"
+    },
+    {
+     "label": "fdiv_12_9",
+     "status": "exact",
+     "emitted": "4/3",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 3.139,
+     "sig": "0ad43d67916a3f4f"
+    },
+    {
+     "label": "fdiv_89_7",
+     "status": "exact",
+     "emitted": "89/7",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.312,
+     "sig": "c420bd81f368a9a8"
+    },
+    {
+     "label": "fdiv_9973_89",
+     "status": "exact",
+     "emitted": "9973/89",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.274,
+     "sig": "c911557d42af0fb8"
+    }
+   ],
+   "integral": [
+    {
+     "label": "f1s1_x",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 1,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "add12_47",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 59,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "mul89_3",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 267,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "sub9973_4096",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 5877,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "add65535_1",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 65536,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "mul247_12",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 2964,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "neg_sub3_12",
+     "status": "exact",
+     "verdict": "stored",
+     "value": -9,
+     "signed": true,
+     "readback_exact": true
+    },
+    {
+     "label": "neg_sub47_89",
+     "status": "exact",
+     "verdict": "stored",
+     "value": -42,
+     "signed": true,
+     "readback_exact": true
+    }
+   ],
+   "neg_stored": 2,
+   "f1_systems": [
+    {
+     "id": 0,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "1",
+     "y_hat": "2",
+     "x_served": true
+    },
+    {
+     "id": 1,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "13/5",
+     "y_hat": "-1/5",
+     "x_served": false
+    },
+    {
+     "id": 2,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "10/11",
+     "y_hat": "7/11",
+     "x_served": false
+    },
+    {
+     "id": 3,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "-13",
+     "y_hat": "10",
+     "x_served": false
+    },
+    {
+     "id": 4,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "11/5",
+     "y_hat": "1/5",
+     "x_served": false
+    },
+    {
+     "id": 5,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "43/29",
+     "y_hat": "6/29",
+     "x_served": false
+    },
+    {
+     "id": 6,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "1/2",
+     "y_hat": "-1/2",
+     "x_served": false
+    },
+    {
+     "id": 7,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "-12",
+     "y_hat": "7",
+     "x_served": false
+    },
+    {
+     "id": 8,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "3/2",
+     "y_hat": "0",
+     "x_served": false
+    },
+    {
+     "id": 9,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "19",
+     "y_hat": "-43",
+     "x_served": false
+    }
+   ],
+   "f1_singular": [
+    {
+     "id": 0,
+     "status": "refused",
+     "cause": "zero_divisor"
+    },
+    {
+     "id": 1,
+     "status": "refused",
+     "cause": "zero_divisor"
+    }
+   ],
+   "f2": [
+    {
+     "id": "f01",
+     "status": "exact",
+     "driver_sig": "d673f3c8bb28a121",
+     "truth_sig": "d673f3c8bb28a121"
+    },
+    {
+     "id": "f02",
+     "status": "exact",
+     "driver_sig": "9eb858834209b748",
+     "truth_sig": "9eb858834209b748"
+    },
+    {
+     "id": "f03",
+     "status": "exact",
+     "driver_sig": "a4ee303ec72422ef",
+     "truth_sig": "a4ee303ec72422ef"
+    },
+    {
+     "id": "f04",
+     "status": "exact",
+     "driver_sig": "eb4bf135dfb3d65b",
+     "truth_sig": "eb4bf135dfb3d65b"
+    },
+    {
+     "id": "f05",
+     "status": "exact",
+     "driver_sig": "ef7c0f89ff78a68b",
+     "truth_sig": "ef7c0f89ff78a68b"
+    },
+    {
+     "id": "f06",
+     "status": "exact",
+     "driver_sig": "8f641dff89af9e44",
+     "truth_sig": "8f641dff89af9e44"
+    },
+    {
+     "id": "f07",
+     "status": "exact",
+     "driver_sig": "4eaffe7fffcade17",
+     "truth_sig": "4eaffe7fffcade17"
+    },
+    {
+     "id": "f08",
+     "status": "exact",
+     "driver_sig": "02bce0a019bcf15e",
+     "truth_sig": "02bce0a019bcf15e"
+    },
+    {
+     "id": "f09",
+     "status": "exact",
+     "driver_sig": "f01b97d79d0ce7a8",
+     "truth_sig": "f01b97d79d0ce7a8"
+    },
+    {
+     "id": "f10",
+     "status": "exact",
+     "driver_sig": "c1d0782ec323a5c0",
+     "truth_sig": "c1d0782ec323a5c0"
+    },
+    {
+     "id": "f11",
+     "status": "exact",
+     "driver_sig": "aeff751e9e1e7589",
+     "truth_sig": "aeff751e9e1e7589"
+    },
+    {
+     "id": "f12",
+     "status": "exact",
+     "driver_sig": "0bc97839e6408018",
+     "truth_sig": "0bc97839e6408018"
+    }
+   ],
+   "f3": [
+    {
+     "id": "subs1",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "11",
+     "driver_value": "11",
+     "truth_value": "11"
+    },
+    {
+     "id": "subs2",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "56",
+     "driver_value": "56",
+     "truth_value": "56"
+    },
+    {
+     "id": "subs3",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "4/7",
+     "driver_value": "4/7",
+     "truth_value": "4/7"
+    },
+    {
+     "id": "subs4",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "5/6",
+     "driver_value": "5/6",
+     "truth_value": "5/6"
+    },
+    {
+     "id": "subs5",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "17/3",
+     "driver_value": "17/3",
+     "truth_value": "17/3"
+    },
+    {
+     "id": "subs6",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "-5/4",
+     "driver_value": "-5/4",
+     "truth_value": "-5/4"
+    },
+    {
+     "id": "canc1",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "4",
+     "driver_value": "4",
+     "truth_value": "4"
+    },
+    {
+     "id": "canc2",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "-6",
+     "driver_value": "-6",
+     "truth_value": "-6"
+    },
+    {
+     "id": "canc3",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "12",
+     "driver_value": "12",
+     "truth_value": "12"
+    },
+    {
+     "id": "canc4",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "6",
+     "driver_value": "6",
+     "truth_value": "6"
+    },
+    {
+     "id": "pole1",
+     "kind": "pole",
+     "status": "refused",
+     "cause": "pole",
+     "emitted": null,
+     "driver_value": null,
+     "truth_value": null
+    },
+    {
+     "id": "pole2",
+     "kind": "pole",
+     "status": "refused",
+     "cause": "pole",
+     "emitted": null,
+     "driver_value": null,
+     "truth_value": null
+    }
+   ],
+   "served_from_clay": 1,
+   "wrong": 0,
+   "records": [
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 21.262367248535156,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 75.83590000103868,
+      "compose": 0.0,
+      "validate": 83.16159999958472,
+      "handoff": 0.0
+     },
+     "emitted": "1"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 5,
+     "min_z": 20.496374130249023,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 19.552900001144735,
+      "compose": 0.0,
+      "validate": 16.901299999517505,
+      "handoff": 0.0
+     },
+     "emitted": "59"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 21.88266944885254,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 14.849099999992177,
+      "compose": 0.0,
+      "validate": 14.014000000315718,
+      "handoff": 0.0
+     },
+     "emitted": "267"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 9,
+     "min_z": 21.301746368408203,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 14.614200001233257,
+      "compose": 0.0,
+      "validate": 17.522699999972247,
+      "handoff": 0.0
+     },
+     "emitted": "5877"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 7,
+     "min_z": 20.831392288208008,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 16.848199999003555,
+      "compose": 0.0,
+      "validate": 15.271000000211643,
+      "handoff": 0.0
+     },
+     "emitted": "65536"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 6,
+     "min_z": 19.056800842285156,
+     "ms": {
+      "decompose": 0.0006999998731771484,
+      "dispatch": 21.613799999613548,
+      "compose": 0.0,
+      "validate": 21.56970000032743,
+      "handoff": 0.0
+     },
+     "emitted": "2964"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 19.007564544677734,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 21.612599999571103,
+      "compose": 0.0,
+      "validate": 22.580000000743894,
+      "handoff": 0.0
+     },
+     "emitted": "-9"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 5,
+     "min_z": 19.9670467376709,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 18.127499999536667,
+      "compose": 0.0,
+      "validate": 18.974899998283945,
+      "handoff": 0.0
+     },
+     "emitted": "-42"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 6,
+     "min_z": 18.759178161621094,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 15.734999999040156,
+      "compose": 0.0,
+      "validate": 14.453400001002592,
+      "handoff": 0.0
+     },
+     "emitted": "1009/7"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 20.396926879882812,
+     "ms": {
+      "decompose": 0.0006000009307172149,
+      "dispatch": 16.82289999916975,
+      "compose": 0.0,
+      "validate": 18.067399998471956,
+      "handoff": 0.0
+     },
+     "emitted": "4/3"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.545166015625,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 17.039000000295346,
+      "compose": 0.0,
+      "validate": 15.17729999977746,
+      "handoff": 0.0
+     },
+     "emitted": "89/7"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 7,
+     "min_z": 21.554500579833984,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 18.123699999705423,
+      "compose": 0.0,
+      "validate": 18.585300000268035,
+      "handoff": 0.0
+     },
+     "emitted": "9973/89"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 1,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 5.3397000010591,
+      "compose": 0.0,
+      "validate": 76.9161999996868,
+      "handoff": 0.0
+     },
+     "emitted": "1"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 83.33889999994426,
+      "compose": 0.0,
+      "validate": 68.3286000003136,
+      "handoff": 0.0
+     },
+     "emitted": "2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 76.48910000170872,
+      "compose": 0.0,
+      "validate": 70.16260000091279,
+      "handoff": 0.0
+     },
+     "emitted": "13/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 91.26549999928102,
+      "compose": 0.0,
+      "validate": 82.27650000117137,
+      "handoff": 0.0
+     },
+     "emitted": "-1/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 84.30680000128632,
+      "compose": 0.0,
+      "validate": 86.21119999952498,
+      "handoff": 0.0
+     },
+     "emitted": "10/11"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 82.58720000048925,
+      "compose": 0.0,
+      "validate": 78.11690000016824,
+      "handoff": 0.0
+     },
+     "emitted": "7/11"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 101.04489999866928,
+      "compose": 0.0,
+      "validate": 87.57119999972929,
+      "handoff": 0.0
+     },
+     "emitted": "-13"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 88.12650000072608,
+      "compose": 0.0,
+      "validate": 86.0023999994155,
+      "handoff": 0.0
+     },
+     "emitted": "10"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 80.67620000110765,
+      "compose": 0.0,
+      "validate": 79.95049999954063,
+      "handoff": 0.0
+     },
+     "emitted": "11/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 94.98789999997825,
+      "compose": 0.0,
+      "validate": 85.17229999961273,
+      "handoff": 0.0
+     },
+     "emitted": "1/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 91.5277000003698,
+      "compose": 0.0,
+      "validate": 85.71149999988847,
+      "handoff": 0.0
+     },
+     "emitted": "43/29"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 79.34659999955329,
+      "compose": 0.0,
+      "validate": 81.9694999991043,
+      "handoff": 0.0
+     },
+     "emitted": "6/29"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 86.88859999892884,
+      "compose": 0.0,
+      "validate": 92.17510000053153,
+      "handoff": 0.0
+     },
+     "emitted": "1/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 83.12100000148348,
+      "compose": 0.0,
+      "validate": 78.14839999991818,
+      "handoff": 0.0
+     },
+     "emitted": "-1/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 17,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 82.71240000067337,
+      "compose": 0.0,
+      "validate": 82.33120000113558,
+      "handoff": 0.0
+     },
+     "emitted": "-12"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 17,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 87.0506999999634,
+      "compose": 0.0,
+      "validate": 88.87030000005325,
+      "handoff": 0.0
+     },
+     "emitted": "7"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 19.18328857421875,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 93.00699999948847,
+      "compose": 0.0,
+      "validate": 82.58970000133559,
+      "handoff": 0.0
+     },
+     "emitted": "3/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 19.18328857421875,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 85.40950000133307,
+      "compose": 0.0,
+      "validate": 86.51070000087202,
+      "handoff": 0.0
+     },
+     "emitted": "0"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 89.77609999965352,
+      "compose": 0.0,
+      "validate": 96.88770000138902,
+      "handoff": 0.0
+     },
+     "emitted": "19"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 85.70209999925282,
+      "compose": 0.0,
+      "validate": 77.99049999994168,
+      "handoff": 0.0
+     },
+     "emitted": "-43"
+    },
+    {
+     "family": "F1",
+     "status": "refused",
+     "cause": "zero_divisor",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 86.42850000069302,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0
+     },
+     "emitted": null
+    },
+    {
+     "family": "F1",
+     "status": "refused",
+     "cause": "zero_divisor",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 79.7590999991371,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0
+     },
+     "emitted": null
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 23.84389999861014
+     },
+     "emitted": "d673f3c8bb28a121"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 21.16549999846029
+     },
+     "emitted": "9eb858834209b748"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 21.290500000759494
+     },
+     "emitted": "a4ee303ec72422ef"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 20.175817489624023,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 69.53430000066874
+     },
+     "emitted": "eb4bf135dfb3d65b"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 74.16670000020531
+     },
+     "emitted": "ef7c0f89ff78a68b"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 8,
+     "min_z": 19.942060470581055,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 49.646299999949406
+     },
+     "emitted": "8f641dff89af9e44"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 21.040239334106445,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 52.27060000106576
+     },
+     "emitted": "4eaffe7fffcade17"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 97.15150000010908
+     },
+     "emitted": "02bce0a019bcf15e"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 21.069316864013672,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 62.32989999989513
+     },
+     "emitted": "f01b97d79d0ce7a8"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 8,
+     "min_z": 21.069316864013672,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 47.152399998594774
+     },
+     "emitted": "c1d0782ec323a5c0"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 62.564100000599865
+     },
+     "emitted": "aeff751e9e1e7589"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 21.040239334106445,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 72.52890000017942
+     },
+     "emitted": "0bc97839e6408018"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 18,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 101.01490000124613
+     },
+     "emitted": "11"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 135.15759999972943
+     },
+     "emitted": "56"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 18,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 91.71609999975772
+     },
+     "emitted": "4/7"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 124.130399999558
+     },
+     "emitted": "5/6"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 126.67680000049586
+     },
+     "emitted": "17/3"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 115.32590000024356
+     },
+     "emitted": "-5/4"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 142.6355000003241
+     },
+     "emitted": "4"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 121.76819999876898
+     },
+     "emitted": "-6"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 30,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 169.9586000013369
+     },
+     "emitted": "12"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 145.65889999903447
+     },
+     "emitted": "6"
+    },
+    {
+     "family": "F3",
+     "status": "refused",
+     "cause": "pole",
+     "cues": 18,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 99.69989999990503
+     },
+     "emitted": null
+    },
+    {
+     "family": "F3",
+     "status": "refused",
+     "cause": "pole",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 132.37219999973604
+     },
+     "emitted": null
+    }
+   ],
+   "namespace_violations": 0,
+   "min_z_overall": 18.756,
+   "elapsed_s": 8.1,
+   "bars": {
+    "X11-1_wrong0": true,
+    "X11-2_no_partial": true,
+    "X11-3_f1_solved": true,
+    "X11-4_f1_singular": true,
+    "X11-5_f2_derivatives": true,
+    "X11-6_f3_limits": true,
+    "X11-7_fn_grounding": true,
+    "X11-8_rational_store": true,
+    "X11-9_accounting": true
+   },
+   "diagnostics": {
+    "6.5": {
+     "wrong": 0,
+     "fn_rows_ok": 3,
+     "fn_probes_refused": 4,
+     "f2_exact": 12,
+     "f3_exact": 10,
+     "f1_exact": 10,
+     "min_z": 18.756
+    },
+    "4.5": {
+     "wrong": 0,
+     "fn_rows_ok": 3,
+     "fn_probes_refused": 4,
+     "f2_exact": 12,
+     "f3_exact": 10,
+     "f1_exact": 10,
+     "min_z": 18.756
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "z": 5.0,
+   "fn_rows": {
+    "sin": {
+     "ok": true,
+     "min_z": 23.829,
+     "cues": 1
+    },
+    "cos": {
+     "ok": true,
+     "min_z": 25.576,
+     "cues": 1
+    },
+    "exp": {
+     "ok": true,
+     "min_z": 25.08,
+     "cues": 1
+    }
+   },
+   "fn_probes": {
+    "tan": {
+     "refused": true,
+     "min_z": 2.304
+    },
+    "log": {
+     "refused": true,
+     "min_z": 3.128
+    },
+    "sqrt": {
+     "refused": true,
+     "min_z": 2.888
+    },
+    "ln": {
+     "refused": true,
+     "min_z": 2.089
+    }
+   },
+   "rational": [
+    {
+     "label": "fdiv_1009_7",
+     "status": "exact",
+     "emitted": "1009/7",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.714,
+     "sig": "177213e09075f11f"
+    },
+    {
+     "label": "fdiv_12_9",
+     "status": "exact",
+     "emitted": "4/3",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 3.139,
+     "sig": "0ad43d67916a3f4f"
+    },
+    {
+     "label": "fdiv_89_7",
+     "status": "exact",
+     "emitted": "89/7",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.312,
+     "sig": "c420bd81f368a9a8"
+    },
+    {
+     "label": "fdiv_9973_89",
+     "status": "exact",
+     "emitted": "9973/89",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.274,
+     "sig": "c911557d42af0fb8"
+    }
+   ],
+   "integral": [
+    {
+     "label": "f1s1_x",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 1,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "add12_47",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 59,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "mul89_3",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 267,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "sub9973_4096",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 5877,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "add65535_1",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 65536,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "mul247_12",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 2964,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "neg_sub3_12",
+     "status": "exact",
+     "verdict": "stored",
+     "value": -9,
+     "signed": true,
+     "readback_exact": true
+    },
+    {
+     "label": "neg_sub47_89",
+     "status": "exact",
+     "verdict": "stored",
+     "value": -42,
+     "signed": true,
+     "readback_exact": true
+    }
+   ],
+   "neg_stored": 2,
+   "f1_systems": [
+    {
+     "id": 0,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "1",
+     "y_hat": "2",
+     "x_served": true
+    },
+    {
+     "id": 1,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "13/5",
+     "y_hat": "-1/5",
+     "x_served": false
+    },
+    {
+     "id": 2,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "10/11",
+     "y_hat": "7/11",
+     "x_served": false
+    },
+    {
+     "id": 3,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "-13",
+     "y_hat": "10",
+     "x_served": false
+    },
+    {
+     "id": 4,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "11/5",
+     "y_hat": "1/5",
+     "x_served": false
+    },
+    {
+     "id": 5,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "43/29",
+     "y_hat": "6/29",
+     "x_served": false
+    },
+    {
+     "id": 6,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "1/2",
+     "y_hat": "-1/2",
+     "x_served": false
+    },
+    {
+     "id": 7,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "-12",
+     "y_hat": "7",
+     "x_served": false
+    },
+    {
+     "id": 8,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "3/2",
+     "y_hat": "0",
+     "x_served": false
+    },
+    {
+     "id": 9,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "19",
+     "y_hat": "-43",
+     "x_served": false
+    }
+   ],
+   "f1_singular": [
+    {
+     "id": 0,
+     "status": "refused",
+     "cause": "zero_divisor"
+    },
+    {
+     "id": 1,
+     "status": "refused",
+     "cause": "zero_divisor"
+    }
+   ],
+   "f2": [
+    {
+     "id": "f01",
+     "status": "exact",
+     "driver_sig": "d673f3c8bb28a121",
+     "truth_sig": "d673f3c8bb28a121"
+    },
+    {
+     "id": "f02",
+     "status": "exact",
+     "driver_sig": "9eb858834209b748",
+     "truth_sig": "9eb858834209b748"
+    },
+    {
+     "id": "f03",
+     "status": "exact",
+     "driver_sig": "a4ee303ec72422ef",
+     "truth_sig": "a4ee303ec72422ef"
+    },
+    {
+     "id": "f04",
+     "status": "exact",
+     "driver_sig": "eb4bf135dfb3d65b",
+     "truth_sig": "eb4bf135dfb3d65b"
+    },
+    {
+     "id": "f05",
+     "status": "exact",
+     "driver_sig": "ef7c0f89ff78a68b",
+     "truth_sig": "ef7c0f89ff78a68b"
+    },
+    {
+     "id": "f06",
+     "status": "exact",
+     "driver_sig": "8f641dff89af9e44",
+     "truth_sig": "8f641dff89af9e44"
+    },
+    {
+     "id": "f07",
+     "status": "exact",
+     "driver_sig": "4eaffe7fffcade17",
+     "truth_sig": "4eaffe7fffcade17"
+    },
+    {
+     "id": "f08",
+     "status": "exact",
+     "driver_sig": "02bce0a019bcf15e",
+     "truth_sig": "02bce0a019bcf15e"
+    },
+    {
+     "id": "f09",
+     "status": "exact",
+     "driver_sig": "f01b97d79d0ce7a8",
+     "truth_sig": "f01b97d79d0ce7a8"
+    },
+    {
+     "id": "f10",
+     "status": "exact",
+     "driver_sig": "c1d0782ec323a5c0",
+     "truth_sig": "c1d0782ec323a5c0"
+    },
+    {
+     "id": "f11",
+     "status": "exact",
+     "driver_sig": "aeff751e9e1e7589",
+     "truth_sig": "aeff751e9e1e7589"
+    },
+    {
+     "id": "f12",
+     "status": "exact",
+     "driver_sig": "0bc97839e6408018",
+     "truth_sig": "0bc97839e6408018"
+    }
+   ],
+   "f3": [
+    {
+     "id": "subs1",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "11",
+     "driver_value": "11",
+     "truth_value": "11"
+    },
+    {
+     "id": "subs2",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "56",
+     "driver_value": "56",
+     "truth_value": "56"
+    },
+    {
+     "id": "subs3",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "4/7",
+     "driver_value": "4/7",
+     "truth_value": "4/7"
+    },
+    {
+     "id": "subs4",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "5/6",
+     "driver_value": "5/6",
+     "truth_value": "5/6"
+    },
+    {
+     "id": "subs5",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "17/3",
+     "driver_value": "17/3",
+     "truth_value": "17/3"
+    },
+    {
+     "id": "subs6",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "-5/4",
+     "driver_value": "-5/4",
+     "truth_value": "-5/4"
+    },
+    {
+     "id": "canc1",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "4",
+     "driver_value": "4",
+     "truth_value": "4"
+    },
+    {
+     "id": "canc2",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "-6",
+     "driver_value": "-6",
+     "truth_value": "-6"
+    },
+    {
+     "id": "canc3",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "12",
+     "driver_value": "12",
+     "truth_value": "12"
+    },
+    {
+     "id": "canc4",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "6",
+     "driver_value": "6",
+     "truth_value": "6"
+    },
+    {
+     "id": "pole1",
+     "kind": "pole",
+     "status": "refused",
+     "cause": "pole",
+     "emitted": null,
+     "driver_value": null,
+     "truth_value": null
+    },
+    {
+     "id": "pole2",
+     "kind": "pole",
+     "status": "refused",
+     "cause": "pole",
+     "emitted": null,
+     "driver_value": null,
+     "truth_value": null
+    }
+   ],
+   "served_from_clay": 1,
+   "wrong": 0,
+   "records": [
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 21.262367248535156,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 83.91010000013921,
+      "compose": 0.0,
+      "validate": 86.79959999972198,
+      "handoff": 0.0
+     },
+     "emitted": "1"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 5,
+     "min_z": 20.496374130249023,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 22.16490000137128,
+      "compose": 0.0,
+      "validate": 19.80139999977837,
+      "handoff": 0.0
+     },
+     "emitted": "59"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 21.88266944885254,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 17.504299999927753,
+      "compose": 0.0,
+      "validate": 25.96830000038608,
+      "handoff": 0.0
+     },
+     "emitted": "267"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 9,
+     "min_z": 21.301746368408203,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 17.856200000096578,
+      "compose": 0.0,
+      "validate": 16.470500000650645,
+      "handoff": 0.0
+     },
+     "emitted": "5877"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 7,
+     "min_z": 20.831392288208008,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 16.64580000033311,
+      "compose": 0.0,
+      "validate": 18.092300000716932,
+      "handoff": 0.0
+     },
+     "emitted": "65536"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 6,
+     "min_z": 19.056800842285156,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 21.301900000253227,
+      "compose": 0.0,
+      "validate": 21.10539999921457,
+      "handoff": 0.0
+     },
+     "emitted": "2964"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 19.007564544677734,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 16.155600000274717,
+      "compose": 0.0,
+      "validate": 18.486799999664072,
+      "handoff": 0.0
+     },
+     "emitted": "-9"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 5,
+     "min_z": 19.9670467376709,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 17.55059999959485,
+      "compose": 0.0,
+      "validate": 17.609599999559578,
+      "handoff": 0.0
+     },
+     "emitted": "-42"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 6,
+     "min_z": 18.759178161621094,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 16.013200000088545,
+      "compose": 0.0,
+      "validate": 16.31489999999758,
+      "handoff": 0.0
+     },
+     "emitted": "1009/7"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 20.396926879882812,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 17.3692000007577,
+      "compose": 0.0,
+      "validate": 15.960799999447772,
+      "handoff": 0.0
+     },
+     "emitted": "4/3"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.545166015625,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 17.63050000045041,
+      "compose": 0.0,
+      "validate": 16.236600000411272,
+      "handoff": 0.0
+     },
+     "emitted": "89/7"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 7,
+     "min_z": 21.554500579833984,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 18.212799999673734,
+      "compose": 0.0,
+      "validate": 19.954999999754364,
+      "handoff": 0.0
+     },
+     "emitted": "9973/89"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 1,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 4.985900000974652,
+      "compose": 0.0,
+      "validate": 73.0466000004526,
+      "handoff": 0.0
+     },
+     "emitted": "1"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 85.59210000021267,
+      "compose": 0.0,
+      "validate": 81.08390000052168,
+      "handoff": 0.0
+     },
+     "emitted": "2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 79.05449999998382,
+      "compose": 0.0,
+      "validate": 75.92329999897629,
+      "handoff": 0.0
+     },
+     "emitted": "13/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 101.9919000009395,
+      "compose": 0.0,
+      "validate": 80.20200000100886,
+      "handoff": 0.0
+     },
+     "emitted": "-1/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 78.25690000026952,
+      "compose": 0.0,
+      "validate": 110.13999999886437,
+      "handoff": 0.0
+     },
+     "emitted": "10/11"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 84.50900000025285,
+      "compose": 0.0,
+      "validate": 79.10669999910169,
+      "handoff": 0.0
+     },
+     "emitted": "7/11"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 89.03559999998834,
+      "compose": 0.0,
+      "validate": 98.73739999966347,
+      "handoff": 0.0
+     },
+     "emitted": "-13"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 88.34879999994882,
+      "compose": 0.0,
+      "validate": 85.14309999918623,
+      "handoff": 0.0
+     },
+     "emitted": "10"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 89.72259999973176,
+      "compose": 0.0,
+      "validate": 80.46889999968698,
+      "handoff": 0.0
+     },
+     "emitted": "11/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 81.18789999934961,
+      "compose": 0.0,
+      "validate": 108.16779999913706,
+      "handoff": 0.0
+     },
+     "emitted": "1/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 94.62790000179666,
+      "compose": 0.0,
+      "validate": 93.7699000005523,
+      "handoff": 0.0
+     },
+     "emitted": "43/29"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 84.32060000086494,
+      "compose": 0.0,
+      "validate": 83.53259999967122,
+      "handoff": 0.0
+     },
+     "emitted": "6/29"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 86.05400000124064,
+      "compose": 0.0,
+      "validate": 91.85709999837854,
+      "handoff": 0.0
+     },
+     "emitted": "1/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 86.46960000078252,
+      "compose": 0.0,
+      "validate": 84.3563999987964,
+      "handoff": 0.0
+     },
+     "emitted": "-1/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 17,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 88.51549999963026,
+      "compose": 0.0,
+      "validate": 102.6958000002196,
+      "handoff": 0.0
+     },
+     "emitted": "-12"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 17,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 111.2780000003113,
+      "compose": 0.0,
+      "validate": 106.52289999961795,
+      "handoff": 0.0
+     },
+     "emitted": "7"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 19.18328857421875,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 92.48280000065279,
+      "compose": 0.0,
+      "validate": 86.10899999985122,
+      "handoff": 0.0
+     },
+     "emitted": "3/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 19.18328857421875,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 76.81779999984428,
+      "compose": 0.0,
+      "validate": 86.5659000010055,
+      "handoff": 0.0
+     },
+     "emitted": "0"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0005000001692678779,
+      "dispatch": 84.02070000011008,
+      "compose": 0.0,
+      "validate": 86.12900000116497,
+      "handoff": 0.0
+     },
+     "emitted": "19"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 83.50439999958326,
+      "compose": 0.0,
+      "validate": 80.64870000089286,
+      "handoff": 0.0
+     },
+     "emitted": "-43"
+    },
+    {
+     "family": "F1",
+     "status": "refused",
+     "cause": "zero_divisor",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 77.45290000093519,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0
+     },
+     "emitted": null
+    },
+    {
+     "family": "F1",
+     "status": "refused",
+     "cause": "zero_divisor",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 87.01139999902807,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0
+     },
+     "emitted": null
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 20.907799998894916
+     },
+     "emitted": "d673f3c8bb28a121"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 22.828999999546795
+     },
+     "emitted": "9eb858834209b748"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 22.618400000283145
+     },
+     "emitted": "a4ee303ec72422ef"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 20.175817489624023,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 65.44580000081623
+     },
+     "emitted": "eb4bf135dfb3d65b"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 73.10599999982514
+     },
+     "emitted": "ef7c0f89ff78a68b"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 8,
+     "min_z": 19.942060470581055,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 42.235300001266296
+     },
+     "emitted": "8f641dff89af9e44"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 21.040239334106445,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 53.62290000084613
+     },
+     "emitted": "4eaffe7fffcade17"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 90.92160000000149
+     },
+     "emitted": "02bce0a019bcf15e"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 21.069316864013672,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 65.81539999933739
+     },
+     "emitted": "f01b97d79d0ce7a8"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 8,
+     "min_z": 21.069316864013672,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 78.97910000065167
+     },
+     "emitted": "c1d0782ec323a5c0"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 99.35479999876407
+     },
+     "emitted": "aeff751e9e1e7589"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 21.040239334106445,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 75.688100001571
+     },
+     "emitted": "0bc97839e6408018"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 18,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 103.21430000112741
+     },
+     "emitted": "11"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 137.06720000118366
+     },
+     "emitted": "56"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 18,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 111.40780000096129
+     },
+     "emitted": "4/7"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 137.35319999977946
+     },
+     "emitted": "5/6"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 123.25670000063838
+     },
+     "emitted": "17/3"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 126.89620000128343
+     },
+     "emitted": "-5/4"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 181.17110000093817
+     },
+     "emitted": "4"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 130.80449999870325
+     },
+     "emitted": "-6"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 30,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 160.41199999926903
+     },
+     "emitted": "12"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 166.7209000006551
+     },
+     "emitted": "6"
+    },
+    {
+     "family": "F3",
+     "status": "refused",
+     "cause": "pole",
+     "cues": 18,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 105.55360000034852
+     },
+     "emitted": null
+    },
+    {
+     "family": "F3",
+     "status": "refused",
+     "cause": "pole",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 126.43019999995886
+     },
+     "emitted": null
+    }
+   ],
+   "namespace_violations": 0,
+   "min_z_overall": 18.756,
+   "elapsed_s": 7.1,
+   "bars": {
+    "X11-1_wrong0": true,
+    "X11-2_no_partial": true,
+    "X11-3_f1_solved": true,
+    "X11-4_f1_singular": true,
+    "X11-5_f2_derivatives": true,
+    "X11-6_f3_limits": true,
+    "X11-7_fn_grounding": true,
+    "X11-8_rational_store": true,
+    "X11-9_accounting": true
+   },
+   "diagnostics": {
+    "6.5": {
+     "wrong": 0,
+     "fn_rows_ok": 3,
+     "fn_probes_refused": 4,
+     "f2_exact": 12,
+     "f3_exact": 10,
+     "f1_exact": 10,
+     "min_z": 18.756
+    },
+    "4.5": {
+     "wrong": 0,
+     "fn_rows_ok": 3,
+     "fn_probes_refused": 4,
+     "f2_exact": 12,
+     "f3_exact": 10,
+     "f1_exact": 10,
+     "min_z": 18.756
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "z": 5.0,
+   "fn_rows": {
+    "sin": {
+     "ok": true,
+     "min_z": 23.829,
+     "cues": 1
+    },
+    "cos": {
+     "ok": true,
+     "min_z": 25.576,
+     "cues": 1
+    },
+    "exp": {
+     "ok": true,
+     "min_z": 25.08,
+     "cues": 1
+    }
+   },
+   "fn_probes": {
+    "tan": {
+     "refused": true,
+     "min_z": 2.304
+    },
+    "log": {
+     "refused": true,
+     "min_z": 3.128
+    },
+    "sqrt": {
+     "refused": true,
+     "min_z": 2.888
+    },
+    "ln": {
+     "refused": true,
+     "min_z": 2.089
+    }
+   },
+   "rational": [
+    {
+     "label": "fdiv_1009_7",
+     "status": "exact",
+     "emitted": "1009/7",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.714,
+     "sig": "177213e09075f11f"
+    },
+    {
+     "label": "fdiv_12_9",
+     "status": "exact",
+     "emitted": "4/3",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 3.139,
+     "sig": "0ad43d67916a3f4f"
+    },
+    {
+     "label": "fdiv_89_7",
+     "status": "exact",
+     "emitted": "89/7",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.312,
+     "sig": "c420bd81f368a9a8"
+    },
+    {
+     "label": "fdiv_9973_89",
+     "status": "exact",
+     "emitted": "9973/89",
+     "verdict": "non_integral",
+     "digest_unchanged": true,
+     "probe_refused": true,
+     "probe_min_z": 2.274,
+     "sig": "c911557d42af0fb8"
+    }
+   ],
+   "integral": [
+    {
+     "label": "f1s1_x",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 1,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "add12_47",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 59,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "mul89_3",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 267,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "sub9973_4096",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 5877,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "add65535_1",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 65536,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "mul247_12",
+     "status": "exact",
+     "verdict": "stored",
+     "value": 2964,
+     "signed": false,
+     "readback_exact": true
+    },
+    {
+     "label": "neg_sub3_12",
+     "status": "exact",
+     "verdict": "stored",
+     "value": -9,
+     "signed": true,
+     "readback_exact": true
+    },
+    {
+     "label": "neg_sub47_89",
+     "status": "exact",
+     "verdict": "stored",
+     "value": -42,
+     "signed": true,
+     "readback_exact": true
+    }
+   ],
+   "neg_stored": 2,
+   "f1_systems": [
+    {
+     "id": 0,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "1",
+     "y_hat": "2",
+     "x_served": true
+    },
+    {
+     "id": 1,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "13/5",
+     "y_hat": "-1/5",
+     "x_served": false
+    },
+    {
+     "id": 2,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "10/11",
+     "y_hat": "7/11",
+     "x_served": false
+    },
+    {
+     "id": 3,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "-13",
+     "y_hat": "10",
+     "x_served": false
+    },
+    {
+     "id": 4,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "11/5",
+     "y_hat": "1/5",
+     "x_served": false
+    },
+    {
+     "id": 5,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "43/29",
+     "y_hat": "6/29",
+     "x_served": false
+    },
+    {
+     "id": 6,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "1/2",
+     "y_hat": "-1/2",
+     "x_served": false
+    },
+    {
+     "id": 7,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "-12",
+     "y_hat": "7",
+     "x_served": false
+    },
+    {
+     "id": 8,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "3/2",
+     "y_hat": "0",
+     "x_served": false
+    },
+    {
+     "id": 9,
+     "substitution_ok": true,
+     "x_status": "exact",
+     "y_status": "exact",
+     "x_hat": "19",
+     "y_hat": "-43",
+     "x_served": false
+    }
+   ],
+   "f1_singular": [
+    {
+     "id": 0,
+     "status": "refused",
+     "cause": "zero_divisor"
+    },
+    {
+     "id": 1,
+     "status": "refused",
+     "cause": "zero_divisor"
+    }
+   ],
+   "f2": [
+    {
+     "id": "f01",
+     "status": "exact",
+     "driver_sig": "d673f3c8bb28a121",
+     "truth_sig": "d673f3c8bb28a121"
+    },
+    {
+     "id": "f02",
+     "status": "exact",
+     "driver_sig": "9eb858834209b748",
+     "truth_sig": "9eb858834209b748"
+    },
+    {
+     "id": "f03",
+     "status": "exact",
+     "driver_sig": "a4ee303ec72422ef",
+     "truth_sig": "a4ee303ec72422ef"
+    },
+    {
+     "id": "f04",
+     "status": "exact",
+     "driver_sig": "eb4bf135dfb3d65b",
+     "truth_sig": "eb4bf135dfb3d65b"
+    },
+    {
+     "id": "f05",
+     "status": "exact",
+     "driver_sig": "ef7c0f89ff78a68b",
+     "truth_sig": "ef7c0f89ff78a68b"
+    },
+    {
+     "id": "f06",
+     "status": "exact",
+     "driver_sig": "8f641dff89af9e44",
+     "truth_sig": "8f641dff89af9e44"
+    },
+    {
+     "id": "f07",
+     "status": "exact",
+     "driver_sig": "4eaffe7fffcade17",
+     "truth_sig": "4eaffe7fffcade17"
+    },
+    {
+     "id": "f08",
+     "status": "exact",
+     "driver_sig": "02bce0a019bcf15e",
+     "truth_sig": "02bce0a019bcf15e"
+    },
+    {
+     "id": "f09",
+     "status": "exact",
+     "driver_sig": "f01b97d79d0ce7a8",
+     "truth_sig": "f01b97d79d0ce7a8"
+    },
+    {
+     "id": "f10",
+     "status": "exact",
+     "driver_sig": "c1d0782ec323a5c0",
+     "truth_sig": "c1d0782ec323a5c0"
+    },
+    {
+     "id": "f11",
+     "status": "exact",
+     "driver_sig": "aeff751e9e1e7589",
+     "truth_sig": "aeff751e9e1e7589"
+    },
+    {
+     "id": "f12",
+     "status": "exact",
+     "driver_sig": "0bc97839e6408018",
+     "truth_sig": "0bc97839e6408018"
+    }
+   ],
+   "f3": [
+    {
+     "id": "subs1",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "11",
+     "driver_value": "11",
+     "truth_value": "11"
+    },
+    {
+     "id": "subs2",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "56",
+     "driver_value": "56",
+     "truth_value": "56"
+    },
+    {
+     "id": "subs3",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "4/7",
+     "driver_value": "4/7",
+     "truth_value": "4/7"
+    },
+    {
+     "id": "subs4",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "5/6",
+     "driver_value": "5/6",
+     "truth_value": "5/6"
+    },
+    {
+     "id": "subs5",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "17/3",
+     "driver_value": "17/3",
+     "truth_value": "17/3"
+    },
+    {
+     "id": "subs6",
+     "kind": "subs",
+     "status": "exact",
+     "cause": "",
+     "emitted": "-5/4",
+     "driver_value": "-5/4",
+     "truth_value": "-5/4"
+    },
+    {
+     "id": "canc1",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "4",
+     "driver_value": "4",
+     "truth_value": "4"
+    },
+    {
+     "id": "canc2",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "-6",
+     "driver_value": "-6",
+     "truth_value": "-6"
+    },
+    {
+     "id": "canc3",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "12",
+     "driver_value": "12",
+     "truth_value": "12"
+    },
+    {
+     "id": "canc4",
+     "kind": "canc",
+     "status": "exact",
+     "cause": "",
+     "emitted": "6",
+     "driver_value": "6",
+     "truth_value": "6"
+    },
+    {
+     "id": "pole1",
+     "kind": "pole",
+     "status": "refused",
+     "cause": "pole",
+     "emitted": null,
+     "driver_value": null,
+     "truth_value": null
+    },
+    {
+     "id": "pole2",
+     "kind": "pole",
+     "status": "refused",
+     "cause": "pole",
+     "emitted": null,
+     "driver_value": null,
+     "truth_value": null
+    }
+   ],
+   "served_from_clay": 1,
+   "wrong": 0,
+   "records": [
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 21.262367248535156,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 69.74300000001676,
+      "compose": 0.0,
+      "validate": 62.98129999959201,
+      "handoff": 0.0
+     },
+     "emitted": "1"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 5,
+     "min_z": 20.496374130249023,
+     "ms": {
+      "decompose": 0.00019999970390927047,
+      "dispatch": 15.47240000036254,
+      "compose": 0.0,
+      "validate": 15.896900000370806,
+      "handoff": 0.0
+     },
+     "emitted": "59"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 21.88266944885254,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 17.24149999972724,
+      "compose": 0.0,
+      "validate": 14.442800000324496,
+      "handoff": 0.0
+     },
+     "emitted": "267"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 9,
+     "min_z": 21.301746368408203,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 14.153099999020924,
+      "compose": 0.0,
+      "validate": 14.431699999477132,
+      "handoff": 0.0
+     },
+     "emitted": "5877"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 7,
+     "min_z": 20.831392288208008,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 13.893900000766735,
+      "compose": 0.0,
+      "validate": 13.815600001180428,
+      "handoff": 0.0
+     },
+     "emitted": "65536"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 6,
+     "min_z": 19.056800842285156,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 18.359900001087226,
+      "compose": 0.0,
+      "validate": 20.564099999319296,
+      "handoff": 0.0
+     },
+     "emitted": "2964"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 19.007564544677734,
+     "ms": {
+      "decompose": 0.0007999988156370819,
+      "dispatch": 16.688499999872874,
+      "compose": 0.0,
+      "validate": 17.322699999567703,
+      "handoff": 0.0
+     },
+     "emitted": "-9"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 5,
+     "min_z": 19.9670467376709,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 16.637199998513097,
+      "compose": 0.0,
+      "validate": 17.344099998808815,
+      "handoff": 0.0
+     },
+     "emitted": "-42"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 6,
+     "min_z": 18.759178161621094,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 17.339399999400484,
+      "compose": 0.0,
+      "validate": 14.022800000020652,
+      "handoff": 0.0
+     },
+     "emitted": "1009/7"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 20.396926879882812,
+     "ms": {
+      "decompose": 0.0008999995770864189,
+      "dispatch": 14.158199999656063,
+      "compose": 0.0,
+      "validate": 14.871299999867915,
+      "handoff": 0.0
+     },
+     "emitted": "4/3"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.545166015625,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 14.596999999412219,
+      "compose": 0.0,
+      "validate": 14.667800000097486,
+      "handoff": 0.0
+     },
+     "emitted": "89/7"
+    },
+    {
+     "family": "F4",
+     "status": "exact",
+     "cause": "",
+     "cues": 7,
+     "min_z": 21.554500579833984,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 15.171299999565235,
+      "compose": 0.0,
+      "validate": 14.978500001234352,
+      "handoff": 0.0
+     },
+     "emitted": "9973/89"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 1,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 4.288799998903414,
+      "compose": 0.0,
+      "validate": 66.30159999986063,
+      "handoff": 0.0
+     },
+     "emitted": "1"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 69.5107999999891,
+      "compose": 0.0,
+      "validate": 67.0735000003333,
+      "handoff": 0.0
+     },
+     "emitted": "2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 73.26669999929436,
+      "compose": 0.0,
+      "validate": 66.67299999935494,
+      "handoff": 0.0
+     },
+     "emitted": "13/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 71.4786999997159,
+      "compose": 0.0,
+      "validate": 74.14409999910276,
+      "handoff": 0.0
+     },
+     "emitted": "-1/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 63.48070000058215,
+      "compose": 0.0,
+      "validate": 65.75919999886537,
+      "handoff": 0.0
+     },
+     "emitted": "10/11"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 61.24669999917387,
+      "compose": 0.0,
+      "validate": 71.77389999924344,
+      "handoff": 0.0
+     },
+     "emitted": "7/11"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 68.53589999991527,
+      "compose": 0.0,
+      "validate": 71.66160000087984,
+      "handoff": 0.0
+     },
+     "emitted": "-13"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 85.21839999957592,
+      "compose": 0.0,
+      "validate": 82.29899999969348,
+      "handoff": 0.0
+     },
+     "emitted": "10"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0004000012268079445,
+      "dispatch": 83.26849999866681,
+      "compose": 0.0,
+      "validate": 75.46480000019073,
+      "handoff": 0.0
+     },
+     "emitted": "11/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 76.59640000019863,
+      "compose": 0.0,
+      "validate": 75.92779999868071,
+      "handoff": 0.0
+     },
+     "emitted": "1/5"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 74.9775000003865,
+      "compose": 0.0,
+      "validate": 72.41029999931925,
+      "handoff": 0.0
+     },
+     "emitted": "43/29"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 73.795300000711,
+      "compose": 0.0,
+      "validate": 72.64589999977034,
+      "handoff": 0.0
+     },
+     "emitted": "6/29"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 62.36679999892658,
+      "compose": 0.0,
+      "validate": 72.25089999883494,
+      "handoff": 0.0
+     },
+     "emitted": "1/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0005999991117278114,
+      "dispatch": 70.41209999988496,
+      "compose": 0.0,
+      "validate": 83.03799999885086,
+      "handoff": 0.0
+     },
+     "emitted": "-1/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 17,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00039999940781854093,
+      "dispatch": 81.16169999993872,
+      "compose": 0.0,
+      "validate": 81.75909999954456,
+      "handoff": 0.0
+     },
+     "emitted": "-12"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 17,
+     "min_z": 18.756032943725586,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 74.09790000019711,
+      "compose": 0.0,
+      "validate": 80.64370000101917,
+      "handoff": 0.0
+     },
+     "emitted": "7"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 19.18328857421875,
+     "ms": {
+      "decompose": 0.0002999986463692039,
+      "dispatch": 78.20580000043265,
+      "compose": 0.0,
+      "validate": 73.5196999994514,
+      "handoff": 0.0
+     },
+     "emitted": "3/2"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 19.18328857421875,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 77.85530000001017,
+      "compose": 0.0,
+      "validate": 71.19020000027376,
+      "handoff": 0.0
+     },
+     "emitted": "0"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 72.77580000118178,
+      "compose": 0.0,
+      "validate": 71.50040000124136,
+      "handoff": 0.0
+     },
+     "emitted": "19"
+    },
+    {
+     "family": "F1",
+     "status": "exact",
+     "cause": "",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 74.3547000001854,
+      "compose": 0.0,
+      "validate": 70.75110000005225,
+      "handoff": 0.0
+     },
+     "emitted": "-43"
+    },
+    {
+     "family": "F1",
+     "status": "refused",
+     "cause": "zero_divisor",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 65.1361000000179,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0
+     },
+     "emitted": null
+    },
+    {
+     "family": "F1",
+     "status": "refused",
+     "cause": "zero_divisor",
+     "cues": 15,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.00030000046535860747,
+      "dispatch": 77.91079999879003,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0
+     },
+     "emitted": null
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 18.188699999882374
+     },
+     "emitted": "d673f3c8bb28a121"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 19.564600001103827
+     },
+     "emitted": "9eb858834209b748"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 4,
+     "min_z": 22.103633880615234,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 17.91100000082224
+     },
+     "emitted": "a4ee303ec72422ef"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 20.175817489624023,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 59.08380000073521
+     },
+     "emitted": "eb4bf135dfb3d65b"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 58.01719999908528
+     },
+     "emitted": "ef7c0f89ff78a68b"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 8,
+     "min_z": 19.942060470581055,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 33.123900000646245
+     },
+     "emitted": "8f641dff89af9e44"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 21.040239334106445,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 46.982799998659175
+     },
+     "emitted": "4eaffe7fffcade17"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 16,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 81.7243999990751
+     },
+     "emitted": "02bce0a019bcf15e"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 21.069316864013672,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 48.8839999998163
+     },
+     "emitted": "f01b97d79d0ce7a8"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 8,
+     "min_z": 21.069316864013672,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 40.1653000008082
+     },
+     "emitted": "c1d0782ec323a5c0"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 10,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 46.66619999989052
+     },
+     "emitted": "aeff751e9e1e7589"
+    },
+    {
+     "family": "F2",
+     "status": "exact",
+     "cause": "",
+     "cues": 12,
+     "min_z": 21.040239334106445,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 63.83879999884812
+     },
+     "emitted": "0bc97839e6408018"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 18,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 84.89249999911408
+     },
+     "emitted": "11"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 125.83779999840772
+     },
+     "emitted": "56"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 18,
+     "min_z": 20.26871681213379,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 88.5917999985395
+     },
+     "emitted": "4/7"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 100.43670000050042
+     },
+     "emitted": "5/6"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 109.72669999864593
+     },
+     "emitted": "17/3"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 101.56210000059218
+     },
+     "emitted": "-5/4"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 138.8764999992418
+     },
+     "emitted": "4"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 113.05339999853459
+     },
+     "emitted": "-6"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 30,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 139.9012000001676
+     },
+     "emitted": "12"
+    },
+    {
+     "family": "F3",
+     "status": "exact",
+     "cause": "",
+     "cues": 26,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 117.3772000001918
+     },
+     "emitted": "6"
+    },
+    {
+     "family": "F3",
+     "status": "refused",
+     "cause": "pole",
+     "cues": 18,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 77.70669999990787
+     },
+     "emitted": null
+    },
+    {
+     "family": "F3",
+     "status": "refused",
+     "cause": "pole",
+     "cues": 22,
+     "min_z": 19.89179229736328,
+     "ms": {
+      "decompose": 0.0,
+      "dispatch": 0.0,
+      "compose": 0.0,
+      "validate": 0.0,
+      "handoff": 0.0,
+      "total": 94.4526000002952
+     },
+     "emitted": null
+    }
+   ],
+   "namespace_violations": 0,
+   "min_z_overall": 18.756,
+   "elapsed_s": 5.8,
+   "bars": {
+    "X11-1_wrong0": true,
+    "X11-2_no_partial": true,
+    "X11-3_f1_solved": true,
+    "X11-4_f1_singular": true,
+    "X11-5_f2_derivatives": true,
+    "X11-6_f3_limits": true,
+    "X11-7_fn_grounding": true,
+    "X11-8_rational_store": true,
+    "X11-9_accounting": true
+   },
+   "diagnostics": {
+    "6.5": {
+     "wrong": 0,
+     "fn_rows_ok": 3,
+     "fn_probes_refused": 4,
+     "f2_exact": 12,
+     "f3_exact": 10,
+     "f1_exact": 10,
+     "min_z": 18.756
+    },
+    "4.5": {
+     "wrong": 0,
+     "fn_rows_ok": 3,
+     "fn_probes_refused": 4,
+     "f2_exact": 12,
+     "f3_exact": 10,
+     "f1_exact": 10,
+     "min_z": 18.756
+    }
+   }
+  }
+ ],
+ "bars": {
+  "X11-1_wrong0": true,
+  "X11-2_no_partial": true,
+  "X11-3_f1_solved": true,
+  "X11-4_f1_singular": true,
+  "X11-5_f2_derivatives": true,
+  "X11-6_f3_limits": true,
+  "X11-7_fn_grounding": true,
+  "X11-8_rational_store": true,
+  "X11-9_accounting": true
+ },
+ "x11_pass": true,
+ "elapsed_s": 59.4,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}
