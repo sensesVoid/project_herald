@@ -110080,6 +110080,224 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X19": {
+      "gate": "X19",
+      "namespace": "goal_gates",
+      "question": "does a two-tier policy -- a bounded hot AT_WRITE window over a cold AT_SCAN tail -- beat either arm alone, and does it serve STALE knowledge when a spec is revised?",
+      "spec": "derivation.md section 52 (bars X19-1..X19-8)",
+      "date": "2026-10-15",
+      "population": {
+        "library": 1024,
+        "hot_phase_items": 200,
+        "cold_phase_items": 800,
+        "hot_max": 64,
+        "staleness_bound": 1,
+        "seeds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "protocol": {
+        "policy": "hot=AT_WRITE (bounded), cold=AT_SCAN (spec)",
+        "promotion": "second query, counted",
+        "demotion": "bounded LRU window, spec retained",
+        "mutation": "promotion disabled",
+        "accounting": "total clay bytes = hot working set only; the supported phrase is '0 clay bytes for COLD knowledge'"
+      },
+      "x17_reference": {
+        "arm_a_ms_query": "35-38 flat",
+        "arm_b_ms_query": "79-85 flat",
+        "arm_a_cap_K": 64,
+        "arm_b_spec_bytes_per_item": 12.0
+      },
+      "not_measured": [
+        "whether HOT_MAX=64 is optimal (it is taken from X17's measured cap, not swept)",
+        "any change to X17's arms -- both stay exactly as landed",
+        "persistence of the hot window across process restarts",
+        "cache coherency across processes or sharded clays (S0 territory)"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "smoke": false,
+          "library": 1024,
+          "hot_max": 64,
+          "trace_items": 1400,
+          "wrong": 0,
+          "promotions": 200,
+          "evictions": 136,
+          "stale_evictions": 1,
+          "hot_final": 63,
+          "pairs_final": 504,
+          "pair_count_matches_window": true,
+          "drift_events": 0,
+          "reads_hot": 200,
+          "reads_cold": 1201,
+          "hot_ms_median": 63.42,
+          "cold_ms_median": 97.64,
+          "spec_bytes": 14250,
+          "hot_pairs": 504,
+          "cold_pairs": 0,
+          "clay_bytes_fixed": 131072,
+          "hot_pairs_within_t3_cap": true,
+          "t3_cap_pairs": 600,
+          "cold_clay_bytes": 0,
+          "staleness": {
+            "revised": "x19:x19-s1:199",
+            "rev_before": 0,
+            "rev_after": 1,
+            "stale_answers_after_bound": 0,
+            "answered_from_new_spec": true,
+            "evicted_on_next_query": true,
+            "bound": 1
+          },
+          "unwritten_accepted": 0,
+          "elapsed_s": 151.3,
+          "mutation": {
+            "seed": 1,
+            "promotions": 0,
+            "hot_final": 0,
+            "ms_median": 103.18,
+            "wrong": 0
+          },
+          "bars": {
+            "X19-1_wrong0": true,
+            "X19-2_window_bounded": true,
+            "X19-3_promotion_second_query": true,
+            "X19-4_cold_scans_exact_undo": true,
+            "X19-5_staleness": true,
+            "X19-6_accounting": true,
+            "X19-7_latency_published": true,
+            "X19-8_mutation": true
+          }
+        },
+        {
+          "seed": 2,
+          "smoke": false,
+          "library": 1024,
+          "hot_max": 64,
+          "trace_items": 1400,
+          "wrong": 0,
+          "promotions": 200,
+          "evictions": 136,
+          "stale_evictions": 1,
+          "hot_final": 63,
+          "pairs_final": 504,
+          "pair_count_matches_window": true,
+          "drift_events": 0,
+          "reads_hot": 200,
+          "reads_cold": 1201,
+          "hot_ms_median": 69.81,
+          "cold_ms_median": 101.58,
+          "spec_bytes": 14250,
+          "hot_pairs": 504,
+          "cold_pairs": 0,
+          "clay_bytes_fixed": 131072,
+          "hot_pairs_within_t3_cap": true,
+          "t3_cap_pairs": 600,
+          "cold_clay_bytes": 0,
+          "staleness": {
+            "revised": "x19:x19-s2:199",
+            "rev_before": 0,
+            "rev_after": 1,
+            "stale_answers_after_bound": 0,
+            "answered_from_new_spec": true,
+            "evicted_on_next_query": true,
+            "bound": 1
+          },
+          "unwritten_accepted": 0,
+          "elapsed_s": 157.1,
+          "mutation": {
+            "seed": 2,
+            "promotions": 0,
+            "hot_final": 0,
+            "ms_median": 93.78,
+            "wrong": 0
+          },
+          "bars": {
+            "X19-1_wrong0": true,
+            "X19-2_window_bounded": true,
+            "X19-3_promotion_second_query": true,
+            "X19-4_cold_scans_exact_undo": true,
+            "X19-5_staleness": true,
+            "X19-6_accounting": true,
+            "X19-7_latency_published": true,
+            "X19-8_mutation": true
+          }
+        },
+        {
+          "seed": 3,
+          "smoke": false,
+          "library": 1024,
+          "hot_max": 64,
+          "trace_items": 1400,
+          "wrong": 0,
+          "promotions": 200,
+          "evictions": 136,
+          "stale_evictions": 1,
+          "hot_final": 63,
+          "pairs_final": 504,
+          "pair_count_matches_window": true,
+          "drift_events": 0,
+          "reads_hot": 200,
+          "reads_cold": 1201,
+          "hot_ms_median": 63.41,
+          "cold_ms_median": 95.78,
+          "spec_bytes": 14250,
+          "hot_pairs": 504,
+          "cold_pairs": 0,
+          "clay_bytes_fixed": 131072,
+          "hot_pairs_within_t3_cap": true,
+          "t3_cap_pairs": 600,
+          "cold_clay_bytes": 0,
+          "staleness": {
+            "revised": "x19:x19-s3:199",
+            "rev_before": 0,
+            "rev_after": 1,
+            "stale_answers_after_bound": 0,
+            "answered_from_new_spec": true,
+            "evicted_on_next_query": true,
+            "bound": 1
+          },
+          "unwritten_accepted": 0,
+          "elapsed_s": 145.5,
+          "mutation": {
+            "seed": 3,
+            "promotions": 0,
+            "hot_final": 0,
+            "ms_median": 99.3,
+            "wrong": 0
+          },
+          "bars": {
+            "X19-1_wrong0": true,
+            "X19-2_window_bounded": true,
+            "X19-3_promotion_second_query": true,
+            "X19-4_cold_scans_exact_undo": true,
+            "X19-5_staleness": true,
+            "X19-6_accounting": true,
+            "X19-7_latency_published": true,
+            "X19-8_mutation": true
+          }
+        }
+      ],
+      "bars": {
+        "X19-1_wrong0": true,
+        "X19-2_window_bounded": true,
+        "X19-3_promotion_second_query": true,
+        "X19-4_cold_scans_exact_undo": true,
+        "X19-5_staleness": true,
+        "X19-6_accounting": true,
+        "X19-7_latency_published": true,
+        "X19-8_mutation": true
+      },
+      "x19_pass": true,
+      "elapsed_s": 586.2,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,
