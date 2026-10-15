@@ -54,6 +54,7 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 |---|---|---|
 | D expansion (D = 131k/262k+) | PLAN §7 | **RULED 2026-10-14 (user): stays DEFERRED, explicitly NOT re-registered.** D0 stands FAIL as measured (capacity miss, wrong 0 everywhere); goal.md falsification 1 is the live constraint, not dimensionality |
 | Track B / cue-driven reshaping | PLAN §7 | not being done; reasons PLAN §5, redesign sketch derivation §4 |
+| The benchmark phase (BM-0..BM-E) | PLAN §7 + `specs/BENCHMARK.md` | **RULED 2026-10-15 (user): runs ONLY after every other deliverable closes.** Plan frozen first (KGM methodology reused, refusal suite + HD_MOE corpus/ladder shapes ported, GSM8K-class suites deliberately out — no generation path); harness BM-0.2 is the first task when this row unblocks |
 
 ## 4. UNTICKED BY RULE — measured FAIL/RECORD rows (never tick these)
 

@@ -713,6 +713,23 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style
   gate of its own — it cannot be inherited from L0.
+- [ ] **The benchmark phase (BM-0..BM-E).** **PARKED by owner directive
+  2026-10-15: fires ONLY after every other row in this section closes**
+  (`specs/BENCHMARK.md`, written before any of them closed, so the plan
+  cannot be reshaped after numbers exist). Reuse verdict against the two
+  sibling projects (checked the same day): KGM's `BENCHMARK_PLAN.md`
+  methodology is reused wholesale (signal→lever suites, harness rules
+  G1–G6, contamination scan, CALIBRATION label, ≤25 min CPU budget,
+  checkpoint/resume); its refusal-calibration suite is ported (BM-A);
+  HD_MOE's Gutenberg corpus is reused as data (BM-B, sha256-pinned) and
+  its MATH/REASONING ladder shapes are re-instantiated through THIS
+  repo's drivers (BM-C/D); their engines are NOT imported (their
+  standing no-shared-code law). GSM8K/MMLU/HumanEval/TinyStories are
+  deliberately NOT run — they measure generation/synthesis, which this
+  model does not have by design (mode A); the named unlock is a
+  comprehension front-end over P0's sentence machinery, itself a new
+  gate. "Finetune" here means WRITES only — dictionary/rule/harvest/
+  revocation/z-calibration — no weights exist to tune (mode B refuted).
 - [x] **The revocation path (§3.3 step 7)** — **DONE 2026-10-14, gate X6**
   (`derivation.md` §37, PASS). It was the last mechanism in §3.3 no gate had
   exercised, and it was decomposed into **four separable claims** because
