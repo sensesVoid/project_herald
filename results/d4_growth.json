@@ -1,5 +1,5 @@
 {
- "gate": "D4_2",
+ "gate": "D4-2",
  "namespace": "goal_gates",
  "question": "does the addressing layer's byte cost stay flat per entry as knowledge grows -- i.e. is D4's '0 bytes of learning, aside from its vocabulary' claim falsifiable rather than extrapolated?",
  "spec": "derivation.md section 38 (bars D4-2-1..D4-2-5)",
@@ -554,7 +554,7 @@
   "D4-2-5_collision_guard_every_n": true
  },
  "PASS": true,
- "elapsed_s": 163.5,
+ "elapsed_s": 168.8,
  "env": {
   "python": "3.11.9"
  }

@@ -80,6 +80,12 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 
 ## 4. UNTICKED BY RULE — measured FAIL/RECORD rows (never tick these)
 
+*Audited 2026-10-15 against `results/results.json`: this list now covers **all 11**
+gate records whose pass-flag is false — B0, D0, G-R2, G-R3, G-R6, G5, X2, **G2,
+K1, T2, T4** (the last four were missing and are added). The S0 row was checked
+and is correct as written: it names the 8-shard ORIGINAL, whose 16-shard successor
+passes (`substrate_gates.S0` PASS, 2,400/2,400 exact) and is ticked.*
+
 | Row | Status |
 |---|---|
 | clay.md §5.4 "Hash-shard 200 shapes across 2 files at 2 × 128 KB" | RECORD at z 6.5 (184/182/187 of 200, wrong 0); clean 200/200 at z 5.0; the frozen rule keeps the box unticked |
@@ -88,6 +94,10 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 | clay.md §6.4 D0 scale with D | FAIL as measured (seed-2 miss on the 131k bar; wrong 0 at all 39 grid points) |
 | PLAN §7 "`clay.md` D0/B0 boxes remain unticked as measured" | standing marker so nobody re-opens them — not a task |
 | G-R2 / G-R3 / G-R6 (TRAINING) | FAIL as measured, records preserved; recalibration only via a future pre-registration |
+| G2 capacity curve (read-time top-K) | FAIL as measured — `smallest_passing_K: null`, `passing_K_at_every_load: []`; the 95%-retrieval / 1%-FP bar from goal.md §5 is never met at the operating load 100 at z 6.5, **wrong 0** everywhere. Ledger `goal_gates.G2`. (Note: the prose row in `handoff.md` §3 describes a *depth-chain* walk test — a different measurement than this ledger record; the two need reconciling.) |
+| K1 margin trade-off (8 seeds) | FAIL on the strict same-cap clause — `caps_5.0` includes 125 on 6 of 8 seeds while `caps_5.5` never exceeds 100, so cap@5.5 ≥ cap@5.0 fails (seed 2: 125 → 75); **wrong@5.5 = 0**, `fa_5.5_total` = 1, noise ceiling 6.0453 (8 seeds). CLOSED on clay.md §6.4's documented-trade-off clause (dual record, §14 pattern) |
+| T2 fresh process | dual record: exact 100/100 at the original bar z 5.0, but **98–100/100 at the current bar 5.5** (seed 1: 98 exact / 2 refused, fields at min_z 5.232; seeds 2–3 stay 100/100), **0 wrong everywhere**. The ledger keeps `PASS: false` because the record is measured at 5.5 |
+| T4 exact undo | dual record: **150/150 at z 5.5**, **142/150 at the headline 6.5** — refusals only, **0 wrong**; diagnosed as a load effect (load 100 sits above T3's cap of 75), not an undo defect; repairs land to H0 and are never counted as success |
 | SYN first run (vacuity half) | FAIL_as_pre_registered preserved; passed on the re-run under the pre-registered bar amendment (user per §14) |
 | X2 mode B ("the clay computes") | REFUTED on this substrate — the load-bearing result of §33, recorded not softened |
 | G5 ratio sub-bar (goal 7 selective forgetting) | FAIL 0.307–0.309 vs ≤ 0.10 preserved; row CLOSED on §7's alternative clause (dual record) |

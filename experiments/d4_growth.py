@@ -335,7 +335,7 @@ def run(smoke: bool = False) -> int:
 
     elapsed = time.time() - t0
     result = {
-        "gate": "D4_2", "namespace": "goal_gates",
+        "gate": "D4-2", "namespace": "goal_gates",
         "question": "does the addressing layer's byte cost stay flat per entry "
                     "as knowledge grows -- i.e. is D4's '0 bytes of learning, "
                     "aside from its vocabulary' claim falsifiable rather than "
@@ -409,7 +409,21 @@ def run(smoke: bool = False) -> int:
         with open(LEDGER, encoding="utf-8") as fh:
             led = json.load(fh)
         led.setdefault("goal_gates", {})
-        led["goal_gates"]["D4_2"] = result
+        led["goal_gates"]["D4-2"] = result
+        # Keep the ledger in run order. A plain assignment APPENDS the key,
+        # which moved the D4-2 record to the end of goal_gates and churned
+        # 800+ diff lines on every re-run (found by the 2026-10-15 audit).
+        # Rebuild it in D4-1's slot instead.
+        _gg = led["goal_gates"]
+        _rec = _gg.pop("D4-2")
+        _out = {}
+        for _k, _v in _gg.items():
+            _out[_k] = _v
+            if _k == "D4-1":
+                _out["D4-2"] = _rec
+        if "D4-2" not in _out:    # D4-1 absent: keep the record at the end
+            _out["D4-2"] = _rec
+        led["goal_gates"] = _out
         with open(LEDGER, "w", encoding="utf-8") as fh:
             json.dump(led, fh, indent=2)
 
@@ -421,7 +435,7 @@ def run(smoke: bool = False) -> int:
           f"{curve['lemma_floor'][-1]:.2f} (vocabulary grows, as claimed)")
     for k, v in bars.items():
         print(f"   {'PASS' if v else 'FAIL'}  {k}")
-    print(f"wrote {out}" + ("" if smoke else " and ledger goal_gates.D4_2")
+    print(f"wrote {out}" + ("" if smoke else " and ledger goal_gates.D4-2")
           + f" in {elapsed:.1f}s")
     return 0 if result["PASS"] else 1
 

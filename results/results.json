@@ -50031,8 +50031,8 @@
         "torch": "2.14.1+cu130"
       }
     },
-    "D4_2": {
-      "gate": "D4_2",
+    "D4-2": {
+      "gate": "D4-2",
       "namespace": "goal_gates",
       "question": "does the addressing layer's byte cost stay flat per entry as knowledge grows -- i.e. is D4's '0 bytes of learning, aside from its vocabulary' claim falsifiable rather than extrapolated?",
       "spec": "derivation.md section 38 (bars D4-2-1..D4-2-5)",
