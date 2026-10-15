@@ -594,7 +594,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   exact across two boundaries, and Gap 10's bridge hole is closed — an
   unbridged word refuses at the seam with **zero** cues into `MCLAY`.
 - [x] ~~**Depth beyond 64, and the depth x operator axes crossed**~~ — **the CROSS half is CLOSED 2026-10-15 by gate X7** (`derivation.md` §40, `experiments/x7_opdepth.py`, `results/x7_opdepth.json`, PASS 3 seeds, wrong 0 across 300 verdicts): the value-representation decision this row owed was ruled by the user (W = 64 digits binding the store only), mul capability holds through depth 64 (widths ≤ 49), the width wall landed at onsets 16/32/16 exactly matching the pre-runner analysis (14 width skips = analytic 14), and fdiv crossed the depth axis with all 24 zero-divisor instances refusing under their declared cause. **Depth beyond 64 CLOSED 2026-10-15 by gate X8** (`derivation.md` §41, `experiments/x8_beyond64.py`, `results/x8_beyond64.json`, PASS 3 seeds): wrong 0 through depth 256, no refusal onset, z exactly flat with depth, and the 64-cell bit-matches X3's ledger rows on all 3 seeds; the recall saving extends but is limited by the pre-X4 non-negative store guard (a signed store would revisit it).
-- [ ] **Recursive recall's two measured properties, now worth using.**
+- [x] **Recursive recall's two measured properties, now worth using.**
   Reads scale with **node count, not chain length** (LEFT and BALANCED cost
   identical reads), and a **maximal** cached subtree subsumes the smaller ones,
   so a left-deep DAG at depth 64 dropped **176 → 91 reads** on one seed. Two
@@ -609,6 +609,21 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   F2 intra-query `dag`), a claim bar with the refutation path frozen
   (X10-6 precedent), depths {16, 32, 64} on X10's signed store; the X3-style
   depth-ladder store is the control arm.
+  **LANDED 2026-10-15: ✓ PASS, all nine bars, 3 seeds** (`experiments/x12_interned_recall.py`,
+  smoke 19/19 first with the gate-running mutation flipping, verdict exit 0,
+  229.5 s; `results/x12_interned_recall.json`, ledger `goal_gates.X12`, box
+  ticked in clay.md §6.6; derivation §45.7 outcome row). **The claim bar
+  held on all 3 seeds at both frozen cells**: dag depth-64 INTERNED
+  **7/5/5 reads vs CONTROL 305/349/351** (one stored half serves both
+  children), HIGH-share scale-3 **87/87/87 vs 444/448/434** (4 hits per
+  query). **The row's question, answered end-to-end**: HIGH-share totals
+  **266/268/266 vs EMPTY 654/658/644** (populate amortizes) while
+  LOW-share — every half unique — costs 785 vs 681 (**no win, published**),
+  so the saving is sharing-dependent exactly as the row predicted. The
+  X3-style control finds **0 hits** on both families (§34's BAL account,
+  structural); the interned DAG query is **flat at 5–7 reads at every
+  depth**; negatives store through the signed path with 0 skips and
+  bit-identical digests; vacuity 24/24, 0 FA; wrong 0, min z 13.6+.
 - [x] **Negative literals — CLOSED as a correctness risk 2026-10-14 (gate X4)**
   and reopened as capability. `digits_of` taking `abs` was a *latent* silent
   wrong: a negative written under a positive address would have read back as

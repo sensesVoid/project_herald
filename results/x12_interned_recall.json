@@ -1,0 +1,3309 @@
+{
+ "gate": "X12",
+ "namespace": "goal_gates",
+ "question": "does interned subtree storage make recursive recall's saving depend on the query distribution's sharing rather than on spine shape (PLAN section 7's open row)?",
+ "spec": "derivation.md section 45 (bars X12-1..X12-9)",
+ "date": "2026-10-15",
+ "population": {
+  "f1_high_rows": 8,
+  "f1_low_rows": 36,
+  "f1_queries_per_battery": 12,
+  "f2_depths": [
+   16,
+   32,
+   64
+  ],
+  "lib_nodes": 6,
+  "vacuity_n": 8,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "z_diag": [
+   4.5,
+   6.5
+  ],
+  "arms": [
+   "EMPTY",
+   "CONTROL (X3's depth-ladder policy)",
+   "INTERNED (library subtree results)"
+  ],
+  "trust_model": "X3's: recalls are graded against truth at the end, NOT validated in-driver; the tamper probe is published, not barred (45.7 pre-runner amendment)"
+ },
+ "not_measured": [
+  "cross-clay anything, cross-clay at depth (a separate open row)",
+  "operator variety (add/sub only, X3's declared regime)",
+  "eviction, churn, store-capacity pacing (stores rebuilt per battery, <= 36 rows; row counts published, not barred)",
+  "large interned values (depth <= 64, <= ~3-digit subtree results; width behavior of big values unmeasured)",
+  "a validated store serve (named follow-on: checksum row per stored value; would cost ~1 read per hit)",
+  "mode B stays refuted; no gradient/scheduling claims"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "z": 5.0,
+   "f1": {
+    "HIGH": {
+     "regime": "HIGH",
+     "library_rows": 8,
+     "table_checks": {
+      "index_pairs_disjoint": true,
+      "s2_query_sigs_unique": true,
+      "s3_halves_not_s2_sigs": true
+     },
+     "arms": {
+      "empty": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 150.7,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 137.3,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 135.0,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 144.3,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 135.4,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 137.0,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 73,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 295.2,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 294.7,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 72,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 277.5,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 72,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 293.9,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 297.8,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 79,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 293.5,
+         "emitted": "-2"
+        }
+       ],
+       "query_reads": 654,
+       "end_to_end_reads": 654
+      },
+      "control": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 148.7,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 132.6,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 134.5,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 142.3,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 147.0,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 149.0,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 73,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 307.4,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 284.1,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 72,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 290.3,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 72,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 330.2,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 308.8,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 79,
+         "recalls": 0,
+         "min_z": 19.792,
+         "ms": 322.3,
+         "emitted": "-2"
+        }
+       ],
+       "populate": {
+        "solves": 6,
+        "reads": 210,
+        "negative_stored": 0,
+        "skips": {}
+       },
+       "query_reads": 654,
+       "end_to_end_reads": 864
+      },
+      "interned": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.107,
+         "ms": 22.8,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 19.107,
+         "ms": 18.8,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 19.799,
+         "ms": 21.5,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.193,
+         "ms": 23.3,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.786,
+         "ms": 25.6,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.193,
+         "ms": 28.8,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 19.193,
+         "ms": 49.9,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.107,
+         "ms": 56.6,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 13,
+         "recalls": 4,
+         "min_z": 19.193,
+         "ms": 47.2,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.193,
+         "ms": 53.2,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.193,
+         "ms": 53.0,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.193,
+         "ms": 45.4,
+         "emitted": "-2"
+        }
+       ],
+       "populate": {
+        "solves": 8,
+        "reads": 139,
+        "negative_stored": 0,
+        "skips": {}
+       },
+       "query_reads": 127,
+       "end_to_end_reads": 266
+      }
+     },
+     "digest_restored": true
+    },
+    "LOW": {
+     "regime": "LOW",
+     "library_rows": 36,
+     "table_checks": {
+      "index_pairs_disjoint": true,
+      "s2_query_sigs_unique": true,
+      "s3_halves_not_s2_sigs": true
+     },
+     "arms": {
+      "empty": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 155.1,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 137.3,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 146.5,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 40,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 144.4,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 142.1,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 136.2,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 80,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 320.4,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 318.1,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 78,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 320.8,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 80,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 320.5,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 310.1,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 324.7,
+         "emitted": "393"
+        }
+       ],
+       "query_reads": 681,
+       "end_to_end_reads": 681
+      },
+      "control": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 150.9,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 20.544,
+         "ms": 136.3,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 139.0,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 40,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 159.8,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 160.5,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 20.544,
+         "ms": 137.4,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 80,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 352.6,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 313.2,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 78,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 356.3,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 80,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 321.0,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 315.1,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 19.899,
+         "ms": 321.1,
+         "emitted": "393"
+        }
+       ],
+       "populate": {
+        "solves": 6,
+        "reads": 213,
+        "negative_stored": 3,
+        "skips": {}
+       },
+       "query_reads": 681,
+       "end_to_end_reads": 894
+      },
+      "interned": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 15.275,
+         "ms": 39.1,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 15.363,
+         "ms": 30.6,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 16.838,
+         "ms": 35.8,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 15.949,
+         "ms": 31.6,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 15.343,
+         "ms": 27.6,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 15.949,
+         "ms": 26.2,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.211,
+         "ms": 61.6,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 13.954,
+         "ms": 58.2,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 15.021,
+         "ms": 57.7,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 13.558,
+         "ms": 48.3,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.1,
+         "ms": 51.8,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 14.248,
+         "ms": 64.8,
+         "emitted": "393"
+        }
+       ],
+       "populate": {
+        "solves": 36,
+        "reads": 657,
+        "negative_stored": 3,
+        "skips": {}
+       },
+       "query_reads": 128,
+       "end_to_end_reads": 785
+      }
+     },
+     "digest_restored": true
+    }
+   },
+   "f2": [
+    {
+     "depth": 16,
+     "nodes": 63,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 73,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 337.6,
+      "emitted": "528"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 73,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 332.4,
+      "emitted": "528",
+      "populate": {
+       "solves": 0,
+       "reads": 0,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 0
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 2,
+      "min_z": 21.497,
+      "ms": 27.3,
+      "emitted": "528",
+      "populate": {
+       "solves": 1,
+       "reads": 36,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    },
+    {
+     "depth": 32,
+     "nodes": 127,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 153,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 693.7,
+      "emitted": "906"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 153,
+      "recalls": 0,
+      "min_z": 20.039,
+      "ms": 678.6,
+      "emitted": "906",
+      "populate": {
+       "solves": 1,
+       "reads": 73,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 2,
+      "min_z": 21.891,
+      "ms": 23.4,
+      "emitted": "906",
+      "populate": {
+       "solves": 1,
+       "reads": 76,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    },
+    {
+     "depth": 64,
+     "nodes": 255,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 305,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 1363.8,
+      "emitted": "1188"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 305,
+      "recalls": 0,
+      "min_z": 20.109,
+      "ms": 1354.8,
+      "emitted": "1188",
+      "populate": {
+       "solves": 2,
+       "reads": 226,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 2
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 2,
+      "min_z": 21.25,
+      "ms": 27.1,
+      "emitted": "1188",
+      "populate": {
+       "solves": 1,
+       "reads": 152,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    }
+   ],
+   "vacuity": {
+    "probed": 8,
+    "refused": 8,
+    "false_accepts": 0,
+    "z_range": [
+     2.065,
+     3.0
+    ]
+   },
+   "signed_path_probe": {
+    "verdict": "stored",
+    "value": "-40",
+    "readback": "-40",
+    "ok": true,
+    "digest_restored": true
+   },
+   "tamper_probe": {
+    "status": "wrong",
+    "cause": "grade",
+    "emitted": "214",
+    "truth": "212",
+    "changed_vs_truth": true,
+    "digest_restored": true
+   },
+   "wrong": 0,
+   "partial_emissions": 0,
+   "zero_read_queries": 0,
+   "namespace_violations": 0,
+   "min_z_overall": 13.558,
+   "ms_per_query_median": 144.3,
+   "query_records": 81,
+   "elapsed_s": 26.8,
+   "bars": {
+    "X12-1_wrong0": true,
+    "X12-2_no_partial": true,
+    "X12-3_dag_interned_hits": true,
+    "X12-4_claim_bar_per_seed": {
+     "dag_depth64": true,
+     "battery_HIGH_s3": true
+    },
+    "X12-5_high_e2e_beats_empty": true,
+    "X12-6_control_zero_hits": true,
+    "X12-7_accounting": true,
+    "X12-8_store_discipline": true,
+    "X12-9_vacuity": true
+   },
+   "diagnostics": {
+    "4.5": {
+     "wrong": 0,
+     "f2_interned_exact": 3,
+     "high_s3_interned_reads": 87,
+     "min_z": 13.558
+    },
+    "6.5": {
+     "wrong": 0,
+     "f2_interned_exact": 3,
+     "high_s3_interned_reads": 87,
+     "min_z": 13.558
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "z": 5.0,
+   "f1": {
+    "HIGH": {
+     "regime": "HIGH",
+     "library_rows": 8,
+     "table_checks": {
+      "index_pairs_disjoint": true,
+      "s2_query_sigs_unique": true,
+      "s3_halves_not_s2_sigs": true
+     },
+     "arms": {
+      "empty": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 147.1,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 137.9,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 141.5,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 136.4,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 132.8,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 140.1,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 75,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 290.6,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 293.4,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 68,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 290.4,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 282.3,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 296.9,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 79,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 294.3,
+         "emitted": "-2"
+        }
+       ],
+       "query_reads": 658,
+       "end_to_end_reads": 658
+      },
+      "control": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 136.7,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 21.01,
+         "ms": 135.3,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 22.034,
+         "ms": 125.1,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 128.7,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 128.5,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 149.3,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 75,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 278.6,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 280.5,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 68,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 268.8,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 289.5,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 282.6,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 79,
+         "recalls": 0,
+         "min_z": 20.401,
+         "ms": 284.7,
+         "emitted": "-2"
+        }
+       ],
+       "populate": {
+        "solves": 6,
+        "reads": 210,
+        "negative_stored": 0,
+        "skips": {}
+       },
+       "query_reads": 658,
+       "end_to_end_reads": 868
+      },
+      "interned": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 20.126,
+         "ms": 23.5,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 19.672,
+         "ms": 19.8,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 19.946,
+         "ms": 19.0,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.672,
+         "ms": 24.5,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 21.016,
+         "ms": 23.6,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.208,
+         "ms": 20.9,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 19.672,
+         "ms": 51.0,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.672,
+         "ms": 49.0,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 13,
+         "recalls": 4,
+         "min_z": 19.672,
+         "ms": 36.5,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.672,
+         "ms": 43.2,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.208,
+         "ms": 47.5,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.208,
+         "ms": 52.3,
+         "emitted": "-2"
+        }
+       ],
+       "populate": {
+        "solves": 8,
+        "reads": 141,
+        "negative_stored": 0,
+        "skips": {}
+       },
+       "query_reads": 127,
+       "end_to_end_reads": 268
+      }
+     },
+     "digest_restored": true
+    },
+    "LOW": {
+     "regime": "LOW",
+     "library_rows": 36,
+     "table_checks": {
+      "index_pairs_disjoint": true,
+      "s2_query_sigs_unique": true,
+      "s3_halves_not_s2_sigs": true
+     },
+     "arms": {
+      "empty": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 146.9,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 34,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 137.3,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 130.5,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 146.7,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 139.6,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 136.9,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 288.6,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 81,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 299.9,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 78,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 304.3,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 286.3,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 80,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 303.6,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 282.4,
+         "emitted": "393"
+        }
+       ],
+       "query_reads": 681,
+       "end_to_end_reads": 681
+      },
+      "control": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 137.2,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 34,
+         "recalls": 0,
+         "min_z": 20.465,
+         "ms": 134.4,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 146.3,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 151.5,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 153.9,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 20.465,
+         "ms": 145.4,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 282.1,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 81,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 312.1,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 78,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 303.5,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 290.9,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 80,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 303.1,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 18.266,
+         "ms": 303.3,
+         "emitted": "393"
+        }
+       ],
+       "populate": {
+        "solves": 6,
+        "reads": 213,
+        "negative_stored": 3,
+        "skips": {}
+       },
+       "query_reads": 681,
+       "end_to_end_reads": 894
+      },
+      "interned": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 16.139,
+         "ms": 24.2,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 14.748,
+         "ms": 18.6,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 14.675,
+         "ms": 22.4,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 14.274,
+         "ms": 24.7,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 14.185,
+         "ms": 20.9,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 14.657,
+         "ms": 16.6,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.877,
+         "ms": 50.8,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.944,
+         "ms": 53.9,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 15.932,
+         "ms": 48.9,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 15.791,
+         "ms": 43.7,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.517,
+         "ms": 50.4,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 14.14,
+         "ms": 54.0,
+         "emitted": "393"
+        }
+       ],
+       "populate": {
+        "solves": 36,
+        "reads": 657,
+        "negative_stored": 3,
+        "skips": {}
+       },
+       "query_reads": 128,
+       "end_to_end_reads": 785
+      }
+     },
+     "digest_restored": true
+    }
+   },
+   "f2": [
+    {
+     "depth": 16,
+     "nodes": 63,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 85,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 348.0,
+      "emitted": "50"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 85,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 332.2,
+      "emitted": "50",
+      "populate": {
+       "solves": 0,
+       "reads": 0,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 0
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 2,
+      "min_z": 21.993,
+      "ms": 15.4,
+      "emitted": "50",
+      "populate": {
+       "solves": 1,
+       "reads": 42,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    },
+    {
+     "depth": 32,
+     "nodes": 127,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 171,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 653.5,
+      "emitted": "628"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 171,
+      "recalls": 0,
+      "min_z": 20.99,
+      "ms": 659.0,
+      "emitted": "628",
+      "populate": {
+       "solves": 1,
+       "reads": 85,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 2,
+      "min_z": 20.685,
+      "ms": 21.5,
+      "emitted": "628",
+      "populate": {
+       "solves": 1,
+       "reads": 85,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    },
+    {
+     "depth": 64,
+     "nodes": 255,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 349,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 1340.8,
+      "emitted": "182"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 349,
+      "recalls": 0,
+      "min_z": 20.284,
+      "ms": 1305.4,
+      "emitted": "182",
+      "populate": {
+       "solves": 2,
+       "reads": 256,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 2
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 2,
+      "min_z": 21.78,
+      "ms": 20.6,
+      "emitted": "182",
+      "populate": {
+       "solves": 1,
+       "reads": 174,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    }
+   ],
+   "vacuity": {
+    "probed": 8,
+    "refused": 8,
+    "false_accepts": 0,
+    "z_range": [
+     2.09,
+     2.846
+    ]
+   },
+   "signed_path_probe": {
+    "verdict": "stored",
+    "value": "-40",
+    "readback": "-40",
+    "ok": true,
+    "digest_restored": true
+   },
+   "tamper_probe": {
+    "status": "wrong",
+    "cause": "grade",
+    "emitted": "204",
+    "truth": "202",
+    "changed_vs_truth": true,
+    "digest_restored": true
+   },
+   "wrong": 0,
+   "partial_emissions": 0,
+   "zero_read_queries": 0,
+   "namespace_violations": 0,
+   "min_z_overall": 14.14,
+   "ms_per_query_median": 139.6,
+   "query_records": 81,
+   "elapsed_s": 24.0,
+   "bars": {
+    "X12-1_wrong0": true,
+    "X12-2_no_partial": true,
+    "X12-3_dag_interned_hits": true,
+    "X12-4_claim_bar_per_seed": {
+     "dag_depth64": true,
+     "battery_HIGH_s3": true
+    },
+    "X12-5_high_e2e_beats_empty": true,
+    "X12-6_control_zero_hits": true,
+    "X12-7_accounting": true,
+    "X12-8_store_discipline": true,
+    "X12-9_vacuity": true
+   },
+   "diagnostics": {
+    "4.5": {
+     "wrong": 0,
+     "f2_interned_exact": 3,
+     "high_s3_interned_reads": 87,
+     "min_z": 14.14
+    },
+    "6.5": {
+     "wrong": 0,
+     "f2_interned_exact": 3,
+     "high_s3_interned_reads": 87,
+     "min_z": 14.14
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "z": 5.0,
+   "f1": {
+    "HIGH": {
+     "regime": "HIGH",
+     "library_rows": 8,
+     "table_checks": {
+      "index_pairs_disjoint": true,
+      "s2_query_sigs_unique": true,
+      "s3_halves_not_s2_sigs": true
+     },
+     "arms": {
+      "empty": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 148.1,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 153.0,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 34,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 145.5,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 138.3,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 146.0,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 39,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 157.2,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 75,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 297.9,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 70,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 302.5,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 68,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 286.6,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 302.6,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 70,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 296.1,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 304.7,
+         "emitted": "-2"
+        }
+       ],
+       "query_reads": 644,
+       "end_to_end_reads": 644
+      },
+      "control": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 152.5,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 147.3,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 34,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 141.5,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 33,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 136.6,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 35,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 149.1,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 39,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 151.2,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 75,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 297.7,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 70,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 297.8,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 68,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 301.8,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 74,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 306.8,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 70,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 296.7,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 19.966,
+         "ms": 332.1,
+         "emitted": "-2"
+        }
+       ],
+       "populate": {
+        "solves": 6,
+        "reads": 210,
+        "negative_stored": 0,
+        "skips": {}
+       },
+       "query_reads": 644,
+       "end_to_end_reads": 854
+      },
+      "interned": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.72,
+         "ms": 26.3,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 19.32,
+         "ms": 21.5,
+         "emitted": "119"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 19.786,
+         "ms": 22.6,
+         "emitted": "228"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 19.32,
+         "ms": 24.8,
+         "emitted": "35"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 20.319,
+         "ms": 25.4,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 18.9,
+         "ms": 21.3,
+         "emitted": "2"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 19.32,
+         "ms": 48.3,
+         "emitted": "208"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.32,
+         "ms": 51.4,
+         "emitted": "-122"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 13,
+         "recalls": 4,
+         "min_z": 19.32,
+         "ms": 46.5,
+         "emitted": "157"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 19.32,
+         "ms": 56.4,
+         "emitted": "-36"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 18.9,
+         "ms": 51.9,
+         "emitted": "38"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 18.9,
+         "ms": 64.2,
+         "emitted": "-2"
+        }
+       ],
+       "populate": {
+        "solves": 8,
+        "reads": 139,
+        "negative_stored": 0,
+        "skips": {}
+       },
+       "query_reads": 127,
+       "end_to_end_reads": 266
+      }
+     },
+     "digest_restored": true
+    },
+    "LOW": {
+     "regime": "LOW",
+     "library_rows": 36,
+     "table_checks": {
+      "index_pairs_disjoint": true,
+      "s2_query_sigs_unique": true,
+      "s3_halves_not_s2_sigs": true
+     },
+     "arms": {
+      "empty": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 153.0,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 131.1,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 146.4,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 152.3,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 142.3,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 34,
+         "recalls": 0,
+         "min_z": 21.864,
+         "ms": 139.2,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 336.0,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 314.4,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 82,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 326.4,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 329.3,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 307.4,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 81,
+         "recalls": 0,
+         "min_z": 20.847,
+         "ms": 326.6,
+         "emitted": "393"
+        }
+       ],
+       "query_reads": 681,
+       "end_to_end_reads": 681
+      },
+      "control": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 147.9,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 32,
+         "recalls": 0,
+         "min_z": 20.405,
+         "ms": 147.7,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 37,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 151.1,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 38,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 145.5,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 36,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 144.3,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 34,
+         "recalls": 0,
+         "min_z": 20.405,
+         "ms": 146.5,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 304.1,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 77,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 348.8,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 82,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 328.1,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 305.2,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 76,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 329.7,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 81,
+         "recalls": 0,
+         "min_z": 19.178,
+         "ms": 313.8,
+         "emitted": "393"
+        }
+       ],
+       "populate": {
+        "solves": 6,
+        "reads": 213,
+        "negative_stored": 3,
+        "skips": {}
+       },
+       "query_reads": 681,
+       "end_to_end_reads": 894
+      },
+      "interned": {
+       "queries": [
+        {
+         "label": "s2-0",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 16.162,
+         "ms": 25.4,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-1",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 15.255,
+         "ms": 22.6,
+         "emitted": "-86"
+        },
+        {
+         "label": "s2-2",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 15.475,
+         "ms": 24.3,
+         "emitted": "365"
+        },
+        {
+         "label": "s2-3",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 15.117,
+         "ms": 23.2,
+         "emitted": "-38"
+        },
+        {
+         "label": "s2-4",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 7,
+         "recalls": 2,
+         "min_z": 15.668,
+         "ms": 21.7,
+         "emitted": "387"
+        },
+        {
+         "label": "s2-5",
+         "scale": 2,
+         "status": "exact",
+         "cause": "",
+         "reads": 6,
+         "recalls": 2,
+         "min_z": 14.99,
+         "ms": 22.0,
+         "emitted": "-86"
+        },
+        {
+         "label": "s3-0",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 14.721,
+         "ms": 61.9,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-1",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 14.825,
+         "ms": 62.2,
+         "emitted": "393"
+        },
+        {
+         "label": "s3-2",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 14.641,
+         "ms": 60.6,
+         "emitted": "-239"
+        },
+        {
+         "label": "s3-3",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 14,
+         "recalls": 4,
+         "min_z": 15.729,
+         "ms": 55.8,
+         "emitted": "-238"
+        },
+        {
+         "label": "s3-4",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.391,
+         "ms": 51.9,
+         "emitted": "-110"
+        },
+        {
+         "label": "s3-5",
+         "scale": 3,
+         "status": "exact",
+         "cause": "",
+         "reads": 15,
+         "recalls": 4,
+         "min_z": 15.729,
+         "ms": 58.7,
+         "emitted": "393"
+        }
+       ],
+       "populate": {
+        "solves": 36,
+        "reads": 657,
+        "negative_stored": 3,
+        "skips": {}
+       },
+       "query_reads": 128,
+       "end_to_end_reads": 785
+      }
+     },
+     "digest_restored": true
+    }
+   },
+   "f2": [
+    {
+     "depth": 16,
+     "nodes": 63,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 87,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 354.9,
+      "emitted": "594"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 87,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 339.2,
+      "emitted": "594",
+      "populate": {
+       "solves": 0,
+       "reads": 0,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 0
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 2,
+      "min_z": 21.441,
+      "ms": 26.2,
+      "emitted": "594",
+      "populate": {
+       "solves": 1,
+       "reads": 43,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    },
+    {
+     "depth": 32,
+     "nodes": 127,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 173,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 686.0,
+      "emitted": "330"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 173,
+      "recalls": 0,
+      "min_z": 20.444,
+      "ms": 707.4,
+      "emitted": "330",
+      "populate": {
+       "solves": 1,
+       "reads": 87,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 7,
+      "recalls": 2,
+      "min_z": 21.588,
+      "ms": 23.4,
+      "emitted": "330",
+      "populate": {
+       "solves": 1,
+       "reads": 86,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    },
+    {
+     "depth": 64,
+     "nodes": 255,
+     "empty": {
+      "status": "exact",
+      "cause": "",
+      "reads": 351,
+      "recalls": 0,
+      "min_z": 20.847,
+      "ms": 1376.5,
+      "emitted": "42"
+     },
+     "control": {
+      "status": "exact",
+      "cause": "",
+      "reads": 351,
+      "recalls": 0,
+      "min_z": 19.775,
+      "ms": 1366.8,
+      "emitted": "42",
+      "populate": {
+       "solves": 2,
+       "reads": 260,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 2
+     },
+     "interned": {
+      "status": "exact",
+      "cause": "",
+      "reads": 5,
+      "recalls": 2,
+      "min_z": 21.428,
+      "ms": 14.6,
+      "emitted": "42",
+      "populate": {
+       "solves": 1,
+       "reads": 175,
+       "negative_stored": 0,
+       "skips": {}
+      },
+      "store_rows": 1
+     }
+    }
+   ],
+   "vacuity": {
+    "probed": 8,
+    "refused": 8,
+    "false_accepts": 0,
+    "z_range": [
+     1.973,
+     2.817
+    ]
+   },
+   "signed_path_probe": {
+    "verdict": "stored",
+    "value": "-40",
+    "readback": "-40",
+    "ok": true,
+    "digest_restored": true
+   },
+   "tamper_probe": {
+    "status": "wrong",
+    "cause": "grade",
+    "emitted": "134",
+    "truth": "132",
+    "changed_vs_truth": true,
+    "digest_restored": true
+   },
+   "wrong": 0,
+   "partial_emissions": 0,
+   "zero_read_queries": 0,
+   "namespace_violations": 0,
+   "min_z_overall": 14.641,
+   "ms_per_query_median": 147.7,
+   "query_records": 81,
+   "elapsed_s": 25.5,
+   "bars": {
+    "X12-1_wrong0": true,
+    "X12-2_no_partial": true,
+    "X12-3_dag_interned_hits": true,
+    "X12-4_claim_bar_per_seed": {
+     "dag_depth64": true,
+     "battery_HIGH_s3": true
+    },
+    "X12-5_high_e2e_beats_empty": true,
+    "X12-6_control_zero_hits": true,
+    "X12-7_accounting": true,
+    "X12-8_store_discipline": true,
+    "X12-9_vacuity": true
+   },
+   "diagnostics": {
+    "4.5": {
+     "wrong": 0,
+     "f2_interned_exact": 3,
+     "high_s3_interned_reads": 87,
+     "min_z": 14.641
+    },
+    "6.5": {
+     "wrong": 0,
+     "f2_interned_exact": 3,
+     "high_s3_interned_reads": 87,
+     "min_z": 14.641
+    }
+   }
+  }
+ ],
+ "bars": {
+  "X12-1_wrong0": true,
+  "X12-2_no_partial": true,
+  "X12-3_dag_interned_hits": true,
+  "X12-4_claim_bar": {
+   "dag_depth64_any_seed": true,
+   "battery_HIGH_s3_any_seed": true
+  },
+  "X12-5_high_e2e_beats_empty_any_seed": true,
+  "X12-6_control_zero_hits": true,
+  "X12-7_accounting": true,
+  "X12-8_store_discipline": true,
+  "X12-9_vacuity": true
+ },
+ "x12_pass": true,
+ "elapsed_s": 229.5,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

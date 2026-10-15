@@ -26,9 +26,12 @@ Status classes:
 | clay.md §2 G5 box | moved to `derivation.md` D1 | R1 caps 400/400/500 (p=2) and 300/300/300 (p=3); M0 330 pairs = 4.85× vs the 3× bar |
 | clay.md §2 G6 box | **duplicate of C0–C2** | ledger `goal_gates.{C0,C1,C2}` all PASS — similarity ≥5× (C0), corruption findability (C1), misspelled-headword fuzzy lookup 0 wrong/500 (C2) |
 | clay.md §2 G7 box | moved: W0 + TRAINING G-R0/G-R4 | W0 dictionary 800/800 exact per seed (clay §6.5 box ticked, `substrate_gates.W0`) |
+| PLAN §7 "Recursive recall's two measured properties" | gate X12 (2026-10-15) | ledger `goal_gates.X12`, clay §6.6 box, derivation §45 — claim bar held on **all 3 seeds at both frozen cells** (dag-64 7/5/5 reads vs control 305/349/351; HIGH scale-3 87/87/87 vs 444/448/434); end-to-end HIGH 266/268/266 vs EMPTY 654/658/644, LOW honestly no-win (785 vs 681); control 0 hits |
 
-Earlier same-day ticks for context: PLAN §7 X10 (commit `24879f0`) and X11
-(commit `42725a7`); clay.md §6.6 X11 box; handoff rows X10/X11.
+Earlier same-day ticks for context: PLAN §7 X10 (commit `24879f0`), X11
+(commit `42725a7`) and X12 (pre-reg `b96fa78`, amendment `c703549`, runner
+`9753b24`, fix `408e913`, landing commit); clay.md §6.6 X11/X12 boxes;
+handoff rows X10/X11/X12.
 
 **Correction recorded in the same pass:** the docs-only row claimed the G6
 matching measurements were in "ledger `goal_gates.G6`" — that key is the
@@ -39,7 +42,6 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 
 | Task | Where | What would close it |
 |---|---|---|
-| Recursive recall's two measured properties (spine-shaped saving vs balanced DAGs) | PLAN §7 | a design ruling, or a gate measuring interned subtree results — "nothing here measures yet" |
 | Clay-side multiplication or division | PLAN §7 | the ARGUMENT (mode B refuted for addition; multiplication is not per-position, so nothing in this substrate routes it) — docs, not an experiment |
 | Cross-clay derivation | PLAN §7 | a P1-style gate IF the topology ever needs rules separated from their facts (§32.1 co-location ruling) |
 | Revocation on a real error stream | handoff §3 open list | a gate driving X6's path from a real error stream (X6 proved revocation safe and mechanical, not that it is the RIGHT response) |
