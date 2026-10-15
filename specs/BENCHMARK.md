@@ -168,7 +168,10 @@ EXIT CONDITION (all three, then the numbers become quotable):
 | BM-0.2 | harness + corpus copy + frozen configs/manifests | when CHECKLIST §2 empties | ~half a session |
 | BM-0.3 | dry run, CALIBRATION label, SCORECARD emitted | after BM-0.2 | ≤ 25 min |
 | BM-1 | refinement loop iterations (failing suite only) | post-deliverables | ≤ 25 min/battery |
-| BM-P | **pre-bench**: 5 dimensions × 5 items capability snapshot (diagnostic, §8) | owner sequencing 2026-10-15: **BEFORE BM-0.2** | minutes |
+| BM-P | **pre-bench**: 5 dimensions × 5 items capability snapshot (diagnostic, §8) | **DONE 2026-10-16** — 75/75 rows met, wrong 0, 3 seeds (`experiments/prebench.py`, `results/prebench.json`, CALIBRATION, no ledger entry). **Sequenced BEFORE BM-0.2.** | minutes |
+| BM-0.2 | harness + corpus copy + frozen configs/manifests | when CHECKLIST §2 empties | ~half a session |
+| BM-0.3 | dry run, CALIBRATION label, SCORECARD emitted | after BM-0.2 | ≤ 25 min |
+| BM-1 | refinement loop iterations (failing suite only) | post-deliverables | ≤ 25 min/battery |
 
 **BM-P ran 2026-10-16 → DONE** (`experiments/prebench.py`, `results/prebench.json`):
 **75/75 rows met, wrong 0**, smoke 25/25, 20.2 s — CALIBRATION, no verdict, no

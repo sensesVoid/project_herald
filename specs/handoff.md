@@ -35,8 +35,8 @@ shape. Clean-room rebuild from `clay.md`, which is the source of truth.
    2026-09-17..27, unrecovered until 2026-10-02 (the guard's own header
    documents it — read `~/bin/sqac` if the behaviour ever looks wrong).
    `init` and `pack` are the only two subcommands that take **no** `--db` and
-   require an explicit `-o` / `--out-dir`. Cartridge: **186 entries** after the
-   pre-bench landing (2026-10-16); `stats` prints the count.
+   require an explicit `-o` / `--out-dir`. Cartridge: **173 entries** after the
+   X15 landing (2026-10-15); `stats` prints the count.
 6. Check `results/results.json` for recorded gate outcomes.
 
 ---
