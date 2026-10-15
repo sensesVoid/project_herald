@@ -726,15 +726,20 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   refuse, restore bit-identical. Frozen honesty list: closed 4-slot
   template only (no free prose/anaphora/clauses), no world knowledge,
   grammar is taught not induced, no benchmark-suite runs.
-- [ ] **The coding clay (HD_MOE CODE_LADDER port).** **RULED IN SCOPE
-  2026-10-15 (user), sequenced AFTER X14**: re-instantiate their C0–C4
-  gold shapes (tokens, syntax forms, expressions/blocks, executed
-  environment, line-exact debugging — 5/5 gates on their engine) through
-  THIS repo's drivers as a new L-clay domain, the same reuse pattern
-  BENCHMARK.md froze for the MATH/REASONING ladder shapes. Their engines
-  stay unimported (standing no-shared-code law). Its own pre-registration
-  freezes in `derivation.md` when its runner is named — after X14 lands,
-  never after its runner exists.
+- [ ] **The coding clay (gate X15 — HD_MOE CODE_LADDER port).** **PRE-REGISTERED
+  2026-10-15 as gate X15** (`derivation.md` §48, bars X15-1..X15-9; runner
+  `experiments/x15_coding_clay.py` named, **none written**; frozen
+  alongside §47 at the owner's request — both freezes are pre-runner).
+  Re-instantiate their C0–C4 gold shapes (tokens, syntax forms,
+  expressions/blocks, executed environment, line-exact debugging — 5/5
+  gates on their engine) through THIS repo's drivers as a new L-clay
+  domain: their CL-1..CL-5 laws adopted as this gate's laws, each
+  re-grounded (M0 word entries with kind fillers, rule-recipe pattern
+  table with the family read, X-driver executed counter, X2 MCLAY
+  registers for the env, C3 session clay for programs); two declared
+  additions (micro-tokenizer, the 8-class violation taxonomy as
+  recipes). Their engines stay unimported (standing no-shared-code
+  law); sequencing: build after X14 lands.
 - [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style

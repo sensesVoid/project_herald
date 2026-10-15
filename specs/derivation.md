@@ -3838,6 +3838,126 @@ mutation flip. Non-flipping on the mutation = the gate does not run.
 |---|---|---|
 | 2026-10-15 | section created; P0's world/compose machinery, M0's rule-recipe mechanism, X0's validate-or-refuse loop and C3's session clay all imported verbatim; three declared additions (frozen tokenizer, inverse composition path, string-only control arm); bars X14-1..X14-9 with the tamper mutation as the gate-running condition and the seam/vacuity batteries; the coding-clay port (HD_MOE CODE_LADDER shapes) ruled in scope AFTER X14, its pre-registration to freeze when its runner is named | pre-registration, no runner exists yet; owner ruling recorded in goal.md the same day |
 
+## 48. Pre-registration: X15 -- THE CODING CLAY (program comprehension, HD_MOE CODE_LADDER port)
+
+Frozen 2026-10-15, BEFORE `experiments/x15_coding_clay.py` exists
+(user-ruling 2026-10-15 in PLAN §7; sequencing note: frozen alongside
+§47 at the owner's request, still pre-runner for BOTH gates — each
+freeze proof is its own runner-absence check).
+
+The port question: HD_MOE's CODE_LADDER (C0–C4, 5/5 gates green x3
+seeds on their engine) proved program comprehension is algebraic on
+corridors. Do the SAME judgments hold on THIS substrate — LCLAY
+word entries + M0-style rule recipes + the X-driver loop — with
+exact-or-refuse and wrong 0? Their engines are not imported (their
+no-shared-code law); their GOLD SHAPES are re-instantiated through
+this repo's mechanisms, the reuse pattern BENCHMARK.md froze for the
+MATH/REASONING ladders.
+
+### 48.1 What is imported unchanged (their laws, re-grounded here)
+
+Their representation laws (CODE_LADDER §0) are adopted as this gate's
+own laws, each mapped to a landed mechanism:
+
+| their law | landed mechanism here |
+|---|---|
+| CL-1 token form: token = word-form bound to a KIND (KW/ID/NUM/STR/OP/PUNC); kind is a distinct dimension, not a context guess | M0-style word entries: each taught token is one clay entry whose fillers carry the kind (roles `x15:tok`, `x15:kind`) — `for`(KW) and `for`(ID) are two entries, told apart structurally |
+| CL-2 structure form: statement SIGNATURE is two-class (structural slots carry exact word form; open slots carry the kind alone), positional readout, EXACT-match pattern table (junk refuses) | rule recipes stored in the clay (M0's mechanism): one recipe per legal form family and per violation class, keyed on the positional kind/word stream; exact-or-refuse is the standing law, so [ID ID ID] refusing ASSIGN is not a special case |
+| CL-2b length law: truncations are their own len-2 violation classes, never compared against len-3 forms | violation recipes are length-scoped entries |
+| CL-3 case law: `If` is an ID, `if` is a KW — exact word-form identity, no fuzzy matching | two distinct entries; the case probe is a vacuity-class check |
+| CL-4 env register: assignment writes env[name], copy EXECUTES read-then-write, unbound read refuses, last-write-wins | X2's MCLAY bound-variable rows + the X-driver's compose/validate loop (the executed semantics are driver-side reads/writes in MCLAY, as X2's variables already are) |
+| CL-5 depth law: paren balance EXECUTED as a counter over the token stream | the X-driver's recursive dispatch (step-by-step rule application, like X3's chain evaluation) — never a memorized classification |
+
+Imported from this repo: P0's dictionary write/read and M0's recipe
+format (X15's store), X0/X-driver's decompose->dispatch->compose->
+validate-or-refuse with declared causes, X2's MCLAY variable/register
+rows for the env rung, C3's session clay for multi-line programs.
+
+New -- two additions only:
+
+1. **a micro-tokenizer** (string-side, frozen): whitespace split on
+   the taught micro-syntax (statements <= 6 tokens; string literals
+   contain no spaces; empty strings excluded — their own scope note,
+   adopted verbatim);
+2. **the violation taxonomy as clay recipes**: the 6 line classes
+   (BAD_MISSING_OPERAND, BAD_DOUBLE_OP, BAD_KEYWORD_FIRST,
+   BAD_UNCLOSED_STRING, BAD_LVALUE, BAD_TRAILING_OP) and the 2 block
+   classes (BAD_INDENT, BAD_ORPHAN_INDENT) stored as recipes, and
+   debugging = line-by-line judgment over a multi-line program
+   (composition of C1's classes; nothing new taught).
+
+### 48.2 Population and protocol (frozen)
+
+- seeds 1/2/3, z\* = 5.0; keyword table {if, else, while, for, return,
+  def, True, False, pass}; kinds {KW, ID, NUM, STR, OP, PUNC};
+  single-digit literals 0..9 (arithmetic delegates to MCLAY/X2 by
+  design — no re-implementation);
+- gate classes per seed (all full populations of frozen tables):
+  **G0** kind identification on the taught token table + the case law
+  (`If` -> ID vs `if` -> KW, both directions) + same-word/different-
+  kind separation; **G1** legal forms (ASSIGN/COPY as ONE family per
+  CL-2e, RETURN, IF_HEAD, WHILE_HEAD, CALL, PASS) -> exact form name,
+  and bad statements -> exact violation class, incl. novel open-kind
+  combos the law knows (their CL-2d family read: structural slots
+  exact, open slots any open kind — the pattern is matched by law,
+  not by exemplar row); **G2** paren balance EXECUTED on >= 100 frozen
+  nested/malformed streams (none taught), arity on the binary-op
+  streams, block attach on the taught table; **G3** env traces:
+  literal write->read, copy chains, use-before-declare (expect
+  REFUSE), reassignment last-wins; **G4** debugging: single-bug
+  programs over the 8 classes -> detect, classify, LOCATE (reported
+  line == injected line), clean programs never flagged;
+- **seam**: erase one frozen keyword-table entry -> exactly the
+  statements/programs containing that keyword must refuse, every
+  other item exact; restore -> exact again, digest bit-identical;
+- **vacuity**: N never-written tokens, N unwritten form names, N
+  unmapped kinds; 0 false accepts, probe z published;
+- **the gate-running mutation (must flip before any verdict data)**:
+  with the kind binding BYPASSED (token entries written word-form-only,
+  no kind filler), the same-word/different-kind probe and the
+  `x = 5` vs `x == 5` separation MUST collapse (wrong or silent-
+  legal >= 1) — kind is load-bearing; with kind binding on, exact.
+
+### 48.3 Bars -- X15 PASSES iff, on EVERY seed
+
+| **X15-1** | **wrong 0** across every rung and arm (standing law) |
+| **X15-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`unknown_token` / `unknown_kind` / `no_form_match` / `unbound_name` / `unknown_bug_class` / `decode`), emitted null |
+| **X15-3** | G0/G1 exact: kinds + case law + family read on the full frozen tables; bad statements name their violation class or refuse — **never a silent-legal verdict** |
+| **X15-4** | G2: balance exact on every frozen stream (executed counter), arity and block-attach exact on their tables |
+| **X15-5** | G3: literal write/read and copy chains exact; use-before-declare refuses 100%; last-wins exact |
+| **X15-6** | G4: detect 100%, classify 100% on taught classes, LOCATE line-exact >= 90%, clean programs never flagged (0 false positives) |
+| **X15-7** | the seam: erased keyword refuses exactly its dependent items (count frozen from the build, rule 9), others exact, restore bit-identical (T4) |
+| **X15-8** | vacuity 0 false accepts on every probe class; reads > 0; min z vs 5.0; namespace violations 0; ms/query published |
+| **X15-9** | the kind-binding mutation flips (collapse >= 1 with kind off); non-flipping = the gate does not run |
+
+### 48.4 What X15 still will NOT measure (frozen honesty list)
+
+- precedence, scoping, functions-with-parameters, multi-bug programs,
+  multi-digit arithmetic (delegates to MCLAY — a future cross-clay
+  gate, not this one), empty strings, string literals with spaces;
+- real Python: this is their micro-syntax (<= 6 tokens, one indent
+  level), adopted verbatim — "Python-flavored" is their phrase and
+  this gate inherits it;
+- writing or EXECUTING programs (comprehension and judgment only);
+- learning the taxonomy: forms and classes are TAUGHT recipes, not
+  induced;
+- benchmark-suite runs of any kind (BENCHMARK.md's timing law).
+
+### 48.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x15_coding_clay.py` (with `--smoke` -> `results/x15_coding_clay_smoke.json`) |
+| results | `results/x15_coding_clay.json` |
+| ledger | `results/results.json :: goal_gates.X15` |
+| port source (read-only) | `Grey_Alien/Project_SynthQuant/HD_MOE/docs/CODE_LADDER.md` (sha256 ff5e6b3e8e030e34…) |
+
+### 48.6 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; their CL-1..CL-5 laws adopted as this gate's laws, each re-grounded in a landed mechanism (M0 entries/recipes, X-driver loop, X2 MCLAY registers, C3 session clay); two declared additions (micro-tokenizer, violation taxonomy as recipes); bars X15-1..X15-9 with the kind-binding mutation as the gate-running condition | pre-registration, no runner exists yet; user ruling 2026-10-15 (PLAN §7), frozen alongside §47 at the owner's request |
+
 
 | 2026-10-15 | **RAN and PASSED, all nine bars**: `experiments/x13_crossclay_depth.py` (smoke 25/25 first — the gate-running mutation FLIPS: crossing-bypassed CROSSED reads == DIRECT reads, crossing-on strictly greater; verdict exit 0, 135.0 s; `results/x13_crossclay_depth.json`, ledger `goal_gates.X13`). **X13-1/2**: wrong 0 and no partial emissions across both families, four arms, six cells (24 arm-records per seed; diagnostics at z 6.5/4.5 wrong 0, every family unchanged). **X13-3**: CROSSED exact at every (depth, shape); CROSSED-RECALL serves ≥ 1 hit at every depth ≥ 32 on LEFT (rule 9 liveness, instances present every seed). **X13-4 (claim bar) HELD on 2 of 3 seeds** (bar: ≥ 1 seed) at the frozen cell (64, LEFT): CROSSED-RECALL vs DIRECT wall ms **642.3 vs 687.3** (reads 156 → 139, store 4 rows, seed 1) and **353.3 vs 654.6** (176 → 92, store 5, seed 2); **seed 3 is a wall-time loss, published** (706.7 vs 705.5) with reads still saved (178 → 173, store 2) — the hop cost eats the saving when the store is thin, the exact refutation path 46.3 froze. **X13-5**: the F1 seam refuses exactly the queries containing the frozen seam value (22/16/16 instances per seed), every other cell exact, R's digest bit-identical after restore. **X13-6**: both F2 directions — R bridge erased → `bridge_read` refusal (never a stale or other value), M res row erased → `decode` refusal, restore → exact, both clays' digests bit-identical. **X13-7**: hops == the query's leaf count on every crossed exact query, every hop a 4-tuple of strings, cue-namespace violations 0, reads > 0 everywhere, min z 19.288/19.500/19.540 vs the 5.0 bar, ms/query median 335.4–348.6 published. **X13-8**: DIRECT and LOCAL-RECALL bit-match X3's stored ledger rows on status/cause/reads/recalls/**min_z** at all 6 cells × 3 seeds (the noise is name-keyed — `manual_seed(seed_of(name))` — so the comparison is independent of arm ordering). **X13-9**: vacuity 6/6 bridge keys and 6/6 unmapped target names refused, 0 false accepts (probe z 1.85–3.22, K1 tail published). Store: X3's populate policy verbatim — negatives skipped **3/9/9 per seed, published**; 10 store sigs per seed. **Disclosures (all runner-to-freeze alignment; no bar text was ever changed):** verdict attempt 1 **FAILED X13-3/4/6/8** — the runner had restricted populate sources to the gate ladder {16, 32, 64} instead of X3's own full shallower ladder (1, 2, 4, 8, 16, 32), so depth-16 cells had no store sources (anchor mismatch on every seed) and the frozen negative-skip emptied the claim cell's store in seeds 1/3 (cascade into X13-3/4/6); fixed to X3.DEPTHS verbatim — 46.2's own words — and the failed run is preserved at `.artifacts/x13_run1_fail.json` (gitignored working copy). Attempt 2 **FAILED X13-6 in seeds 1/2** — the seam erased `sorted(recall)[0]` while the driver recalls the MAXIMAL stored subtree (the deepest stored LEFT prefix, a real DAG prefix per §34); fixed to erase the hit sig. The anchor initially compared only status/cause/reads/recalls while 46.3's frozen text also requires **min_z** — the comparison now includes it (it matched everywhere, as the name-keyed noise predicts). One naming disclosure: 46.2's parenthetical names `build_world_x7` as the world builder; the runner's builder is `build_world_x13` (X7's builder is not the three-clay one — the world is X2's three-clay build plus the three declared additions, exactly as 46.1 requires; the freeze's parenthetical was a naming slip, noted here rather than amended after data) | outcome recorded |
 
