@@ -3079,3 +3079,112 @@ the anchor that X8 measures what X3 measured.
 |---|---|---|
 | 2026-10-15 | section created; X3's first honesty item closed by design; ALL_DEPTHS extended to 256 with cells at 64/128/256; the depth-64 replication bar X8-8 added so the overlap point anchors the extension; bars X8-1..X8-8; latency reported never barred | pre-registration, no runner exists yet |
 | 2026-10-15 | **RAN: PASS, all eight bars, 3 seeds.** `experiments/x8_beyond64.py` (exit 0, 88.9 s; `results/x8_beyond64.json`, ledger `goal_gates.X8`, box in clay.md 6.6; smoke 9/9). **wrong 0 across all 36 cells (3 depths x 2 shapes x 2 arms x 3 seeds); NO refusal onset through depth 256** -- onsets None on every seed, the first depth-free result past X3's own ladder. z is **exactly flat with depth** (empty arm 20.741 at every depth and seed); reads scale with node count (156/310/620-706 at depths 64/128/256). X8-8 replication: the depth-64 cells bit-match X3's ledger rows on all 3 seeds (reads, recalls, min_z, verdict), so the extension is anchored at the overlap point. The recall saving extends but is **limited by the pre-X4 non-negative store guard** (9-15 negative skips per seed; the deepest cached subtree often misses a LEFT spine): seed 2's depth-256 LEFT dropped 704 -> 356 reads (348 saved on one recall), seeds 1/3's LEFT savings are 6-18 and BAL 6-22 with 11 recalls; min z 18.15-18.75 vs the 5.0 bar. Disclosures per 41.5: add/sub only (operator variety past 64 stays out -- X7 crossed operators to 64), cross-clay at depth and unbounded store pacing unmeasured; a signed store (X4's representation) would revisit the spine-saving limitation. Closes X3 34.7's first honesty item | outcome |
+
+## 42. Pre-registration: X9 -- HARVEST UNDER THE CAPACITY WALL (X5 36.6's first open item)
+
+Frozen 2026-10-15, BEFORE `experiments/x9_wall.py` exists. X5 landed the
+harvest-and-seal path in the clay but disclosed in 36.6 that its concepts were
+calibrated against a **light clay**, so nothing measured says whether a harvest
+helps or hurts once background crosstalk eats the z margin. This gate loads the
+clay up to T3's measured wall and runs X5's calibration loop unchanged against
+it. GAP-10 discipline applies: a new failure class (load-induced threshold
+failure) gets its own pre-registration, frozen before any runner exists.
+
+### 42.1 What is imported unchanged, and what is new
+
+Imported from X5 (36.2, 36.8 and the runner's landed constants), not
+reinvented: G-R5's `ternarize`, the harvest difference form
+`(1 - DCT) * (role ⊗ (V_target - V_wrong))`, the per-dim strict-majority SEAL,
+the graduation conjunction `DCT >= 0.95 AND GC = 1.0`, loop cap 50, z* = 5.0,
+N_CODEBOOK = 256, the core living **in the clay** as the concept's filler
+(`filler = role ⊗ core`, per 36.8's repair), installed-core tracking, and the
+exact archetype table: `ok_a` (1,1,1)/m0 4, `ok_b` (1,1)/4, `conf_a` (3,1,1)/4,
+`conf_b` (2,2)/4, `conf_c` (4,1)/4, `thin_a` (1,1)/24, `thin_b` (1,)/48, plus 1
+`battery_empty` published and excluded from the denominator. 3 seeds, full
+population at every point.
+
+**New, and the only thing this gate adds:** a BACKGROUND LOAD resident in the
+clay for the whole calibration, and a paired NO-HARVEST CONTROL arm.
+
+### 42.2 The load ladder (frozen)
+
+- Background = T3-style shapes (**8 pairs each**) written before calibration
+  and left resident: **{0, 38, 56, 75} shapes = {0, 304, 448, 600} pairs** =
+  {0%, 51%, 75%, 100%} of T3's measured cap (75 shapes / 600 pairs at the
+  headline z 6.5). The ladder is anchored on T3's cap as a **reference point,
+  not a claim** that this world's wall equals T3's — X9's own wall is whatever
+  X9-7 publishes.
+- Background fillers are rows of X5's frozen 256-entry codebook; background
+  keys are distinct SHA-keyed atoms under the standing addressing law (one
+  unique address per shape, `diag_cue_address`).
+- Verdict z = 5.0 (X5's z*), loop cap 50, archetypes unchanged. **Nothing
+  moves with load**: no per-load recalibration, no per-load bar — that would be
+  exactly the post-hoc move section 14 forbids.
+
+### 42.3 The control arm (frozen)
+
+Every (seed, load) point runs **twice** from identical seeds and population:
+the **HARVEST** arm (X5's loop, unchanged) and a **NO-HARVEST** control where a
+concept failing at loop 1 is sealed immediately (no harvest, no retilt). Arms
+run on separate clay builds so nothing carries over. The control is what makes
+"does a harvest help or hurt once loaded" a measured comparison rather than an
+impression.
+
+### 42.4 Bars -- X9 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X9-1** | **emission wrong 0** at every load, both arms (absolute; calibration-internal `wrong` verdicts remain the harvest's fuel and are published — X5-1's scoping carried) |
+| **X9-2** | at every load and both arms, each concept ends in **exactly one** of {graduated, sealed}; `graduated + sealed` a disjoint complete partition; `battery_empty` published and excluded |
+| **X9-3** | a **sealed** concept cued by the driver **refuses structurally**: 0 partial emissions, every load, both arms |
+| **X9-4** | **T4 through a retilt UNDER LOAD**: erasing a harvested concept's pair set while the background is resident returns the clay digest **bit-identical** to the pre-concept digest, at every load where a harvest occurred (X5-6's harder sibling — the reason the core lives in the clay) |
+| **X9-5** | **the efficacy bar, non-vacuity by construction**: at the pre-registered **304-pair point (51%)**, at least one **THIN** concept graduates **after >= 1 harvest** in the harvest arm AND its paired no-harvest control does **NOT** graduate that concept. Zero paired instances at every load = **FAIL** (handoff rule 9: a gate with zero instances is not evidence) |
+| **X9-6** | every concept graduating **after >= 1 harvest** is **correct** when cued (X5-5 carried), every load |
+| **X9-7** | the wall is **located and published**: per (load, arm) the OK-control loop-1 graduation, loops-to-graduation, harvest counts and both arms' graduation totals; the first load at which OK controls stop graduating at loop 1 is published (no collapse through 100% is a result, not a failure) |
+| **X9-8** | the background's own health is published at every load: **full-manifest** decode of every background shape (exact / refused / wrong; **wrong must be 0**) before calibration starts, so the harvest numbers are interpretable; refusal counts published as the load wall's signature, never trimmed |
+
+### 42.5 Honest-outcome rules
+
+- Emission wrong 0 is absolute; a wrong traded for a refusal is a FAIL with no
+  trade (handoff 5 rule 2).
+- Sealed is **never** counted as graduated; graduated cores are never
+  re-tilted (`TRAINING.md` section 4).
+- A graduation decline with load is a **RECORD**, not a design failure, UNLESS
+  it breaks X9-5 at its frozen 304-pair point or any safety bar (X9-1..X9-4,
+  X9-6, X9-8).
+- **X9-5's verdict reads at its frozen point whatever the background probe
+  shows there**: if the 304-pair background is itself sick (wrong > 0 or mass
+  refusal in X9-8), that is PUBLISHED as the finding — the bar does not move
+  after data.
+- Load ladder, z*, loop cap, archetypes, harvest form and the control-arm rule
+  are frozen; full population, never a sample; 3 seeds minimum (rule 6).
+- Ledger: `results/results.json :: goal_gates.X9`.
+
+### 42.6 What X9 still will NOT have measured (frozen honesty list)
+
+- A real **error stream** / revocation under load — X6's 37.7 open item is
+  separate and stays open.
+- Churned or sequential load *during* calibration — the background here is
+  static.
+- Whether a CONFLICT concept's sealed masked fraction degrades with load
+  beyond the published numbers.
+- G-R5's gloss-surface battery under load (X5's 36.6 disclosure carried:
+  shared-role conflicts are a different stressor, so G-R5 numbers do not
+  transfer here either).
+- Latency under load — published, never barred (X3/X7 precedent).
+- Any claim that this world's wall equals T3's 600 pairs; the ladder is
+  anchored there for reference only.
+
+### 42.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x9_wall.py` (with `--smoke` -> `results/x9_wall_smoke.json`) |
+| results | `results/x9_wall.json` |
+| ledger | `results/results.json :: goal_gates.X9` |
+
+### 42.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; X5's mechanism / archetypes / z* / loop cap imported verbatim rather than reinvented; the load ladder {0, 38, 56, 75} shapes frozen with pairs {0, 304, 448, 600} anchored on T3's measured cap as a reference; the paired NO-HARVEST control arm added so "helps or hurts once loaded" is a comparison; X9-5 frozen at the 304-pair point with the rule-9 zero-paired-instances = FAIL clause so the gate cannot pass vacuously; X9-8 full-manifest background probe published as context with wrong 0 barred | pre-registration, no runner exists yet |

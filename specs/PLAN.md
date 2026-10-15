@@ -519,6 +519,22 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
 
+- [ ] **X9 — harvest under the capacity wall (X5 §36.6's first named open
+  item).** **PRE-REGISTERED 2026-10-15** (`derivation.md` §42, bars
+  X9-1..X9-8; runner `experiments/x9_wall.py` named, **none written**): X5's
+  calibration loop run UNCHANGED (archetypes, z* 5.0, loop cap 50, G-R5
+  ternarize/harvest/seal imported verbatim) against a resident background of
+  **{0, 38, 56, 75} T3-style shapes = {0, 304, 448, 600} pairs** (0/51/75/100%
+  of T3's measured cap, anchored as a reference, not a claim), each point run
+  in a **paired NO-HARVEST control arm** so "helps or hurts once loaded" is a
+  measured comparison. Efficacy bar **X9-5** frozen at the 304-pair point
+  (a THIN concept must graduate after ≥1 harvest while its paired control does
+  not — zero paired instances anywhere = FAIL per rule 9, so it cannot pass
+  vacuously); safety bars carry emission wrong 0, sealed structural refusal,
+  **T4 through a retilt under load**, and a full-manifest background decode
+  (wrong 0) so the harvest numbers are interpretable. A graduation decline
+  with load is a RECORD unless it breaks X9-5 or a safety bar.
+
 - [ ] **Three-clay driver: math/code + the bridge domain.** **DONE 2026-10-14**
   as gate X2 (`derivation.md` §33): three clays live, the bridge rows sit in
   `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
