@@ -148,7 +148,8 @@ EXIT CONDITION (all three, then the numbers become quotable):
   recorded the identical verdict). The named unlock: a comprehension
   front-end over P0's sentence machinery would make GSM8K-arith and
   ARC runnable later as honest ports; that is a new gate with its own
-  pre-registration, not a benchmark tweak.
+  pre-registration, not a benchmark tweak — **now frozen as gate X14,
+  `derivation.md` §47 (2026-10-15), sequenced before this phase**.
 - **No leaderboard chasing, no GPU, no gradient anything.** The battery
   is CPU-native, matching the thesis that intelligence should not need
   a furnace.

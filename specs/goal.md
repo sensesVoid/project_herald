@@ -377,3 +377,38 @@ The hypothesis should be considered unsupported if:
 7. Performance collapses after repeated reuse.
 
 A **failure is still a useful result** if it identifies the maximum reliable capacity of the 64K Clay and the conditions under which the representation breaks down.
+
+---
+
+## Amendment 2026-10-15 (user ruling) — the north-star target: rival or beat LLMs, axis by axis
+
+**Ruling (verbatim intent, recorded by the owner):** *"I believe our goal is
+to make an HDC/VSA model that can rival or even beat LLMs."* Recorded here
+as the program's **north-star target**, dated and attributed, so no future
+session can silently reinterpret it — and equally so it cannot silently
+overwrite the twelve criteria above, which remain the substrate contract.
+
+**What rivaling means, concretely (the axes this architecture contests):**
+
+| axis | LLM | this model's claim |
+|---|---|---|
+| hallucination | fluent confabulation is structural | **0 wrong by construction** — emission requires a decoded, validated, cited source; otherwise a declared-cause refusal (measured on every landed gate) |
+| working memory | GB-scale weights | **131,072 B fixed** (criterion 1) |
+| learn-from | corpora, epochs | **3 exemplars → rule** (HTEA-0 precedent; W0 800/800 from a taught list) |
+| provenance | post-hoc, unreliable | proof path carried with every answer (X1/X13 hop logs, L0 rule citations) |
+| compute | GPU farms | CPU-only by thesis |
+| undo/revocation | not really possible | bit-identical erase, measured revocation (T4, X6) |
+| **generation** | **the LLM's home ground** | **not contested today** — P0 generates taught-slot sentences only (450/450); open generation is the named gap below |
+| **world knowledge** | **LLM's home ground** | **not contested today** — knowledge is taught, not absorbed (standing no-LLM-absorption law) |
+
+**The first named unlock (this is a gate, not a hope):** the
+**comprehension front-end** — text → tokenized IDs → slot-fills →
+sentence-shape → QA — which converts the landed production machinery
+(P0/P1) into understanding and is what makes honest runs of the
+LLM-class suites possible later (see `specs/BENCHMARK.md` §6 and
+`derivation.md` §47, gate X14, pre-registered the same day).
+
+**Honesty clause:** "beat the LLM" is per-axis, never per-fluency; a
+fluency contest is conceded by design (mode A). Any future claim of
+rivalry must name its axis, its artifact, and its wrong-0 count, or it
+is not this program's claim.

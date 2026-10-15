@@ -709,6 +709,32 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   populate source ladder, the F2 seam's sig selection, the anchor's min_z
   clause) — runner-to-freeze alignment only, no bar text changed, failed run
   preserved at `.artifacts/x13_run1_fail.json` (§46.7 outcome row).
+- [ ] **X14 — the comprehension front-end (text → shapes → QA).** **PRE-REGISTERED
+  2026-10-15 as the NEXT GATE, user-ruled** (`derivation.md` §47, bars
+  X14-1..X14-9; runner `experiments/x14_comprehension.py` named, **none
+  written**; goal.md's same-day amendment records the north-star target —
+  rival/beat LLMs axis by axis, with comprehension as "the first named
+  unlock"). The inverse of P0/P1: P0 proved production (slots → sentence,
+  450/450); X14 measures comprehension (surface sentence → slot-fills →
+  composed shape → QA read OFF the shape, never off the string). P0's
+  world/compose machinery, M0's rule-recipe grammar, X0's
+  validate-or-refuse loop and C3's session clay all imported verbatim;
+  three declared additions (frozen tokenizer over P0's closed grammar,
+  the inverse composition path, a string-only control arm published not
+  barred); tamper mutation gate-running (validation-bypassed must emit
+  wrong); seam = erase one dictionary entry, exactly its sentences
+  refuse, restore bit-identical. Frozen honesty list: closed 4-slot
+  template only (no free prose/anaphora/clauses), no world knowledge,
+  grammar is taught not induced, no benchmark-suite runs.
+- [ ] **The coding clay (HD_MOE CODE_LADDER port).** **RULED IN SCOPE
+  2026-10-15 (user), sequenced AFTER X14**: re-instantiate their C0–C4
+  gold shapes (tokens, syntax forms, expressions/blocks, executed
+  environment, line-exact debugging — 5/5 gates on their engine) through
+  THIS repo's drivers as a new L-clay domain, the same reuse pattern
+  BENCHMARK.md froze for the MATH/REASONING ladder shapes. Their engines
+  stay unimported (standing no-shared-code law). Its own pre-registration
+  freezes in `derivation.md` when its runner is named — after X14 lands,
+  never after its runner exists.
 - [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style

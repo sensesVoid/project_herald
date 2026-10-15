@@ -3715,6 +3715,129 @@ non-flipping on the mutation = **the gate does not run**.
 | date | change | why |
 |---|---|---|
 | 2026-10-15 | section created; X1's handoff rule, X2's three-clay world/bridge shape/m_reg, X3's ladder and ledger rows, X10's signed store all imported verbatim; three declared additions (the `x13v:` leaf-value bridge set + m_reg extension, the `x13res:` store bridge + m_reg extension, the crossing-bypass smoke mutation); bars X13-1..X13-9 with a rule-9 clause on X13-3, the cost claim bar with the refutation path frozen, seam batteries in both directions, and the X3-row anchor. Scope ruled by the user the same day (both crossings as families, cost claim bar, depths {16,32,64}) | pre-registration, no runner exists yet |
-| 2026-10-15 | **pre-runner amendment (no runner exists yet)**: F2's store population is X3's policy verbatim (`write_number`, skip non-integral/negative with counts published), NOT X10's signed path. Self-critique — X13-8's anchor demands LOCAL-RECALL be X3's arm bit-for-bit, and a signed store could hold rows X3 skipped, making the store set differ; the crossing must be the ONLY delta between LOCAL-RECALL and CROSSED-RECALL. Negatives-at-depth were landed by X10 and are not this gate's question; skip counts are still published | pre-runner amendment, before any runner exists |
+| 2026-10-15 | **pre-runner amendment (no runner exists yet)**: F2's store population is X3's policy verbatim (`write_number`, skip non-integral/negative with counts published), NOT X10's signed path. Self-critique — X13-8's anchor demands LOCAL-RECALL be X3's arm bit-for-bit, and a signed store could hold rows X3 skipped, making the store set differ; the crossing must be the ONLY delta between LOCAL-RECALL and CROSSED-RECALL.Negatives-at-depth were landed by X10 and are not this gate's question; skip counts are still published | pre-runner amendment, before any runner exists |
+
+## 47. Pre-registration: X14 -- THE COMPREHENSION FRONT-END (text -> shapes -> QA)
+
+Frozen 2026-10-15, BEFORE `experiments/x14_comprehension.py` exists.
+This is goal.md Amendment 2026-10-15's "first named unlock" and
+BENCHMARK.md §6's named gate: the missing inverse of P0/P1. Those
+measured PRODUCTION (slots -> sentence, 450/450 exact); nothing has
+measured COMPREHENSION (sentence -> slots -> composed shape -> QA).
+Scope ruled by the user the same day: goal.md gains the north-star
+"rival or beat LLMs, axis by axis" target, and X14 is the next gate.
+The coding-clay port (HD_MOE CODE_LADDER C0–C4 gold shapes through our
+drivers) is ruled in scope AFTER X14; its own pre-registration freezes
+when its runner is named, never later.
+
+### 47.1 What is imported unchanged, and what is new
+
+Imported, not reinvented:
+
+- from **P0** (`p0_sentence.py`, §25): the frozen world verbatim — the
+  59-entry dictionary per seed, the verb stems, the tense rules, the
+  150 sentences × 4 ordered slots (determiner | subject | verb stem |
+  tense rule), the sealed/unknown refusal discipline, and the
+  compose-from-decoded-values readout (the comprehension arm composes
+  THE SAME shape P0 produced, now reached from the surface string);
+- from **M0** (`m0_morphology.py`, §9): rules-as-recipes stored in the
+  clay and applied at readout — the slot grammar lives as a stored rule
+  recipe, not runner code;
+- from **X0/X-driver** (§31): decompose -> dispatch -> compose ->
+  validate-by-fresh-re-decode -> emit-or-refuse, with the every-non-
+  exact-result-is-a-declared-cause law;
+- from **C3** (§30): the session clay as the transient home of the
+  composed shape; comprehension events are session-scoped writes with
+  leak checks by digest.
+
+New -- three additions only:
+
+1. **a tokenizer** with FROZEN rules (the P0 grammar is closed: 4 slot
+   classes, fixed surface forms), string-side only, no clay access;
+   token -> dictionary-ID lookup is structural (registry-structural
+   refusal for unknown/sealed, X0's law) and only then does any clay
+   cue fire;
+2. **the inverse composition path**: parsed slot-fills -> P0's compose
+   machinery -> the sentence shape -> QA reads OFF the composed shape
+   (decode slot roles), never off the string; every QA answer is
+   validated by a fresh re-decode of the shape it cites (X-driver law);
+3. **a string-only control arm**: QA answered by surface string
+   operations with ZERO clay involvement, recorded per query class —
+   the honest comparison that shows what composition buys (published,
+   never a bar; the clay arm's bars stand on their own).
+
+### 47.2 Population and protocol (frozen)
+
+- seeds 1/2/3, z\* = 5.0, P0's world per seed (never re-sampled), one
+  session-clay per comprehension episode;
+- query classes per seed:
+  - **Q1 slot-recovery**: all 150 surface sentences -> the 4-tuple of
+    slot IDs; ground truth from the build (full population);
+  - **Q2 QA over the composed shape**: a frozen question set per
+    sentence (subject->verb, verb->subject, tense-of, determiner-of —
+    4 questions x 150 sentences), answers read off the composed shape;
+  - **Q3 refusal classes**: 4 each — word not in dictionary; sealed
+    word; malformed slot order (a frozen corruption of a real
+    sentence); QA on an unwritten sentence ID; question form not in
+    the frozen grammar (expected: refused, cause named);
+  - **Q4 seam**: erase one frozen dictionary entry — exactly the
+    sentences containing that word must refuse, all others exact;
+    restore -> exact again, digest bit-identical;
+  - **vacuity**: N never-written sentence IDs and N unmapped question
+    forms, 0 false accepts, probe z published;
+- **the gate-running mutation (must flip before any verdict data)**:
+  with the fresh-re-decode validation BYPASSED and a tampered composed
+  shape presented, QA must emit wrong at least once (the validation is
+  load-bearing); validation-on must refuse instead. This is X0-4's
+  proven tamper pattern, applied to the comprehension path.
+
+### 47.3 Bars -- X14 PASSES iff, on EVERY seed
+
+| **X14-1** | **wrong 0** across every class and arm (standing law) |
+| **X14-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`unknown_token` / `sealed_token` / `malformed_slots` / `unwritten_sentence` / `unknown_question` / `decode`), emitted null |
+| **X14-3** | capability: Q1 slot-recovery 150/150 exact; Q2 QA exact on the full frozen question set (controlled grammar — exact-or-refuse is the standing bar, no percentage bars) |
+| **X14-4** | refusal classes 20/20 refused with their declared causes, 0 false accepts |
+| **X14-5** | the seam: erase one frozen dictionary entry -> exactly its dependent sentences refuse (count frozen from the build, rule 9), every other sentence exact, restore bit-identical (T4) |
+| **X14-6** | discipline: reads > 0 on every query; min z vs the 5.0 bar; cue-namespace violations 0; per-class reads/ms/hops published |
+| **X14-7** | vacuity: 0 false accepts on every probe class, z published |
+| **X14-8** | the gate-running mutation flips: validation-bypassed arm emits wrong >= 1 on the tamper probe; validation-on arm refuses (non-flipping = the gate does not run) |
+| **X14-9** | provenance: every QA answer cites the slots it read (string tuples), and the string-only control arm is published per class — the comparison record, never a bar |
+
+### 47.4 Smoke rules (before any verdict)
+
+Tiny population (10 sentences, all classes represented) exercising the
+tokenizer, one QA round, the seam direction, vacuity, and the tamper
+mutation flip. Non-flipping on the mutation = the gate does not run.
+
+### 47.5 What X14 still will NOT measure (frozen honesty list)
+
+- free prose: the grammar is P0's closed 4-slot template; no free
+  word order, no clauses, no anaphora/coreference, no agreement
+  beyond the template's tense rule;
+- negation, quantifiers, modality, questions-about-questions;
+- world knowledge: answers come from the composed shape and the
+  taught dictionary only — no corpus absorption (standing law);
+- learning to parse: the slot grammar is TAUGHT (a stored recipe),
+  not induced; induction is a separate question;
+- generation beyond P0's template (open generation remains out,
+  goal.md amendment's honesty clause);
+- benchmark-suite runs of any kind (BENCHMARK.md's timing law).
+
+### 47.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x14_comprehension.py` (with `--smoke` -> `results/x14_comprehension_smoke.json`) |
+| results | `results/x14_comprehension.json` |
+| ledger | `results/results.json :: goal_gates.X14` |
+| anchor (read-only) | `results/p0_sentence.json` |
+
+### 47.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; P0's world/compose machinery, M0's rule-recipe mechanism, X0's validate-or-refuse loop and C3's session clay all imported verbatim; three declared additions (frozen tokenizer, inverse composition path, string-only control arm); bars X14-1..X14-9 with the tamper mutation as the gate-running condition and the seam/vacuity batteries; the coding-clay port (HD_MOE CODE_LADDER shapes) ruled in scope AFTER X14, its pre-registration to freeze when its runner is named | pre-registration, no runner exists yet; owner ruling recorded in goal.md the same day |
+
+
 | 2026-10-15 | **RAN and PASSED, all nine bars**: `experiments/x13_crossclay_depth.py` (smoke 25/25 first — the gate-running mutation FLIPS: crossing-bypassed CROSSED reads == DIRECT reads, crossing-on strictly greater; verdict exit 0, 135.0 s; `results/x13_crossclay_depth.json`, ledger `goal_gates.X13`). **X13-1/2**: wrong 0 and no partial emissions across both families, four arms, six cells (24 arm-records per seed; diagnostics at z 6.5/4.5 wrong 0, every family unchanged). **X13-3**: CROSSED exact at every (depth, shape); CROSSED-RECALL serves ≥ 1 hit at every depth ≥ 32 on LEFT (rule 9 liveness, instances present every seed). **X13-4 (claim bar) HELD on 2 of 3 seeds** (bar: ≥ 1 seed) at the frozen cell (64, LEFT): CROSSED-RECALL vs DIRECT wall ms **642.3 vs 687.3** (reads 156 → 139, store 4 rows, seed 1) and **353.3 vs 654.6** (176 → 92, store 5, seed 2); **seed 3 is a wall-time loss, published** (706.7 vs 705.5) with reads still saved (178 → 173, store 2) — the hop cost eats the saving when the store is thin, the exact refutation path 46.3 froze. **X13-5**: the F1 seam refuses exactly the queries containing the frozen seam value (22/16/16 instances per seed), every other cell exact, R's digest bit-identical after restore. **X13-6**: both F2 directions — R bridge erased → `bridge_read` refusal (never a stale or other value), M res row erased → `decode` refusal, restore → exact, both clays' digests bit-identical. **X13-7**: hops == the query's leaf count on every crossed exact query, every hop a 4-tuple of strings, cue-namespace violations 0, reads > 0 everywhere, min z 19.288/19.500/19.540 vs the 5.0 bar, ms/query median 335.4–348.6 published. **X13-8**: DIRECT and LOCAL-RECALL bit-match X3's stored ledger rows on status/cause/reads/recalls/**min_z** at all 6 cells × 3 seeds (the noise is name-keyed — `manual_seed(seed_of(name))` — so the comparison is independent of arm ordering). **X13-9**: vacuity 6/6 bridge keys and 6/6 unmapped target names refused, 0 false accepts (probe z 1.85–3.22, K1 tail published). Store: X3's populate policy verbatim — negatives skipped **3/9/9 per seed, published**; 10 store sigs per seed. **Disclosures (all runner-to-freeze alignment; no bar text was ever changed):** verdict attempt 1 **FAILED X13-3/4/6/8** — the runner had restricted populate sources to the gate ladder {16, 32, 64} instead of X3's own full shallower ladder (1, 2, 4, 8, 16, 32), so depth-16 cells had no store sources (anchor mismatch on every seed) and the frozen negative-skip emptied the claim cell's store in seeds 1/3 (cascade into X13-3/4/6); fixed to X3.DEPTHS verbatim — 46.2's own words — and the failed run is preserved at `.artifacts/x13_run1_fail.json` (gitignored working copy). Attempt 2 **FAILED X13-6 in seeds 1/2** — the seam erased `sorted(recall)[0]` while the driver recalls the MAXIMAL stored subtree (the deepest stored LEFT prefix, a real DAG prefix per §34); fixed to erase the hit sig. The anchor initially compared only status/cause/reads/recalls while 46.3's frozen text also requires **min_z** — the comparison now includes it (it matched everywhere, as the name-keyed noise predicts). One naming disclosure: 46.2's parenthetical names `build_world_x7` as the world builder; the runner's builder is `build_world_x13` (X7's builder is not the three-clay one — the world is X2's three-clay build plus the three declared additions, exactly as 46.1 requires; the freeze's parenthetical was a naming slip, noted here rather than amended after data) | outcome recorded |
 
