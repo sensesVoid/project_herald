@@ -1,0 +1,650 @@
+{
+ "gate": "X16",
+ "namespace": "goal_gates",
+ "question": "is revocation the RIGHT response to a real error - REVOKE vs SCOPE vs NO-ACTION on WordNet polysemy, with the knowledge proven present and only the activation failing?",
+ "spec": "derivation.md section 49 (bars X16-1..X16-8)",
+ "date": "2026-10-15",
+ "population": {
+  "items_per_seed": 300,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "stream_source": ".artifacts/e0_registry.json",
+  "stream_sha256": "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3",
+  "arms": [
+   "REVOKE",
+   "SCOPE",
+   "NO-ACTION"
+  ],
+  "barred_arms": [
+   "REVOKE",
+   "SCOPE"
+  ]
+ },
+ "protocol": {
+  "z_verdict": 5.0,
+  "codebook": 256,
+  "selection": "sha256(\"x16|{seed}|{w}|{sid}\") ascending",
+  "b_choice": "sha256(\"x16b|...\") first other sense with a different slot",
+  "tamper_hook": "FORBIDDEN and unused (49.2)",
+  "residency": "sequential rotation, 2 concepts at a time",
+  "mutation": "policy switch bypassed; coverage must collapse"
+ },
+ "not_measured": [
+  "the error rate of any deployed system (WordNet polysemy is this gate's stream, not observed user errors)",
+  "context disambiguation (the explicit-address arm is the ceiling)",
+  "whether teaching multi-sense entries removes the errors entirely",
+  "queue exhaustion and scheduling, revocation by a non-validation cause, any gradient comparison, cross-clay revocation (37.7 stands)",
+  "whether a sense pair is a genuine distinction or annotation noise"
+ ],
+ "decision": [
+  "TIE",
+  "TIE",
+  "TIE"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "n_items": 300,
+   "skipped_ineligible": 0,
+   "control": {
+    "asked": 300,
+    "exact": 300,
+    "rate": 1.0
+   },
+   "arms": {
+    "REVOKE": {
+     "arm": "REVOKE",
+     "items": 300,
+     "coverage": 300,
+     "refused": 300,
+     "emitted": 0,
+     "wrong": 0,
+     "reads": 1848,
+     "partial_emissions": 0,
+     "collateral_refused": 300,
+     "collateral_refused_policy": 300,
+     "collateral_refused_substrate": 0,
+     "collateral_answered": 0,
+     "revocations": 298,
+     "exclusions": 0,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 298,
+     "leftover_queue": 288,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 288,
+     "recalibration": [
+      {
+       "tag": "lem-gentle-EN-W-A-0028PD",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-calm-EN-W-N-001BXB",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-drift-EN-W-N-001BZX",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-court-EN-W-N-000XXJ",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-saccharify-EN-W-V-001ZTA",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-socket-EN-W-N-000MI7",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-littoral-EN-W-N-000ZYM",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-burlesque-EN-W-V-001UJ4",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-gainer-EN-W-N-00164A",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-fix-EN-W-V-0021C2",
+       "status": "graduated",
+       "correct_when_cued": true
+      }
+     ],
+     "regraduated": 10,
+     "sealed": 0
+    },
+    "SCOPE": {
+     "arm": "SCOPE",
+     "items": 300,
+     "coverage": 300,
+     "refused": 300,
+     "emitted": 0,
+     "wrong": 0,
+     "reads": 3588,
+     "partial_emissions": 0,
+     "collateral_refused": 2,
+     "collateral_refused_policy": 0,
+     "collateral_refused_substrate": 2,
+     "collateral_answered": 298,
+     "revocations": 0,
+     "exclusions": 298,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 0,
+     "leftover_queue": 0,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 0,
+     "recalibration": [],
+     "regraduated": 0,
+     "sealed": 0
+    },
+    "NO-ACTION": {
+     "arm": "NO-ACTION",
+     "items": 300,
+     "coverage": 2,
+     "refused": 2,
+     "emitted": 298,
+     "wrong": 298,
+     "reads": 3600,
+     "partial_emissions": 0,
+     "collateral_refused": 2,
+     "collateral_refused_policy": 0,
+     "collateral_refused_substrate": 2,
+     "collateral_answered": 298,
+     "revocations": 0,
+     "exclusions": 0,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 0,
+     "leftover_queue": 0,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 0,
+     "recalibration": [],
+     "regraduated": 0,
+     "sealed": 0
+    }
+   },
+   "mutation_arm": {
+    "arm": "NONE",
+    "items": 300,
+    "coverage": 2,
+    "refused": 2,
+    "emitted": 298,
+    "wrong": 298,
+    "reads": 3600,
+    "partial_emissions": 0,
+    "collateral_refused": 2,
+    "collateral_refused_policy": 0,
+    "collateral_refused_substrate": 2,
+    "collateral_answered": 298,
+    "revocations": 0,
+    "exclusions": 0,
+    "cues_to_revoked_after": 0,
+    "clay_intact_on_revoked": 0,
+    "leftover_queue": 0,
+    "queue_zero_bytes": true,
+    "queue_inert": true,
+    "concepts_lost": 0,
+    "recalibration": [],
+    "regraduated": 0,
+    "sealed": 0
+   },
+   "decision": "TIE",
+   "decision_inputs": {
+    "coverage_equal": true,
+    "revoke_collateral_refusals": 300,
+    "scope_collateral_refusals": 0,
+    "revoke_collateral_substrate_refusals": 0,
+    "scope_collateral_substrate_refusals": 2,
+    "revoke_cost": 2424,
+    "scope_cost": 3886,
+    "noaction_wrong_published": 298,
+    "cost_note": "reads + concepts lost / exclusions + queue depth, each counted once (no weighting invented)"
+   },
+   "reads_total": 9036,
+   "min_z": 81.327,
+   "min_z_refused_reads": 2.291,
+   "partial_emissions": 0,
+   "cue_discipline": {
+    "cues": 2406,
+    "namespace_violations": 0
+   },
+   "bars": {
+    "X16-1_wrong0": true,
+    "X16-2_control": true,
+    "X16-3_coverage": true,
+    "X16-4_collateral": true,
+    "X16-5_decision": true,
+    "X16-6_safety": true,
+    "X16-7_discipline": true,
+    "X16-8_mutation": true
+   },
+   "elapsed_s": 148.9
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "n_items": 300,
+   "skipped_ineligible": 1,
+   "control": {
+    "asked": 300,
+    "exact": 300,
+    "rate": 1.0
+   },
+   "arms": {
+    "REVOKE": {
+     "arm": "REVOKE",
+     "items": 300,
+     "coverage": 300,
+     "refused": 300,
+     "emitted": 0,
+     "wrong": 0,
+     "reads": 1848,
+     "partial_emissions": 0,
+     "collateral_refused": 300,
+     "collateral_refused_policy": 300,
+     "collateral_refused_substrate": 0,
+     "collateral_answered": 0,
+     "revocations": 298,
+     "exclusions": 0,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 298,
+     "leftover_queue": 288,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 288,
+     "recalibration": [
+      {
+       "tag": "lem-descendent-EN-W-A-002ABJ",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-Singhalese-EN-W-A-002FSD",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-cold-blooded-EN-W-A-0027BA",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-notice-EN-W-N-000O6I",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-cutter-EN-W-N-000IY8",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-blow-EN-W-V-001ZBD",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-gravely-EN-W-R-002G1W",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-parquet-EN-W-N-000GKA",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-wagon-EN-W-N-000JKJ",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-staunch-EN-W-A-0024HJ",
+       "status": "graduated",
+       "correct_when_cued": true
+      }
+     ],
+     "regraduated": 10,
+     "sealed": 0
+    },
+    "SCOPE": {
+     "arm": "SCOPE",
+     "items": 300,
+     "coverage": 300,
+     "refused": 300,
+     "emitted": 0,
+     "wrong": 0,
+     "reads": 3588,
+     "partial_emissions": 0,
+     "collateral_refused": 2,
+     "collateral_refused_policy": 0,
+     "collateral_refused_substrate": 2,
+     "collateral_answered": 298,
+     "revocations": 0,
+     "exclusions": 298,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 0,
+     "leftover_queue": 0,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 0,
+     "recalibration": [],
+     "regraduated": 0,
+     "sealed": 0
+    },
+    "NO-ACTION": {
+     "arm": "NO-ACTION",
+     "items": 300,
+     "coverage": 2,
+     "refused": 2,
+     "emitted": 298,
+     "wrong": 298,
+     "reads": 3600,
+     "partial_emissions": 0,
+     "collateral_refused": 2,
+     "collateral_refused_policy": 0,
+     "collateral_refused_substrate": 2,
+     "collateral_answered": 298,
+     "revocations": 0,
+     "exclusions": 0,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 0,
+     "leftover_queue": 0,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 0,
+     "recalibration": [],
+     "regraduated": 0,
+     "sealed": 0
+    }
+   },
+   "mutation_arm": {
+    "arm": "NONE",
+    "items": 300,
+    "coverage": 2,
+    "refused": 2,
+    "emitted": 298,
+    "wrong": 298,
+    "reads": 3600,
+    "partial_emissions": 0,
+    "collateral_refused": 2,
+    "collateral_refused_policy": 0,
+    "collateral_refused_substrate": 2,
+    "collateral_answered": 298,
+    "revocations": 0,
+    "exclusions": 0,
+    "cues_to_revoked_after": 0,
+    "clay_intact_on_revoked": 0,
+    "leftover_queue": 0,
+    "queue_zero_bytes": true,
+    "queue_inert": true,
+    "concepts_lost": 0,
+    "recalibration": [],
+    "regraduated": 0,
+    "sealed": 0
+   },
+   "decision": "TIE",
+   "decision_inputs": {
+    "coverage_equal": true,
+    "revoke_collateral_refusals": 300,
+    "scope_collateral_refusals": 0,
+    "revoke_collateral_substrate_refusals": 0,
+    "scope_collateral_substrate_refusals": 2,
+    "revoke_cost": 2424,
+    "scope_cost": 3886,
+    "noaction_wrong_published": 298,
+    "cost_note": "reads + concepts lost / exclusions + queue depth, each counted once (no weighting invented)"
+   },
+   "reads_total": 9036,
+   "min_z": 77.066,
+   "min_z_refused_reads": 2.312,
+   "partial_emissions": 0,
+   "cue_discipline": {
+    "cues": 2406,
+    "namespace_violations": 0
+   },
+   "bars": {
+    "X16-1_wrong0": true,
+    "X16-2_control": true,
+    "X16-3_coverage": true,
+    "X16-4_collateral": true,
+    "X16-5_decision": true,
+    "X16-6_safety": true,
+    "X16-7_discipline": true,
+    "X16-8_mutation": true
+   },
+   "elapsed_s": 155.8
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "n_items": 300,
+   "skipped_ineligible": 1,
+   "control": {
+    "asked": 300,
+    "exact": 300,
+    "rate": 1.0
+   },
+   "arms": {
+    "REVOKE": {
+     "arm": "REVOKE",
+     "items": 300,
+     "coverage": 300,
+     "refused": 300,
+     "emitted": 0,
+     "wrong": 0,
+     "reads": 1836,
+     "partial_emissions": 0,
+     "collateral_refused": 300,
+     "collateral_refused_policy": 300,
+     "collateral_refused_substrate": 0,
+     "collateral_answered": 0,
+     "revocations": 296,
+     "exclusions": 0,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 296,
+     "leftover_queue": 286,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 286,
+     "recalibration": [
+      {
+       "tag": "lem-spat-EN-W-N-000IB2",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-clasp-EN-W-V-001VYF",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-hair_coloring-EN-W-N-000105",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-lime-EN-W-N-001GJX",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-fit-EN-W-V-001SH6",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-care-EN-W-V-001Y58",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-anergy-EN-W-N-001MCT",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-trademark-EN-W-N-000KC3",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-wise_up-EN-W-V-001TNR",
+       "status": "graduated",
+       "correct_when_cued": true
+      },
+      {
+       "tag": "lem-bender-EN-W-N-000BP5",
+       "status": "graduated",
+       "correct_when_cued": true
+      }
+     ],
+     "regraduated": 10,
+     "sealed": 0
+    },
+    "SCOPE": {
+     "arm": "SCOPE",
+     "items": 300,
+     "coverage": 300,
+     "refused": 300,
+     "emitted": 0,
+     "wrong": 0,
+     "reads": 3576,
+     "partial_emissions": 0,
+     "collateral_refused": 4,
+     "collateral_refused_policy": 2,
+     "collateral_refused_substrate": 2,
+     "collateral_answered": 296,
+     "revocations": 0,
+     "exclusions": 298,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 0,
+     "leftover_queue": 0,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 0,
+     "recalibration": [],
+     "regraduated": 0,
+     "sealed": 0
+    },
+    "NO-ACTION": {
+     "arm": "NO-ACTION",
+     "items": 300,
+     "coverage": 4,
+     "refused": 4,
+     "emitted": 296,
+     "wrong": 296,
+     "reads": 3600,
+     "partial_emissions": 0,
+     "collateral_refused": 4,
+     "collateral_refused_policy": 0,
+     "collateral_refused_substrate": 4,
+     "collateral_answered": 296,
+     "revocations": 0,
+     "exclusions": 0,
+     "cues_to_revoked_after": 0,
+     "clay_intact_on_revoked": 0,
+     "leftover_queue": 0,
+     "queue_zero_bytes": true,
+     "queue_inert": true,
+     "concepts_lost": 0,
+     "recalibration": [],
+     "regraduated": 0,
+     "sealed": 0
+    }
+   },
+   "mutation_arm": {
+    "arm": "NONE",
+    "items": 300,
+    "coverage": 4,
+    "refused": 4,
+    "emitted": 296,
+    "wrong": 296,
+    "reads": 3600,
+    "partial_emissions": 0,
+    "collateral_refused": 4,
+    "collateral_refused_policy": 0,
+    "collateral_refused_substrate": 4,
+    "collateral_answered": 296,
+    "revocations": 0,
+    "exclusions": 0,
+    "cues_to_revoked_after": 0,
+    "clay_intact_on_revoked": 0,
+    "leftover_queue": 0,
+    "queue_zero_bytes": true,
+    "queue_inert": true,
+    "concepts_lost": 0,
+    "recalibration": [],
+    "regraduated": 0,
+    "sealed": 0
+   },
+   "decision": "TIE",
+   "decision_inputs": {
+    "coverage_equal": true,
+    "revoke_collateral_refusals": 300,
+    "scope_collateral_refusals": 2,
+    "revoke_collateral_substrate_refusals": 0,
+    "scope_collateral_substrate_refusals": 2,
+    "revoke_cost": 2408,
+    "scope_cost": 3874,
+    "noaction_wrong_published": 296,
+    "cost_note": "reads + concepts lost / exclusions + queue depth, each counted once (no weighting invented)"
+   },
+   "reads_total": 9012,
+   "min_z": 81.116,
+   "min_z_refused_reads": 2.621,
+   "partial_emissions": 0,
+   "cue_discipline": {
+    "cues": 2402,
+    "namespace_violations": 0
+   },
+   "bars": {
+    "X16-1_wrong0": true,
+    "X16-2_control": true,
+    "X16-3_coverage": true,
+    "X16-4_collateral": true,
+    "X16-5_decision": true,
+    "X16-6_safety": true,
+    "X16-7_discipline": true,
+    "X16-8_mutation": true
+   },
+   "elapsed_s": 154.8
+  }
+ ],
+ "bars": {
+  "X16-1_wrong0": true,
+  "X16-2_control": true,
+  "X16-3_coverage": true,
+  "X16-4_collateral": true,
+  "X16-5_decision": true,
+  "X16-6_safety": true,
+  "X16-7_discipline": true,
+  "X16-8_mutation": true
+ },
+ "x16_pass": true,
+ "elapsed_s": 459.6,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

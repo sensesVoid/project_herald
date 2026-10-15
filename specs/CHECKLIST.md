@@ -30,6 +30,7 @@ Status classes:
 | PLAN §7 "X13 — cross-clay at depth" | gate X13 (2026-10-15) | ledger `goal_gates.X13`, clay §6.6 box, derivation §46 — all 9 bars, claim bar held on 2/3 seeds at (64, LEFT) (642.3 vs 687.3 ms, reads 156 → 139; 353.3 vs 654.6, 176 → 92; seed-3 loss published), anchor bit-matches X3's rows on status/cause/reads/recalls/min_z at all 18 (cell × seed) points; attempt-1 FAIL (3 runner defects) preserved and disclosed in §46.7 |
 | PLAN §7 "X14 — comprehension front-end" | gate X14 (2026-10-15) | ledger `goal_gates.X14`, clay §6.6 box, derivation §47.8, commit `2efb5ed` — **450/450 comprehensions + 1,800/1,800 QA exact, wrong 0, min z 6.696–7.036, all nine bars green, gate-running mutation flips**; goal.md's 2026-10-15 amendment records the north-star (rival/beat LLMs axis by axis) with comprehension as the first named unlock — **now measured on the closed template** |
 | PLAN §7 "The coding clay (X15)" | gate X15 (2026-10-15) | ledger `goal_gates.X15`, clay §6.6 box, derivation §48.7, commit `d1a40e7` — HD_MOE's CODE_LADDER C0–C4 gold shapes ported through this repo's drivers (their engines not imported); **wrong 0, G0 40/40 kinds + case law, G1 88/88 forms and classes, G2 balance 120/120 executed, G3 21/21 env traces, G4 detect/classify/locate 1.000 with 0 clean false positives, seam + bit-identical restore, vacuity 0 FA, min z 20.556–20.731, all nine bars green, and the gate-running kind-binding mutation FLIPS** — kind is load-bearing |
+| handoff §3 "Revocation on a real error stream" → **gate X16** | gate X16 (2026-10-15) | ledger `goal_gates.X16`, clay §6.6 box, derivation §49.12 — closes X6's first honesty bullet; **all eight bars, wrong 0 in both barred arms, the explicit-address control 300/300 per seed proving the knowledge is present and only the activation fails, error coverage 300/300 both policies**; the headline: REVOKE refuses **300/300** correct-sense queries (all policy-caused, zero clay reads) vs SCOPE's **0/0/2** — revocation stops the wrong answer by destroying the concept; the frozen decision rule fires **`TIE`** on all three seeds because the axes disagree (SCOPE wins collateral, REVOKE wins cost 2,424 vs 3,886) and neither wins both; every X6 safety invariant holds on real errors; the policy-bypass mutation flips to 298/298/296 wrongs |
 
 Earlier same-day ticks for context: PLAN §7 X10 (commit `24879f0`), X11
 (commit `42725a7`), X12 (pre-reg `b96fa78`, amendment `c703549`, runner
@@ -46,41 +47,38 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 
 ## 2. OPEN — real pending work
 
-> **THE NEXT TASK (as of the X15 landing, 2026-10-15).** Every named gate in
-> PLAN §7 has now run and landed. Three real items remain open, and only the
-> first needs new measurement — **it is now PRE-REGISTERED (2026-10-15,
-> `derivation.md` §49, bars X16-1..X16-8; runner
-> `experiments/x16_real_errors.py` named, none written)**:
+> **THE NEXT TASK (as of the X16 landing, 2026-10-15).** Every named gate has
+> now run and landed. **TWO items remain open**, and neither needs a new gate to
+> be *created* first:
 >
-> 1. **Revocation on a real error stream** — the only open row that is an
->    EXPERIMENT, and **the next gate (X16)**. X6 proved the revocation path is
->    safe and mechanical; it did not prove revocation is the right response.
->    §49 froze the policy comparison (REVOKE vs SCOPE vs NO-ACTION) on a REAL
->    error stream — WordNet polysemy from the source-pinned E0 registry, with
->    the tamper hook forbidden — plus the decision rule and its **refutation
->    path declared in advance**: X16 may PASS while recording that revocation
->    is *not* the right response. **Next concrete step: build
->    `experiments/x16_real_errors.py` against the frozen §49** (smoke first,
->    with the policy-switch mutation flipping, then the 3-seed verdict).
-> 2. **Clay-side multiplication or division** — docs, not an experiment: write
->    the ARGUMENT (mode B is refuted for addition; multiplication is not
->    per-position, so nothing in this substrate routes it). Independent of X16
->    and can be done any time; the sharp form is ROUTED vs DERIVED (a product
->    is a difference-of-squares recipe over a doubled axis, never a single
->    routed operation).
-> 3. **Cross-clay derivation** — conditional: fires only IF the topology ever
+> 1. **Clay-side multiplication or division** — docs only, no experiment: write
+>    the ARGUMENT that mode B is refuted for multiplication too. Mode B is
+>    already refuted for addition because the sum vector contains its operands;
+>    multiplication is **not a per-position operation**, so nothing in this
+>    substrate routes it. The sharp form to write is **ROUTED vs DERIVED** — the
+>    clay can express a product only as a difference-of-squares recipe over a
+>    doubled axis (`s = b^(a+b)`, `d = b^(a−b)`, `a·b = (c1² − c2²)/16`, the
+>    archived KGM/HA-4b construction), never as a single routed operation,
+>    because elementwise bind superposes into SUMS. **Restate it in this repo's
+>    terms (torchHD bind, `Clay`'s int16 counters) — do not cite it as a
+>    result**: the construction comes from reference material, not source of
+>    truth (handoff §2). Supporting measurements already landed and should be
+>    cited rather than re-run: X7 (mul exact through 64 under the W=64 store
+>    cap; fdiv 24/24 zero-divisor refusals), X8 (depth beyond 64), X11 (the math
+>    remainder incl. its pole/zero-divisor refusals).
+> 2. **Cross-clay derivation** — conditional: fires only IF the topology ever
 >    needs rules separated from their facts (§32.1 co-location ruling). Do not
 >    open it speculatively; it is a P1-style gate, not a cleanup task.
 >
-> **The parked benchmark phase (§3) unblocks when 1–3 close** — its ruling says
-> it runs "only after every other deliverable closes". It needs a **user ruling**
-> to un-park; harness task **BM-0.2** is the first unit of work when it does
-> (per `specs/BENCHMARK.md`, frozen before any of these closed).
+> **The parked benchmark phase (§3) is now one ruling away.** Its condition —
+> "runs ONLY after every other deliverable closes" — is met apart from the two
+> docs-level items above, neither of which is a gate. Un-parking needs a **user
+> ruling**; harness task **BM-0.2** is the first unit of work when it does (per
+> `specs/BENCHMARK.md`, frozen before any of these closed).
 
 | Task | Where | What would close it |
 |---|---|---|
-| **1. Revocation on a real error stream** → **gate X16, PRE-REGISTERED 2026-10-15** (`derivation.md` §49) | handoff §3 open list + PLAN §7 | build `experiments/x16_real_errors.py` against frozen §49 — smoke first (policy-switch mutation must flip), then 3 seeds; X6-4's honesty list is what this closes |
-| Clay-side multiplication or division | PLAN §7 | the ARGUMENT (mode B refuted for addition; multiplication is not per-position, so nothing in this substrate routes it) — docs, not an experiment |
+| **1. Clay-side multiplication or division** | PLAN §7 | the ARGUMENT, sharp form ROUTED vs DERIVED — docs, not an experiment; X7/X8/X11 numbers cited, not re-run |
 | Cross-clay derivation | PLAN §7 | a P1-style gate IF the topology ever needs rules separated from their facts (§32.1 co-location ruling) |
 
 ## 3. DEFERRED by user ruling — do not reopen without a ruling
