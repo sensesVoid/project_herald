@@ -61,7 +61,8 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 > | gate | what | where | next step |
 > |---|---|---|---|
 > | **X17** | knowledge at scan vs at write, two arms, landed way as baseline | `derivation.md` §50 | **LANDED 2026-10-15 ✓ PASS 3 seeds** — arm A exact to K=64, breaks at K=128, 0 wrong; arm B exact 2,024/2,024 at every K, **0 clay bytes** at rest (digest bit-identical), 12.0 B/item of registry spec, ~2.2× query latency; generation-by-composition legal with 0 unvalidated emissions |
-> | **X18** | internet retrieve-and-cite + dictionary admission proven by 3–5 independent sources | `derivation.md` §51 | **NEXT**: build the pinned response snapshot, then `experiments/x18_internet.py` |
+> | **X18** | internet retrieve-and-cite + dictionary admission proven by 3–5 independent sources | `derivation.md` §51 | **LANDED 2026-10-15 ✓ PASS 3 seeds** — retrieval writes **0 clay bytes**; 100% cited; **only 4 of 58 words admitted**, 54 refused (the real ambiguities: "cat"=Catalan vs the animal, "candle"=a video game, "chair"=an officer); mirrors detected and never counted as extra voices; offline 4/4 with 0 network calls; threshold bypass admits 46 vs 4 |
+> | **X19** | two-tier policy: hot AT_WRITE window over a cold AT_SCAN tail | `derivation.md` §52 | **NEXT**: build `experiments/x19_two_tier.py`; X18's admissions make spec revision routine, which is exactly what the staleness bar (X19-5) exists to catch |
 >
 > **The mul/div row closed by argument; the benchmark phase stays parked** and its
 > amendment waits until a gate actually lands (`BENCHMARK.md` §6 is not loosened

@@ -1,0 +1,1 @@
+{"pap":[{"partOfSpeech":"Noun","language":"Papiamentu","definitions":[{"definition":"<a rel=\"mw:WikiLink\" href=\"/wiki/spectacles\" title=\"spectacles\">spectacles</a>"},{"definition":"<a rel=\"mw:WikiLink\" href=\"/wiki/glasses\" title=\"glasses\">glasses</a>"}]}]}

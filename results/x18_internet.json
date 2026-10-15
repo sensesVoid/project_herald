@@ -1,0 +1,1953 @@
+{
+ "gate": "X18",
+ "namespace": "goal_gates",
+ "question": "can the model RETRIEVE AND CITE from the internet without absorbing it, and admit a novel word only when 3-5 independent sources agree?",
+ "spec": "derivation.md section 51 (bars X18-1..X18-8)",
+ "date": "2026-10-15",
+ "population": {
+  "snapshot": "bench_data/x18/snapshot.json",
+  "snapshot_sha256": "6178bf9449e20d04d07492b0b6f9e3fbb23083cab4c1b83deff12f6f4afe347c",
+  "items": 58,
+  "sources": [
+   "wikidata",
+   "wikipedia",
+   "wiktionary",
+   "wikidata_mirror (deliberate mirror family)"
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "protocol": {
+  "threshold_sources": 3,
+  "max_sources": 5,
+  "agreement_metric": "content-word containment >= 0.6",
+  "agreement_threshold": 0.6,
+  "independence": "distinct payload sha256 = one voice",
+  "reproducibility": "frozen snapshot, hash-verified; mismatch refuses to run (X18-7)",
+  "absorption": "forbidden: retrieval writes 0 clay bytes"
+ },
+ "not_measured": [
+  "whether the web is TRUE -- three agreeing sources can be confidently wrong; this gate measures provenance and refusal",
+  "crawling, open-web scale, ranking quality, relevance",
+  "multi-hop retrieval, tool selection or planning (metacognition over tools is a separate gate)",
+  "revoking or re-sourcing an entry after a later contradiction",
+  "any absorption into the clay (a constraint here, not a finding)"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "snapshot_sha256": "6178bf9449e20d04d07492b0b6f9e3fbb23083cab4c1b83deff12f6f4afe347c",
+   "items": 58,
+   "decisions": [
+    {
+     "word": "anchor",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "bread",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "brel",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "bridge",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "candle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "cat",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "chair",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "cloud",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "compass",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "desert",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "dog",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "eagle",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "engine",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "flurb",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "forest",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "garden",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "glorp",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "harbor",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "insect",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "island",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "jungle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "kettle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "krindle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "ladder",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "lantern",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "meadow",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "mirror",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "needle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "orange",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "orchid",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "pencil",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "planet",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "plarn",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "pumpkin",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "quarry",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "quiffle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "qzxvi",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "rabbit",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "ribbon",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "river",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "saddle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "silver",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "snork",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "stone",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "temple",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "tree",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "tunnel",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "uxby",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "valley",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "vantablack",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "violin",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "walnut",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "window",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "wompus",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "woombat",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "ximble",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "yeck",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "zorble",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    }
+   ],
+   "counts": {
+    "refused:insufficient_sources": 19,
+    "refused:sources_disagree": 35,
+    "admitted:": 4
+   },
+   "admitted": [
+    "eagle",
+    "rabbit",
+    "silver",
+    "tree"
+   ],
+   "admitted_count": 4,
+   "refused_insufficient": 19,
+   "refused_disagree": 35,
+   "all_admitted_carry_citation": true,
+   "citation_rate": 1.0,
+   "t1_clay_writes": 0,
+   "entries_written": 4,
+   "clay_pairs_after_admit": 14,
+   "offline_exact": 4,
+   "offline_items": 4,
+   "offline_network_calls": 0,
+   "conflict": {
+    "planted": "eagle",
+    "refused": true,
+    "clay_unchanged": true
+   },
+   "mirror_words": [
+    "forest",
+    "garden",
+    "island",
+    "meadow",
+    "planet"
+   ],
+   "admitted_from_mirror_words": [],
+   "mutation_admitted": 46,
+   "main_digest_unchanged_by_retrieval": true,
+   "elapsed_s": 2.8,
+   "bars": {
+    "X18-1_wrong0": true,
+    "X18-2_provenance": true,
+    "X18-3_no_absorption": true,
+    "X18-4_threshold": true,
+    "X18-5_independence": true,
+    "X18-6_offline": true,
+    "X18-7_pinned": true,
+    "X18-8_mutation": true
+   }
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "snapshot_sha256": "6178bf9449e20d04d07492b0b6f9e3fbb23083cab4c1b83deff12f6f4afe347c",
+   "items": 58,
+   "decisions": [
+    {
+     "word": "anchor",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "bread",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "brel",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "bridge",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "candle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "cat",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "chair",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "cloud",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "compass",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "desert",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "dog",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "eagle",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "engine",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "flurb",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "forest",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "garden",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "glorp",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "harbor",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "insect",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "island",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "jungle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "kettle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "krindle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "ladder",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "lantern",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "meadow",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "mirror",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "needle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "orange",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "orchid",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "pencil",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "planet",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "plarn",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "pumpkin",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "quarry",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "quiffle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "qzxvi",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "rabbit",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "ribbon",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "river",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "saddle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "silver",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "snork",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "stone",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "temple",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "tree",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "tunnel",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "uxby",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "valley",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "vantablack",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "violin",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "walnut",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "window",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "wompus",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "woombat",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "ximble",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "yeck",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "zorble",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    }
+   ],
+   "counts": {
+    "refused:insufficient_sources": 19,
+    "refused:sources_disagree": 35,
+    "admitted:": 4
+   },
+   "admitted": [
+    "eagle",
+    "rabbit",
+    "silver",
+    "tree"
+   ],
+   "admitted_count": 4,
+   "refused_insufficient": 19,
+   "refused_disagree": 35,
+   "all_admitted_carry_citation": true,
+   "citation_rate": 1.0,
+   "t1_clay_writes": 0,
+   "entries_written": 4,
+   "clay_pairs_after_admit": 14,
+   "offline_exact": 4,
+   "offline_items": 4,
+   "offline_network_calls": 0,
+   "conflict": {
+    "planted": "eagle",
+    "refused": true,
+    "clay_unchanged": true
+   },
+   "mirror_words": [
+    "forest",
+    "garden",
+    "island",
+    "meadow",
+    "planet"
+   ],
+   "admitted_from_mirror_words": [],
+   "mutation_admitted": 46,
+   "main_digest_unchanged_by_retrieval": true,
+   "elapsed_s": 2.7,
+   "bars": {
+    "X18-1_wrong0": true,
+    "X18-2_provenance": true,
+    "X18-3_no_absorption": true,
+    "X18-4_threshold": true,
+    "X18-5_independence": true,
+    "X18-6_offline": true,
+    "X18-7_pinned": true,
+    "X18-8_mutation": true
+   }
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "snapshot_sha256": "6178bf9449e20d04d07492b0b6f9e3fbb23083cab4c1b83deff12f6f4afe347c",
+   "items": 58,
+   "decisions": [
+    {
+     "word": "anchor",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "bread",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "brel",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "bridge",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "candle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "cat",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "chair",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "cloud",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "compass",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "desert",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "dog",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "eagle",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "engine",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "flurb",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "forest",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "garden",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "glorp",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "harbor",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "insect",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "island",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "jungle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "kettle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "krindle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "ladder",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "lantern",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "meadow",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "mirror",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "needle",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "orange",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "orchid",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "pencil",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "planet",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 1,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "plarn",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "pumpkin",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "quarry",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "quiffle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "qzxvi",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "rabbit",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "ribbon",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "river",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "saddle",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "silver",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "snork",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "stone",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "temple",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "tree",
+     "verdict": "admitted",
+     "cause": "",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia",
+      "wiktionary"
+     ]
+    },
+    {
+     "word": "tunnel",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "uxby",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "valley",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "vantablack",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 2,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "violin",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata",
+      "wikipedia"
+     ]
+    },
+    {
+     "word": "walnut",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "window",
+     "verdict": "refused",
+     "cause": "sources_disagree",
+     "families": 3,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "wompus",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "woombat",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "ximble",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    },
+    {
+     "word": "yeck",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 1,
+     "mirrors_collapsed": 0,
+     "agreeing": [
+      "wikidata"
+     ]
+    },
+    {
+     "word": "zorble",
+     "verdict": "refused",
+     "cause": "insufficient_sources",
+     "families": 0,
+     "mirrors_collapsed": 0,
+     "agreeing": []
+    }
+   ],
+   "counts": {
+    "refused:insufficient_sources": 19,
+    "refused:sources_disagree": 35,
+    "admitted:": 4
+   },
+   "admitted": [
+    "eagle",
+    "rabbit",
+    "silver",
+    "tree"
+   ],
+   "admitted_count": 4,
+   "refused_insufficient": 19,
+   "refused_disagree": 35,
+   "all_admitted_carry_citation": true,
+   "citation_rate": 1.0,
+   "t1_clay_writes": 0,
+   "entries_written": 4,
+   "clay_pairs_after_admit": 14,
+   "offline_exact": 4,
+   "offline_items": 4,
+   "offline_network_calls": 0,
+   "conflict": {
+    "planted": "eagle",
+    "refused": true,
+    "clay_unchanged": true
+   },
+   "mirror_words": [
+    "forest",
+    "garden",
+    "island",
+    "meadow",
+    "planet"
+   ],
+   "admitted_from_mirror_words": [],
+   "mutation_admitted": 46,
+   "main_digest_unchanged_by_retrieval": true,
+   "elapsed_s": 2.6,
+   "bars": {
+    "X18-1_wrong0": true,
+    "X18-2_provenance": true,
+    "X18-3_no_absorption": true,
+    "X18-4_threshold": true,
+    "X18-5_independence": true,
+    "X18-6_offline": true,
+    "X18-7_pinned": true,
+    "X18-8_mutation": true
+   }
+  }
+ ],
+ "bars": {
+  "X18-1_wrong0": true,
+  "X18-2_provenance": true,
+  "X18-3_no_absorption": true,
+  "X18-4_threshold": true,
+  "X18-5_independence": true,
+  "X18-6_offline": true,
+  "X18-7_pinned": true,
+  "X18-8_mutation": true
+ },
+ "x18_pass": true,
+ "elapsed_s": 8.2,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

@@ -4318,3 +4318,104 @@ works against the real service, not the gate's data.
 | date | change | why |
 |---|---|---|
 | 2026-10-15 | section created. Owner ruling recorded: retrieve-and-cite (never absorb), plus dictionary admission for unknown words **proven by 3 to 5 valid internet sources**. Precedent corrected in 51.1: the capability is KGM's HL-2 internet validation (Wiktionary REST + Wikidata), NOT HD_MOE's, which has none -- so the reuse verdict is a port of KGM's tool shape, not a re-use of HD_MOE's. Reproducibility rule added before any runner (51.3): live networks cannot be gate data, so responses are pinned by sha256 and the live probe is published not barred. X18-4/5 split the owner's "3 to 5 valid sources" into a threshold bar and an INDEPENDENCE bar, because three mirrors of one page are not three sources. | pre-registration, no runner exists yet |
+
+### 51.9 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-15 | **PASS, all eight bars, 3 seeds** (`experiments/x18_internet.py`, `results/x18_internet.json`, exit 0, 8.2 s; smoke 16/16; ledger `goal_gates.X18`). The gate runs OFF the pinned snapshot `bench_data/x18/snapshot.json` (sha256 `6178bf94…`, 58 words, 174 URLs fetched once by `experiments/x18_fetch_snapshot.py`) and **refuses to run** on any other hash (X18-7). **X18-3, the absorption bar: pure retrieval wrote 0 clay bytes** -- the digest was bit-identical across every retrieval decision, on every seed. **X18-2: 100% of internet-derived answers carry a citation** (source names + payload hashes + the snapshot hash). **X18-4, and this is the headline the owner's rule produces: of 58 words, only 4 are admitted and 54 are refused** -- 19 `insufficient_sources` and 35 `sources_disagree`. The disagreements are REAL and would have been answered confidently and wrongly by a naive retrieve-and-answer tool: "cat" resolves on Wikidata to the **Catalan language** while Wikipedia describes the animal; "candle" to a **2016 video game**; "chair" to a **presiding officer**; "bread" and "cloud" land just under the 0.6 containment bar. The 4 admitted (tree, eagle, rabbit, silver) are exactly the unambiguous ones. **X18-5 independence: 5 genuine mirror families detected** (a byte-identical duplicate source planted for 8 words) and **no admitted word came from a mirror family** -- a mirror adds no voice. **X18-6: every admitted word then answers OFFLINE, 4/4 per seed with 0 network calls** -- the entry is a clay fact, not a live lookup. **X18-1: a retrieved answer that disagrees with what the clay already stores REFUSES and does not overwrite** (clay digest bit-identical after the refusal). **X18-8 flips**: bypassing the source-count rule admits **46** of 58 instead of 4 -- the threshold is load-bearing, not decorative. **Four things disclosed.** (1) **The gate is deterministic given the pinned snapshot**, so the three seeds demonstrate stability rather than independent sampling; that is the point of 51.3, but it means these are not three independent draws. (2) **The first two fetches were garbage and were discarded**: python `urllib` rejected all three hosts with `CERTIFICATE_VERIFY_FAILED` (certificate expired under the system clock) while PowerShell validated them, and the transport was moved to PowerShell **rather than disabling certificate verification**; then a back-to-back fetch was throttled into uselessness (wikidata 50/56 failures) and was redone with pacing, retries and a compliant User-Agent, leaving 10-26% residual failures. (3) **The residual fetch failures are inside the population** and are why some ordinary words are refused `insufficient_sources` -- the snapshot records per-source `FETCH_ERROR` payloads so every refusal is attributable, and no word was silently dropped. (4) **Two runner repairs, both smoke-caught**: the agreement count excluded the anchor gloss, making a >=3 threshold unreachable with exactly 3 sources (an accounting bug, not a stricter rule -- the anchor plus two independent corroborations IS three sources); and the mirror counter initially counted identical `FETCH_ERROR` payloads as mirror families, inflating the published count from the true 5 to 20. A reporting fix, re-run before any verdict. **Not measured** per 51.6: whether the web is TRUE (three agreeing sources can be confidently wrong), crawling, ranking, multi-hop retrieval, tool selection or planning, revocation after contradiction, and any absorption (a constraint here, not a finding). |
+
+## 52. Pre-registration: X19 -- THE TWO-TIER POLICY (hot AT_WRITE working set over a cold AT_SCAN tail)
+
+Frozen 2026-10-15, BEFORE `experiments/x19_two_tier.py` exists. Follows gate X17
+(derivation.md 50), whose measured comparison is the evidence this policy rests
+on; it is NOT a runner tweak to X17 and gets its own freeze per GAP-10.
+
+**Owner ruling (2026-10-15):** *"I'm not sure which to choose, can we have them
+both where they matter the most?"* So neither X17 arm is retired. The measured
+numbers decide where each is used:
+
+| evidence (X17, 3 seeds) | value | consequence |
+|---|---|---|
+| arm A exact to | K = 64; 69/68/79 of 128; **0 exact from K = 256** | the hot tier must stay at or below ~64 coexisting items |
+| arm A latency | 35-38 ms/query, FLAT across K = 8..1024 | hot tier is for repeatedly-queried items |
+| arm B exact | 2,024/2,024 per seed at every K up to 1,024 | the cold tail is unbounded in breadth |
+| arm B latency | 79-85 ms/query, also FLAT in K | cold cost does not degrade as the library grows |
+| arm B registry cost | 12.0 B per learned item | a long tail is cheap in RAM; it is not free |
+| arm B composition | exact, validated before emission, 0 unvalidated | composition belongs at SCAN, never hot |
+
+### 52.1 The policy (frozen)
+
+- **HOT tier = AT_WRITE**: a bounded resident working set of at most
+  `HOT_MAX = 64` coexisting learned items, stored as clay pairs, answering from
+  the clay with no materialization.
+- **COLD tier = AT_SCAN**: every other learned item, held only as a registry
+  spec, materialized transiently per scan (write -> decode -> erase).
+- **Promotion**: a cold item enters the hot tier only on its **second** query
+  (a counted, driver-side hit counter -- the policy is explicit, not a heuristic).
+- **Demotion**: the hot tier is a bounded window; the least-recently-promoted
+  item is evicted when a promotion would exceed `HOT_MAX`, its spec retained.
+- **This is the rotation law made explicit** (handoff 6: *"capacity is a concurrent
+  working set, not a lifetime total"*), not a new invention.
+
+### 52.2 The new risk this introduces, named before it is built
+
+A cache can serve a **STALE** answer when a spec is revised, and gate X18 (internet
+dictionary admission) makes spec revision routine. A two-tier system with no
+invalidation path would silently answer from a superseded copy -- the exact
+wrong-answer failure this program exists to prevent. **Staleness is therefore a
+first-class bar here, not an afterthought**, and X18's admission path is the
+designed trigger for it.
+
+### 52.3 Population (frozen)
+
+A frozen query trace mixing the two workloads X17 separated: **hot** (each item
+queried >= 2 times, so promotion is exercised) and **cold** (each item queried
+once, so it never earns residency). Frozen mix: 200 hot-phase items and 800
+cold-phase items at the top level, over a frozen library of 1,024 learned items,
+3 seeds. Never-written probes throughout (rule 9).
+
+### 52.4 Bars -- X19 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X19-1** | **wrong 0** on every query, hot or cold, at every point in the trace |
+| **X19-2** | the hot tier never exceeds `HOT_MAX` coexisting items, and its digest is bit-identical before and after every promotion/demotion cycle (the window is bookkeeping, never clay drift) |
+| **X19-3** | promotion happens **only** on the second query, and a promoted item then answers with **0** materialization reads (the tier boundary is real, not nominal) |
+| **X19-4** | every cold scan restores the digest exactly (T4 replayed at scale) |
+| **X19-5** | **STALENESS, the new bar**: after a hot item's spec is revised, the stale hot copy is **evicted within the frozen bound** and the next query answers from the NEW spec (verified by decode, not by assumption); **0** queries are answered from a superseded hot copy after the bound |
+| **X19-6** | the composite accounting: **total clay bytes = the hot working set only**, published beside the cold tier's registry bytes. The north-star phrase becomes **"0 clay bytes for COLD knowledge"** -- never "0-byte learning" unqualified |
+| **X19-7** | latency published per tier and per workload; the mix's cost is reported against arm A alone and arm B alone from X17's own numbers, so the hybrid is never quietly better than either |
+| **X19-8** | **gate-running mutation**: with promotion DISABLED (nothing enters the hot tier), the hybrid must still be wrong-0 and the hot workload's latency must degrade measurably -- a policy whose tier boundary is never exercised is not a policy |
+
+### 52.5 Honest-outcome rules
+
+- If the hybrid is **slower than arm A alone on the hot workload** with no offset
+  anywhere, that is recorded as measured and the axis is not claimed.
+- If promotion bookkeeping costs more than it saves at these sizes, that is the
+  finding.
+- The staleness bound (X19-5) is frozen here; it is not tuned after data.
+- Ledger: `results/results.json :: goal_gates.X19`.
+
+### 52.6 What X19 will NOT measure (frozen)
+
+- Whether the hot/cold split is optimal at a different `HOT_MAX` (64 is chosen
+  from X17's measured cap, not swept).
+- Any change to X17's arms: both stay exactly as landed.
+- Persistence of the hot window across process restarts (the window is RAM-side;
+  durability is D1's registry question, out of scope here).
+- Cache-coherency across processes or sharded clays (S0 territory).
+
+### 52.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X19 runner | `experiments/x19_two_tier.py` (with `--smoke` -> `results/x19_two_tier_smoke.json`) |
+| results | `results/x19_two_tier.json` |
+| ledger | `results/results.json :: goal_gates.X19` |
+
+### 52.8 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created. Owner ruling recorded: keep BOTH X17 arms, each where it matters. Policy frozen as hot=AT_WRITE (bounded 64, X17's measured cap) over cold=AT_SCAN (unbounded breadth, 12 B/item). Promotion frozen as **second-query, counted** (explicit, not heuristic) and demotion as a bounded LRU window. **X19-5 (staleness) added as a first-class bar because X18's internet admission makes spec revision routine**, and a two-tier cache without invalidation would serve superseded knowledge - the one failure mode this program exists to prevent. **X19-6 added so the composite accounting is honest**: total clay bytes equal the hot working set, and the north-star phrase becomes "0 clay bytes for COLD knowledge" rather than "0-byte learning" unqualified. X19-7 added so the hybrid can never be reported as better than either arm without showing the per-tier cost. | pre-registration, no runner exists yet |
