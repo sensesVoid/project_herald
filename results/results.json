@@ -59359,6 +59359,4308 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X9": {
+      "gate": "X9",
+      "namespace": "goal_gates",
+      "question": "does the harvest still help - or start to hurt - once background crosstalk eats the z margin (X5 36.6's first named open item)?",
+      "spec": "derivation.md section 42 (bars X9-1..X9-8)",
+      "date": "2026-10-15",
+      "mechanism": {
+        "imported_from": "experiments/x5_harvest.py (Concept, score_raw, grade, harvest, the calibration loop) + gr5_dct's ternarize/harvest/seal via X5 - imported, not reinvented",
+        "background": "T3-style shapes of 8 pairs, fillers = rows of X5's frozen 256-entry codebook, keys = distinct SHA atoms (one unique address per shape)",
+        "control_arm": "identical seeds/background/population; one calibration pass; fail at loop 1 seals immediately; X5.harvest never called (asserted harvests == 0)",
+        "ordering": "X9 drives BEFORE the erase, while the calibrated core is still in the clay - X5's landed runner drives AFTER uninstall (x5_harvest.py undo block precedes its driver block), so X5's emission path read erased rows; X9's X9-1/X9-6 therefore measure actual read-back under load. X5's record untouched.",
+        "no_per_load_recalibration": "z* 5.0, loop cap 50 and every bar are identical at every load (42.2) - no post-hoc movement"
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "z_star": 5.0,
+        "load_shapes": [
+          0,
+          38,
+          56,
+          75
+        ],
+        "load_pairs": [
+          0,
+          304,
+          448,
+          600
+        ],
+        "pairs_per_shape": 8,
+        "eval_load_pairs": 304,
+        "archetypes": [
+          "ok_a",
+          "ok_b",
+          "conf_a",
+          "conf_b",
+          "conf_c",
+          "thin_a",
+          "thin_b"
+        ],
+        "codebook": 256,
+        "cap": 50,
+        "arms": [
+          "harvest",
+          "control"
+        ]
+      },
+      "not_measured": [
+        "a real error stream / revocation under load (X6 37.7's separate open item)",
+        "churned or sequential load DURING calibration - the background is static",
+        "whether a CONFLICT concept's sealed masked fraction degrades with load beyond the published numbers",
+        "G-R5's gloss-surface battery under load (X5's 36.6 disclosure carried)",
+        "latency under load - published, never barred (X3/X7 precedent)",
+        "any claim that this world's wall equals T3's 600 pairs - the ladder is anchored there for reference only"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "loads": [
+            {
+              "harvest": {
+                "load_shapes": 0,
+                "load_pairs": 0,
+                "background_probe": {
+                  "shapes": 0,
+                  "decodes": 0,
+                  "exact": 0,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": null
+                },
+                "counts": {
+                  "graduated": 4,
+                  "sealed": 3,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 358,
+                  "refused": 12,
+                  "wrong": 350
+                },
+                "harvests_total": 355,
+                "harvest_events_total": 156,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_a",
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.938
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8768
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 147,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.937
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 4,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 3,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 4,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 5.65
+              },
+              "control": {
+                "load_shapes": 0,
+                "load_pairs": 0,
+                "background_probe": {
+                  "shapes": 0,
+                  "decodes": 0,
+                  "exact": 0,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": null
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 12,
+                  "refused": 3,
+                  "wrong": 7
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.938
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8768
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.937
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 0.25
+              },
+              "paired_thin_instances": [
+                "thin_a",
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 38,
+                "load_pairs": 304,
+                "background_probe": {
+                  "shapes": 38,
+                  "decodes": 304,
+                  "exact": 304,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 10.867
+                },
+                "counts": {
+                  "graduated": 4,
+                  "sealed": 3,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 351,
+                  "refused": 30,
+                  "wrong": 343
+                },
+                "harvests_total": 361,
+                "harvest_events_total": 158,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_a",
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6272
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4976
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 149,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4682
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 6,
+                    "first_fail_loop": 1,
+                    "harvests": 8,
+                    "harvest_events": 5,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 4,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 5.21
+              },
+              "control": {
+                "load_shapes": 38,
+                "load_pairs": 304,
+                "background_probe": {
+                  "shapes": 38,
+                  "decodes": 304,
+                  "exact": 304,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 10.867
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.938
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8768
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.937
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.04
+              },
+              "paired_thin_instances": [
+                "thin_a",
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 56,
+                "load_pairs": 448,
+                "background_probe": {
+                  "shapes": 56,
+                  "decodes": 448,
+                  "exact": 448,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 8.838
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 296,
+                  "refused": 219,
+                  "wrong": 340
+                },
+                "harvests_total": 361,
+                "harvest_events_total": 157,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5924
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4976
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 149,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5322
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 8,
+                    "harvest_events": 4,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.7805
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.7497
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 6.57
+              },
+              "control": {
+                "load_shapes": 56,
+                "load_pairs": 448,
+                "background_probe": {
+                  "shapes": 56,
+                  "decodes": 448,
+                  "exact": 448,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 8.838
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.938
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8768
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.937
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.46
+              },
+              "paired_thin_instances": []
+            },
+            {
+              "harvest": {
+                "load_shapes": 75,
+                "load_pairs": 600,
+                "background_probe": {
+                  "shapes": 75,
+                  "decodes": 600,
+                  "exact": 600,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 7.382
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 248,
+                  "refused": 279,
+                  "wrong": 328
+                },
+                "harvests_total": 362,
+                "harvest_events_total": 158,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5946
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4976
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 149,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5631
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 9,
+                    "harvest_events": 5,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.7487
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.747
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 7.23
+              },
+              "control": {
+                "load_shapes": 75,
+                "load_pairs": 600,
+                "background_probe": {
+                  "shapes": 75,
+                  "decodes": 600,
+                  "exact": 600,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 7.382
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 1,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.938
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8768
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.937
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.9
+              },
+              "paired_thin_instances": []
+            }
+          ],
+          "wall": {
+            "harvest": {
+              "ok_loop1_by_load": {
+                "0": 2,
+                "38": 2,
+                "56": 2,
+                "75": 2
+              },
+              "first_load_ok_breaks": null
+            },
+            "control": {
+              "ok_loop1_by_load": {
+                "0": 2,
+                "38": 2,
+                "56": 2,
+                "75": 2
+              },
+              "first_load_ok_breaks": null
+            }
+          },
+          "paired_instances_at_304": [
+            "thin_a",
+            "thin_b"
+          ],
+          "paired_instances_by_load": {
+            "0": [
+              "thin_a",
+              "thin_b"
+            ],
+            "38": [
+              "thin_a",
+              "thin_b"
+            ],
+            "56": [],
+            "75": []
+          },
+          "retilted_instances": 4,
+          "x9_4_instances": 4,
+          "bars": {
+            "X9-1_emission_wrong0": true,
+            "X9-2_partition": true,
+            "X9-3_sealed_refuses": true,
+            "X9-4_undo_through_retilt_under_load": true,
+            "X9-5_paired_efficacy_at_304": true,
+            "X9-6_retilted_correct": true,
+            "X9-7_wall_located": true,
+            "X9-8_background_wrong0": true
+          },
+          "elapsed_s": 29.3
+        },
+        {
+          "seed": 2,
+          "loads": [
+            {
+              "harvest": {
+                "load_shapes": 0,
+                "load_pairs": 0,
+                "background_probe": {
+                  "shapes": 0,
+                  "decodes": 0,
+                  "exact": 0,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": null
+                },
+                "counts": {
+                  "graduated": 4,
+                  "sealed": 3,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 358,
+                  "refused": 12,
+                  "wrong": 350
+                },
+                "harvests_total": 355,
+                "harvest_events_total": 156,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_a",
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9357
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8746
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 147,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9364
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 4,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 3,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 4,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 6.01
+              },
+              "control": {
+                "load_shapes": 0,
+                "load_pairs": 0,
+                "background_probe": {
+                  "shapes": 0,
+                  "decodes": 0,
+                  "exact": 0,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": null
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 12,
+                  "refused": 3,
+                  "wrong": 7
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9357
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8746
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9364
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 0.27
+              },
+              "paired_thin_instances": [
+                "thin_a",
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 38,
+                "load_pairs": 304,
+                "background_probe": {
+                  "shapes": 38,
+                  "decodes": 304,
+                  "exact": 304,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 11.954
+                },
+                "counts": {
+                  "graduated": 3,
+                  "sealed": 4,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 349,
+                  "refused": 120,
+                  "wrong": 343
+                },
+                "harvests_total": 360,
+                "harvest_events_total": 156,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6191
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 99,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.3775
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 149,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4684
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 3,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8754
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 3,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 6.22
+              },
+              "control": {
+                "load_shapes": 38,
+                "load_pairs": 304,
+                "background_probe": {
+                  "shapes": 38,
+                  "decodes": 304,
+                  "exact": 304,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 11.954
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9357
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8746
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9364
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.22
+              },
+              "paired_thin_instances": [
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 56,
+                "load_pairs": 448,
+                "background_probe": {
+                  "shapes": 56,
+                  "decodes": 448,
+                  "exact": 448,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 8.847
+                },
+                "counts": {
+                  "graduated": 3,
+                  "sealed": 4,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 346,
+                  "refused": 126,
+                  "wrong": 340
+                },
+                "harvests_total": 359,
+                "harvest_events_total": 156,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6232
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 99,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.3767
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 148,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6858
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 3,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8749
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 3,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 6.43
+              },
+              "control": {
+                "load_shapes": 56,
+                "load_pairs": 448,
+                "background_probe": {
+                  "shapes": 56,
+                  "decodes": 448,
+                  "exact": 448,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 8.847
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9357
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8746
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9364
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.62
+              },
+              "paired_thin_instances": [
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 75,
+                "load_pairs": 600,
+                "background_probe": {
+                  "shapes": 75,
+                  "decodes": 600,
+                  "exact": 600,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 7.162
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 244,
+                  "refused": 274,
+                  "wrong": 337
+                },
+                "harvests_total": 362,
+                "harvest_events_total": 156,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 101,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6246
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 99,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.3756
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 150,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4366
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 3,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8743
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.501
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 7.77
+              },
+              "control": {
+                "load_shapes": 75,
+                "load_pairs": 600,
+                "background_probe": {
+                  "shapes": 75,
+                  "decodes": 600,
+                  "exact": 600,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 7.162
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 2,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9357
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8746
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9364
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.94
+              },
+              "paired_thin_instances": []
+            }
+          ],
+          "wall": {
+            "harvest": {
+              "ok_loop1_by_load": {
+                "0": 2,
+                "38": 2,
+                "56": 2,
+                "75": 2
+              },
+              "first_load_ok_breaks": null
+            },
+            "control": {
+              "ok_loop1_by_load": {
+                "0": 2,
+                "38": 2,
+                "56": 2,
+                "75": 2
+              },
+              "first_load_ok_breaks": null
+            }
+          },
+          "paired_instances_at_304": [
+            "thin_b"
+          ],
+          "paired_instances_by_load": {
+            "0": [
+              "thin_a",
+              "thin_b"
+            ],
+            "38": [
+              "thin_b"
+            ],
+            "56": [
+              "thin_b"
+            ],
+            "75": []
+          },
+          "retilted_instances": 4,
+          "x9_4_instances": 4,
+          "bars": {
+            "X9-1_emission_wrong0": true,
+            "X9-2_partition": true,
+            "X9-3_sealed_refuses": true,
+            "X9-4_undo_through_retilt_under_load": true,
+            "X9-5_paired_efficacy_at_304": true,
+            "X9-6_retilted_correct": true,
+            "X9-7_wall_located": true,
+            "X9-8_background_wrong0": true
+          },
+          "elapsed_s": 31.5
+        },
+        {
+          "seed": 3,
+          "loads": [
+            {
+              "harvest": {
+                "load_shapes": 0,
+                "load_pairs": 0,
+                "background_probe": {
+                  "shapes": 0,
+                  "decodes": 0,
+                  "exact": 0,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": null
+                },
+                "counts": {
+                  "graduated": 4,
+                  "sealed": 3,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 358,
+                  "refused": 12,
+                  "wrong": 350
+                },
+                "harvests_total": 355,
+                "harvest_events_total": 156,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_a",
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9401
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8754
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 147,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9393
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 4,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 3,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 4,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 5.96
+              },
+              "control": {
+                "load_shapes": 0,
+                "load_pairs": 0,
+                "background_probe": {
+                  "shapes": 0,
+                  "decodes": 0,
+                  "exact": 0,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": null
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 12,
+                  "refused": 3,
+                  "wrong": 7
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9401
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8754
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9393
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 0.29
+              },
+              "paired_thin_instances": [
+                "thin_a",
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 38,
+                "load_pairs": 304,
+                "background_probe": {
+                  "shapes": 38,
+                  "decodes": 304,
+                  "exact": 304,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 11.712
+                },
+                "counts": {
+                  "graduated": 4,
+                  "sealed": 3,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 355,
+                  "refused": 30,
+                  "wrong": 343
+                },
+                "harvests_total": 363,
+                "harvest_events_total": 160,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_a",
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6291
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5028
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 149,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.4731
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 8,
+                    "first_fail_loop": 1,
+                    "harvests": 10,
+                    "harvest_events": 7,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 4,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 6.01
+              },
+              "control": {
+                "load_shapes": 38,
+                "load_pairs": 304,
+                "background_probe": {
+                  "shapes": 38,
+                  "decodes": 304,
+                  "exact": 304,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 11.712
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9401
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8754
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9393
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.24
+              },
+              "paired_thin_instances": [
+                "thin_a",
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 56,
+                "load_pairs": 448,
+                "background_probe": {
+                  "shapes": 56,
+                  "decodes": 448,
+                  "exact": 448,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 8.031
+                },
+                "counts": {
+                  "graduated": 4,
+                  "sealed": 3,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 348,
+                  "refused": 36,
+                  "wrong": 340
+                },
+                "harvests_total": 360,
+                "harvest_events_total": 158,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_a",
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6273
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5002
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 148,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.565
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 6,
+                    "first_fail_loop": 1,
+                    "harvests": 8,
+                    "harvest_events": 5,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 4,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 5.65
+              },
+              "control": {
+                "load_shapes": 56,
+                "load_pairs": 448,
+                "background_probe": {
+                  "shapes": 56,
+                  "decodes": 448,
+                  "exact": 448,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 8.031
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9401
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8754
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9393
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 1.57
+              },
+              "paired_thin_instances": [
+                "thin_a",
+                "thin_b"
+              ]
+            },
+            {
+              "harvest": {
+                "load_shapes": 75,
+                "load_pairs": 600,
+                "background_probe": {
+                  "shapes": 75,
+                  "decodes": 600,
+                  "exact": 600,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 7.358
+                },
+                "counts": {
+                  "graduated": 3,
+                  "sealed": 4,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 391,
+                  "refused": 81,
+                  "wrong": 340
+                },
+                "harvests_total": 360,
+                "harvest_events_total": 158,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [
+                  "thin_b"
+                ],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 100,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.6263
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 98,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5002
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 148,
+                    "harvest_events": 49,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.5646
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 8,
+                    "harvest_events": 5,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.7483
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "graduated",
+                    "loops": 7,
+                    "first_fail_loop": 1,
+                    "harvests": 6,
+                    "harvest_events": 6,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 3,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 6.94
+              },
+              "control": {
+                "load_shapes": 75,
+                "load_pairs": 600,
+                "background_probe": {
+                  "shapes": 75,
+                  "decodes": 600,
+                  "exact": 600,
+                  "refused": 0,
+                  "wrong": 0,
+                  "min_z": 7.358
+                },
+                "counts": {
+                  "graduated": 2,
+                  "sealed": 5,
+                  "battery_empty": 1,
+                  "denominator": 8
+                },
+                "partition_ok": true,
+                "calibration_verdicts": {
+                  "exact": 5,
+                  "refused": 17,
+                  "wrong": 0
+                },
+                "harvests_total": 0,
+                "harvest_events_total": 0,
+                "ok_loop1_graduated": 2,
+                "retilted_tags": [],
+                "retilted_all_correct": true,
+                "per_concept": [
+                  {
+                    "tag": "ok_a",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "items": 3,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "ok_b",
+                    "arch": "OK",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "graduated",
+                    "loops": 1,
+                    "first_fail_loop": null,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": 3,
+                    "read_correct": true,
+                    "read_below_bar": false,
+                    "masked": null
+                  },
+                  {
+                    "tag": "conf_a",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      3,
+                      1,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9401
+                  },
+                  {
+                    "tag": "conf_b",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      2,
+                      2
+                    ],
+                    "items": 4,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.8754
+                  },
+                  {
+                    "tag": "conf_c",
+                    "arch": "CONFLICT",
+                    "groups": [
+                      4,
+                      1
+                    ],
+                    "items": 5,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 0.9393
+                  },
+                  {
+                    "tag": "thin_a",
+                    "arch": "THIN",
+                    "groups": [
+                      1,
+                      1
+                    ],
+                    "items": 2,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  },
+                  {
+                    "tag": "thin_b",
+                    "arch": "THIN",
+                    "groups": [
+                      1
+                    ],
+                    "items": 1,
+                    "status": "sealed",
+                    "loops": 0,
+                    "first_fail_loop": 1,
+                    "harvests": 0,
+                    "harvest_events": 0,
+                    "emitted": null,
+                    "read_correct": false,
+                    "read_below_bar": false,
+                    "masked": 1.0
+                  }
+                ],
+                "emission": {
+                  "graduated_cued": 2,
+                  "emission_wrong": 0,
+                  "partial_emissions": 0,
+                  "graduated_below_bar": 0
+                },
+                "undo_ok": true,
+                "elapsed_s": 2.02
+              },
+              "paired_thin_instances": [
+                "thin_b"
+              ]
+            }
+          ],
+          "wall": {
+            "harvest": {
+              "ok_loop1_by_load": {
+                "0": 2,
+                "38": 2,
+                "56": 2,
+                "75": 2
+              },
+              "first_load_ok_breaks": null
+            },
+            "control": {
+              "ok_loop1_by_load": {
+                "0": 2,
+                "38": 2,
+                "56": 2,
+                "75": 2
+              },
+              "first_load_ok_breaks": null
+            }
+          },
+          "paired_instances_at_304": [
+            "thin_a",
+            "thin_b"
+          ],
+          "paired_instances_by_load": {
+            "0": [
+              "thin_a",
+              "thin_b"
+            ],
+            "38": [
+              "thin_a",
+              "thin_b"
+            ],
+            "56": [
+              "thin_a",
+              "thin_b"
+            ],
+            "75": [
+              "thin_b"
+            ]
+          },
+          "retilted_instances": 7,
+          "x9_4_instances": 4,
+          "bars": {
+            "X9-1_emission_wrong0": true,
+            "X9-2_partition": true,
+            "X9-3_sealed_refuses": true,
+            "X9-4_undo_through_retilt_under_load": true,
+            "X9-5_paired_efficacy_at_304": true,
+            "X9-6_retilted_correct": true,
+            "X9-7_wall_located": true,
+            "X9-8_background_wrong0": true
+          },
+          "elapsed_s": 29.7
+        }
+      ],
+      "x9_pass": true,
+      "elapsed_s": 90.5,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,

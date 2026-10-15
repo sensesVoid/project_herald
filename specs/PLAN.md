@@ -519,7 +519,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
 
 **Actionable (frozen design already written):**
 
-- [ ] **X9 — harvest under the capacity wall (X5 §36.6's first named open
+- [x] **X9 — harvest under the capacity wall (X5 §36.6's first named open
   item).** **PRE-REGISTERED 2026-10-15** (`derivation.md` §42, bars
   X9-1..X9-8; runner `experiments/x9_wall.py` named, **none written**): X5's
   calibration loop run UNCHANGED (archetypes, z* 5.0, loop cap 50, G-R5
@@ -534,6 +534,27 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   **T4 through a retilt under load**, and a full-manifest background decode
   (wrong 0) so the harvest numbers are interpretable. A graduation decline
   with load is a RECORD unless it breaks X9-5 or a safety bar.
+  **LANDED 2026-10-15: ✓ PASS, all eight bars, 3 seeds** (`experiments/x9_wall.py`,
+  smoke 15/15 first, verdict exit 0, 90.5 s; `results/x9_wall.json`, ledger
+  `goal_gates.X9`, box ticked in clay.md §6.6; derivation §42.8 outcome row).
+  **X9-5 held at the frozen 304-pair point on every seed** (seed 1 thin_a+thin_b,
+  seed 2 thin_b, seed 3 thin_a+thin_b graduated after ≥1 harvest while the
+  paired no-harvest control did NOT — control graduated {ok_a, ok_b} at every
+  load with harvests == 0 asserted). **The harvest never hurts anywhere
+  measured: harvest arm ≥ control at all 12 (seed, load) points** (4/4/2/2,
+  4/3/3/2, 4/4/4/3 vs control 2/2/2/2) — the graduation decline above 304
+  pairs is a RECORD per 42.5. **X9-8:** background full-manifest decode
+  304/448/600 exact at every load, refused 0, **wrong 0** — T3's 600-pair cap
+  did not reproduce as a background-decode wall in this world (anchored as
+  reference, not claim, per 42.2). **X9-7:** OK controls graduated at loop 1
+  at EVERY load — no OK wall through 600 pairs. **X9-6:** all retilted
+  graduates (4/4/7 per seed) read above bar, **0 below-bar reads**; 4,313
+  harvests. **X9-4:** bit-identical undo at all 12 harvest-bearing points
+  with the background resident. Emission wrong 0, 0 partial emissions;
+  sealed issued 0 clay reads (structural). **Disclosure:** X9 drives
+  **before** the erase (calibrated core still installed), unlike X5's landed
+  runner, which cues after uninstall and reads erased rows — X5's record is
+  untouched and the ordering difference is published for the user to scope.
 
 - [ ] **X10 — the signed store (X8's named limitation: the pre-X4
   non-negative guard blocked the spine-recall saving).** **PRE-REGISTERED
