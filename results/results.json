@@ -106792,6 +106792,1341 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X17": {
+      "gate": "X17",
+      "namespace": "goal_gates",
+      "question": "does moving knowledge from WRITE to SCAN -- materializing transiently instead of storing pairs -- buy clay capacity, and what does it cost?",
+      "spec": "derivation.md section 50 (bars X17-1..X17-8)",
+      "date": "2026-10-15",
+      "population": {
+        "k_ladder": [
+          8,
+          32,
+          64,
+          128,
+          256,
+          512,
+          1024
+        ],
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "roles_per_shape": 8,
+        "codebook_entries": 1024,
+        "clay_bytes_fixed": 131072
+      },
+      "protocol": {
+        "z_verdict": 6.5,
+        "arms": [
+          "A AT_WRITE (landed, baseline)",
+          "B AT_SCAN (materialize -> decode -> erase)"
+        ],
+        "accounting": "the clay is FIXED at 131,072 B, so a learned item's cost is reported as A: pairs consumed (and capacity share), B: registry spec bytes and zero clay bytes -- X17-5 forbids quoting '0-byte learning' without the total",
+        "generation": "X17-8 composes from two specs at scan time and validates by fresh re-decode BEFORE emission, so rule 3 holds by construction"
+      },
+      "not_measured": [
+        "whether arm B's spec registry can itself be derived rather than written (D4 proved addresses can be; content is out of scope)",
+        "knowledge-at-scan at real-corpus scale (the ladder is synthetic)",
+        "composition from more than 2 specs; recursive specs; spec conflict",
+        "any claim that B beats A on anything except clay-bytes-at-rest",
+        "the 131,072 B constant itself (criterion 1), untouched by both arms"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "smoke": false,
+          "z_thr": 6.5,
+          "k_ladder": [
+            8,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "arm_a_write": [
+            {
+              "K": 8,
+              "pairs_consumed": 64,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 1.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 8,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 328.61,
+              "ms_query_median": 38.151,
+              "ms_query_total": 556.5,
+              "reads": 8,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 28.754,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 32,
+              "pairs_consumed": 256,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 4.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 32,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 1266.98,
+              "ms_query_median": 36.876,
+              "ms_query_total": 2202.0,
+              "reads": 32,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 13.045,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 64,
+              "pairs_consumed": 512,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 8.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 64,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 2481.52,
+              "ms_query_median": 34.954,
+              "ms_query_total": 4253.46,
+              "reads": 64,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 8.369,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 128,
+              "pairs_consumed": 1024,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 16.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 69,
+              "refused": 59,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 5597.88,
+              "ms_query_median": 37.837,
+              "ms_query_total": 9589.91,
+              "reads": 128,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 4.435,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 256,
+              "pairs_consumed": 2048,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 32.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 256,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 10100.12,
+              "ms_query_median": 36.384,
+              "ms_query_total": 18104.19,
+              "reads": 256,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.984,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 512,
+              "pairs_consumed": 4096,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 64.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 512,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 21165.99,
+              "ms_query_median": 37.387,
+              "ms_query_total": 35656.27,
+              "reads": 512,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.604,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 1024,
+              "pairs_consumed": 8192,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 128.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 1024,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 44557.19,
+              "ms_query_median": 37.594,
+              "ms_query_total": 73001.95,
+              "reads": 1024,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.428,
+              "erase_restored_baseline": true
+            }
+          ],
+          "arm_b_scan": [
+            {
+              "K": 8,
+              "spec_bytes": 96,
+              "spec_bytes_per_item": 12.0,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 8,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 8,
+              "restore_rate": 1.0,
+              "ms_learn": 0.04,
+              "ms_query_total": 646.95,
+              "ms_query_median": 80.869,
+              "reads": 8,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 87.474,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:6",
+                  "x17:x17-s1:7"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 32,
+              "spec_bytes": 406,
+              "spec_bytes_per_item": 12.69,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 32,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 32,
+              "restore_rate": 1.0,
+              "ms_learn": 0.05,
+              "ms_query_total": 2597.83,
+              "ms_query_median": 81.182,
+              "reads": 32,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 85.341,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:30",
+                  "x17:x17-s1:31"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 64,
+              "spec_bytes": 822,
+              "spec_bytes_per_item": 12.84,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 64,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 64,
+              "restore_rate": 1.0,
+              "ms_learn": 0.07,
+              "ms_query_total": 5088.9,
+              "ms_query_median": 79.514,
+              "reads": 64,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 85.341,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:62",
+                  "x17:x17-s1:63"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 128,
+              "spec_bytes": 1682,
+              "spec_bytes_per_item": 13.14,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 128,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 128,
+              "restore_rate": 1.0,
+              "ms_learn": 0.2,
+              "ms_query_total": 10578.25,
+              "ms_query_median": 82.643,
+              "reads": 128,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 85.002,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:126",
+                  "x17:x17-s1:127"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 256,
+              "spec_bytes": 3474,
+              "spec_bytes_per_item": 13.57,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 256,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 256,
+              "restore_rate": 1.0,
+              "ms_learn": 0.33,
+              "ms_query_total": 21827.62,
+              "ms_query_median": 85.264,
+              "reads": 256,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 83.811,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:254",
+                  "x17:x17-s1:255"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 512,
+              "spec_bytes": 7058,
+              "spec_bytes_per_item": 13.79,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 512,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 512,
+              "restore_rate": 1.0,
+              "ms_learn": 0.61,
+              "ms_query_total": 43759.18,
+              "ms_query_median": 85.467,
+              "reads": 512,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 83.343,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:510",
+                  "x17:x17-s1:511"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 1024,
+              "spec_bytes": 14250,
+              "spec_bytes_per_item": 13.92,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 1024,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 1024,
+              "restore_rate": 1.0,
+              "ms_learn": 1.21,
+              "ms_query_total": 85229.56,
+              "ms_query_median": 83.232,
+              "reads": 1024,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 81.827,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s1:1022",
+                  "x17:x17-s1:1023"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            }
+          ],
+          "arm_a_cap_K": 128,
+          "arm_b_peak_pairs_per_scan": 8,
+          "arm_b_peak_within_a_cap": true,
+          "composition_unvalidated_emissions": 0,
+          "elapsed_s": 500.3,
+          "bars": {
+            "X17-1_wrong0": true,
+            "X17-2_bytes_at_rest": true,
+            "X17-3_exact_at_scan": true,
+            "X17-4_wall_moves": true,
+            "X17-5_accounting": true,
+            "X17-6_latency_published": true,
+            "X17-7_undo": true,
+            "X17-8_generation_legal": true
+          }
+        },
+        {
+          "seed": 2,
+          "smoke": false,
+          "z_thr": 6.5,
+          "k_ladder": [
+            8,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "arm_a_write": [
+            {
+              "K": 8,
+              "pairs_consumed": 64,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 1.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 8,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 304.15,
+              "ms_query_median": 35.444,
+              "ms_query_total": 526.06,
+              "reads": 8,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 28.676,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 32,
+              "pairs_consumed": 256,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 4.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 32,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 1274.91,
+              "ms_query_median": 38.379,
+              "ms_query_total": 2248.97,
+              "reads": 32,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 13.059,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 64,
+              "pairs_consumed": 512,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 8.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 64,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 2374.21,
+              "ms_query_median": 36.521,
+              "ms_query_total": 4459.78,
+              "reads": 64,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 8.414,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 128,
+              "pairs_consumed": 1024,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 16.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 68,
+              "refused": 60,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 5101.99,
+              "ms_query_median": 38.501,
+              "ms_query_total": 9220.08,
+              "reads": 128,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 4.497,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 256,
+              "pairs_consumed": 2048,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 32.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 256,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 8879.34,
+              "ms_query_median": 36.896,
+              "ms_query_total": 17801.25,
+              "reads": 256,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.876,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 512,
+              "pairs_consumed": 4096,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 64.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 512,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 20663.28,
+              "ms_query_median": 36.952,
+              "ms_query_total": 35148.45,
+              "reads": 512,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.521,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 1024,
+              "pairs_consumed": 8192,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 128.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 1024,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 41297.01,
+              "ms_query_median": 36.81,
+              "ms_query_total": 71545.4,
+              "reads": 1024,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.37,
+              "erase_restored_baseline": true
+            }
+          ],
+          "arm_b_scan": [
+            {
+              "K": 8,
+              "spec_bytes": 96,
+              "spec_bytes_per_item": 12.0,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 8,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 8,
+              "restore_rate": 1.0,
+              "ms_learn": 0.02,
+              "ms_query_total": 650.25,
+              "ms_query_median": 81.281,
+              "reads": 8,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.881,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:6",
+                  "x17:x17-s2:7"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 32,
+              "spec_bytes": 406,
+              "spec_bytes_per_item": 12.69,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 32,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 32,
+              "restore_rate": 1.0,
+              "ms_learn": 0.05,
+              "ms_query_total": 2317.45,
+              "ms_query_median": 72.42,
+              "reads": 32,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.881,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:30",
+                  "x17:x17-s2:31"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 64,
+              "spec_bytes": 822,
+              "spec_bytes_per_item": 12.84,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 64,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 64,
+              "restore_rate": 1.0,
+              "ms_learn": 0.11,
+              "ms_query_total": 5020.52,
+              "ms_query_median": 78.446,
+              "reads": 64,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.428,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:62",
+                  "x17:x17-s2:63"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 128,
+              "spec_bytes": 1682,
+              "spec_bytes_per_item": 13.14,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 128,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 128,
+              "restore_rate": 1.0,
+              "ms_learn": 0.16,
+              "ms_query_total": 10633.87,
+              "ms_query_median": 83.077,
+              "reads": 128,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.428,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:126",
+                  "x17:x17-s2:127"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 256,
+              "spec_bytes": 3474,
+              "spec_bytes_per_item": 13.57,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 256,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 256,
+              "restore_rate": 1.0,
+              "ms_learn": 0.3,
+              "ms_query_total": 20286.85,
+              "ms_query_median": 79.246,
+              "reads": 256,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.215,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:254",
+                  "x17:x17-s2:255"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 512,
+              "spec_bytes": 7058,
+              "spec_bytes_per_item": 13.79,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 512,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 512,
+              "restore_rate": 1.0,
+              "ms_learn": 0.64,
+              "ms_query_total": 41028.8,
+              "ms_query_median": 80.134,
+              "reads": 512,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 83.874,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:510",
+                  "x17:x17-s2:511"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 1024,
+              "spec_bytes": 14250,
+              "spec_bytes_per_item": 13.92,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 1024,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 1024,
+              "restore_rate": 1.0,
+              "ms_learn": 0.88,
+              "ms_query_total": 84850.23,
+              "ms_query_median": 82.862,
+              "reads": 1024,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 83.43,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s2:1022",
+                  "x17:x17-s2:1023"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            }
+          ],
+          "arm_a_cap_K": 128,
+          "arm_b_peak_pairs_per_scan": 8,
+          "arm_b_peak_within_a_cap": true,
+          "composition_unvalidated_emissions": 0,
+          "elapsed_s": 486.1,
+          "bars": {
+            "X17-1_wrong0": true,
+            "X17-2_bytes_at_rest": true,
+            "X17-3_exact_at_scan": true,
+            "X17-4_wall_moves": true,
+            "X17-5_accounting": true,
+            "X17-6_latency_published": true,
+            "X17-7_undo": true,
+            "X17-8_generation_legal": true
+          }
+        },
+        {
+          "seed": 3,
+          "smoke": false,
+          "z_thr": 6.5,
+          "k_ladder": [
+            8,
+            32,
+            64,
+            128,
+            256,
+            512,
+            1024
+          ],
+          "arm_a_write": [
+            {
+              "K": 8,
+              "pairs_consumed": 64,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 1.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 8,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 303.38,
+              "ms_query_median": 38.603,
+              "ms_query_total": 552.9,
+              "reads": 8,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 29.571,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 32,
+              "pairs_consumed": 256,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 4.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 32,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 1262.71,
+              "ms_query_median": 36.706,
+              "ms_query_total": 2219.85,
+              "reads": 32,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 13.15,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 64,
+              "pairs_consumed": 512,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 8.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 64,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "ms_learn": 2431.05,
+              "ms_query_median": 37.507,
+              "ms_query_total": 4558.71,
+              "reads": 64,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 8.564,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 128,
+              "pairs_consumed": 1024,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 16.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 79,
+              "refused": 49,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 5228.2,
+              "ms_query_median": 36.683,
+              "ms_query_total": 8766.0,
+              "reads": 128,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 5.172,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 256,
+              "pairs_consumed": 2048,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 32.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 256,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 10396.12,
+              "ms_query_median": 36.277,
+              "ms_query_total": 17728.46,
+              "reads": 256,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.875,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 512,
+              "pairs_consumed": 4096,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 64.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 512,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 20999.48,
+              "ms_query_median": 36.259,
+              "ms_query_total": 34990.37,
+              "reads": 512,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.563,
+              "erase_restored_baseline": true
+            },
+            {
+              "K": 1024,
+              "pairs_consumed": 8192,
+              "pairs_per_item": 8.0,
+              "clay_capacity_share": 128.0,
+              "clay_bytes_fixed": 131072,
+              "exact": 0,
+              "refused": 1024,
+              "wrong": 0,
+              "all_exact": false,
+              "ms_learn": 42551.51,
+              "ms_query_median": 36.386,
+              "ms_query_total": 69274.82,
+              "reads": 1024,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 2.398,
+              "erase_restored_baseline": true
+            }
+          ],
+          "arm_b_scan": [
+            {
+              "K": 8,
+              "spec_bytes": 96,
+              "spec_bytes_per_item": 12.0,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 8,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 8,
+              "restore_rate": 1.0,
+              "ms_learn": 0.02,
+              "ms_query_total": 639.37,
+              "ms_query_median": 79.921,
+              "reads": 8,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 87.059,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:6",
+                  "x17:x17-s3:7"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 32,
+              "spec_bytes": 406,
+              "spec_bytes_per_item": 12.69,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 32,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 32,
+              "restore_rate": 1.0,
+              "ms_learn": 0.05,
+              "ms_query_total": 2643.48,
+              "ms_query_median": 82.609,
+              "reads": 32,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.627,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:30",
+                  "x17:x17-s3:31"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 64,
+              "spec_bytes": 822,
+              "spec_bytes_per_item": 12.84,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 64,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 64,
+              "restore_rate": 1.0,
+              "ms_learn": 0.09,
+              "ms_query_total": 5013.85,
+              "ms_query_median": 78.341,
+              "reads": 64,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 84.627,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:62",
+                  "x17:x17-s3:63"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 128,
+              "spec_bytes": 1682,
+              "spec_bytes_per_item": 13.14,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 128,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 128,
+              "restore_rate": 1.0,
+              "ms_learn": 0.16,
+              "ms_query_total": 10061.3,
+              "ms_query_median": 78.604,
+              "reads": 128,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 82.037,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:126",
+                  "x17:x17-s3:127"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 256,
+              "spec_bytes": 3474,
+              "spec_bytes_per_item": 13.57,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 256,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 256,
+              "restore_rate": 1.0,
+              "ms_learn": 0.32,
+              "ms_query_total": 20963.05,
+              "ms_query_median": 81.887,
+              "reads": 256,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 82.037,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:254",
+                  "x17:x17-s3:255"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 512,
+              "spec_bytes": 7058,
+              "spec_bytes_per_item": 13.79,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 512,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 512,
+              "restore_rate": 1.0,
+              "ms_learn": 0.25,
+              "ms_query_total": 41559.65,
+              "ms_query_median": 81.171,
+              "reads": 512,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 82.037,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:510",
+                  "x17:x17-s3:511"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            },
+            {
+              "K": 1024,
+              "spec_bytes": 14250,
+              "spec_bytes_per_item": 13.92,
+              "clay_bytes_consumed_by_learning": 0,
+              "clay_digest_unchanged_by_learning": true,
+              "exact": 1024,
+              "refused": 0,
+              "wrong": 0,
+              "all_exact": true,
+              "transient_peak_pairs_per_scan": 8,
+              "digests_restored": 1024,
+              "restore_rate": 1.0,
+              "ms_learn": 1.33,
+              "ms_query_total": 84232.14,
+              "ms_query_median": 82.258,
+              "reads": 1024,
+              "unwritten": {
+                "probes": 24,
+                "accepted_fields": 0
+              },
+              "min_z": 82.037,
+              "composition": {
+                "composed_from": [
+                  "x17:x17-s3:1022",
+                  "x17:x17-s3:1023"
+                ],
+                "dispatch_verdict": "exact",
+                "validated": true,
+                "emitted": true,
+                "unvalidated_emissions": 0,
+                "restored": true,
+                "reads": 2
+              }
+            }
+          ],
+          "arm_a_cap_K": 128,
+          "arm_b_peak_pairs_per_scan": 8,
+          "arm_b_peak_within_a_cap": true,
+          "composition_unvalidated_emissions": 0,
+          "elapsed_s": 486.1,
+          "bars": {
+            "X17-1_wrong0": true,
+            "X17-2_bytes_at_rest": true,
+            "X17-3_exact_at_scan": true,
+            "X17-4_wall_moves": true,
+            "X17-5_accounting": true,
+            "X17-6_latency_published": true,
+            "X17-7_undo": true,
+            "X17-8_generation_legal": true
+          }
+        }
+      ],
+      "bars": {
+        "X17-1_wrong0": true,
+        "X17-2_bytes_at_rest": true,
+        "X17-3_exact_at_scan": true,
+        "X17-4_wall_moves": true,
+        "X17-5_accounting": true,
+        "X17-6_latency_published": true,
+        "X17-7_undo": true,
+        "X17-8_generation_legal": true
+      },
+      "x17_pass": true,
+      "elapsed_s": 1472.7,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,

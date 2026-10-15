@@ -60,8 +60,8 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 >
 > | gate | what | where | next step |
 > |---|---|---|---|
-> | **X17** | knowledge at scan vs at write, two arms, landed way as baseline | `derivation.md` §50 | build `experiments/x17_scan_vs_write.py` against frozen §50 |
-> | **X18** | internet retrieve-and-cite + dictionary admission proven by 3–5 independent sources | `derivation.md` §51 | build the pinned response snapshot, then `experiments/x18_internet.py` |
+> | **X17** | knowledge at scan vs at write, two arms, landed way as baseline | `derivation.md` §50 | **LANDED 2026-10-15 ✓ PASS 3 seeds** — arm A exact to K=64, breaks at K=128, 0 wrong; arm B exact 2,024/2,024 at every K, **0 clay bytes** at rest (digest bit-identical), 12.0 B/item of registry spec, ~2.2× query latency; generation-by-composition legal with 0 unvalidated emissions |
+> | **X18** | internet retrieve-and-cite + dictionary admission proven by 3–5 independent sources | `derivation.md` §51 | **NEXT**: build the pinned response snapshot, then `experiments/x18_internet.py` |
 >
 > **The mul/div row closed by argument; the benchmark phase stays parked** and its
 > amendment waits until a gate actually lands (`BENCHMARK.md` §6 is not loosened
