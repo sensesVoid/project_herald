@@ -3305,3 +3305,147 @@ Imported, not reinvented:
 | date | change | why |
 |---|---|---|
 | 2026-10-15 | section created; X3's builders/ladder/arms and X7's signed store path (`store_result` / `_write_res` / `erase_res` / `read_res_value` / `build_world_x7`) imported verbatim; only three changes declared (drop the `negative` skip, sign-requiring recall read via `solve_signed` with a smoke source-diff, anchor moved to X8's rows); bars X10-1..X10-8 with X10-6's pre-declared refutation path (no improvement = FAIL as measured, never re-graded) and X10-4's explicit non-claim on min_z (codebook +1 row by design); X10-8 added because sign pairs are a new residue class across cells | pre-registration, no runner exists yet |
+
+## 44. Pre-registration: X11 -- THE MATH REMAINDER (2x2 systems, transcendental derivatives, limits at a point, rational prior results)
+
+Frozen 2026-10-15, BEFORE `experiments/x11_math_remainder.py` exists. This
+is PLAN §6.2's declared out-of-scope remainder and §7's open row. X2 (§33)
+measured A0–A3 on arithmetic, algebra and POLYNOMIAL calculus; what never
+ran is **2×2 linear systems**, **derivatives of elementary (transcendental)
+functions**, **limits at a point**, and the standing refusal of **rational
+prior results** ("a `Fraction` is still not a digit row, so it refuses").
+
+### 44.1 What is imported unchanged, and what is new
+
+Imported, not reinvented:
+
+- from **X2** (`x2_math.py`): the three-clay world, MClay put/read/erase,
+  canonical postfix SHA-256 addressing (structurally equal expressions share
+  one address), mode A's decode-then-evaluate driver shape and its
+  exact / refused / wrong grading against an independent truth, the frozen
+  battery pattern (case lists + the `assert_literals_present` loud guard),
+  z\* = 5.0 with 6.5/4.5 diagnostics;
+- from **X7** (`x7_opdepth.py`): the signed prior-result store verbatim —
+  `store_result` (frozen width/integral gate, refuses BEFORE any clay write),
+  `_write_res` / `erase_res` (digits + the `mc:sign → sign:neg` pair for
+  negatives, erased symmetrically), `read_res_value` (sign REQUIRED,
+  `missing_sign` / `wrong_sign` enforced, never a magnitude),
+  `build_world_x7` (`sign:neg` in MClay's codebook, padded ≥ 64). X2's
+  `write_number` (the `digits_of`-abs path) is **NEVER used in X11** — the
+  landmine stays fenced.
+
+New — three additions only:
+
+1. **the grammar grows ONE unary node form**: `("fn", name, arg)` with
+   name ∈ {sin, cos, exp}. Function names are MClay rows under SHA atoms
+   over the canonical strings `fn:<name>`, written once at build time
+   following the landed op-row pattern (role `MC_OPS`, filler `fn:<name>`);
+   the canonical postfix serialization gains a `fn:<name>` token (postfix:
+   arg, then token) so addressing and erase follow D1 unchanged.
+2. **four frozen rule sets, KERNEL-side** — posture A per §6.1 and X2's own
+   verdict (the clay orchestrates, the exact kernel computes); NO rule pairs
+   are stored in the clay (this is not L0/T-5 territory):
+   - **DIFF** (derivatives): sum / difference / product / quotient / chain
+     rules over {sin, cos, exp} with polynomial inner expressions;
+     d/dv[cos u] is emitted as `sub(0, mul(sin(u), u'))` — derivative
+     expressions contain **no negative literal atoms**, so the
+     `digits_of`-abs landmine stays closed (X2 §33.10's reason carried);
+   - **LIMIT** (limits): SUBS when the denominator does not vanish at the
+     point; CANCEL for the frozen removable-singularity forms
+     (xᵏ − cᵏ)/(x − r) with rᵏ = c; POLE otherwise → refuse;
+   - **truth independence**: derivatives are graded by canonical-sig
+     equality between the driver's output — built from the DECODED
+     reconstruction (every leaf, op and fn name read back from the clay) —
+     and an independent raw-tree DIFF walk (the decoded-path vs raw-tree
+     independence X2 already uses); limits are graded against an
+     independent **coefficient-vector** polynomial implementation (a
+     different representation, so a DAG-side bug cannot cancel out);
+   - the smoke **MUTATION-CHECKS** both truth paths: flipping one DIFF
+     rule or one LIMIT coefficient must make frozen cases go wrong before
+     any verdict data exists (a mutation that does not flip anything
+     means the paths are not independent → the gate does not run).
+3. **the prior-result store gains a frozen rational-candidate set**: 4
+   expressions with denominator ≠ 1 alongside 8 integral candidates (2 of
+   them negative, exercising the signed path). `store_result` must return
+   `non_integral` with the clay NOT moving, and every rational candidate's
+   address is probed and must refuse decode.
+
+### 44.2 Population and protocol (frozen)
+
+- seeds 1/2/3, z\* = 5.0, diagnostics 6.5/4.5, one world per seed
+  (`build_world_x7`), full population (never sampled), MClay only — zero
+  cross-clay hops by construction;
+- **F1 — 2×2 systems**: 10 frozen solvable coefficient tuples (det ≠ 0),
+  each solved through the existing grammar by Cramer's rule
+  (x = (ed − bf)/(ad − bc), y = (af − ec)/(ad − bc)); truth is verified by
+  **substituting the emitted x and y into BOTH original equations** — not by
+  re-running Cramer — plus **2 frozen singular tuples (det = 0)** which must
+  refuse `zero_divisor` (X7's fdiv precedent);
+- **F2 — transcendental derivatives**: 12 frozen expressions over
+  {sin, cos, exp} × {sum, product, chain, nested chain} with polynomial
+  inner functions; **exact ⇔ canonical sig(emitted) == sig(truth)**;
+- **F3 — limits**: 6 SUBS + 4 CANCEL cases (each an exact `Fraction`) and
+  **2 POLE cases** which must refuse `pole`;
+- **F4 — rational prior results**: store population = the 12 frozen
+  candidates (8 integral incl. 2 negative; 4 rational: 1009/7, 12/9, 89/7,
+  9973/89), read back before use; the query battery contains ≥1
+  subexpression whose signature is already in the store, so recall liveness
+  is measured, not asserted;
+- **grounding / vacuity**: the 3 fn rows decode exact-or-refuse (A0-style),
+  and ≥4 unwritten names (`fn:tan`, `fn:log`, `fn:sqrt`, `fn:ln`) probe and
+  must refuse — the new atom class must not false-accept.
+
+### 44.3 Bars -- X11 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X11-1** | **wrong 0** across every family and probe (standing law, handoff §5 rule 2) |
+| **X11-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause (`decode` / `wrong_leaf` / `zero_divisor` / `pole` / `missing_sign` / `wrong_sign`), emitted null |
+| **X11-3** | F1 solvable: **10/10 exact on every seed**, and every emitted solution passes the both-equations substitution check (a Cramer-shared-bug cannot pass) |
+| **X11-4** | F1 singular: **2/2 refuse `zero_divisor`**, never wrong (instances exist by construction — rule 9) |
+| **X11-5** | F2: **12/12 sig-exact** on every seed; the pre-verdict DIFF mutation makes frozen cases wrong (bar non-vacuous) |
+| **X11-6** | F3: **10/10 exact** (exact Fractions), **2/2 poles refuse `pole`**; the pre-verdict LIMIT mutation makes frozen cases wrong |
+| **X11-7** | grounding/vacuity: fn rows **3/3 exact**; ≥4 unwritten fn names all refuse with **0 false accepts** (z margin published, K1 tail disclosed) |
+| **X11-8** | rational prior results: all **4 rational candidates** return `non_integral` with the clay digest **bit-identical** to pre-population; all 4 addresses probe-refuse decode (0 FA, z published); the 8 integral candidates store and read back **exact** (the 2 negatives through the signed path); **≥1 recall hit served** in the battery (rule 9 — the store is live or the refusal means nothing) |
+| **X11-9** | accounting: reads > 0 on every query, min z vs the 5.0 bar, ms/query published, cue-namespace violations 0 (MClay only) |
+
+### 44.4 Honest-outcome rules
+
+- wrong is never traded for a refusal; any wrong anywhere = FAIL as
+  measured.
+- a refusal cause outside X11-2's declared set is itself an X11-2 FAIL.
+- the DIFF/LIMIT mutations run in smoke BEFORE any verdict data; if a
+  mutation does NOT flip frozen cases, smoke fails and the gate does not
+  run — the truth paths are not independent enough to grade.
+- X11-4, X11-6's pole half and X11-8's rational half carry rule-9
+  zero-instance clauses: zero instances = FAIL, never a vacuous pass.
+- bars, cells, batteries, rule sets and the truth-independence design are
+  frozen; nothing moves after data. Full population, 3 seeds (rules 6, 7).
+- Ledger: `results/results.json :: goal_gates.X11`.
+
+### 44.5 What X11 still will NOT have measured (frozen honesty list)
+
+- symbolic integration of transcendentals, series, Taylor forms; derivatives
+  evaluated as NUMBERS at points (v0 bars no numeric-approximation claims,
+  §6.2);
+- systems beyond 2×2 (matrices are out of v0 per §6.2), ODEs, proof search;
+- clay-stored derivation rules — L0/T-5 territory, deliberately not here;
+- negative literals as ATOMS (the landmine stays closed; negatives exist
+  only as kernel values and signed store values);
+- prior-result eviction, churn or scheduling (the store is rebuilt per run);
+- cross-clay anything (single-clay gate by construction).
+
+### 44.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x11_math_remainder.py` (with `--smoke` → `results/x11_math_remainder_smoke.json`) |
+| results | `results/x11_math_remainder.json` |
+| ledger | `results/results.json :: goal_gates.X11` |
+
+### 44.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; X2's world/driver/grading and X7's signed store imported verbatim; three declared additions (one unary `fn` grammar node with SHA-addressed rows, four kernel-side rule sets with mutation-checked truth independence, a frozen rational-candidate store set); bars X11-1..X11-9 with rule-9 zero-instance clauses on X11-4/6/8 and the smoke-must-fail-on-non-flipping-mutation rule so an unfaithful truth pair can never reach a verdict | pre-registration, no runner exists yet |
+
