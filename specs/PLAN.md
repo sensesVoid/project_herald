@@ -588,7 +588,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   (published, not barred); wrong 0, all skip causes 0, min z 17.8+ vs 5.0,
   digest bit-identical at all 18 (cell × seed) points.
 
-- [ ] **Three-clay driver: math/code + the bridge domain.** **DONE 2026-10-14**
+- [x] **Three-clay driver: math/code + the bridge domain.** **DONE 2026-10-14**
   as gate X2 (`derivation.md` §33): three clays live, the bridge rows sit in
   `LCLAY` per Gap 10's source-vocabulary ruling, 45/45 three-clay queries
   exact across two boundaries, and Gap 10's bridge hole is closed — an
@@ -602,7 +602,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   balanced ones, and the store's value depends on the query distribution being
   spine-like. A design that wants the saving on balanced DAGs would need
   interned subtree results, which nothing here measures yet.
-- [ ] **Negative literals — CLOSED as a correctness risk 2026-10-14 (gate X4)**
+- [x] **Negative literals — CLOSED as a correctness risk 2026-10-14 (gate X4)**
   and reopened as capability. `digits_of` taking `abs` was a *latent* silent
   wrong: a negative written under a positive address would have read back as
   the positive magnitude. It never fired, so it was a landmine with no
@@ -657,7 +657,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style
   gate of its own — it cannot be inherited from L0.
-- [ ] **The revocation path (§3.3 step 7)** — **DONE 2026-10-14, gate X6**
+- [x] **The revocation path (§3.3 step 7)** — **DONE 2026-10-14, gate X6**
   (`derivation.md` §37, PASS). It was the last mechanism in §3.3 no gate had
   exercised, and it was decomposed into **four separable claims** because
   "it revokes and re-tilts" hides three different things: **C1** a
@@ -676,7 +676,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   error stream); queue exhaustion / scheduling policy; revocation by a
   non-validation cause; any gradient comparison (3.3 calls the re-calibration
   "still not a gradient step"); and cross-clay revocation.
-- [ ] ~~**DCT harvest / SEAL path.**~~ **DONE 2026-10-14 — gate X5**
+- [x] ~~**DCT harvest / SEAL path.**~~ **DONE 2026-10-14 — gate X5**
   (`derivation.md` §36, PASS). They had never fired, because every concept
   graduated at loop 1. X5 puts the core **in the clay** and they now work:
   4 graduated / 3 sealed / 1 `battery_empty` per seed; 5 concepts failing at
@@ -752,11 +752,20 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
 
 **Documentation-only (no data, no code):**
 
-- [ ] Reconcile the three legacy goal-trace rows in `clay.md` near the
+- [x] Reconcile the three legacy goal-trace rows in `clay.md` near the
   top: G5 (→ `derivation.md` D1), G6 (marked "not started" while C0-C2
   and ledger `goal_gates.G6` already record the matching measurements),
   G7 (→ `TRAINING.md` G-R0/G-R4). Needs one doc pass to mark each as
   done/moved/duplicate; never touch measured rows.
+  **CLOSED 2026-10-15 (doc pass):** G5 marked moved to `derivation.md` D1 (its
+  capacity claim is measured — R1 caps 400/400/500 at p=2 and 300/300/300 at
+  p=3; M0 330 pairs = 4.85× vs the 3× bar); G6 marked **duplicate of C0–C2**
+  (similarity scoring, corruption findability and misspelled-headword lookup
+  — all PASS in ledger `goal_gates.{C0,C1,C2}`; the `goal_gates.G6` reference
+  in this row is the STORAGE-accounting gate, a mis-cite corrected here);
+  G7 marked moved (W0 is the dictionary on the final design, 800/800 exact
+  per seed, clay.md §6.5 box, plus TRAINING G-R0/G-R4). Measured rows
+  untouched.
 - [ ] `clay.md` D0/B0 boxes remain unticked **as measured** (B0 scheme
 dropped; D0 published with wrong 0) - listed here so nobody re-opens
   them by accident; only a user-directed re-registration changes them.
@@ -770,3 +779,9 @@ sqac had no entries for the four 2026-10-14 gates or the GAP-10 discipline
 (117 → 122 entries). Landing order (handoff §5 rule 8) is `results.json` →
 `clay.md` tick → sqac teach → commit, and the commit had run before the
 teach. Check `git status` for untracked runners before recording a number.
+
+**Consolidated tracker:** `specs/CHECKLIST.md` (created 2026-10-15) — one
+place to track every row of this section and the clay.md legacy boxes:
+done-and-ticked / open / deferred-by-ruling / unticked-by-rule. The source
+of truth stays with each spec; regenerate the open sets with
+`grep -n "^- \[ \] " specs/PLAN.md specs/clay.md`.

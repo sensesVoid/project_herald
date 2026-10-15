@@ -50,9 +50,9 @@ A 64K-dimension vote array (the clay) is the only thing on disk, and its size ne
 - [x] G2. Activate and deactivate a shape on demand with no change to the clay. — **PASS** (T1: 250 activations left the digest unchanged)
 - [x] G3. Perfect remembering as exact-or-refuse: no confident wrong answer at any load. — **PASS at cap only** (T3, 24 seeds, 0 wrong at every load, but requires z ≥ 6.5 and costs capacity: 75 shapes, not 100)
 - [x] G4. Active forgetting by exact subtraction (bit-identical undo). — **verified** (T1 digest round-trip; the G-gate for goal.md §7's ≥90% bar is not yet written)
-- [ ] G5. Store recipes and rules, not content, and measure the capacity gain over flat storage. → moved to `derivation.md` D1
-- [ ] G6. Use derived-shape similarity for context matching, including fuzzy lookup. → not started
-- [ ] G7. Show a working dictionary (word to definition) on the final design. → moved to `TRAINING.md` G-R0/G-R4
+- [x] G5. Store recipes and rules, not content, and measure the capacity gain over flat storage. → moved to `derivation.md` D1 — **CLOSED (moved) 2026-10-15**: D1's capacity claim is measured (R1 caps 400/400/500 at p=2 and 300/300/300 at p=3 ≥ the 300 bar; M0 330 pairs = 4.85× vs the 3× bar; PLAN.md §7's D1 rows and the handoff Layer-2 row). Reconciled per PLAN §7's docs-only pass.
+- [x] G6. Use derived-shape similarity for context matching, including fuzzy lookup. → **duplicate of C0–C2**: similarity scoring ≥5× (C0), findability under 20% context corruption with 0 false accepts (C1), misspelled-headword lookup exact-or-refuse with 0 wrong over 500 misspellings (C2) — all PASS, ledger `goal_gates.{C0,C1,C2}`. The old "not started" was stale. Marked 2026-10-15 (PLAN §7's docs-only reconciliation; note the PLAN row's `goal_gates.G6` cite is the storage-accounting gate — the C-gates are the matching measurements).
+- [x] G7. Show a working dictionary (word to definition) on the final design. → moved to `TRAINING.md` G-R0/G-R4 — and the dictionary itself landed as **W0** (800/800 exact per seed, §6.5 box ticked, `substrate_gates.W0`). Marked 2026-10-15 (PLAN §7's docs-only reconciliation).
 
 ## 3. Ground rules
 
