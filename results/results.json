@@ -49104,6 +49104,533 @@
         "torch": "2.14.1+cu130"
       }
     },
+    "X5": {
+      "gate": "X5",
+      "namespace": "goal_gates",
+      "question": "does the harvest-and-retilt step and the SEAL rule work when a concept genuinely fails to graduate - and does the clay's undo identity survive a retilt?",
+      "spec": "derivation.md section 36 (bars X5-1..X5-7)",
+      "date": "2026-10-14",
+      "mechanism": {
+        "imported_from": "experiments/gr5_dct.py (ternarize, _harvest_delta, _seal) - the landed form, not a rewrite",
+        "harvest": "(1 - DCT) * (role (x) (V_target - V_wrong)) on the disagreement dims, accumulated into acc, re-ternarize",
+        "refused_items_are_harvestable": true,
+        "graduation": "DCT >= 0.95 AND GC = 1.0",
+        "seal": "per-dim strict majority over the scored-core trajectory",
+        "cap": 50,
+        "m0": "4 * n_items, mirroring G-R5's 4 * (edges in the concept); a flat m0 would make the ternary zero band vacuous",
+        "core_in_clay": "the core IS the concept's filler, so a harvest is a real erase+write and SEAL is a real clay write"
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "z_star": 5.0,
+        "codebook": 256,
+        "cap": 50,
+        "concepts_per_seed": 7,
+        "archetypes": [
+          "ok_a",
+          "ok_b",
+          "conf_a",
+          "conf_b",
+          "conf_c",
+          "thin_a",
+          "thin_b"
+        ],
+        "battery_empty": 1
+      },
+      "not_measured": [
+        "the thinker's revocation path (3.3 step 7)",
+        "harvesting under the capacity wall (concepts here are calibrated against a light clay)",
+        "G-R5's gloss-surface battery semantics - X5 uses shared-role conflicts, a different stressor, so G-R5's harvest numbers do not transfer",
+        "a merely SLOW (marginal) concept as a seal path seed; X5's cap-losers are unreachable by construction",
+        "battery_empty beyond a published count"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "codebook": 256,
+          "concepts": [
+            {
+              "tag": "ok_a",
+              "arch": "OK",
+              "groups": [
+                1,
+                1,
+                1
+              ],
+              "items": 3,
+              "status": "graduated",
+              "loops": 1,
+              "harvests": 0,
+              "harvest_events": 0,
+              "emitted": 1,
+              "masked": null
+            },
+            {
+              "tag": "ok_b",
+              "arch": "OK",
+              "groups": [
+                1,
+                1
+              ],
+              "items": 2,
+              "status": "graduated",
+              "loops": 1,
+              "harvests": 0,
+              "harvest_events": 0,
+              "emitted": 1,
+              "masked": null
+            },
+            {
+              "tag": "conf_a",
+              "arch": "CONFLICT",
+              "groups": [
+                3,
+                1,
+                1
+              ],
+              "items": 5,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 98,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.938
+            },
+            {
+              "tag": "conf_b",
+              "arch": "CONFLICT",
+              "groups": [
+                2,
+                2
+              ],
+              "items": 4,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 98,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.8768
+            },
+            {
+              "tag": "conf_c",
+              "arch": "CONFLICT",
+              "groups": [
+                4,
+                1
+              ],
+              "items": 5,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 147,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.937
+            },
+            {
+              "tag": "thin_a",
+              "arch": "THIN",
+              "groups": [
+                1,
+                1
+              ],
+              "items": 2,
+              "status": "graduated",
+              "loops": 4,
+              "harvests": 6,
+              "harvest_events": 3,
+              "emitted": 1,
+              "masked": null
+            },
+            {
+              "tag": "thin_b",
+              "arch": "THIN",
+              "groups": [
+                1
+              ],
+              "items": 1,
+              "status": "graduated",
+              "loops": 7,
+              "harvests": 6,
+              "harvest_events": 6,
+              "emitted": 1,
+              "masked": null
+            }
+          ],
+          "counts": {
+            "graduated": 4,
+            "sealed": 3,
+            "battery_empty": 1,
+            "denominator": 8
+          },
+          "failed_at_loop1": 5,
+          "retilted_then_graduated": 2,
+          "by_archetype": {
+            "OK": {
+              "graduated": 2,
+              "sealed": 0
+            },
+            "CONFLICT": {
+              "graduated": 0,
+              "sealed": 3
+            },
+            "THIN": {
+              "graduated": 2,
+              "sealed": 0
+            }
+          },
+          "calibration_verdicts": {
+            "exact": 358,
+            "refused": 12,
+            "wrong": 350
+          },
+          "emission": {
+            "graduated_cued": 4,
+            "emission_wrong": 0,
+            "partial_emissions": 0
+          },
+          "undo": {
+            "after_erase_digest_matches_baseline": true
+          },
+          "bars": {
+            "X5-1_emission_wrong0": true,
+            "X5-2_harvest_fires": true,
+            "X5-3_partition": true,
+            "X5-4_sealed_refuses": true,
+            "X5-5_retilted_correct": true,
+            "X5-6_undo_through_retilt": true,
+            "X5-7_seal_majority": true
+          },
+          "emission_wrong": 0,
+          "elapsed_s": 4.9
+        },
+        {
+          "seed": 2,
+          "codebook": 256,
+          "concepts": [
+            {
+              "tag": "ok_a",
+              "arch": "OK",
+              "groups": [
+                1,
+                1,
+                1
+              ],
+              "items": 3,
+              "status": "graduated",
+              "loops": 1,
+              "harvests": 0,
+              "harvest_events": 0,
+              "emitted": 2,
+              "masked": null
+            },
+            {
+              "tag": "ok_b",
+              "arch": "OK",
+              "groups": [
+                1,
+                1
+              ],
+              "items": 2,
+              "status": "graduated",
+              "loops": 1,
+              "harvests": 0,
+              "harvest_events": 0,
+              "emitted": 2,
+              "masked": null
+            },
+            {
+              "tag": "conf_a",
+              "arch": "CONFLICT",
+              "groups": [
+                3,
+                1,
+                1
+              ],
+              "items": 5,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 98,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.9357
+            },
+            {
+              "tag": "conf_b",
+              "arch": "CONFLICT",
+              "groups": [
+                2,
+                2
+              ],
+              "items": 4,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 98,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.8746
+            },
+            {
+              "tag": "conf_c",
+              "arch": "CONFLICT",
+              "groups": [
+                4,
+                1
+              ],
+              "items": 5,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 147,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.9364
+            },
+            {
+              "tag": "thin_a",
+              "arch": "THIN",
+              "groups": [
+                1,
+                1
+              ],
+              "items": 2,
+              "status": "graduated",
+              "loops": 4,
+              "harvests": 6,
+              "harvest_events": 3,
+              "emitted": 2,
+              "masked": null
+            },
+            {
+              "tag": "thin_b",
+              "arch": "THIN",
+              "groups": [
+                1
+              ],
+              "items": 1,
+              "status": "graduated",
+              "loops": 7,
+              "harvests": 6,
+              "harvest_events": 6,
+              "emitted": 2,
+              "masked": null
+            }
+          ],
+          "counts": {
+            "graduated": 4,
+            "sealed": 3,
+            "battery_empty": 1,
+            "denominator": 8
+          },
+          "failed_at_loop1": 5,
+          "retilted_then_graduated": 2,
+          "by_archetype": {
+            "OK": {
+              "graduated": 2,
+              "sealed": 0
+            },
+            "CONFLICT": {
+              "graduated": 0,
+              "sealed": 3
+            },
+            "THIN": {
+              "graduated": 2,
+              "sealed": 0
+            }
+          },
+          "calibration_verdicts": {
+            "exact": 358,
+            "refused": 12,
+            "wrong": 350
+          },
+          "emission": {
+            "graduated_cued": 4,
+            "emission_wrong": 0,
+            "partial_emissions": 0
+          },
+          "undo": {
+            "after_erase_digest_matches_baseline": true
+          },
+          "bars": {
+            "X5-1_emission_wrong0": true,
+            "X5-2_harvest_fires": true,
+            "X5-3_partition": true,
+            "X5-4_sealed_refuses": true,
+            "X5-5_retilted_correct": true,
+            "X5-6_undo_through_retilt": true,
+            "X5-7_seal_majority": true
+          },
+          "emission_wrong": 0,
+          "elapsed_s": 4.8
+        },
+        {
+          "seed": 3,
+          "codebook": 256,
+          "concepts": [
+            {
+              "tag": "ok_a",
+              "arch": "OK",
+              "groups": [
+                1,
+                1,
+                1
+              ],
+              "items": 3,
+              "status": "graduated",
+              "loops": 1,
+              "harvests": 0,
+              "harvest_events": 0,
+              "emitted": 3,
+              "masked": null
+            },
+            {
+              "tag": "ok_b",
+              "arch": "OK",
+              "groups": [
+                1,
+                1
+              ],
+              "items": 2,
+              "status": "graduated",
+              "loops": 1,
+              "harvests": 0,
+              "harvest_events": 0,
+              "emitted": 3,
+              "masked": null
+            },
+            {
+              "tag": "conf_a",
+              "arch": "CONFLICT",
+              "groups": [
+                3,
+                1,
+                1
+              ],
+              "items": 5,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 98,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.9401
+            },
+            {
+              "tag": "conf_b",
+              "arch": "CONFLICT",
+              "groups": [
+                2,
+                2
+              ],
+              "items": 4,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 98,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.8754
+            },
+            {
+              "tag": "conf_c",
+              "arch": "CONFLICT",
+              "groups": [
+                4,
+                1
+              ],
+              "items": 5,
+              "status": "sealed",
+              "loops": 0,
+              "harvests": 147,
+              "harvest_events": 49,
+              "emitted": null,
+              "masked": 0.9393
+            },
+            {
+              "tag": "thin_a",
+              "arch": "THIN",
+              "groups": [
+                1,
+                1
+              ],
+              "items": 2,
+              "status": "graduated",
+              "loops": 4,
+              "harvests": 6,
+              "harvest_events": 3,
+              "emitted": 3,
+              "masked": null
+            },
+            {
+              "tag": "thin_b",
+              "arch": "THIN",
+              "groups": [
+                1
+              ],
+              "items": 1,
+              "status": "graduated",
+              "loops": 7,
+              "harvests": 6,
+              "harvest_events": 6,
+              "emitted": 3,
+              "masked": null
+            }
+          ],
+          "counts": {
+            "graduated": 4,
+            "sealed": 3,
+            "battery_empty": 1,
+            "denominator": 8
+          },
+          "failed_at_loop1": 5,
+          "retilted_then_graduated": 2,
+          "by_archetype": {
+            "OK": {
+              "graduated": 2,
+              "sealed": 0
+            },
+            "CONFLICT": {
+              "graduated": 0,
+              "sealed": 3
+            },
+            "THIN": {
+              "graduated": 2,
+              "sealed": 0
+            }
+          },
+          "calibration_verdicts": {
+            "exact": 358,
+            "refused": 12,
+            "wrong": 350
+          },
+          "emission": {
+            "graduated_cued": 4,
+            "emission_wrong": 0,
+            "partial_emissions": 0
+          },
+          "undo": {
+            "after_erase_digest_matches_baseline": true
+          },
+          "bars": {
+            "X5-1_emission_wrong0": true,
+            "X5-2_harvest_fires": true,
+            "X5-3_partition": true,
+            "X5-4_sealed_refuses": true,
+            "X5-5_retilted_correct": true,
+            "X5-6_undo_through_retilt": true,
+            "X5-7_seal_majority": true
+          },
+          "emission_wrong": 0,
+          "elapsed_s": 4.9
+        }
+      ],
+      "x5_pass": true,
+      "elapsed_s": 14.6,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
+    },
     "X6": {
       "gate": "X6",
       "namespace": "goal_gates",
