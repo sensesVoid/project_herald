@@ -1,0 +1,6086 @@
+{
+ "gate": "X15",
+ "namespace": "goal_gates",
+ "question": "can the coding clay run end-to-end - source text to clay-read token kinds, a composed statement signature, an exact-or-refuse form/violation verdict, an executed env trace and a line-exact bug verdict - with the kind binding load-bearing?",
+ "spec": "derivation.md section 48",
+ "date": "2026-10-15",
+ "population": {
+  "keywords": [
+   "if",
+   "else",
+   "while",
+   "for",
+   "return",
+   "def",
+   "True",
+   "False",
+   "pass"
+  ],
+  "kinds": [
+   "KW",
+   "ID",
+   "NUM",
+   "STR",
+   "OP",
+   "PUNC"
+  ],
+  "identifiers": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "foo",
+   "total",
+   "n",
+   "i",
+   "If"
+  ],
+  "literals": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "strings": [
+   "\"a\"",
+   "\"b\"",
+   "\"ab\""
+  ],
+  "legal_families": [
+   "ASSIGN",
+   "RETURN",
+   "IF_HEAD",
+   "WHILE_HEAD",
+   "CALL",
+   "PASS"
+  ],
+  "violation_classes": [
+   "BAD_MISSING_OPERAND",
+   "BAD_TRAILING_OP",
+   "BAD_KEYWORD_FIRST",
+   "BAD_DOUBLE_OP",
+   "BAD_INDENT",
+   "BAD_ORPHAN_INDENT"
+  ],
+  "balance_streams": 120,
+  "seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "z_verdict": 5.0,
+  "z_diag": [
+   6.5,
+   4.5
+  ],
+  "arms": [
+   "CLAY (cued kind reads + composed signature)",
+   "KIND-OFF (gate-running mutation sandbox)"
+  ],
+  "mutation": "kind filler bypassed; the same-word/different-kind probe and the x=5 vs x==5 separation must collapse; kind-on control must stay exact"
+ },
+ "not_measured": [
+  "precedence, scoping, functions with parameters",
+  "multi-bug programs (single-bug in scope)",
+  "multi-digit arithmetic (delegates to MCLAY / X2)",
+  "empty strings, string literals containing spaces",
+  "real Python: micro-syntax only (<= 6 tokens, one indent level)",
+  "writing or EXECUTING programs (comprehension and judgment only)",
+  "learning the taxonomy (forms and classes are taught recipes)",
+  "benchmark suites (BENCHMARK.md timing law)"
+ ],
+ "per_seed": [
+  {
+   "seed": 1,
+   "z": 5.0,
+   "smoke": false,
+   "store": {
+    "n_tokens": 40,
+    "n_signatures": 12,
+    "selfcheck": {
+     "checked": 10,
+     "exact": 10
+    }
+   },
+   "g0": {
+    "items": [
+     {
+      "spelling": "if",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "if",
+      "exact": true
+     },
+     {
+      "spelling": "else",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "else",
+      "exact": true
+     },
+     {
+      "spelling": "while",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "while",
+      "exact": true
+     },
+     {
+      "spelling": "for",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "for",
+      "exact": true
+     },
+     {
+      "spelling": "return",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "return",
+      "exact": true
+     },
+     {
+      "spelling": "def",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "def",
+      "exact": true
+     },
+     {
+      "spelling": "True",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "True",
+      "exact": true
+     },
+     {
+      "spelling": "False",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "False",
+      "exact": true
+     },
+     {
+      "spelling": "pass",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "pass",
+      "exact": true
+     },
+     {
+      "spelling": "x",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "x",
+      "exact": true
+     },
+     {
+      "spelling": "y",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "y",
+      "exact": true
+     },
+     {
+      "spelling": "z",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "z",
+      "exact": true
+     },
+     {
+      "spelling": "count",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "count",
+      "exact": true
+     },
+     {
+      "spelling": "foo",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "foo",
+      "exact": true
+     },
+     {
+      "spelling": "total",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "total",
+      "exact": true
+     },
+     {
+      "spelling": "n",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "n",
+      "exact": true
+     },
+     {
+      "spelling": "i",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "i",
+      "exact": true
+     },
+     {
+      "spelling": "If",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "If",
+      "exact": true
+     },
+     {
+      "spelling": "=",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "=",
+      "exact": true
+     },
+     {
+      "spelling": "==",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "==",
+      "exact": true
+     },
+     {
+      "spelling": "+",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "+",
+      "exact": true
+     },
+     {
+      "spelling": "-",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "-",
+      "exact": true
+     },
+     {
+      "spelling": ":",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ":",
+      "exact": true
+     },
+     {
+      "spelling": "(",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": "(",
+      "exact": true
+     },
+     {
+      "spelling": ")",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ")",
+      "exact": true
+     },
+     {
+      "spelling": ",",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ",",
+      "exact": true
+     },
+     {
+      "spelling": "0",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "0",
+      "exact": true
+     },
+     {
+      "spelling": "1",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "1",
+      "exact": true
+     },
+     {
+      "spelling": "2",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "2",
+      "exact": true
+     },
+     {
+      "spelling": "3",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "3",
+      "exact": true
+     },
+     {
+      "spelling": "4",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "4",
+      "exact": true
+     },
+     {
+      "spelling": "5",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "5",
+      "exact": true
+     },
+     {
+      "spelling": "6",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "6",
+      "exact": true
+     },
+     {
+      "spelling": "7",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "7",
+      "exact": true
+     },
+     {
+      "spelling": "8",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "8",
+      "exact": true
+     },
+     {
+      "spelling": "9",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "9",
+      "exact": true
+     },
+     {
+      "spelling": "\"a\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"a\"",
+      "exact": true
+     },
+     {
+      "spelling": "\"b\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"b\"",
+      "exact": true
+     },
+     {
+      "spelling": "\"ab\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"ab\"",
+      "exact": true
+     },
+     {
+      "spelling": "for",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "for",
+      "exact": true
+     }
+    ],
+    "case": [
+     {
+      "spelling": "If",
+      "why": "CL-3 `If` is an identifier",
+      "declared": "kind:ID",
+      "exact": true
+     },
+     {
+      "spelling": "if",
+      "why": "CL-3 `if` is the keyword",
+      "declared": "kind:KW",
+      "exact": true
+     }
+    ],
+    "reads": 80,
+    "exact": 40,
+    "total": 40,
+    "case_exact": 2,
+    "ms": 402.74
+   },
+   "g1": {
+    "items": [
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "i = x",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "z = 7",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "z = 2",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "z = 6",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "foo = x",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "foo = \"b\"",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "count = 2",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "count = count",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return 2",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return y",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return 8",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return 0",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return total",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return \"ab\"",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if foo == 4 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if z == \"a\" :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if total == y :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if i == 8 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if count == \"ab\" :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if count == foo :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while count == 1 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while n == y :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while z == 4 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while i == n :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while y == \"ab\" :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while foo == foo :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "x ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "total ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "x ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "total ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "total ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "foo ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "foo =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "x +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "z = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "\"ab\" = 1",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "y = \"count",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "i =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "i +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "n = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "9 = i",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "foo = \"3",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "n =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "total +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "n = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "3 = 5",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "z = \"foo",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "z =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "count +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "count = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "2 = z",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "i = \"total",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "z =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "total +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "z = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "6 = foo",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "i = \"y",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "i =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "i +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "n = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "4 = total",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "total = \"total",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"b\" == 0 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"a\" == total :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"b\" == 1 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"ab\" == 4 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x y z",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "5 5 5",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "if x :",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x = = =",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "( )",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "else",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x , y",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "zzq = 5",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "x = zzq",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "return 9lives",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "True x",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x - - y",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     }
+    ],
+    "reads": 739,
+    "exact": 88,
+    "total": 88,
+    "ms": 4323.62
+   },
+   "g2": {
+    "balance_streams": 120,
+    "balance_exact": 120,
+    "arity_items": 18,
+    "arity_exact": 18,
+    "block_items": 7,
+    "block_exact": 7,
+    "block_detail": [
+     {
+      "expect": "clean",
+      "got": "clean",
+      "lines": [
+       "if x == y :",
+       "    pass"
+      ]
+     },
+     {
+      "expect": "clean",
+      "got": "clean",
+      "lines": [
+       "while x == 0 :",
+       "    x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_INDENT",
+      "got": "BAD_INDENT",
+      "lines": [
+       "if x == y :",
+       "x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_INDENT",
+      "got": "BAD_INDENT",
+      "lines": [
+       "while x == 0 :",
+       "pass"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "x = 5",
+       "    pass"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "pass",
+       "    x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "return y",
+       "    foo ( )"
+      ]
+     }
+    ]
+   },
+   "g3": {
+    "items": [
+     {
+      "kind": "literal",
+      "stmts": [
+       "y = 3"
+      ],
+      "expect": {
+       "y": 3
+      },
+      "got": {
+       "y": 3
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "total = 0"
+      ],
+      "expect": {
+       "total": 0
+      },
+      "got": {
+       "total": 0
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "n = 0"
+      ],
+      "expect": {
+       "n": 0
+      },
+      "got": {
+       "n": 0
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "z = 7"
+      ],
+      "expect": {
+       "z": 7
+      },
+      "got": {
+       "z": 7
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "foo = 8"
+      ],
+      "expect": {
+       "foo": 8
+      },
+      "got": {
+       "foo": 8
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "y = 1",
+       "z = y",
+       "x = z"
+      ],
+      "expect": {
+       "y": 1,
+       "z": 1,
+       "x": 1
+      },
+      "got": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "z = 1",
+       "z = z",
+       "n = z"
+      ],
+      "expect": {
+       "z": 1,
+       "n": 1
+      },
+      "got": {
+       "n": 1,
+       "z": 1
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "i = 6",
+       "y = i",
+       "total = y"
+      ],
+      "expect": {
+       "i": 6,
+       "y": 6,
+       "total": 6
+      },
+      "got": {
+       "i": 6,
+       "total": 6,
+       "y": 6
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "z = 2",
+       "z = z",
+       "foo = z"
+      ],
+      "expect": {
+       "z": 2,
+       "foo": 2
+      },
+      "got": {
+       "foo": 2,
+       "z": 2
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "x = 4",
+       "z = x",
+       "n = z"
+      ],
+      "expect": {
+       "x": 4,
+       "z": 4,
+       "n": 4
+      },
+      "got": {
+       "n": 4,
+       "x": 4,
+       "z": 4
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "foo = 4",
+       "count = foo",
+       "total = count"
+      ],
+      "expect": {
+       "foo": 4,
+       "count": 4,
+       "total": 4
+      },
+      "got": {
+       "count": 4,
+       "foo": 4,
+       "total": 4
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "i = total"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "count = n"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "i = count"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "z = count"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "z = z"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "total = 4",
+       "total = 9"
+      ],
+      "expect": {
+       "total": 9
+      },
+      "got": {
+       "total": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "n = 7",
+       "n = 7"
+      ],
+      "expect": {
+       "n": 7
+      },
+      "got": {
+       "n": 7
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "x = 3",
+       "x = 9"
+      ],
+      "expect": {
+       "x": 9
+      },
+      "got": {
+       "x": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "count = 6",
+       "count = 3"
+      ],
+      "expect": {
+       "count": 3
+      },
+      "got": {
+       "count": 3
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "i = 0",
+       "i = 2"
+      ],
+      "expect": {
+       "i": 2
+      },
+      "got": {
+       "i": 2
+      },
+      "cause": null,
+      "exact": true
+     }
+    ],
+    "reads": 337,
+    "ms": 2353.32,
+    "exact": 21,
+    "total": 21
+   },
+   "g4": {
+    "items": [
+     {
+      "id": 0,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 1,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 2,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 3,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 4,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 5,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 6,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 7,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 8,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 9,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 10,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 11,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 12,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 13,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 14,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 15,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 16,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 17,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 18,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 19,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 20,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 21,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 22,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 23,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 24,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 25,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 26,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 27,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 28,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 29,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 30,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 31,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 32,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 33,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 34,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 35,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 36,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     },
+     {
+      "id": 37,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     },
+     {
+      "id": 38,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     }
+    ],
+    "reads": 946,
+    "n_bugged": 36,
+    "n_clean": 3,
+    "detect_rate": 1.0,
+    "classify_rate": 1.0,
+    "locate_rate": 1.0,
+    "clean_fp": 0,
+    "ms": 5532.81
+   },
+   "wrong": 0,
+   "min_z": 20.556,
+   "reads_total": 2102,
+   "main_digest_unchanged": true,
+   "session_digest_unchanged": true,
+   "cue_discipline": {
+    "cues": 1090,
+    "namespace_violations": 0
+   },
+   "median_ms": 2363.18,
+   "seam_n_items": 127,
+   "seam": {
+    "keyword": "if",
+    "n_items": 127,
+    "dependents": [
+     "J2",
+     "L14",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "P0",
+     "P1",
+     "P12",
+     "P15",
+     "P17",
+     "P20",
+     "P21",
+     "P24",
+     "P25",
+     "P27",
+     "P28",
+     "P29",
+     "P3",
+     "P37",
+     "P6",
+     "P8",
+     "V36",
+     "V37",
+     "V38",
+     "V39"
+    ],
+    "n_dependents": 27,
+    "refused_after_erase": [
+     "J0",
+     "J1",
+     "J10",
+     "J11",
+     "J2",
+     "J3",
+     "J4",
+     "J5",
+     "J6",
+     "J7",
+     "J8",
+     "J9",
+     "L14",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "P0",
+     "P1",
+     "P12",
+     "P15",
+     "P17",
+     "P20",
+     "P21",
+     "P24",
+     "P25",
+     "P27",
+     "P28",
+     "P29",
+     "P3",
+     "P37",
+     "P6",
+     "P8",
+     "V36",
+     "V37",
+     "V38",
+     "V39"
+    ],
+    "n_answered_before_now_refused": 26,
+    "dependents_held": true,
+    "non_dependent_changed": [],
+    "pattern_ok": true,
+    "digest_restored": true,
+    "sc_digest_restored": true,
+    "restored_all_exact": true
+   },
+   "vacuity": {
+    "never_written_tokens": 6,
+    "never_written_refused": 6,
+    "unwritten_forms": 6,
+    "unwritten_forms_refused": 6,
+    "unmapped_kinds": 3,
+    "unmapped_kinds_refused": 3,
+    "probe_z": [
+     1.765,
+     2.804
+    ],
+    "dispatch_probe": {
+     "cause": "unknown_token",
+     "status": "refused",
+     "cues": 0
+    },
+    "false_accepts": 0
+   },
+   "mutation": {
+    "control_kind_on": {
+     "same_word_sep_exact": true,
+     "same_word_reads": {
+      "KW": "kind:KW",
+      "ID": "kind:ID"
+     },
+     "assign_status": "form:ASSIGN",
+     "assign_cause": "",
+     "xeqeq_status": "refused",
+     "xeqeq_cause": "no_form_match",
+     "wrong": 0,
+     "silent_legal": 0,
+     "assign_lost": 0,
+     "collapse": 0
+    },
+    "kind_off": {
+     "same_word_sep_exact": false,
+     "same_word_reads": {
+      "KW": "for",
+      "ID": "for"
+     },
+     "assign_status": "refused",
+     "assign_cause": "unknown_kind",
+     "xeqeq_status": "refused",
+     "xeqeq_cause": "unknown_kind",
+     "wrong": 1,
+     "silent_legal": 0,
+     "assign_lost": 1,
+     "collapse": 2
+    },
+    "flip": true,
+    "control_clean": true
+   },
+   "elapsed_s": 43.3,
+   "bars": {
+    "X15-1_wrong0": true,
+    "X15-2_declared": true,
+    "X15-3_g0_g1_exact": true,
+    "X15-4_g2": true,
+    "X15-5_g3": true,
+    "X15-6_g4": true,
+    "X15-7_seam": true,
+    "X15-8_vacuity": true,
+    "X15-9_mutation": true
+   },
+   "diagnostics": {
+    "6.5": {
+     "wrong": 0,
+     "g0_exact": 40,
+     "g0_total": 40,
+     "g1_exact": 12,
+     "g1_total": 12,
+     "min_z": 21.12
+    },
+    "4.5": {
+     "wrong": 0,
+     "g0_exact": 40,
+     "g0_total": 40,
+     "g1_exact": 12,
+     "g1_total": 12,
+     "min_z": 21.12
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "z": 5.0,
+   "smoke": false,
+   "store": {
+    "n_tokens": 40,
+    "n_signatures": 12,
+    "selfcheck": {
+     "checked": 10,
+     "exact": 10
+    }
+   },
+   "g0": {
+    "items": [
+     {
+      "spelling": "if",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "if",
+      "exact": true
+     },
+     {
+      "spelling": "else",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "else",
+      "exact": true
+     },
+     {
+      "spelling": "while",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "while",
+      "exact": true
+     },
+     {
+      "spelling": "for",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "for",
+      "exact": true
+     },
+     {
+      "spelling": "return",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "return",
+      "exact": true
+     },
+     {
+      "spelling": "def",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "def",
+      "exact": true
+     },
+     {
+      "spelling": "True",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "True",
+      "exact": true
+     },
+     {
+      "spelling": "False",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "False",
+      "exact": true
+     },
+     {
+      "spelling": "pass",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "pass",
+      "exact": true
+     },
+     {
+      "spelling": "x",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "x",
+      "exact": true
+     },
+     {
+      "spelling": "y",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "y",
+      "exact": true
+     },
+     {
+      "spelling": "z",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "z",
+      "exact": true
+     },
+     {
+      "spelling": "count",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "count",
+      "exact": true
+     },
+     {
+      "spelling": "foo",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "foo",
+      "exact": true
+     },
+     {
+      "spelling": "total",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "total",
+      "exact": true
+     },
+     {
+      "spelling": "n",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "n",
+      "exact": true
+     },
+     {
+      "spelling": "i",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "i",
+      "exact": true
+     },
+     {
+      "spelling": "If",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "If",
+      "exact": true
+     },
+     {
+      "spelling": "=",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "=",
+      "exact": true
+     },
+     {
+      "spelling": "==",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "==",
+      "exact": true
+     },
+     {
+      "spelling": "+",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "+",
+      "exact": true
+     },
+     {
+      "spelling": "-",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "-",
+      "exact": true
+     },
+     {
+      "spelling": ":",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ":",
+      "exact": true
+     },
+     {
+      "spelling": "(",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": "(",
+      "exact": true
+     },
+     {
+      "spelling": ")",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ")",
+      "exact": true
+     },
+     {
+      "spelling": ",",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ",",
+      "exact": true
+     },
+     {
+      "spelling": "0",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "0",
+      "exact": true
+     },
+     {
+      "spelling": "1",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "1",
+      "exact": true
+     },
+     {
+      "spelling": "2",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "2",
+      "exact": true
+     },
+     {
+      "spelling": "3",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "3",
+      "exact": true
+     },
+     {
+      "spelling": "4",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "4",
+      "exact": true
+     },
+     {
+      "spelling": "5",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "5",
+      "exact": true
+     },
+     {
+      "spelling": "6",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "6",
+      "exact": true
+     },
+     {
+      "spelling": "7",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "7",
+      "exact": true
+     },
+     {
+      "spelling": "8",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "8",
+      "exact": true
+     },
+     {
+      "spelling": "9",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "9",
+      "exact": true
+     },
+     {
+      "spelling": "\"a\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"a\"",
+      "exact": true
+     },
+     {
+      "spelling": "\"b\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"b\"",
+      "exact": true
+     },
+     {
+      "spelling": "\"ab\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"ab\"",
+      "exact": true
+     },
+     {
+      "spelling": "for",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "for",
+      "exact": true
+     }
+    ],
+    "case": [
+     {
+      "spelling": "If",
+      "why": "CL-3 `If` is an identifier",
+      "declared": "kind:ID",
+      "exact": true
+     },
+     {
+      "spelling": "if",
+      "why": "CL-3 `if` is the keyword",
+      "declared": "kind:KW",
+      "exact": true
+     }
+    ],
+    "reads": 80,
+    "exact": 40,
+    "total": 40,
+    "case_exact": 2,
+    "ms": 508.59
+   },
+   "g1": {
+    "items": [
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "total = y",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "i = \"b\"",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "z = foo",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "y = 0",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "n = 5",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "i = n",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "i = foo",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "z = \"ab\"",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return \"a\"",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return count",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return 8",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return \"a\"",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return 3",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return \"b\"",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if i == 4 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if foo == foo :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if y == 4 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if y == 8 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if z == count :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if total == n :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while y == \"a\" :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while n == 2 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while count == total :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while x == 8 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while total == 5 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while z == 3 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "count ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "y ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "n ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "foo ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "x ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "count ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "count =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "y +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "y = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "1 = 6",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "n = \"count",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "i =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "count +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "count = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "5 = total",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "z = \"1",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "z =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "n +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "x = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "5 = 1",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "i = \"y",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "z =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "i +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "y = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "0 = 9",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "foo = \"2",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "n =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "z +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "y = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "\"ab\" = x",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "foo = \"total",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "foo =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "x +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "y = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "5 = y",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "z = \"foo",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"ab\" == x :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"a\" == 0 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"b\" == 0 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"ab\" == 2 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x y z",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "5 5 5",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "if x :",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x = = =",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "( )",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "else",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x , y",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "zzq = 5",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "x = zzq",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "return 9lives",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "True x",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x - - y",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     }
+    ],
+    "reads": 739,
+    "exact": 88,
+    "total": 88,
+    "ms": 5135.48
+   },
+   "g2": {
+    "balance_streams": 120,
+    "balance_exact": 120,
+    "arity_items": 18,
+    "arity_exact": 18,
+    "block_items": 7,
+    "block_exact": 7,
+    "block_detail": [
+     {
+      "expect": "clean",
+      "got": "clean",
+      "lines": [
+       "if x == y :",
+       "    pass"
+      ]
+     },
+     {
+      "expect": "clean",
+      "got": "clean",
+      "lines": [
+       "while x == 0 :",
+       "    x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_INDENT",
+      "got": "BAD_INDENT",
+      "lines": [
+       "if x == y :",
+       "x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_INDENT",
+      "got": "BAD_INDENT",
+      "lines": [
+       "while x == 0 :",
+       "pass"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "x = 5",
+       "    pass"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "pass",
+       "    x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "return y",
+       "    foo ( )"
+      ]
+     }
+    ]
+   },
+   "g3": {
+    "items": [
+     {
+      "kind": "literal",
+      "stmts": [
+       "x = 0"
+      ],
+      "expect": {
+       "x": 0
+      },
+      "got": {
+       "x": 0
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "n = 7"
+      ],
+      "expect": {
+       "n": 7
+      },
+      "got": {
+       "n": 7
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "count = 0"
+      ],
+      "expect": {
+       "count": 0
+      },
+      "got": {
+       "count": 0
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "y = 9"
+      ],
+      "expect": {
+       "y": 9
+      },
+      "got": {
+       "y": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "z = 9"
+      ],
+      "expect": {
+       "z": 9
+      },
+      "got": {
+       "z": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "i = 2",
+       "foo = i",
+       "i = foo"
+      ],
+      "expect": {
+       "i": 2,
+       "foo": 2
+      },
+      "got": {
+       "foo": 2,
+       "i": 2
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "n = 9",
+       "total = n",
+       "count = total"
+      ],
+      "expect": {
+       "n": 9,
+       "total": 9,
+       "count": 9
+      },
+      "got": {
+       "count": 9,
+       "n": 9,
+       "total": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "i = 3",
+       "y = i",
+       "z = y"
+      ],
+      "expect": {
+       "i": 3,
+       "y": 3,
+       "z": 3
+      },
+      "got": {
+       "i": 3,
+       "y": 3,
+       "z": 3
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "foo = 8",
+       "n = foo",
+       "foo = n"
+      ],
+      "expect": {
+       "foo": 8,
+       "n": 8
+      },
+      "got": {
+       "foo": 8,
+       "n": 8
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "y = 6",
+       "x = y",
+       "total = x"
+      ],
+      "expect": {
+       "y": 6,
+       "x": 6,
+       "total": 6
+      },
+      "got": {
+       "total": 6,
+       "x": 6,
+       "y": 6
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "total = 7",
+       "i = total",
+       "i = i"
+      ],
+      "expect": {
+       "total": 7,
+       "i": 7
+      },
+      "got": {
+       "i": 7,
+       "total": 7
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "foo = count"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "total = y"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "count = count"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "x = x"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "count = count"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "count = 9",
+       "count = 4"
+      ],
+      "expect": {
+       "count": 4
+      },
+      "got": {
+       "count": 4
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "z = 1",
+       "z = 9"
+      ],
+      "expect": {
+       "z": 9
+      },
+      "got": {
+       "z": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "foo = 1",
+       "foo = 1"
+      ],
+      "expect": {
+       "foo": 1
+      },
+      "got": {
+       "foo": 1
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "foo = 8",
+       "foo = 4"
+      ],
+      "expect": {
+       "foo": 4
+      },
+      "got": {
+       "foo": 4
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "y = 1",
+       "y = 5"
+      ],
+      "expect": {
+       "y": 5
+      },
+      "got": {
+       "y": 5
+      },
+      "cause": null,
+      "exact": true
+     }
+    ],
+    "reads": 336,
+    "ms": 2331.9,
+    "exact": 21,
+    "total": 21
+   },
+   "g4": {
+    "items": [
+     {
+      "id": 0,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 1,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 2,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 3,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 4,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 5,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 6,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 7,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 8,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 9,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 10,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 11,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 12,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 13,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 14,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 15,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 16,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 17,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 18,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 19,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 20,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 21,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 22,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 23,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 24,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 25,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 26,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 27,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 28,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 29,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 30,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 31,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 32,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 33,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 34,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 35,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 36,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     },
+     {
+      "id": 37,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     },
+     {
+      "id": 38,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     }
+    ],
+    "reads": 955,
+    "n_bugged": 36,
+    "n_clean": 3,
+    "detect_rate": 1.0,
+    "classify_rate": 1.0,
+    "locate_rate": 1.0,
+    "clean_fp": 0,
+    "ms": 5541.78
+   },
+   "wrong": 0,
+   "min_z": 20.619,
+   "reads_total": 2110,
+   "main_digest_unchanged": true,
+   "session_digest_unchanged": true,
+   "cue_discipline": {
+    "cues": 1094,
+    "namespace_violations": 0
+   },
+   "median_ms": 2822.03,
+   "seam_n_items": 127,
+   "seam": {
+    "keyword": "if",
+    "n_items": 127,
+    "dependents": [
+     "J2",
+     "L14",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "P0",
+     "P11",
+     "P16",
+     "P18",
+     "P2",
+     "P20",
+     "P21",
+     "P22",
+     "P24",
+     "P27",
+     "P28",
+     "P29",
+     "P37",
+     "P9",
+     "V36",
+     "V37",
+     "V38",
+     "V39"
+    ],
+    "n_dependents": 25,
+    "refused_after_erase": [
+     "J0",
+     "J1",
+     "J10",
+     "J11",
+     "J2",
+     "J3",
+     "J4",
+     "J5",
+     "J6",
+     "J7",
+     "J8",
+     "J9",
+     "L14",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "P0",
+     "P11",
+     "P16",
+     "P18",
+     "P2",
+     "P20",
+     "P21",
+     "P22",
+     "P24",
+     "P27",
+     "P28",
+     "P29",
+     "P37",
+     "P9",
+     "V36",
+     "V37",
+     "V38",
+     "V39"
+    ],
+    "n_answered_before_now_refused": 24,
+    "dependents_held": true,
+    "non_dependent_changed": [],
+    "pattern_ok": true,
+    "digest_restored": true,
+    "sc_digest_restored": true,
+    "restored_all_exact": true
+   },
+   "vacuity": {
+    "never_written_tokens": 6,
+    "never_written_refused": 6,
+    "unwritten_forms": 6,
+    "unwritten_forms_refused": 6,
+    "unmapped_kinds": 3,
+    "unmapped_kinds_refused": 3,
+    "probe_z": [
+     1.765,
+     2.804
+    ],
+    "dispatch_probe": {
+     "cause": "unknown_token",
+     "status": "refused",
+     "cues": 0
+    },
+    "false_accepts": 0
+   },
+   "mutation": {
+    "control_kind_on": {
+     "same_word_sep_exact": true,
+     "same_word_reads": {
+      "KW": "kind:KW",
+      "ID": "kind:ID"
+     },
+     "assign_status": "form:ASSIGN",
+     "assign_cause": "",
+     "xeqeq_status": "refused",
+     "xeqeq_cause": "no_form_match",
+     "wrong": 0,
+     "silent_legal": 0,
+     "assign_lost": 0,
+     "collapse": 0
+    },
+    "kind_off": {
+     "same_word_sep_exact": false,
+     "same_word_reads": {
+      "KW": "for",
+      "ID": "for"
+     },
+     "assign_status": "refused",
+     "assign_cause": "unknown_kind",
+     "xeqeq_status": "refused",
+     "xeqeq_cause": "unknown_kind",
+     "wrong": 1,
+     "silent_legal": 0,
+     "assign_lost": 1,
+     "collapse": 2
+    },
+    "flip": true,
+    "control_clean": true
+   },
+   "elapsed_s": 45.3,
+   "bars": {
+    "X15-1_wrong0": true,
+    "X15-2_declared": true,
+    "X15-3_g0_g1_exact": true,
+    "X15-4_g2": true,
+    "X15-5_g3": true,
+    "X15-6_g4": true,
+    "X15-7_seam": true,
+    "X15-8_vacuity": true,
+    "X15-9_mutation": true
+   },
+   "diagnostics": {
+    "6.5": {
+     "wrong": 0,
+     "g0_exact": 40,
+     "g0_total": 40,
+     "g1_exact": 12,
+     "g1_total": 12,
+     "min_z": 20.619
+    },
+    "4.5": {
+     "wrong": 0,
+     "g0_exact": 40,
+     "g0_total": 40,
+     "g1_exact": 12,
+     "g1_total": 12,
+     "min_z": 20.619
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "z": 5.0,
+   "smoke": false,
+   "store": {
+    "n_tokens": 40,
+    "n_signatures": 12,
+    "selfcheck": {
+     "checked": 10,
+     "exact": 10
+    }
+   },
+   "g0": {
+    "items": [
+     {
+      "spelling": "if",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "if",
+      "exact": true
+     },
+     {
+      "spelling": "else",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "else",
+      "exact": true
+     },
+     {
+      "spelling": "while",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "while",
+      "exact": true
+     },
+     {
+      "spelling": "for",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "for",
+      "exact": true
+     },
+     {
+      "spelling": "return",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "return",
+      "exact": true
+     },
+     {
+      "spelling": "def",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "def",
+      "exact": true
+     },
+     {
+      "spelling": "True",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "True",
+      "exact": true
+     },
+     {
+      "spelling": "False",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "False",
+      "exact": true
+     },
+     {
+      "spelling": "pass",
+      "kind": "KW",
+      "declared": "kind:KW",
+      "word": "pass",
+      "exact": true
+     },
+     {
+      "spelling": "x",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "x",
+      "exact": true
+     },
+     {
+      "spelling": "y",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "y",
+      "exact": true
+     },
+     {
+      "spelling": "z",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "z",
+      "exact": true
+     },
+     {
+      "spelling": "count",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "count",
+      "exact": true
+     },
+     {
+      "spelling": "foo",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "foo",
+      "exact": true
+     },
+     {
+      "spelling": "total",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "total",
+      "exact": true
+     },
+     {
+      "spelling": "n",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "n",
+      "exact": true
+     },
+     {
+      "spelling": "i",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "i",
+      "exact": true
+     },
+     {
+      "spelling": "If",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "If",
+      "exact": true
+     },
+     {
+      "spelling": "=",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "=",
+      "exact": true
+     },
+     {
+      "spelling": "==",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "==",
+      "exact": true
+     },
+     {
+      "spelling": "+",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "+",
+      "exact": true
+     },
+     {
+      "spelling": "-",
+      "kind": "OP",
+      "declared": "kind:OP",
+      "word": "-",
+      "exact": true
+     },
+     {
+      "spelling": ":",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ":",
+      "exact": true
+     },
+     {
+      "spelling": "(",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": "(",
+      "exact": true
+     },
+     {
+      "spelling": ")",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ")",
+      "exact": true
+     },
+     {
+      "spelling": ",",
+      "kind": "PUNC",
+      "declared": "kind:PUNC",
+      "word": ",",
+      "exact": true
+     },
+     {
+      "spelling": "0",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "0",
+      "exact": true
+     },
+     {
+      "spelling": "1",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "1",
+      "exact": true
+     },
+     {
+      "spelling": "2",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "2",
+      "exact": true
+     },
+     {
+      "spelling": "3",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "3",
+      "exact": true
+     },
+     {
+      "spelling": "4",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "4",
+      "exact": true
+     },
+     {
+      "spelling": "5",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "5",
+      "exact": true
+     },
+     {
+      "spelling": "6",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "6",
+      "exact": true
+     },
+     {
+      "spelling": "7",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "7",
+      "exact": true
+     },
+     {
+      "spelling": "8",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "8",
+      "exact": true
+     },
+     {
+      "spelling": "9",
+      "kind": "NUM",
+      "declared": "kind:NUM",
+      "word": "9",
+      "exact": true
+     },
+     {
+      "spelling": "\"a\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"a\"",
+      "exact": true
+     },
+     {
+      "spelling": "\"b\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"b\"",
+      "exact": true
+     },
+     {
+      "spelling": "\"ab\"",
+      "kind": "STR",
+      "declared": "kind:STR",
+      "word": "\"ab\"",
+      "exact": true
+     },
+     {
+      "spelling": "for",
+      "kind": "ID",
+      "declared": "kind:ID",
+      "word": "for",
+      "exact": true
+     }
+    ],
+    "case": [
+     {
+      "spelling": "If",
+      "why": "CL-3 `If` is an identifier",
+      "declared": "kind:ID",
+      "exact": true
+     },
+     {
+      "spelling": "if",
+      "why": "CL-3 `if` is the keyword",
+      "declared": "kind:KW",
+      "exact": true
+     }
+    ],
+    "reads": 80,
+    "exact": 40,
+    "total": 40,
+    "case_exact": 2,
+    "ms": 437.21
+   },
+   "g1": {
+    "items": [
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "i = 1",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "i = 4",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "count = count",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "y = 9",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "count = count",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "n = 4",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "y = 9",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:ASSIGN",
+      "text": "count = i",
+      "status": "form:ASSIGN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return 6",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return \"ab\"",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return x",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return z",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return i",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:RETURN",
+      "text": "return i",
+      "status": "form:RETURN",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if i == count :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if x == 0 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if z == x :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if z == 2 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if i == 7 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:IF_HEAD",
+      "text": "if total == 2 :",
+      "status": "form:IF_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while z == total :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while z == x :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while n == 9 :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while z == x :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while y == \"a\" :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:WHILE_HEAD",
+      "text": "while total == count :",
+      "status": "form:WHILE_HEAD",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "i ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "n ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "x ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "total ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "n ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:CALL",
+      "text": "x ( )",
+      "status": "form:CALL",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "legal",
+      "expect": "form:PASS",
+      "text": "pass",
+      "status": "form:PASS",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "z =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "i +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "count = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "4 = foo",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "x = \"z",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "foo =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "y +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "foo = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "\"b\" = x",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "n = \"y",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "count =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "z +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "n = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "4 = 9",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "total = \"0",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "total =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "n +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "z = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "\"b\" = 8",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "y = \"x",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "count =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "y +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "z = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "5 = 7",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "n = \"3",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_MISSING_OPERAND",
+      "text": "count =",
+      "status": "viol:BAD_MISSING_OPERAND",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_TRAILING_OP",
+      "text": "z +",
+      "status": "viol:BAD_TRAILING_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_KEYWORD_FIRST",
+      "text": "return =",
+      "status": "viol:BAD_KEYWORD_FIRST",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_DOUBLE_OP",
+      "text": "n = =",
+      "status": "viol:BAD_DOUBLE_OP",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "1 = 0",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_UNCLOSED_STRING",
+      "text": "y = \"i",
+      "status": "viol:BAD_UNCLOSED_STRING",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"b\" == 7 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"ab\" == n :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"ab\" == 8 :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "violation",
+      "expect": "viol:BAD_LVALUE",
+      "text": "if \"b\" == n :",
+      "status": "viol:BAD_LVALUE",
+      "cause": "",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x y z",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "5 5 5",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "if x :",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x = = =",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "( )",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "else",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x , y",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "zzq = 5",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "x = zzq",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:unknown_token",
+      "text": "return 9lives",
+      "status": "refused",
+      "cause": "unknown_token",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "True x",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     },
+     {
+      "cls": "junk",
+      "expect": "refused:no_form_match",
+      "text": "x - - y",
+      "status": "refused",
+      "cause": "no_form_match",
+      "exact": true
+     }
+    ],
+    "reads": 739,
+    "exact": 88,
+    "total": 88,
+    "ms": 4437.04
+   },
+   "g2": {
+    "balance_streams": 120,
+    "balance_exact": 120,
+    "arity_items": 18,
+    "arity_exact": 18,
+    "block_items": 7,
+    "block_exact": 7,
+    "block_detail": [
+     {
+      "expect": "clean",
+      "got": "clean",
+      "lines": [
+       "if x == y :",
+       "    pass"
+      ]
+     },
+     {
+      "expect": "clean",
+      "got": "clean",
+      "lines": [
+       "while x == 0 :",
+       "    x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_INDENT",
+      "got": "BAD_INDENT",
+      "lines": [
+       "if x == y :",
+       "x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_INDENT",
+      "got": "BAD_INDENT",
+      "lines": [
+       "while x == 0 :",
+       "pass"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "x = 5",
+       "    pass"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "pass",
+       "    x = 5"
+      ]
+     },
+     {
+      "expect": "BAD_ORPHAN_INDENT",
+      "got": "BAD_ORPHAN_INDENT",
+      "lines": [
+       "return y",
+       "    foo ( )"
+      ]
+     }
+    ]
+   },
+   "g3": {
+    "items": [
+     {
+      "kind": "literal",
+      "stmts": [
+       "y = 2"
+      ],
+      "expect": {
+       "y": 2
+      },
+      "got": {
+       "y": 2
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "foo = 0"
+      ],
+      "expect": {
+       "foo": 0
+      },
+      "got": {
+       "foo": 0
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "count = 9"
+      ],
+      "expect": {
+       "count": 9
+      },
+      "got": {
+       "count": 9
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "z = 2"
+      ],
+      "expect": {
+       "z": 2
+      },
+      "got": {
+       "z": 2
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "literal",
+      "stmts": [
+       "x = 0"
+      ],
+      "expect": {
+       "x": 0
+      },
+      "got": {
+       "x": 0
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "x = 8",
+       "z = x",
+       "z = z"
+      ],
+      "expect": {
+       "x": 8,
+       "z": 8
+      },
+      "got": {
+       "x": 8,
+       "z": 8
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "y = 3",
+       "i = y",
+       "i = i"
+      ],
+      "expect": {
+       "y": 3,
+       "i": 3
+      },
+      "got": {
+       "i": 3,
+       "y": 3
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "x = 7",
+       "x = x",
+       "y = x"
+      ],
+      "expect": {
+       "x": 7,
+       "y": 7
+      },
+      "got": {
+       "x": 7,
+       "y": 7
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "x = 2",
+       "n = x",
+       "count = n"
+      ],
+      "expect": {
+       "x": 2,
+       "n": 2,
+       "count": 2
+      },
+      "got": {
+       "count": 2,
+       "n": 2,
+       "x": 2
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "i = 3",
+       "i = i",
+       "z = i"
+      ],
+      "expect": {
+       "i": 3,
+       "z": 3
+      },
+      "got": {
+       "i": 3,
+       "z": 3
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "copy",
+      "stmts": [
+       "count = 3",
+       "i = count",
+       "x = i"
+      ],
+      "expect": {
+       "count": 3,
+       "i": 3,
+       "x": 3
+      },
+      "got": {
+       "count": 3,
+       "i": 3,
+       "x": 3
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "i = y"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "z = foo"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "z = i"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "y = n"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "unbound",
+      "stmts": [
+       "x = total"
+      ],
+      "expect": null,
+      "got": null,
+      "cause": "unbound_name",
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "foo = 5",
+       "foo = 8"
+      ],
+      "expect": {
+       "foo": 8
+      },
+      "got": {
+       "foo": 8
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "y = 6",
+       "y = 8"
+      ],
+      "expect": {
+       "y": 8
+      },
+      "got": {
+       "y": 8
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "y = 0",
+       "y = 1"
+      ],
+      "expect": {
+       "y": 1
+      },
+      "got": {
+       "y": 1
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "total = 4",
+       "total = 6"
+      ],
+      "expect": {
+       "total": 6
+      },
+      "got": {
+       "total": 6
+      },
+      "cause": null,
+      "exact": true
+     },
+     {
+      "kind": "last_wins",
+      "stmts": [
+       "y = 2",
+       "y = 1"
+      ],
+      "expect": {
+       "y": 1
+      },
+      "got": {
+       "y": 1
+      },
+      "cause": null,
+      "exact": true
+     }
+    ],
+    "reads": 335,
+    "ms": 2430.89,
+    "exact": 21,
+    "total": 21
+   },
+   "g4": {
+    "items": [
+     {
+      "id": 0,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 1,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 2,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 3,
+      "bug": "BAD_MISSING_OPERAND",
+      "verdict": "bug",
+      "class": "BAD_MISSING_OPERAND",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 4,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 5,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 6,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 7,
+      "bug": "BAD_TRAILING_OP",
+      "verdict": "bug",
+      "class": "BAD_TRAILING_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 8,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 9,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 10,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 11,
+      "bug": "BAD_KEYWORD_FIRST",
+      "verdict": "bug",
+      "class": "BAD_KEYWORD_FIRST",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 12,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 13,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 14,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 15,
+      "bug": "BAD_DOUBLE_OP",
+      "verdict": "bug",
+      "class": "BAD_DOUBLE_OP",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 16,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 17,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 18,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 19,
+      "bug": "BAD_LVALUE",
+      "verdict": "bug",
+      "class": "BAD_LVALUE",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 20,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 0,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 21,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 22,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 23,
+      "bug": "BAD_UNCLOSED_STRING",
+      "verdict": "bug",
+      "class": "BAD_UNCLOSED_STRING",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 24,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 25,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 26,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 27,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 28,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 29,
+      "bug": "BAD_INDENT",
+      "verdict": "bug",
+      "class": "BAD_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 30,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 31,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 32,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 33,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 34,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 35,
+      "bug": "BAD_ORPHAN_INDENT",
+      "verdict": "bug",
+      "class": "BAD_ORPHAN_INDENT",
+      "line": 1,
+      "detect": true,
+      "classify": true,
+      "locate": true
+     },
+     {
+      "id": 36,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     },
+     {
+      "id": 37,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     },
+     {
+      "id": 38,
+      "bug": null,
+      "verdict": "clean",
+      "class": null,
+      "line": null,
+      "clean_ok": true,
+      "detect": false,
+      "classify": false,
+      "locate": false
+     }
+    ],
+    "reads": 955,
+    "n_bugged": 36,
+    "n_clean": 3,
+    "detect_rate": 1.0,
+    "classify_rate": 1.0,
+    "locate_rate": 1.0,
+    "clean_fp": 0,
+    "ms": 5730.46
+   },
+   "wrong": 0,
+   "min_z": 20.731,
+   "reads_total": 2109,
+   "main_digest_unchanged": true,
+   "session_digest_unchanged": true,
+   "cue_discipline": {
+    "cues": 1092,
+    "namespace_violations": 0
+   },
+   "median_ms": 2437.12,
+   "seam_n_items": 127,
+   "seam": {
+    "keyword": "if",
+    "n_items": 127,
+    "dependents": [
+     "J2",
+     "L14",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "P1",
+     "P12",
+     "P14",
+     "P16",
+     "P19",
+     "P25",
+     "P26",
+     "P27",
+     "P29",
+     "P3",
+     "P37",
+     "P4",
+     "P6",
+     "P8",
+     "V36",
+     "V37",
+     "V38",
+     "V39"
+    ],
+    "n_dependents": 25,
+    "refused_after_erase": [
+     "J0",
+     "J1",
+     "J10",
+     "J11",
+     "J2",
+     "J3",
+     "J4",
+     "J5",
+     "J6",
+     "J7",
+     "J8",
+     "J9",
+     "L14",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "P1",
+     "P12",
+     "P14",
+     "P16",
+     "P19",
+     "P25",
+     "P26",
+     "P27",
+     "P29",
+     "P3",
+     "P37",
+     "P4",
+     "P6",
+     "P8",
+     "V36",
+     "V37",
+     "V38",
+     "V39"
+    ],
+    "n_answered_before_now_refused": 24,
+    "dependents_held": true,
+    "non_dependent_changed": [],
+    "pattern_ok": true,
+    "digest_restored": true,
+    "sc_digest_restored": true,
+    "restored_all_exact": true
+   },
+   "vacuity": {
+    "never_written_tokens": 6,
+    "never_written_refused": 6,
+    "unwritten_forms": 6,
+    "unwritten_forms_refused": 6,
+    "unmapped_kinds": 3,
+    "unmapped_kinds_refused": 3,
+    "probe_z": [
+     1.765,
+     2.804
+    ],
+    "dispatch_probe": {
+     "cause": "unknown_token",
+     "status": "refused",
+     "cues": 0
+    },
+    "false_accepts": 0
+   },
+   "mutation": {
+    "control_kind_on": {
+     "same_word_sep_exact": true,
+     "same_word_reads": {
+      "KW": "kind:KW",
+      "ID": "kind:ID"
+     },
+     "assign_status": "form:ASSIGN",
+     "assign_cause": "",
+     "xeqeq_status": "refused",
+     "xeqeq_cause": "no_form_match",
+     "wrong": 0,
+     "silent_legal": 0,
+     "assign_lost": 0,
+     "collapse": 0
+    },
+    "kind_off": {
+     "same_word_sep_exact": false,
+     "same_word_reads": {
+      "KW": "for",
+      "ID": "for"
+     },
+     "assign_status": "refused",
+     "assign_cause": "unknown_kind",
+     "xeqeq_status": "refused",
+     "xeqeq_cause": "unknown_kind",
+     "wrong": 1,
+     "silent_legal": 0,
+     "assign_lost": 1,
+     "collapse": 2
+    },
+    "flip": true,
+    "control_clean": true
+   },
+   "elapsed_s": 44.9,
+   "bars": {
+    "X15-1_wrong0": true,
+    "X15-2_declared": true,
+    "X15-3_g0_g1_exact": true,
+    "X15-4_g2": true,
+    "X15-5_g3": true,
+    "X15-6_g4": true,
+    "X15-7_seam": true,
+    "X15-8_vacuity": true,
+    "X15-9_mutation": true
+   },
+   "diagnostics": {
+    "6.5": {
+     "wrong": 0,
+     "g0_exact": 40,
+     "g0_total": 40,
+     "g1_exact": 12,
+     "g1_total": 12,
+     "min_z": 21.12
+    },
+    "4.5": {
+     "wrong": 0,
+     "g0_exact": 40,
+     "g0_total": 40,
+     "g1_exact": 12,
+     "g1_total": 12,
+     "min_z": 21.12
+    }
+   }
+  }
+ ],
+ "bars": {
+  "X15-1_wrong0": true,
+  "X15-2_declared": true,
+  "X15-3_g0_g1_exact": true,
+  "X15-4_g2": true,
+  "X15-5_g3": true,
+  "X15-6_g4": true,
+  "X15-7_seam": true,
+  "X15-8_vacuity": true,
+  "X15-9_mutation": true
+ },
+ "x15_pass": true,
+ "elapsed_s": 152.3,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}
