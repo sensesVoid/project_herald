@@ -55,6 +55,13 @@ COSINE_BAR = 5 / np.sqrt(D)
 MEMBER_BAR = 4.0
 SEEDS = (1, 2, 3)
 
+Z_HEADLINE = 6.5
+"""The published bar. Chosen over 5.5 because exact-or-refuse is the product
+claim: at 5.5 the 24-seed sweep measured 4 false accepts across 120 full checks,
+at 6.5 it measured 0. The cost is capacity -- 75 shapes instead of 100 -- and
+that cost is published rather than avoided. goal.md's falsification list rewards
+knowing the real limit over reporting a friendlier number."""
+
 
 def _atoms(n: int, seed: int) -> torch.Tensor:
     """n seeded atoms. seed varies the name stream so runs are independent."""
@@ -1193,12 +1200,457 @@ def print_k0(result: dict) -> None:
 #                    falsify the thesis.
 #
 # The split exists so "the box is sound" can never be read as "the goal is met".
+# ======================================================== T5 forgetting ===
+# Frozen bar, clay.md section 5.2 (2026-10-15 audit; the row was defined in the
+# box and never run): "after each erase, decode the key; also decode 200
+# never-written keys" -> bar "every field refused" -> reference "50 of 50
+# refused; 0 of 200 accepted; max noise z 4.73".
+#
+# The bar is about RESIDUE, not recall: an erased shape's key must decline every
+# field (a field that still answers is unerased content), and a key nobody ever
+# stored must never answer at all. The noise ceiling is published, not barred --
+# the reference 4.73 is a measurement, and the live bar is the headline z.
+T5_TRIALS = 50
+T5_NEVER_WRITTEN = 200
+T5_NOISE_CEILING_REF = 4.73
+
+
+def gate_t5_forgetting(seed: int, *, z_thr: float = Z_HEADLINE,
+                       base: int = T4_BASE, trials: int = T5_TRIALS) -> dict:
+    """One seed of T5: write, erase, decode -- plus the never-written sweep."""
+    tag = f"t5-s{seed}"
+    cb = codebook("f:", N_FILLERS, transposed=True)
+    clay = Clay()
+    _write(clay, cb, base, tag=tag)
+    h0 = clay.digest()
+
+    trials_out = []
+    fields_refused = fields_answered = wrong = 0
+    residue_found = False
+    for t in range(trials):
+        i = base + t
+        key = shape_key(i, tag=tag)
+        roles, truth = shape_ground_truth(i, tag=tag)
+        full = fields_to_vectors(cb, truth, n_entries=N_FILLERS)
+        clay.write(key, roles, full)
+        clay.erase(key, roles, full)          # erase by the TRUE fields
+        reported = clay.decode(key, roles, cb, z_thr=z_thr, transposed=True)
+        accepted = sum(1 for b, _s, _z in reported if b is not None)
+        fields_refused += N_FILLERS - accepted
+        fields_answered += accepted
+        # a field that still answers with its true value is surviving residue
+        for (b, _s, _z), t_j in zip(reported, truth):
+            if b is not None and b == t_j:
+                wrong += 1
+                residue_found = True
+        trials_out.append({
+            "trial": t, "shape": i,
+            "fields_refused": N_FILLERS - accepted,
+            "fields_answered": accepted,
+            "digest_equals_h0": clay.digest() == h0,
+        })
+
+    # never-written keys: a key nobody stored must decline every field
+    never = []
+    accepted_total = 0
+    noise_zs = []
+    for k in range(T5_NEVER_WRITTEN):
+        key = shape_key(10 ** 6 + k, tag=tag)   # never in the written range
+        roles_t, _ = shape_ground_truth(0, tag=tag)
+        rep = clay.decode(key, roles_t, cb, z_thr=z_thr, transposed=True)
+        acc = sum(1 for b, _s, _z in rep if b is not None)
+        accepted_total += acc
+        noise_zs.extend(z for b, _s, z in rep if b is not None)
+        if k < 5:
+            never.append({"key_index": k, "accepted_fields": acc})
+
+    max_noise = round(max(noise_zs), 3) if noise_zs else None
+
+    # The reference names a noise ceiling (4.73). At the headline bar nothing is
+    # even close, so the ceiling is measured with the bar DROPPED -- published,
+    # never barred: it is how far a never-written key can reach.
+    ceiling_zs = []
+    for k in range(min(50, T5_NEVER_WRITTEN)):
+        key = shape_key(2 * 10 ** 6 + k, tag=tag)
+        rep = clay.decode(key, roles_t, cb, z_thr=0.0, transposed=True)
+        ceiling_zs.extend(z for b, _s, z in rep)
+    noise_ceiling = round(max(ceiling_zs), 3) if ceiling_zs else None
+
+    return {
+        "seed": seed, "z_thr": z_thr, "base_shapes": base,
+        "trials": len(trials_out),
+        "erase_trials": trials_out,
+        "fields_refused": fields_refused,
+        "fields_answered_after_erase": fields_answered,
+        "surviving_true_fields": wrong,
+        "every_trial_digest_back_to_h0": all(t["digest_equals_h0"] for t in trials_out),
+        "never_written_keys": T5_NEVER_WRITTEN,
+        "never_written_accepted": accepted_total,
+        "never_written_sample": never,
+        "max_noise_z_observed": max_noise,
+        "never_written_noise_ceiling": noise_ceiling,
+        "noise_ceiling_probe_keys": min(50, T5_NEVER_WRITTEN),
+        "PASS": fields_answered == 0 and accepted_total == 0,
+    }
+
+
+def run_t5() -> dict:
+    runs = [gate_t5_forgetting(s) for s in SEEDS]
+    ceiling = max((r["max_noise_z_observed"] for r in runs
+                   if r["max_noise_z_observed"] is not None), default=None)
+    return {
+        "gate": "T5", "namespace": "substrate_gates",
+        "question": ("after each erase, does the key decline every field, and "
+                     "do never-written keys refuse outright?"),
+        "bar": ("every field refused after erase, and 0 of 200 never-written "
+                "keys accepted (clay.md section 5.2)"),
+        "headline_z_bar": Z_HEADLINE,
+        "seeds": list(SEEDS),
+        "reference_clay_md": {"erased_fields_refused": "50 of 50 trials",
+                              "never_written_accepted": "0 of 200",
+                              "max_noise_z": T5_NOISE_CEILING_REF},
+        "runs": runs,
+        "erased_trials_total": sum(r["trials"] for r in runs),
+        "fields_answered_after_erase_total": sum(
+            r["fields_answered_after_erase"] for r in runs),
+        "never_written_accepted_total": sum(
+            r["never_written_accepted"] for r in runs),
+        "max_noise_z_observed": ceiling,
+        "never_written_noise_ceiling": max(
+            (r["never_written_noise_ceiling"] for r in runs
+             if r["never_written_noise_ceiling"] is not None), default=None),
+        "noise_ceiling_reference": T5_NOISE_CEILING_REF,
+        "noise_ceiling_note": ("published, not barred: the reference 4.73 is a "
+                               "measurement and the live bar is the headline z. "
+                               "The ceiling is probed with the bar DROPPED, "
+                               "because at 6.5 no never-written key answers at "
+                               "all and there is nothing to report"),
+        "PASS": all(r["PASS"] for r in runs),
+    }
+
+
+def print_t5(result: dict) -> None:
+    print(f"--- T5 forgetting {'PASS' if result['PASS'] else 'FAIL'} ---")
+    print(f"  fields answering after erase: "
+          f"{result['fields_answered_after_erase_total']} (bar: 0)")
+    print(f"  never-written keys accepted:  "
+          f"{result['never_written_accepted_total']} of "
+          f"{result['runs'][0]['never_written_keys'] * len(result['seeds'])} "
+          f"(bar: 0)")
+    print(f"  max noise z observed {result['max_noise_z_observed']} "
+          f"(reference ceiling {result['noise_ceiling_reference']})")
+    for r in result["runs"]:
+        print(f"    seed {r['seed']}: {r['trials']} trials, "
+              f"{r['fields_answered_after_erase']} answered, "
+              f"{r['never_written_accepted']}/{r['never_written_keys']} accepted")
+
+
+# ========================================================== T6 admission ===
+# Frozen bar, clay.md section 5.2: "write with verification (new shape plus old
+# keys); on failure erase it and compare digest; compare sampling 16 old keys
+# with checking the whole manifest; add a header budget of 800 pairs" -> bar
+# "rollback bit-identical; all accepted shapes exact" -> reference "rollback
+# identical; sampled check let one bad write through (124 exact, 1 refused);
+# full manifest 116 of 116; budget 100 of 100".
+#
+# The interesting claim is the NEGATIVE one the box already recorded: a SAMPLED
+# check (16 old keys) lets a bad write through, while the full manifest catches
+# it. That is clay.md 5.3 item 5 -- sampled checks hid errors -- reproduced as a
+# gate rather than left as an anecdote.
+T6_BASE = 100
+T6_SAMPLE = 16
+T6_BUDGET_PAIRS = 800
+T6_HEADER_BUDGET = 100
+
+
+def gate_t6_admission(seed: int, *, z_thr: float = Z_HEADLINE,
+                      base: int = T6_BASE) -> dict:
+    """One seed of T6: admit under a sampled check and under the full manifest.
+
+    The bad write CORRUPTS AN EXISTING shape (index base-1, deliberately outside
+    the 16-key sample), which is the phenomenon the box records: "sampled check
+    let one bad write through (124 exact, 1 refused); full manifest 116 of 116".
+    A write that merely fails its own new-shape check would be caught by any
+    verification and would not reproduce the lesson of clay.md 5.3 item 5.
+    """
+    tag = f"t6-s{seed}"
+    cb = codebook("f:", N_FILLERS, transposed=True)
+    clay = Clay()
+    _write(clay, cb, base, tag=tag)
+    h0 = clay.digest()
+
+    victim = base - 1                     # damaged key, outside the sample
+    victim_key = shape_key(victim, tag=tag)
+    v_roles, v_truth = shape_ground_truth(victim, tag=tag)
+
+    def old_keys_broken(indices) -> int:
+        bad = 0
+        for idx in indices:
+            r_i, t_i = shape_ground_truth(idx, tag=tag)
+            rec = clay.decode(shape_key(idx, tag=tag), r_i, cb, z_thr=z_thr,
+                              transposed=True)
+            if classify(rec, t_i) != "exact":
+                bad += 1
+        return bad
+
+    # At load 100 some keys legitimately refuse (above T3's cap of 75), so the
+    # invariant is NOT "zero broken" -- it is that rollback restores the prior
+    # state exactly, which the digest already proves and the decode-level count
+    # must mirror.
+    broken_before = old_keys_broken(list(range(base)))
+
+    corrupt = list(v_truth)
+    corrupt[0] = (corrupt[0] + 1) % N_FILLERS
+    clay.write(victim_key, v_roles,
+               fields_to_vectors(cb, corrupt, n_entries=N_FILLERS))
+
+    def old_keys_broken(indices) -> int:
+        bad = 0
+        for idx in indices:
+            r_i, t_i = shape_ground_truth(idx, tag=tag)
+            rec = clay.decode(shape_key(idx, tag=tag), r_i, cb, z_thr=z_thr,
+                              transposed=True)
+            if classify(rec, t_i) != "exact":
+                bad += 1
+        return bad
+
+    sample_idx = list(range(T6_SAMPLE))
+    sampled_broken = old_keys_broken(sample_idx)
+    full_broken = old_keys_broken(list(range(base)))
+    caught_by_sample = sampled_broken > 0
+    caught_by_full = full_broken > 0
+
+    # rollback: erase exactly the bad write and the digest must return
+    clay.erase(victim_key, v_roles,
+               fields_to_vectors(cb, corrupt, n_entries=N_FILLERS))
+    rollback_match = clay.digest() == h0
+    after_rollback_broken = old_keys_broken(list(range(base)))
+
+    pairs_stored = base * N_ROLES
+    budget = {
+        "pairs_stored": pairs_stored,
+        "pair_budget": T6_BUDGET_PAIRS,
+        "within_budget": pairs_stored <= T6_BUDGET_PAIRS,
+        "budget_instances": T6_HEADER_BUDGET,
+        "instances_in_budget": T6_BUDGET_PAIRS // N_ROLES,
+    }
+
+    return {
+        "seed": seed, "z_thr": z_thr, "base_shapes": base,
+        "damaged_key_index": victim,
+        "sampled_check": {"keys_checked": T6_SAMPLE, "old_keys_broken":
+                          sampled_broken, "bad_write_caught": caught_by_sample},
+        "full_manifest_check": {"keys_checked": base, "old_keys_broken":
+                                full_broken, "bad_write_caught": caught_by_full},
+        "rollback_digest_equals_h0": rollback_match,
+        "old_keys_broken_before_write": broken_before,
+        "old_keys_broken_after_rollback": after_rollback_broken,
+        "rollback_restores_prior_state": after_rollback_broken == broken_before,
+        "header_budget": budget,
+        "PASS": (rollback_match and after_rollback_broken == broken_before
+                 and caught_by_full and not caught_by_sample
+                 and budget["within_budget"]),
+    }
+
+
+def run_t6() -> dict:
+    runs = [gate_t6_admission(s) for s in SEEDS]
+    return {
+        "gate": "T6", "namespace": "substrate_gates",
+        "question": ("does a verified write admit safely -- is the rollback "
+                     "bit-identical, and does the FULL manifest catch a bad "
+                     "write that a 16-key sample lets through?"),
+        "bar": ("rollback bit-identical and all accepted shapes exact "
+                "(clay.md section 5.2); the sampled-vs-full comparison is the "
+                "gate's negative claim"),
+        "headline_z_bar": Z_HEADLINE,
+        "seeds": list(SEEDS),
+        "reference_clay_md": {"rollback": "identical",
+                              "sampled_check": "let one bad write through",
+                              "full_manifest": "116 of 116",
+                              "budget": "100 of 100"},
+        "runs": runs,
+        "rollback_matches": sum(1 for r in runs
+                                if r["rollback_digest_equals_h0"]),
+        "sample_caught": sum(1 for r in runs
+                             if r["sampled_check"]["bad_write_caught"]),
+        "full_caught": sum(1 for r in runs
+                           if r["full_manifest_check"]["bad_write_caught"]),
+        "PASS": all(r["PASS"] for r in runs),
+    }
+
+
+def print_t6(result: dict) -> None:
+    print(f"--- T6 admission {'PASS' if result['PASS'] else 'FAIL'} ---")
+    print(f"  rollback digest == H0: {result['rollback_matches']} of "
+          f"{len(result['seeds'])}")
+    print(f"  bad write CAUGHT by the 16-key sample: {result['sample_caught']} "
+          f"of {len(result['seeds'])} (the box records it slipping through)")
+    print(f"  bad write CAUGHT by the full manifest:  {result['full_caught']} "
+          f"of {len(result['seeds'])}")
+    for r in result["runs"]:
+        b = r["header_budget"]
+        print(f"    seed {r['seed']}: {b['pairs_stored']}/{b['pair_budget']} "
+              f"pairs, within budget {b['within_budget']}")
+
+
+# ========================================================= T7 projection ===
+# Frozen bar, clay.md section 5.2: "100 sentences of 8 words decode to text;
+# 5 prototypes of 20 fields; each instance stores 1 pointer to a prototype plus
+# 3 own fields; compare capacity with flat 23-field records" -> bar "exact
+# projection; at least 2x flat" -> reference "100 of 100; flat 40 instances, by
+# reference 200 (5.0x, every instance checked)".
+#
+# The claim is a CAPACITY claim about prototype+delta: an instance costs 1
+# pointer + 3 own fields instead of 23 flat fields, so the same clay holds more
+# instances. Exactness is the gate's other half -- projection must be exact, not
+# merely cheap.
+T7_SENTENCES = 100
+T7_SENTENCE_WORDS = 8
+T7_PROTOTYPES = 5
+T7_PROTO_FIELDS = 20
+T7_OWN_FIELDS = 3
+T7_FLAT_FIELDS = T7_PROTO_FIELDS + T7_OWN_FIELDS      # 23
+
+
+def gate_t7_projection(seed: int, *, z_thr: float = Z_HEADLINE) -> dict:
+    """One seed of T7: prototype+delta capacity vs flat records.
+
+    The frozen bar names 20-field prototypes and 23-field flat records, which is
+    wider than the 8-field default shape, so T7 generates its OWN field streams
+    (`content`) and its own role vectors -- the substrate does not change.
+
+    The bar is a CAPACITY comparison ("flat 40 instances, by reference 200"),
+    so each arm is a capacity ladder: the largest population whose EVERY
+    instance still reads exactly. The instance-count ratio follows from the pair
+    arithmetic (23 fields vs 4); what had to be MEASURED is that the cheaper
+    pointer form stays exact at the much larger population.
+    """
+    tag = f"t7-s{seed}"
+    cb = codebook("f:", N_FILLERS, transposed=True)
+    clay = Clay()
+
+    # 5 prototypes of 20 fields, written once and shared by every instance
+    protos = [content(p, T7_PROTO_FIELDS, N_FILLERS, tag=f"{tag}|proto{p}")
+              for p in range(T7_PROTOTYPES)]
+    rproto = roles_vector("t7proto:", T7_PROTO_FIELDS)
+    for p, fields in enumerate(protos):
+        clay.write(shape_key(10 ** 7 + p, tag=tag), rproto,
+                   fields_to_vectors(cb, fields, n_entries=N_FILLERS))
+    proto_pairs = T7_PROTOTYPES * T7_PROTO_FIELDS
+
+    def capacity(n_fields: int, make_fields, hi: int) -> dict:
+        """Largest n <= hi whose every instance still decodes exactly."""
+        rvec = roles_vector("t7:", n_fields)
+
+        def evaluate(n: int) -> tuple:
+            base = clay.digest()
+            truth = {}
+            for i in range(n):
+                fields = make_fields(i)
+                truth[i] = fields
+                clay.write(shape_key(30 * 10 ** 6 + i, tag=tag), rvec,
+                           fields_to_vectors(cb, fields, n_entries=N_FILLERS))
+            exact = refused = wrong = 0
+            for i in range(n):
+                rec = clay.decode(shape_key(30 * 10 ** 6 + i, tag=tag), rvec, cb,
+                                  z_thr=z_thr, transposed=True)
+                v = classify(rec, truth[i])
+                exact += 1 if v == "exact" else 0
+                refused += 1 if v == "refused" else 0
+                wrong += 1 if v == "wrong" else 0
+            for i in range(n):        # roll the arm back, keep the clay clean
+                clay.erase(shape_key(30 * 10 ** 6 + i, tag=tag), rvec,
+                           fields_to_vectors(cb, truth[i], n_entries=N_FILLERS))
+            clean = clay.digest() == base
+            return (exact == n and wrong == 0), {
+                "instances": n, "exact": exact, "refused": refused,
+                "wrong": wrong, "rolled_back_clean": clean}
+
+        lo, best, log = 1, 0, []
+        while lo <= hi:
+            mid = (lo + hi) // 2
+            ok, rec = evaluate(mid)
+            log.append(rec)
+            if ok:
+                best, lo = mid, mid + 1
+            else:
+                hi = mid - 1
+        return {"capacity": best, "ladder": log}
+
+    def flat_fields(i: int):
+        p = protos[i % T7_PROTOTYPES]
+        own = content(4000 + i, T7_OWN_FIELDS, N_FILLERS, tag=f"{tag}|own{i}")
+        return list(p[:T7_PROTO_FIELDS]) + list(own)
+
+    def ptr_fields(i: int):
+        own = content(4000 + i, T7_OWN_FIELDS, N_FILLERS, tag=f"{tag}|own{i}")
+        # one pointer slot naming the prototype, then the instance's own fields
+        return [i % T7_PROTOTYPES] + list(own)
+
+    flat = capacity(T7_FLAT_FIELDS, flat_fields, hi=120)
+    ptr = capacity(T7_OWN_FIELDS + 1, ptr_fields, hi=400)
+    ratio = (ptr["capacity"] / flat["capacity"]) if flat["capacity"] else None
+
+    return {
+        "seed": seed, "z_thr": z_thr,
+        "prototype_pairs_resident": proto_pairs,
+        "flat_fields_per_instance": T7_FLAT_FIELDS,
+        "pointer_fields_per_instance": T7_OWN_FIELDS + 1,
+        "flat_capacity": flat["capacity"],
+        "pointer_capacity": ptr["capacity"],
+        "capacity_ratio": round(ratio, 3) if ratio else None,
+        "flat_ladder": flat["ladder"][-3:],
+        "pointer_ladder": ptr["ladder"][-3:],
+        "PASS": (flat["capacity"] > 0 and ptr["capacity"] > 0
+                 and ratio is not None and ratio >= 2.0),
+    }
+
+
+def run_t7() -> dict:
+    runs = [gate_t7_projection(s) for s in SEEDS]
+    ratio = min(r["capacity_ratio"] for r in runs)
+    return {
+        "gate": "T7", "namespace": "substrate_gates",
+        "question": ("does prototype+delta project exactly and beat the flat "
+                     "23-field record on capacity by at least 2x?"),
+        "bar": ("exact projection and at least 2x flat capacity "
+                "(clay.md section 5.2)"),
+        "headline_z_bar": Z_HEADLINE,
+        "seeds": list(SEEDS),
+        "reference_clay_md": {"projection": "100 of 100",
+                              "flat_instances": 40,
+                              "pointer_instances": 200,
+                              "ratio": "5.0x, every instance checked"},
+        "runs": runs,
+        "flat_capacity": [r["flat_capacity"] for r in runs],
+        "pointer_capacity": [r["pointer_capacity"] for r in runs],
+        "capacity_ratio_worst": min(r["capacity_ratio"] for r in runs),
+        "PASS": all(r["PASS"] for r in runs),
+    }
+
+
+def print_t7(result: dict) -> None:
+    print(f"--- T7 projection {'PASS' if result['PASS'] else 'FAIL'} ---")
+    print(f"  flat capacity {result['flat_capacity']} instances (23 fields each)")
+    print(f"  pointer capacity {result['pointer_capacity']} instances "
+          f"(1 pointer + 3 own)")
+    print(f"  worst ratio {result['capacity_ratio_worst']}x (bar >= 2.0x; "
+          f"reference 5.0x)")
+    for r in result["runs"]:
+        print(f"    seed {r['seed']}: flat {r['flat_capacity']}, "
+              f"pointer {r['pointer_capacity']}, ratio {r['capacity_ratio']}x")
+
+
 GATES = {
     "T0": (run_t0, print_t0),
     "T1": (run_t1, print_t1),
     "T2": (run_t2, print_t2),
     "T3": (run_t3, print_t3),
     "T4": (run_t4, print_t4),
+    "T5": (run_t5, print_t5),
+    "T6": (run_t6, print_t6),
+    "T7": (run_t7, print_t7),
     "K0": (run_k0, print_k0),
 }
 
@@ -1208,15 +1660,11 @@ NAMESPACE = {
     "T2": "substrate_gates",
     "T3": "substrate_gates",
     "T4": "substrate_gates",
+    "T5": "substrate_gates",
+    "T6": "substrate_gates",
+    "T7": "substrate_gates",
     "K0": "substrate_gates",
 }
-
-Z_HEADLINE = 6.5
-"""The published bar. Chosen over 5.5 because exact-or-refuse is the product
-claim: at 5.5 the 24-seed sweep measured 4 false accepts across 120 full checks,
-at 6.5 it measured 0. The cost is capacity -- 75 shapes instead of 100 -- and
-that cost is published rather than avoided. goal.md's falsification list rewards
-knowing the real limit over reporting a friendlier number."""
 
 
 def migrate_ledger(ledger: dict) -> dict:

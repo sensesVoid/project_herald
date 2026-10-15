@@ -5604,6 +5604,1514 @@
         38448
       ],
       "PASS": true
+    },
+    "T5": {
+      "gate": "T5",
+      "namespace": "substrate_gates",
+      "question": "after each erase, does the key decline every field, and do never-written keys refuse outright?",
+      "bar": "every field refused after erase, and 0 of 200 never-written keys accepted (clay.md section 5.2)",
+      "headline_z_bar": 6.5,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "reference_clay_md": {
+        "erased_fields_refused": "50 of 50 trials",
+        "never_written_accepted": "0 of 200",
+        "max_noise_z": 4.73
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "z_thr": 6.5,
+          "base_shapes": 100,
+          "trials": 50,
+          "erase_trials": [
+            {
+              "trial": 0,
+              "shape": 100,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 1,
+              "shape": 101,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 2,
+              "shape": 102,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 3,
+              "shape": 103,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 4,
+              "shape": 104,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 5,
+              "shape": 105,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 6,
+              "shape": 106,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 7,
+              "shape": 107,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 8,
+              "shape": 108,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 9,
+              "shape": 109,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 10,
+              "shape": 110,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 11,
+              "shape": 111,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 12,
+              "shape": 112,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 13,
+              "shape": 113,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 14,
+              "shape": 114,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 15,
+              "shape": 115,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 16,
+              "shape": 116,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 17,
+              "shape": 117,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 18,
+              "shape": 118,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 19,
+              "shape": 119,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 20,
+              "shape": 120,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 21,
+              "shape": 121,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 22,
+              "shape": 122,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 23,
+              "shape": 123,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 24,
+              "shape": 124,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 25,
+              "shape": 125,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 26,
+              "shape": 126,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 27,
+              "shape": 127,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 28,
+              "shape": 128,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 29,
+              "shape": 129,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 30,
+              "shape": 130,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 31,
+              "shape": 131,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 32,
+              "shape": 132,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 33,
+              "shape": 133,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 34,
+              "shape": 134,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 35,
+              "shape": 135,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 36,
+              "shape": 136,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 37,
+              "shape": 137,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 38,
+              "shape": 138,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 39,
+              "shape": 139,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 40,
+              "shape": 140,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 41,
+              "shape": 141,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 42,
+              "shape": 142,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 43,
+              "shape": 143,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 44,
+              "shape": 144,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 45,
+              "shape": 145,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 46,
+              "shape": 146,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 47,
+              "shape": 147,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 48,
+              "shape": 148,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 49,
+              "shape": 149,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            }
+          ],
+          "fields_refused": 51200,
+          "fields_answered_after_erase": 0,
+          "surviving_true_fields": 0,
+          "every_trial_digest_back_to_h0": true,
+          "never_written_keys": 200,
+          "never_written_accepted": 0,
+          "never_written_sample": [
+            {
+              "key_index": 0,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 1,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 2,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 3,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 4,
+              "accepted_fields": 0
+            }
+          ],
+          "max_noise_z_observed": null,
+          "never_written_noise_ceiling": 4.599,
+          "noise_ceiling_probe_keys": 50,
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "z_thr": 6.5,
+          "base_shapes": 100,
+          "trials": 50,
+          "erase_trials": [
+            {
+              "trial": 0,
+              "shape": 100,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 1,
+              "shape": 101,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 2,
+              "shape": 102,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 3,
+              "shape": 103,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 4,
+              "shape": 104,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 5,
+              "shape": 105,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 6,
+              "shape": 106,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 7,
+              "shape": 107,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 8,
+              "shape": 108,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 9,
+              "shape": 109,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 10,
+              "shape": 110,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 11,
+              "shape": 111,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 12,
+              "shape": 112,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 13,
+              "shape": 113,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 14,
+              "shape": 114,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 15,
+              "shape": 115,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 16,
+              "shape": 116,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 17,
+              "shape": 117,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 18,
+              "shape": 118,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 19,
+              "shape": 119,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 20,
+              "shape": 120,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 21,
+              "shape": 121,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 22,
+              "shape": 122,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 23,
+              "shape": 123,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 24,
+              "shape": 124,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 25,
+              "shape": 125,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 26,
+              "shape": 126,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 27,
+              "shape": 127,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 28,
+              "shape": 128,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 29,
+              "shape": 129,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 30,
+              "shape": 130,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 31,
+              "shape": 131,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 32,
+              "shape": 132,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 33,
+              "shape": 133,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 34,
+              "shape": 134,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 35,
+              "shape": 135,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 36,
+              "shape": 136,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 37,
+              "shape": 137,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 38,
+              "shape": 138,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 39,
+              "shape": 139,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 40,
+              "shape": 140,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 41,
+              "shape": 141,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 42,
+              "shape": 142,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 43,
+              "shape": 143,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 44,
+              "shape": 144,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 45,
+              "shape": 145,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 46,
+              "shape": 146,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 47,
+              "shape": 147,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 48,
+              "shape": 148,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 49,
+              "shape": 149,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            }
+          ],
+          "fields_refused": 51200,
+          "fields_answered_after_erase": 0,
+          "surviving_true_fields": 0,
+          "every_trial_digest_back_to_h0": true,
+          "never_written_keys": 200,
+          "never_written_accepted": 0,
+          "never_written_sample": [
+            {
+              "key_index": 0,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 1,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 2,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 3,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 4,
+              "accepted_fields": 0
+            }
+          ],
+          "max_noise_z_observed": null,
+          "never_written_noise_ceiling": 4.53,
+          "noise_ceiling_probe_keys": 50,
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "z_thr": 6.5,
+          "base_shapes": 100,
+          "trials": 50,
+          "erase_trials": [
+            {
+              "trial": 0,
+              "shape": 100,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 1,
+              "shape": 101,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 2,
+              "shape": 102,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 3,
+              "shape": 103,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 4,
+              "shape": 104,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 5,
+              "shape": 105,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 6,
+              "shape": 106,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 7,
+              "shape": 107,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 8,
+              "shape": 108,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 9,
+              "shape": 109,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 10,
+              "shape": 110,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 11,
+              "shape": 111,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 12,
+              "shape": 112,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 13,
+              "shape": 113,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 14,
+              "shape": 114,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 15,
+              "shape": 115,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 16,
+              "shape": 116,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 17,
+              "shape": 117,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 18,
+              "shape": 118,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 19,
+              "shape": 119,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 20,
+              "shape": 120,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 21,
+              "shape": 121,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 22,
+              "shape": 122,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 23,
+              "shape": 123,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 24,
+              "shape": 124,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 25,
+              "shape": 125,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 26,
+              "shape": 126,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 27,
+              "shape": 127,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 28,
+              "shape": 128,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 29,
+              "shape": 129,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 30,
+              "shape": 130,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 31,
+              "shape": 131,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 32,
+              "shape": 132,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 33,
+              "shape": 133,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 34,
+              "shape": 134,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 35,
+              "shape": 135,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 36,
+              "shape": 136,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 37,
+              "shape": 137,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 38,
+              "shape": 138,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 39,
+              "shape": 139,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 40,
+              "shape": 140,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 41,
+              "shape": 141,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 42,
+              "shape": 142,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 43,
+              "shape": 143,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 44,
+              "shape": 144,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 45,
+              "shape": 145,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 46,
+              "shape": 146,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 47,
+              "shape": 147,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 48,
+              "shape": 148,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            },
+            {
+              "trial": 49,
+              "shape": 149,
+              "fields_refused": 1024,
+              "fields_answered": 0,
+              "digest_equals_h0": true
+            }
+          ],
+          "fields_refused": 51200,
+          "fields_answered_after_erase": 0,
+          "surviving_true_fields": 0,
+          "every_trial_digest_back_to_h0": true,
+          "never_written_keys": 200,
+          "never_written_accepted": 0,
+          "never_written_sample": [
+            {
+              "key_index": 0,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 1,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 2,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 3,
+              "accepted_fields": 0
+            },
+            {
+              "key_index": 4,
+              "accepted_fields": 0
+            }
+          ],
+          "max_noise_z_observed": null,
+          "never_written_noise_ceiling": 4.723,
+          "noise_ceiling_probe_keys": 50,
+          "PASS": true
+        }
+      ],
+      "erased_trials_total": 150,
+      "fields_answered_after_erase_total": 0,
+      "never_written_accepted_total": 0,
+      "max_noise_z_observed": null,
+      "never_written_noise_ceiling": 4.723,
+      "noise_ceiling_reference": 4.73,
+      "noise_ceiling_note": "published, not barred: the reference 4.73 is a measurement and the live bar is the headline z. The ceiling is probed with the bar DROPPED, because at 6.5 no never-written key answers at all and there is nothing to report",
+      "PASS": true
+    },
+    "T6": {
+      "gate": "T6",
+      "namespace": "substrate_gates",
+      "question": "does a verified write admit safely -- is the rollback bit-identical, and does the FULL manifest catch a bad write that a 16-key sample lets through?",
+      "bar": "rollback bit-identical and all accepted shapes exact (clay.md section 5.2); the sampled-vs-full comparison is the gate's negative claim",
+      "headline_z_bar": 6.5,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "reference_clay_md": {
+        "rollback": "identical",
+        "sampled_check": "let one bad write through",
+        "full_manifest": "116 of 116",
+        "budget": "100 of 100"
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "z_thr": 6.5,
+          "base_shapes": 100,
+          "damaged_key_index": 99,
+          "sampled_check": {
+            "keys_checked": 16,
+            "old_keys_broken": 0,
+            "bad_write_caught": false
+          },
+          "full_manifest_check": {
+            "keys_checked": 100,
+            "old_keys_broken": 6,
+            "bad_write_caught": true
+          },
+          "rollback_digest_equals_h0": true,
+          "old_keys_broken_before_write": 2,
+          "old_keys_broken_after_rollback": 2,
+          "rollback_restores_prior_state": true,
+          "header_budget": {
+            "pairs_stored": 800,
+            "pair_budget": 800,
+            "within_budget": true,
+            "budget_instances": 100,
+            "instances_in_budget": 100
+          },
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "z_thr": 6.5,
+          "base_shapes": 100,
+          "damaged_key_index": 99,
+          "sampled_check": {
+            "keys_checked": 16,
+            "old_keys_broken": 0,
+            "bad_write_caught": false
+          },
+          "full_manifest_check": {
+            "keys_checked": 100,
+            "old_keys_broken": 5,
+            "bad_write_caught": true
+          },
+          "rollback_digest_equals_h0": true,
+          "old_keys_broken_before_write": 4,
+          "old_keys_broken_after_rollback": 4,
+          "rollback_restores_prior_state": true,
+          "header_budget": {
+            "pairs_stored": 800,
+            "pair_budget": 800,
+            "within_budget": true,
+            "budget_instances": 100,
+            "instances_in_budget": 100
+          },
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "z_thr": 6.5,
+          "base_shapes": 100,
+          "damaged_key_index": 99,
+          "sampled_check": {
+            "keys_checked": 16,
+            "old_keys_broken": 0,
+            "bad_write_caught": false
+          },
+          "full_manifest_check": {
+            "keys_checked": 100,
+            "old_keys_broken": 8,
+            "bad_write_caught": true
+          },
+          "rollback_digest_equals_h0": true,
+          "old_keys_broken_before_write": 4,
+          "old_keys_broken_after_rollback": 4,
+          "rollback_restores_prior_state": true,
+          "header_budget": {
+            "pairs_stored": 800,
+            "pair_budget": 800,
+            "within_budget": true,
+            "budget_instances": 100,
+            "instances_in_budget": 100
+          },
+          "PASS": true
+        }
+      ],
+      "rollback_matches": 3,
+      "sample_caught": 0,
+      "full_caught": 3,
+      "PASS": true
+    },
+    "T7": {
+      "gate": "T7",
+      "namespace": "substrate_gates",
+      "question": "does prototype+delta project exactly and beat the flat 23-field record on capacity by at least 2x?",
+      "bar": "exact projection and at least 2x flat capacity (clay.md section 5.2)",
+      "headline_z_bar": 6.5,
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "reference_clay_md": {
+        "projection": "100 of 100",
+        "flat_instances": 40,
+        "pointer_instances": 200,
+        "ratio": "5.0x, every instance checked"
+      },
+      "runs": [
+        {
+          "seed": 1,
+          "z_thr": 6.5,
+          "prototype_pairs_resident": 100,
+          "flat_fields_per_instance": 23,
+          "pointer_fields_per_instance": 4,
+          "flat_capacity": 26,
+          "pointer_capacity": 159,
+          "capacity_ratio": 6.115,
+          "flat_ladder": [
+            {
+              "instances": 26,
+              "exact": 26,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 28,
+              "exact": 27,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 27,
+              "exact": 26,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            }
+          ],
+          "pointer_ladder": [
+            {
+              "instances": 156,
+              "exact": 156,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 159,
+              "exact": 159,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 160,
+              "exact": 159,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            }
+          ],
+          "PASS": true
+        },
+        {
+          "seed": 2,
+          "z_thr": 6.5,
+          "prototype_pairs_resident": 100,
+          "flat_fields_per_instance": 23,
+          "pointer_fields_per_instance": 4,
+          "flat_capacity": 27,
+          "pointer_capacity": 165,
+          "capacity_ratio": 6.111,
+          "flat_ladder": [
+            {
+              "instances": 26,
+              "exact": 26,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 28,
+              "exact": 27,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 27,
+              "exact": 27,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            }
+          ],
+          "pointer_ladder": [
+            {
+              "instances": 168,
+              "exact": 167,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 165,
+              "exact": 165,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 166,
+              "exact": 165,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            }
+          ],
+          "PASS": true
+        },
+        {
+          "seed": 3,
+          "z_thr": 6.5,
+          "prototype_pairs_resident": 100,
+          "flat_fields_per_instance": 23,
+          "pointer_fields_per_instance": 4,
+          "flat_capacity": 27,
+          "pointer_capacity": 162,
+          "capacity_ratio": 6.0,
+          "flat_ladder": [
+            {
+              "instances": 26,
+              "exact": 26,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 28,
+              "exact": 26,
+              "refused": 2,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 27,
+              "exact": 27,
+              "refused": 0,
+              "wrong": 0,
+              "rolled_back_clean": true
+            }
+          ],
+          "pointer_ladder": [
+            {
+              "instances": 168,
+              "exact": 166,
+              "refused": 2,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 165,
+              "exact": 164,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            },
+            {
+              "instances": 163,
+              "exact": 162,
+              "refused": 1,
+              "wrong": 0,
+              "rolled_back_clean": true
+            }
+          ],
+          "PASS": true
+        }
+      ],
+      "flat_capacity": [
+        26,
+        27,
+        27
+      ],
+      "pointer_capacity": [
+        159,
+        165,
+        162
+      ],
+      "capacity_ratio_worst": 6.0,
+      "PASS": true
     }
   },
   "_migration": "legacy flat 'gates' key folded into substrate_gates / goal_gates on 2026-10-06. T-series = is the box sound. G-series = is the goal met.",
