@@ -27,11 +27,13 @@ Status classes:
 | clay.md §2 G6 box | **duplicate of C0–C2** | ledger `goal_gates.{C0,C1,C2}` all PASS — similarity ≥5× (C0), corruption findability (C1), misspelled-headword fuzzy lookup 0 wrong/500 (C2) |
 | clay.md §2 G7 box | moved: W0 + TRAINING G-R0/G-R4 | W0 dictionary 800/800 exact per seed (clay §6.5 box ticked, `substrate_gates.W0`) |
 | PLAN §7 "Recursive recall's two measured properties" | gate X12 (2026-10-15) | ledger `goal_gates.X12`, clay §6.6 box, derivation §45 — claim bar held on **all 3 seeds at both frozen cells** (dag-64 7/5/5 reads vs control 305/349/351; HIGH scale-3 87/87/87 vs 444/448/434); end-to-end HIGH 266/268/266 vs EMPTY 654/658/644, LOW honestly no-win (785 vs 681); control 0 hits |
+| PLAN §7 "X13 — cross-clay at depth" | gate X13 (2026-10-15) | ledger `goal_gates.X13`, clay §6.6 box, derivation §46 — all 9 bars, claim bar held on 2/3 seeds at (64, LEFT) (642.3 vs 687.3 ms, reads 156 → 139; 353.3 vs 654.6, 176 → 92; seed-3 loss published), anchor bit-matches X3's rows on status/cause/reads/recalls/min_z at all 18 (cell × seed) points; attempt-1 FAIL (3 runner defects) preserved and disclosed in §46.7 |
 
 Earlier same-day ticks for context: PLAN §7 X10 (commit `24879f0`), X11
-(commit `42725a7`) and X12 (pre-reg `b96fa78`, amendment `c703549`, runner
-`9753b24`, fix `408e913`, landing commit); clay.md §6.6 X11/X12 boxes;
-handoff rows X10/X11/X12.
+(commit `42725a7`), X12 (pre-reg `b96fa78`, amendment `c703549`, runner
+`9753b24`, fix `408e913`, landing commit) and X13 (pre-reg `854ee7c`,
+pre-runner amendment `8b248df`, runner, fix, landing commit); clay.md §6.6
+X11/X12/X13 boxes; handoff rows X10/X11/X12/X13.
 
 **Correction recorded in the same pass:** the docs-only row claimed the G6
 matching measurements were in "ledger `goal_gates.G6`" — that key is the
@@ -45,7 +47,6 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 | Clay-side multiplication or division | PLAN §7 | the ARGUMENT (mode B refuted for addition; multiplication is not per-position, so nothing in this substrate routes it) — docs, not an experiment |
 | Cross-clay derivation | PLAN §7 | a P1-style gate IF the topology ever needs rules separated from their facts (§32.1 co-location ruling) |
 | Revocation on a real error stream | handoff §3 open list | a gate driving X6's path from a real error stream (X6 proved revocation safe and mechanical, not that it is the RIGHT response) |
-| Cross-clay at depth | handoff §3 open list | a depth gate spanning two clays (X3–X11 are all single-clay) |
 
 ## 3. DEFERRED by user ruling — do not reopen without a ruling
 

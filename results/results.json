@@ -72082,6 +72082,1497 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X13": {
+      "gate": "X13",
+      "namespace": "goal_gates",
+      "question": "does exact-or-refuse hold at depth when reads cross a clay boundary under the frozen GAP-9 handoff rule, and does the spine saving survive the hop cost?",
+      "spec": "derivation.md section 46 (bars X13-1..X13-9)",
+      "date": "2026-10-15",
+      "population": {
+        "depths": [
+          16,
+          32,
+          64
+        ],
+        "shapes": [
+          "LEFT",
+          "BAL"
+        ],
+        "pool_values": [
+          3,
+          5,
+          7,
+          9,
+          12,
+          47,
+          89,
+          128
+        ],
+        "seam_value": 128,
+        "store_sigs_per_seed": 10,
+        "seeds": [
+          1,
+          2,
+          3
+        ]
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "z_verdict": 5.0,
+        "z_diag": [
+          4.5,
+          6.5
+        ],
+        "arms": [
+          "DIRECT (anchor)",
+          "CROSSED (F1 leaves)",
+          "LOCAL-RECALL (anchor)",
+          "CROSSED-RECALL (F2 hits)"
+        ],
+        "claim_cell": [
+          64,
+          "LEFT"
+        ],
+        "store_policy": "X3's populate verbatim (46.7 pre-runner amendment)"
+      },
+      "not_measured": [
+        "cross-clay derivation (a separate PLAN \u00a77 row)",
+        "L->M operator bridging at depth (values cross only)",
+        "eviction, churn, store pacing; only the R->M hop type",
+        "operators beyond add/sub; values beyond depth 64",
+        "mode B stays refuted; no gradient/scheduling/routing claims"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "z": 5.0,
+          "rows": [
+            {
+              "depth": 16,
+              "shape": "LEFT",
+              "nodes": 33,
+              "leaves": 17,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 40,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 193.7,
+                "emitted": "-106"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 57,
+                "recalls": 0,
+                "hops": 17,
+                "min_z": 21.775,
+                "ms": 271.3,
+                "emitted": "-106"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 22,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.126,
+                "ms": 92.2,
+                "emitted": "-106",
+                "store_rows": 4,
+                "populate_solves": 4
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 23,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.126,
+                "ms": 100.4,
+                "emitted": "-106"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 16,
+              "shape": "BAL",
+              "nodes": 33,
+              "leaves": 17,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 40,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 170.0,
+                "emitted": "392"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 57,
+                "recalls": 0,
+                "hops": 17,
+                "min_z": 21.775,
+                "ms": 287.2,
+                "emitted": "392"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 38,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 19.538,
+                "ms": 150.7,
+                "emitted": "392",
+                "store_rows": 4,
+                "populate_solves": 4
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 39,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 19.538,
+                "ms": 170.7,
+                "emitted": "392"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 32,
+              "shape": "LEFT",
+              "nodes": 65,
+              "leaves": 33,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 78,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 323.3,
+                "emitted": "-388"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 111,
+                "recalls": 0,
+                "hops": 33,
+                "min_z": 21.775,
+                "ms": 495.5,
+                "emitted": "-388"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 60,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.126,
+                "ms": 356.5,
+                "emitted": "-388",
+                "store_rows": 4,
+                "populate_solves": 5
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 61,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.126,
+                "ms": 271.7,
+                "emitted": "-388"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 32,
+              "shape": "BAL",
+              "nodes": 65,
+              "leaves": 33,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 78,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 381.2,
+                "emitted": "446"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 111,
+                "recalls": 0,
+                "hops": 33,
+                "min_z": 21.775,
+                "ms": 504.0,
+                "emitted": "446"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 74,
+                "recalls": 2,
+                "hops": 0,
+                "min_z": 19.557,
+                "ms": 309.6,
+                "emitted": "446",
+                "store_rows": 5,
+                "populate_solves": 5
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 76,
+                "recalls": 2,
+                "hops": 2,
+                "min_z": 19.557,
+                "ms": 320.0,
+                "emitted": "446"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "LEFT",
+              "nodes": 129,
+              "leaves": 65,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 156,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 687.3,
+                "emitted": "-1058"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 221,
+                "recalls": 0,
+                "hops": 65,
+                "min_z": 21.775,
+                "ms": 1045.0,
+                "emitted": "-1058"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 138,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.126,
+                "ms": 596.3,
+                "emitted": "-1058",
+                "store_rows": 4,
+                "populate_solves": 6
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 139,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.126,
+                "ms": 642.3,
+                "emitted": "-1058"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "BAL",
+              "nodes": 129,
+              "leaves": 65,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 156,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 698.3,
+                "emitted": "722"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 221,
+                "recalls": 0,
+                "hops": 65,
+                "min_z": 21.775,
+                "ms": 1020.0,
+                "emitted": "722"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 150,
+                "recalls": 3,
+                "hops": 0,
+                "min_z": 19.288,
+                "ms": 662.8,
+                "emitted": "722",
+                "store_rows": 6,
+                "populate_solves": 6
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 153,
+                "recalls": 3,
+                "hops": 3,
+                "min_z": 19.288,
+                "ms": 636.0,
+                "emitted": "722"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            }
+          ],
+          "seams": {
+            "f1": {
+              "cells": [
+                {
+                  "depth": 16,
+                  "shape": "LEFT",
+                  "expected_refusals": 2,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 35
+                },
+                {
+                  "depth": 16,
+                  "shape": "BAL",
+                  "expected_refusals": 2,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 46
+                },
+                {
+                  "depth": 32,
+                  "shape": "LEFT",
+                  "expected_refusals": 3,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 70
+                },
+                {
+                  "depth": 32,
+                  "shape": "BAL",
+                  "expected_refusals": 3,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 89
+                },
+                {
+                  "depth": 64,
+                  "shape": "LEFT",
+                  "expected_refusals": 6,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 139
+                },
+                {
+                  "depth": 64,
+                  "shape": "BAL",
+                  "expected_refusals": 6,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 180
+                }
+              ],
+              "pattern_ok": true,
+              "digest_restored": true,
+              "instances": 22
+            },
+            "f2": {
+              "store_rows": 4,
+              "a_refused_bridge": true,
+              "a_emitted_null": true,
+              "b_refused_decode": true,
+              "b_emitted_null": true,
+              "restored_exact": true,
+              "digest_R_restored": true,
+              "digest_M_restored": true
+            },
+            "digest_final": true
+          },
+          "vacuity": {
+            "keys_probed": 6,
+            "keys_refused": 6,
+            "keys_false_accepts": 0,
+            "key_z": [
+              1.85,
+              2.984
+            ],
+            "unmapped_refused": 6,
+            "unmapped_total": 6
+          },
+          "store_skips": {
+            "negative": 3
+          },
+          "wrong": 0,
+          "partial_emissions": 0,
+          "zero_read_queries": 0,
+          "namespace_violations": 0,
+          "hop_tuple_violations": 0,
+          "hop_count_violations": 0,
+          "min_z_overall": 19.288,
+          "ms_per_query_median": 339.9,
+          "elapsed_s": 19.7,
+          "anchor": {
+            "matched": true,
+            "cells": {
+              "16-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "16-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "32-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "32-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "64-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "64-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              }
+            }
+          },
+          "bars": {
+            "X13-1_wrong0": true,
+            "X13-2_no_partial": true,
+            "X13-3_crossed_capability": true,
+            "X13-4_claim_bar_per_seed": true,
+            "X13-5_f1_seam": true,
+            "X13-6_f2_seam": true,
+            "X13-7_discipline": true,
+            "X13-8_anchor": true,
+            "X13-9_vacuity": true
+          },
+          "diagnostics": {
+            "4.5": {
+              "wrong": 0,
+              "crossed_exact": 6,
+              "claim_ms": 672.3,
+              "min_z": 19.288
+            },
+            "6.5": {
+              "wrong": 0,
+              "crossed_exact": 6,
+              "claim_ms": 594.7,
+              "min_z": 19.288
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "z": 5.0,
+          "rows": [
+            {
+              "depth": 16,
+              "shape": "LEFT",
+              "nodes": 33,
+              "leaves": 17,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 44,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 174.4,
+                "emitted": "314"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 61,
+                "recalls": 0,
+                "hops": 17,
+                "min_z": 21.775,
+                "ms": 259.5,
+                "emitted": "314"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 25,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.4,
+                "ms": 89.3,
+                "emitted": "314",
+                "store_rows": 3,
+                "populate_solves": 4
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 26,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.4,
+                "ms": 103.6,
+                "emitted": "314"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 16,
+              "shape": "BAL",
+              "nodes": 33,
+              "leaves": 17,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 44,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 186.2,
+                "emitted": "28"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 61,
+                "recalls": 0,
+                "hops": 17,
+                "min_z": 21.775,
+                "ms": 260.2,
+                "emitted": "28"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 42,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.496,
+                "ms": 168.1,
+                "emitted": "28",
+                "store_rows": 2,
+                "populate_solves": 4
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 43,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.496,
+                "ms": 170.5,
+                "emitted": "28"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 32,
+              "shape": "LEFT",
+              "nodes": 65,
+              "leaves": 33,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 88,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 357.9,
+                "emitted": "592"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 121,
+                "recalls": 0,
+                "hops": 33,
+                "min_z": 21.775,
+                "ms": 559.9,
+                "emitted": "592"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 47,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 19.885,
+                "ms": 201.9,
+                "emitted": "592",
+                "store_rows": 4,
+                "populate_solves": 5
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 48,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 19.885,
+                "ms": 219.5,
+                "emitted": "592"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 32,
+              "shape": "BAL",
+              "nodes": 65,
+              "leaves": 33,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 88,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 422.8,
+                "emitted": "302"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 121,
+                "recalls": 0,
+                "hops": 33,
+                "min_z": 21.775,
+                "ms": 527.4,
+                "emitted": "302"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 84,
+                "recalls": 2,
+                "hops": 0,
+                "min_z": 20.852,
+                "ms": 322.6,
+                "emitted": "302",
+                "store_rows": 3,
+                "populate_solves": 5
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 86,
+                "recalls": 2,
+                "hops": 2,
+                "min_z": 20.852,
+                "ms": 333.1,
+                "emitted": "302"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "LEFT",
+              "nodes": 129,
+              "leaves": 65,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 176,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 654.6,
+                "emitted": "1266"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 241,
+                "recalls": 0,
+                "hops": 65,
+                "min_z": 21.775,
+                "ms": 990.8,
+                "emitted": "1266"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 91,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 19.5,
+                "ms": 337.6,
+                "emitted": "1266",
+                "store_rows": 5,
+                "populate_solves": 6
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 92,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 19.5,
+                "ms": 353.3,
+                "emitted": "1266"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "BAL",
+              "nodes": 129,
+              "leaves": 65,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 176,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 697.6,
+                "emitted": "94"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 241,
+                "recalls": 0,
+                "hops": 65,
+                "min_z": 21.775,
+                "ms": 1040.9,
+                "emitted": "94"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 170,
+                "recalls": 3,
+                "hops": 0,
+                "min_z": 20.318,
+                "ms": 645.6,
+                "emitted": "94",
+                "store_rows": 4,
+                "populate_solves": 6
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 173,
+                "recalls": 3,
+                "hops": 3,
+                "min_z": 20.318,
+                "ms": 705.0,
+                "emitted": "94"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            }
+          ],
+          "seams": {
+            "f1": {
+              "cells": [
+                {
+                  "depth": 16,
+                  "shape": "LEFT",
+                  "expected_refusals": 1,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 54
+                },
+                {
+                  "depth": 16,
+                  "shape": "BAL",
+                  "expected_refusals": 1,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 53
+                },
+                {
+                  "depth": 32,
+                  "shape": "LEFT",
+                  "expected_refusals": 2,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 95
+                },
+                {
+                  "depth": 32,
+                  "shape": "BAL",
+                  "expected_refusals": 2,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 105
+                },
+                {
+                  "depth": 64,
+                  "shape": "LEFT",
+                  "expected_refusals": 5,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 174
+                },
+                {
+                  "depth": 64,
+                  "shape": "BAL",
+                  "expected_refusals": 5,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 203
+                }
+              ],
+              "pattern_ok": true,
+              "digest_restored": true,
+              "instances": 16
+            },
+            "f2": {
+              "store_rows": 5,
+              "a_refused_bridge": true,
+              "a_emitted_null": true,
+              "b_refused_decode": true,
+              "b_emitted_null": true,
+              "restored_exact": true,
+              "digest_R_restored": true,
+              "digest_M_restored": true
+            },
+            "digest_final": true
+          },
+          "vacuity": {
+            "keys_probed": 6,
+            "keys_refused": 6,
+            "keys_false_accepts": 0,
+            "key_z": [
+              2.128,
+              3.098
+            ],
+            "unmapped_refused": 6,
+            "unmapped_total": 6
+          },
+          "store_skips": {
+            "negative": 9
+          },
+          "wrong": 0,
+          "partial_emissions": 0,
+          "zero_read_queries": 0,
+          "namespace_violations": 0,
+          "hop_tuple_violations": 0,
+          "hop_count_violations": 0,
+          "min_z_overall": 19.5,
+          "ms_per_query_median": 335.35,
+          "elapsed_s": 17.4,
+          "anchor": {
+            "matched": true,
+            "cells": {
+              "16-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "16-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "32-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "32-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "64-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "64-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              }
+            }
+          },
+          "bars": {
+            "X13-1_wrong0": true,
+            "X13-2_no_partial": true,
+            "X13-3_crossed_capability": true,
+            "X13-4_claim_bar_per_seed": true,
+            "X13-5_f1_seam": true,
+            "X13-6_f2_seam": true,
+            "X13-7_discipline": true,
+            "X13-8_anchor": true,
+            "X13-9_vacuity": true
+          },
+          "diagnostics": {
+            "4.5": {
+              "wrong": 0,
+              "crossed_exact": 6,
+              "claim_ms": 354.4,
+              "min_z": 19.5
+            },
+            "6.5": {
+              "wrong": 0,
+              "crossed_exact": 6,
+              "claim_ms": 345.3,
+              "min_z": 19.5
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "z": 5.0,
+          "rows": [
+            {
+              "depth": 16,
+              "shape": "LEFT",
+              "nodes": 33,
+              "leaves": 17,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 46,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 167.3,
+                "emitted": "-306"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 63,
+                "recalls": 0,
+                "hops": 17,
+                "min_z": 21.775,
+                "ms": 250.2,
+                "emitted": "-306"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 40,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.932,
+                "ms": 156.3,
+                "emitted": "-306",
+                "store_rows": 2,
+                "populate_solves": 4
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 41,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.932,
+                "ms": 156.9,
+                "emitted": "-306"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 16,
+              "shape": "BAL",
+              "nodes": 33,
+              "leaves": 17,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 46,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 178.9,
+                "emitted": "344"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 63,
+                "recalls": 0,
+                "hops": 17,
+                "min_z": 21.775,
+                "ms": 281.1,
+                "emitted": "344"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 44,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.64,
+                "ms": 186.1,
+                "emitted": "344",
+                "store_rows": 4,
+                "populate_solves": 4
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 45,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.64,
+                "ms": 169.8,
+                "emitted": "344"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 32,
+              "shape": "LEFT",
+              "nodes": 65,
+              "leaves": 33,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 89,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 364.7,
+                "emitted": "-542"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 122,
+                "recalls": 0,
+                "hops": 33,
+                "min_z": 21.775,
+                "ms": 545.0,
+                "emitted": "-542"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 83,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.932,
+                "ms": 323.3,
+                "emitted": "-542",
+                "store_rows": 2,
+                "populate_solves": 5
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 84,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.932,
+                "ms": 320.2,
+                "emitted": "-542"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 32,
+              "shape": "BAL",
+              "nodes": 65,
+              "leaves": 33,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 89,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 332.5,
+                "emitted": "118"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 122,
+                "recalls": 0,
+                "hops": 33,
+                "min_z": 21.775,
+                "ms": 527.9,
+                "emitted": "118"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 85,
+                "recalls": 2,
+                "hops": 0,
+                "min_z": 20.011,
+                "ms": 322.8,
+                "emitted": "118",
+                "store_rows": 5,
+                "populate_solves": 5
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 87,
+                "recalls": 2,
+                "hops": 2,
+                "min_z": 20.011,
+                "ms": 396.1,
+                "emitted": "118"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "LEFT",
+              "nodes": 129,
+              "leaves": 65,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 178,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 705.5,
+                "emitted": "-1258"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 243,
+                "recalls": 0,
+                "hops": 65,
+                "min_z": 21.775,
+                "ms": 1016.5,
+                "emitted": "-1258"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 172,
+                "recalls": 1,
+                "hops": 0,
+                "min_z": 20.932,
+                "ms": 660.5,
+                "emitted": "-1258",
+                "store_rows": 2,
+                "populate_solves": 6
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 173,
+                "recalls": 1,
+                "hops": 1,
+                "min_z": 20.932,
+                "ms": 706.7,
+                "emitted": "-1258"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "BAL",
+              "nodes": 129,
+              "leaves": 65,
+              "direct": {
+                "status": "exact",
+                "cause": "",
+                "reads": 178,
+                "recalls": 0,
+                "hops": 0,
+                "min_z": 20.741,
+                "ms": 740.9,
+                "emitted": "68"
+              },
+              "crossed": {
+                "status": "exact",
+                "cause": "",
+                "reads": 243,
+                "recalls": 0,
+                "hops": 65,
+                "min_z": 21.775,
+                "ms": 1103.5,
+                "emitted": "68"
+              },
+              "local_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 172,
+                "recalls": 3,
+                "hops": 0,
+                "min_z": 19.54,
+                "ms": 727.7,
+                "emitted": "68",
+                "store_rows": 6,
+                "populate_solves": 6
+              },
+              "crossed_recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 175,
+                "recalls": 3,
+                "hops": 3,
+                "min_z": 19.54,
+                "ms": 660.5,
+                "emitted": "68"
+              },
+              "hop_tuples_ok": true,
+              "hop_count_ok": true,
+              "digest_restored": true
+            }
+          ],
+          "seams": {
+            "f1": {
+              "cells": [
+                {
+                  "depth": 16,
+                  "shape": "LEFT",
+                  "expected_refusals": 1,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 53
+                },
+                {
+                  "depth": 16,
+                  "shape": "BAL",
+                  "expected_refusals": 1,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 55
+                },
+                {
+                  "depth": 32,
+                  "shape": "LEFT",
+                  "expected_refusals": 2,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 93
+                },
+                {
+                  "depth": 32,
+                  "shape": "BAL",
+                  "expected_refusals": 2,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 106
+                },
+                {
+                  "depth": 64,
+                  "shape": "LEFT",
+                  "expected_refusals": 5,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 173
+                },
+                {
+                  "depth": 64,
+                  "shape": "BAL",
+                  "expected_refusals": 5,
+                  "status": "refused",
+                  "cause": "bridge_read",
+                  "reads": 205
+                }
+              ],
+              "pattern_ok": true,
+              "digest_restored": true,
+              "instances": 16
+            },
+            "f2": {
+              "store_rows": 2,
+              "a_refused_bridge": true,
+              "a_emitted_null": true,
+              "b_refused_decode": true,
+              "b_emitted_null": true,
+              "restored_exact": true,
+              "digest_R_restored": true,
+              "digest_M_restored": true
+            },
+            "digest_final": true
+          },
+          "vacuity": {
+            "keys_probed": 6,
+            "keys_refused": 6,
+            "keys_false_accepts": 0,
+            "key_z": [
+              2.235,
+              3.216
+            ],
+            "unmapped_refused": 6,
+            "unmapped_total": 6
+          },
+          "store_skips": {
+            "negative": 9
+          },
+          "wrong": 0,
+          "partial_emissions": 0,
+          "zero_read_queries": 0,
+          "namespace_violations": 0,
+          "hop_tuple_violations": 0,
+          "hop_count_violations": 0,
+          "min_z_overall": 19.54,
+          "ms_per_query_median": 348.6,
+          "elapsed_s": 19.1,
+          "anchor": {
+            "matched": true,
+            "cells": {
+              "16-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "16-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "32-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "32-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "64-LEFT": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              },
+              "64-BAL": {
+                "direct": true,
+                "local_recall": true,
+                "min_z_direct": 20.741,
+                "min_z_x3": 20.741
+              }
+            }
+          },
+          "bars": {
+            "X13-1_wrong0": true,
+            "X13-2_no_partial": true,
+            "X13-3_crossed_capability": true,
+            "X13-4_claim_bar_per_seed": false,
+            "X13-5_f1_seam": true,
+            "X13-6_f2_seam": true,
+            "X13-7_discipline": true,
+            "X13-8_anchor": true,
+            "X13-9_vacuity": true
+          },
+          "diagnostics": {
+            "4.5": {
+              "wrong": 0,
+              "crossed_exact": 6,
+              "claim_ms": 631.8,
+              "min_z": 19.54
+            },
+            "6.5": {
+              "wrong": 0,
+              "crossed_exact": 6,
+              "claim_ms": 652.6,
+              "min_z": 19.54
+            }
+          }
+        }
+      ],
+      "bars": {
+        "X13-1_wrong0": true,
+        "X13-2_no_partial": true,
+        "X13-3_crossed_capability": true,
+        "X13-5_f1_seam": true,
+        "X13-6_f2_seam": true,
+        "X13-7_discipline": true,
+        "X13-8_anchor": true,
+        "X13-9_vacuity": true,
+        "X13-4_claim_bar": true
+      },
+      "x13_pass": true,
+      "elapsed_s": 135.0,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,

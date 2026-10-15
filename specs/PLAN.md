@@ -675,9 +675,9 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   because the sum vector contains its operands. Multiplication is not a
   per-position operation at all, so nothing in this substrate routes it — worth
   an argument, not an experiment.
-- [ ] **X13 — cross-clay at depth.** **PRE-REGISTERED 2026-10-15**
+- [x] **X13 — cross-clay at depth.** **PRE-REGISTERED 2026-10-15**
   (`derivation.md` §46, bars X13-1..X13-9; runner
-  `experiments/x13_crossclay_depth.py` named, **none written**): the depth
+  `experiments/x13_crossclay_depth.py` named, **none written** at freeze): the depth
   ladder under the frozen GAP-9 handoff rule — the gap named as out in the
   honesty lists of X3, X8, X10, X11 and X12. Scope ruled by the user the
   same day: **both crossings as separate families** (F1: every leaf value
@@ -689,6 +689,26 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   CROSSED-RECALL wall time strictly below NO-RECALL on ≥ 1 seed, refutation
   path frozen (X10-6 precedent); seam batteries erase-then-restore in both
   directions with exact dependent counts; crossing-bypass smoke mutation.
+  **LANDED 2026-10-15: ✓ PASS, all nine bars, 3 seeds** (`experiments/x13_crossclay_depth.py`,
+  smoke 25/25 first with the gate-running mutation flipping, verdict exit 0,
+  135.0 s; `results/x13_crossclay_depth.json`, ledger `goal_gates.X13`, box
+  ticked in clay.md §6.6; derivation §46.7 outcome row). **The claim bar at
+  (64, LEFT) held on 2 of 3 seeds** (bar: ≥ 1 seed): CROSSED-RECALL vs DIRECT
+  wall ms **642.3 vs 687.3** (reads 156 → 139, store 4) and **353.3 vs 654.6**
+  (176 → 92, store 5); seed 3 published as a wall-time **loss** (706.7 vs
+  705.5) with reads still saved (178 → 173, store 2) — the hop cost eats the
+  margin when the store is thin, exactly the frozen refutation path. **The
+  anchor held everywhere: DIRECT and LOCAL-RECALL bit-match X3's ledger rows
+  on status/cause/reads/recalls/min_z at all 6 cells × 3 seeds.** CROSSED
+  exact at every cell with ≥ 1 served hit at every depth ≥ 32 on LEFT; both
+  seam batteries refuse-and-restore with digests bit-identical (F1 instances
+  22/16/16); wrong 0, no partial emissions, hops == leaf count everywhere,
+  vacuity 6/6 + 6/6 0 false accepts, min z 19.288+ vs 5.0. Store follows
+  X3's populate policy verbatim (negatives skipped 3/9/9, published).
+  Disclosed: three runner repairs after attempt 1 FAILED X13-3/4/6/8 (the
+  populate source ladder, the F2 seam's sig selection, the anchor's min_z
+  clause) — runner-to-freeze alignment only, no bar text changed, failed run
+  preserved at `.artifacts/x13_run1_fail.json` (§46.7 outcome row).
 - [ ] **Cross-clay derivation.** Deliberately left unmeasured by §32.1's
   co-location ruling (rules live with their facts, as L0 measured them). If the
   topology ever needs rules separated from their facts, this is a P1-style
