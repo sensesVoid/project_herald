@@ -3971,5 +3971,160 @@ New -- two additions only:
 | 2026-10-15 | **PASS, all nine bars, 3 seeds** (`experiments/x15_coding_clay.py`, `results/x15_coding_clay.json`, exit 0, 152.3 s; smoke 30/30; ledger `goal_gates.X15`). **X15-1/2**: wrong **0** and no partial emission — every result either answers (a form/violation verdict with no cause attached) or refuses with a declared cause. **X15-3**: G0 **40/40** kind reads per seed over the full taught token table, the CL-3 case law exact **both directions** (`If` → ID, `if` → KW), G1 **88/88** — every legal family (ASSIGN 24, RETURN 18, IF_HEAD 18, WHILE_HEAD 18, CALL 18, PASS 12 over 3 seeds) and every line class (BAD_MISSING_OPERAND 18, BAD_TRAILING_OP 18, BAD_KEYWORD_FIRST 18, BAD_DOUBLE_OP 18, BAD_UNCLOSED_STRING 18, BAD_LVALUE 30 = 20 on the assignment slot + 10 on a head's condition slot, so their measured novel case `if "a" == "b" :` fires); junk refuses (no_form_match 27, unknown_token 9); store self-check 10/10. **X15-4**: balance **120/120** on the executed counter over streams labelled **by construction**, never by the implementation's own verdict; arity 18/18; block-attach 7/7. **X15-5**: env traces **21/21** — literal write→read, copy chains, use-before-declare refusing `unbound_name` 5/5, last-write-wins exact; the register is erased per trace, which is what makes use-before-declare *mean* before-declare and keeps the main clay's digest unchanged. **X15-6**: detect **1.000**, classify **1.000**, LOCATE **1.000** (bar ≥ 0.90) over 36 single-bug programs covering all 8 classes + 3 clean per seed, clean false positives **0**. **X15-7**: the seam — erase the frozen `if` keyword entry: 27/25/25 dependents refuse, **non-dependent items changed 0**, **26/24/24 dependents that were answering before refused after** (rule-9 liveness), restore digest bit-identical with every item's verdict restored. **X15-8**: vacuity **0 false accepts** (6/6 never-written tokens, 6/6 unwritten form recipes, 3/3 unmapped kinds), the dispatch-level refusal costing **0 cues**, probe z published at 1.765–2.804 against the 5.0 bar (the refusal is a measured gap, not an unfalsifiable one), min z **20.556/20.619/20.731**, reads 2,102/2,110/2,109, cue-namespace violations **0**, ms/query published (G0 10.1, G1 51.4, G3 88.8, G4 144.6 median). **X15-9 — THE GATE-RUNNING MUTATION FLIPS**: with the kind filler bypassed, both same-word `for` rows answer the WORD `for` (declared kind **wrong** = 1) and `x = 5` loses its ASSIGN verdict (refuses `unknown_kind`), so the `x = 5` vs `x == 5` separation collapses — collapse **2** with kind off against **0** with kind on, the kind-on control arm exact on every seed. The kind-off collapse is counted in its own sandbox world (X12/X14 published-probe precedent), never in X15-1's tally. **Seven pre-verdict runner repairs, all smoke-caught, all aligning the runner to the FROZEN bars (no bar text changed)**: (1) `_fam_slots` raised `AssertionError` on the ID-kind spelling of an open slot (ASSIGN/CALL position 0), so `build_world` could not run at all; (2) the head forms carried `=` where the condition operator is `==`; (3) BAD_LVALUE was written as an exact pattern that collided with ASSIGN and would have silently-legal `5 = x` — restored to their CL-2d **law** on the family's lvalue slot; (4) BAD_UNCLOSED_STRING was unreachable (the tokenizer refused first as `unknown_token`) — the law now fires on the token stream after the other reads; (5) the judgment matched a **string-side** signature the clay never contributed to, which would have left X15-9 unable to flip and the gate vacuous under rule 9 — every kind is now READ from the clay and an unreadable kind is a declared `unknown_kind` refusal; (6) `env_write` erased the "prior" value read at `z_thr=0.0`, so an unwritten slot was erased out of noise — now read at the verdict z, and the register clears per trace; (7) the signature alphabet lacked rows for taught words only probes reach (a `KeyError` on `W:else`). **Post-verdict, disclosed**: three **reporting** repairs after the first verdict run — the G4 detect rate's denominator (it divided by all programs rather than the bugged ones, printing 0.923 for a 39/39 result), the vacuity probe's noise-z publication, and per-rung ms publication; the zero-cue dispatch probe was re-pointed to put the unnameable token first so it measures the refusal's own cost. No bar text changed and no per-item verdict record changed; the run reported here is the final one (152.3 s). **Not measured** per §48.4 (precedence, scoping, functions with parameters, multi-bug programs, multi-digit arithmetic delegating to MCLAY, empty strings, string literals with spaces, real Python, writing or executing programs, taxonomy learning, benchmark suites). |
 
 
+## 49. Pre-registration: X16 -- REVOCATION ON A REAL ERROR STREAM (is `revoke` the RIGHT response?)
+
+Frozen 2026-10-15, BEFORE `experiments/x16_real_errors.py` exists (both
+paths verified absent at freeze -- the absence proof for this gate). Closes
+the first open row of `CHECKLIST.md` section 2 and the FIRST item on X6's own
+honesty list, which is the whole reason this gate exists.
+
+### 49.1 The question, quoted from the gap it closes
+
+`derivation.md` section 37.7, verbatim: *"**Whether revocation is the RIGHT
+response.** X6 shows it is safe and mechanical; it does not show a revoked
+concept* should *be revoked, which needs a real error stream."*
+
+X16 therefore asks a **policy** question, not a mechanism question. The
+mechanism is landed (X6, all seven bars). What is unmeasured is whether
+`revoked` is the right *state* to put a failing concept into, once the failure
+is a real one and there are alternatives on the table.
+
+### 49.2 Why X6's own error stream cannot answer this (frozen)
+
+X6's failures were **manufactured**: the tamper hook changes the clay
+*between dispatch and validation*, because decode is deterministic and no
+honest failure could otherwise be produced. A manufactured error answers the
+wrong question -- it proves the path fires when something is broken, not that
+revoking beats the alternatives when the **knowledge itself is
+under-determined**. X16 therefore requires an error that no amount of
+retrieval could have prevented, and forbids sabotage: no tamper hook, no
+injected corruption, no degraded clay anywhere in the arms.
+
+### 49.3 The real error stream (frozen, source-pinned)
+
+Source (read-only, never edited here, regenerated by E0):
+`.artifacts/e0_registry.json` -- E0's WordNet 3.0 registry, **sha256
+`b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3`**, 11.41 MB,
+117,659 ids over 149,229 lemmas.
+
+Population MEASURED from that pinned artifact at freeze time. This is
+population *design*, not outcome data, and it is frozen here:
+
+| quantity | value |
+|---|---|
+| distinct lemmas | 149,229 |
+| lemmas with >= 2 senses | **26,349 (17.66%)** |
+| lemmas with >= 3 senses | 10,801 |
+| senses per lemma | max 75, median 1 |
+| corpus rows sitting on a polysemous lemma | **84,098 of 206,978** |
+| of those, rows with exactly ONE other sense | 31,096 |
+| cross-check | M3R measured **43.15% global same-synset** on this same registry (its frozen L2 law) |
+
+**Selection rule (frozen).** From the 84,098 error-candidate rows take pairs
+`(lemma w, synset A)` where `w` carries >= 2 senses; the ERROR query asks for
+the OTHER sense `B` of the same lemma. Order by
+`rank = sha256("x16|{seed}|{w}|{sid}")` ascending and take the first
+**N = 300 per seed**; 3 seeds; full population of the selection (there is no
+sampling after the selection).
+
+**Why this counts as real.** A lemma taught against one synset while the world
+carries another is *under-determination*, not sabotage: nothing is broken,
+tampered or degraded, and the clay did precisely what it was taught. The
+error is a property of the knowledge, which is exactly the situation a policy
+has to answer.
+
+### 49.4 The control that makes the stream meaningful (frozen)
+
+A refusal only *costs* something if the knowledge is PRESENT. Every item
+therefore also yields an **explicit-address control**: cue the address that
+names synset `B` directly (E0 gives one id per synset, so the address is
+unambiguous). If the explicit-address arm answers `B` exactly while the
+lemma-only arm cannot, the failure is **activation, not absence** -- the
+precondition for the entire revoke-vs-scope question, because SCOPE is only
+defensible when the knowledge is present and separable.
+
+Declared in advance: if the explicit-address arm does **not** answer exactly,
+the stream is measuring missing knowledge, the arms are not comparable, and
+X16 records that as a FAIL. It is not reinterpreted after data.
+
+### 49.5 Arms (frozen)
+
+| arm | what it does |
+|---|---|
+| **REVOKE** | X6's path verbatim: a query-time validation failure sets the concept's registry status to `revoked`, the failing item is queued, and resolution happens only through the pre-registered re-calibration pass |
+| **SCOPE** | the live alternative (DECLARED ADDITION -- X6 has no such state): the concept stays `graduated` and the registry records the failing `(lemma, sense)` as an **exclusion**, so that query refuses while the concept keeps answering its correct-sense queries |
+| **NO-ACTION** | published control, never barred: the concept keeps asserting. Its wrongs are **sandbox-counted** (X12 / X14 / X15 published-probe precedent) and are precisely the measured cost of doing nothing |
+
+### 49.6 The decision rule (frozen, with the refutation path)
+
+Both barred arms must refuse **100%** of the error stream (X16-3). Then:
+
+- **REVOKE is declared THE RIGHT RESPONSE** iff (a) its collateral refusals
+  on CORRECT-sense queries are no worse than SCOPE's, **and** (b) its cost --
+  clay reads + concepts lost + queue depth -- is no greater than SCOPE's.
+- **If SCOPE strictly dominates on both at equal coverage**, X16 records a
+  **REFUTATION**: revocation is NOT the right response to under-determined
+  single-lemma teaching, and `PROPOSED_THINKER` 3.3 step 7's default is
+  narrowed to the cases where it does dominate.
+- **A tie records TIE.** Neither arm is declared right.
+
+Declared in advance: **X16 can PASS while the finding is a refutation.**
+Passing means the comparison was executed honestly, not that revocation won.
+
+### 49.7 Bars -- X16 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X16-1** | **wrong 0** in every barred arm (REVOKE, SCOPE) across every query of every phase |
+| **X16-2** | **the stream is real**: the explicit-address control answers synset `B` exactly on **>= 95%** of items (remainder published per item, never silently dropped) -- knowledge present, activation failing |
+| **X16-3** | error coverage **100%** in REVOKE and SCOPE; NO-ACTION's wrongs published as the do-nothing cost |
+| **X16-4** | collateral cost MEASURED: REVOKE's refusals on correct-sense queries vs SCOPE's (the quantity this gate exists to produce) |
+| **X16-5** | the decision rule fires and is recorded as exactly one of: `REVOKE_IS_RIGHT` / `REFUTATION_SCOPE_DOMINATES` / `TIE` -- never "unclear" |
+| **X16-6** | X6's safety invariants survive on REAL errors: revocation moves **ZERO clay bytes** (digest bit-identical), the queue is inert during the query path, a revoked concept is never cued again, **0 partial emissions**, and its clay data is intact on a direct read |
+| **X16-7** | discipline: vacuity **0 false accepts**, reads > 0, min z vs 5.0, cue-namespace violations 0, ms/query published |
+| **X16-8** | **gate-running mutation** (must flip BEFORE any verdict data): with the policy switch BYPASSED, error coverage collapses (wrong >= 1 or coverage < 100%) -- a policy that is never consulted cannot be the right response; with the switch on, exact |
+
+### 49.8 Honest-outcome rules
+
+- wrong is never traded for a refusal; NO-ACTION's wrongs never enter X16-1.
+- No bar moves after data. Full population, never a sample.
+- The stream is WordNet polysemy. It is **not** a corpus of deployed user
+  errors, and no rate measured here transfers to any system.
+- Revoking still may not mutate the clay (37.5) -- a design that needs that is a
+  different gate.
+- The population counts in 49.3 are design-time measurements from the pinned
+  artifact and are frozen with this section.
+- Ledger: `results/results.json :: goal_gates.X16`.
+
+### 49.9 What X16 still will NOT measure (frozen honesty list)
+
+- **The error rate of any deployed system.** WordNet polysemy is this gate's
+  stream, not observed user errors.
+- **Context disambiguation.** Mode A has no context model here; the
+  explicit-address control is the *ceiling*, not a solution.
+- **Whether teaching multi-sense entries up front removes the errors
+  entirely** -- a design change, and a different gate.
+- Section 37.7's list stands unchanged: queue exhaustion and scheduling,
+  revocation by a non-validation cause, any gradient comparison, cross-clay
+  revocation.
+- Whether a sense pair is a genuine distinction or corpus annotation noise.
+
+### 49.10 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| X16 runner | `experiments/x16_real_errors.py` (with `--smoke` -> `results/x16_real_errors_smoke.json`) |
+| results | `results/x16_real_errors.json` |
+| ledger | `results/results.json :: goal_gates.X16` |
+| error-stream source (read-only) | `.artifacts/e0_registry.json` (sha256 `b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3`) |
+
+**Absence proof:** both `experiments/x16_real_errors.py` and
+`results/x16_real_errors.json` verified ABSENT on 2026-10-15 at freeze.
+
+### 49.11 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created. The policy question from 37.7's first honesty bullet frozen as the gate: REVOKE vs SCOPE vs NO-ACTION, with the decision rule and its **REFUTATION path declared in advance** (X16 may PASS while recording that revocation is NOT the right response). Real error stream = WordNet polysemy from the source-pinned E0 registry (26,349 polysemous lemmas, 84,098 error-candidate rows, 31,096 single-other-sense), N = 300 per seed by sha256 rank, 3 seeds; the tamper hook is FORBIDDEN so the error is under-determination, not sabotage. The explicit-address control is added so "knowledge present, activation failing" is MEASURED and X16-2 can fail the gate if it is not. One declared addition (SCOPE's registry exclusion state, which X6 has no equivalent of). X6's safety invariants re-asserted on real errors (X16-6) because a policy that only holds on sabotage is not a policy. | pre-registration, no runner exists yet; closes `CHECKLIST.md` section 2 item 1 and 37.7's first honesty bullet |
 | 2026-10-15 | **RAN and PASSED, all nine bars**: `experiments/x13_crossclay_depth.py` (smoke 25/25 first — the gate-running mutation FLIPS: crossing-bypassed CROSSED reads == DIRECT reads, crossing-on strictly greater; verdict exit 0, 135.0 s; `results/x13_crossclay_depth.json`, ledger `goal_gates.X13`). **X13-1/2**: wrong 0 and no partial emissions across both families, four arms, six cells (24 arm-records per seed; diagnostics at z 6.5/4.5 wrong 0, every family unchanged). **X13-3**: CROSSED exact at every (depth, shape); CROSSED-RECALL serves ≥ 1 hit at every depth ≥ 32 on LEFT (rule 9 liveness, instances present every seed). **X13-4 (claim bar) HELD on 2 of 3 seeds** (bar: ≥ 1 seed) at the frozen cell (64, LEFT): CROSSED-RECALL vs DIRECT wall ms **642.3 vs 687.3** (reads 156 → 139, store 4 rows, seed 1) and **353.3 vs 654.6** (176 → 92, store 5, seed 2); **seed 3 is a wall-time loss, published** (706.7 vs 705.5) with reads still saved (178 → 173, store 2) — the hop cost eats the saving when the store is thin, the exact refutation path 46.3 froze. **X13-5**: the F1 seam refuses exactly the queries containing the frozen seam value (22/16/16 instances per seed), every other cell exact, R's digest bit-identical after restore. **X13-6**: both F2 directions — R bridge erased → `bridge_read` refusal (never a stale or other value), M res row erased → `decode` refusal, restore → exact, both clays' digests bit-identical. **X13-7**: hops == the query's leaf count on every crossed exact query, every hop a 4-tuple of strings, cue-namespace violations 0, reads > 0 everywhere, min z 19.288/19.500/19.540 vs the 5.0 bar, ms/query median 335.4–348.6 published. **X13-8**: DIRECT and LOCAL-RECALL bit-match X3's stored ledger rows on status/cause/reads/recalls/**min_z** at all 6 cells × 3 seeds (the noise is name-keyed — `manual_seed(seed_of(name))` — so the comparison is independent of arm ordering). **X13-9**: vacuity 6/6 bridge keys and 6/6 unmapped target names refused, 0 false accepts (probe z 1.85–3.22, K1 tail published). Store: X3's populate policy verbatim — negatives skipped **3/9/9 per seed, published**; 10 store sigs per seed. **Disclosures (all runner-to-freeze alignment; no bar text was ever changed):** verdict attempt 1 **FAILED X13-3/4/6/8** — the runner had restricted populate sources to the gate ladder {16, 32, 64} instead of X3's own full shallower ladder (1, 2, 4, 8, 16, 32), so depth-16 cells had no store sources (anchor mismatch on every seed) and the frozen negative-skip emptied the claim cell's store in seeds 1/3 (cascade into X13-3/4/6); fixed to X3.DEPTHS verbatim — 46.2's own words — and the failed run is preserved at `.artifacts/x13_run1_fail.json` (gitignored working copy). Attempt 2 **FAILED X13-6 in seeds 1/2** — the seam erased `sorted(recall)[0]` while the driver recalls the MAXIMAL stored subtree (the deepest stored LEFT prefix, a real DAG prefix per §34); fixed to erase the hit sig. The anchor initially compared only status/cause/reads/recalls while 46.3's frozen text also requires **min_z** — the comparison now includes it (it matched everywhere, as the name-keyed noise predicts). One naming disclosure: 46.2's parenthetical names `build_world_x7` as the world builder; the runner's builder is `build_world_x13` (X7's builder is not the three-clay one — the world is X2's three-clay build plus the three declared additions, exactly as 46.1 requires; the freeze's parenthetical was a naming slip, noted here rather than amended after data) | outcome recorded |
 

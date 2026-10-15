@@ -28,12 +28,16 @@ Status classes:
 | clay.md §2 G7 box | moved: W0 + TRAINING G-R0/G-R4 | W0 dictionary 800/800 exact per seed (clay §6.5 box ticked, `substrate_gates.W0`) |
 | PLAN §7 "Recursive recall's two measured properties" | gate X12 (2026-10-15) | ledger `goal_gates.X12`, clay §6.6 box, derivation §45 — claim bar held on **all 3 seeds at both frozen cells** (dag-64 7/5/5 reads vs control 305/349/351; HIGH scale-3 87/87/87 vs 444/448/434); end-to-end HIGH 266/268/266 vs EMPTY 654/658/644, LOW honestly no-win (785 vs 681); control 0 hits |
 | PLAN §7 "X13 — cross-clay at depth" | gate X13 (2026-10-15) | ledger `goal_gates.X13`, clay §6.6 box, derivation §46 — all 9 bars, claim bar held on 2/3 seeds at (64, LEFT) (642.3 vs 687.3 ms, reads 156 → 139; 353.3 vs 654.6, 176 → 92; seed-3 loss published), anchor bit-matches X3's rows on status/cause/reads/recalls/min_z at all 18 (cell × seed) points; attempt-1 FAIL (3 runner defects) preserved and disclosed in §46.7 |
+| PLAN §7 "X14 — comprehension front-end" | gate X14 (2026-10-15) | ledger `goal_gates.X14`, clay §6.6 box, derivation §47.8, commit `2efb5ed` — **450/450 comprehensions + 1,800/1,800 QA exact, wrong 0, min z 6.696–7.036, all nine bars green, gate-running mutation flips**; goal.md's 2026-10-15 amendment records the north-star (rival/beat LLMs axis by axis) with comprehension as the first named unlock — **now measured on the closed template** |
+| PLAN §7 "The coding clay (X15)" | gate X15 (2026-10-15) | ledger `goal_gates.X15`, clay §6.6 box, derivation §48.7, commit `d1a40e7` — HD_MOE's CODE_LADDER C0–C4 gold shapes ported through this repo's drivers (their engines not imported); **wrong 0, G0 40/40 kinds + case law, G1 88/88 forms and classes, G2 balance 120/120 executed, G3 21/21 env traces, G4 detect/classify/locate 1.000 with 0 clean false positives, seam + bit-identical restore, vacuity 0 FA, min z 20.556–20.731, all nine bars green, and the gate-running kind-binding mutation FLIPS** — kind is load-bearing |
 
 Earlier same-day ticks for context: PLAN §7 X10 (commit `24879f0`), X11
 (commit `42725a7`), X12 (pre-reg `b96fa78`, amendment `c703549`, runner
 `9753b24`, fix `408e913`, landing commit) and X13 (pre-reg `854ee7c`,
 pre-runner amendment `8b248df`, runner, fix, landing commit); clay.md §6.6
-X11/X12/X13 boxes; handoff rows X10/X11/X12/X13.
+X11/X12/X13 boxes; handoff rows X10/X11/X12/X13; then **X14** (pre-reg
+`a3c6ea1`, runner, landing `2efb5ed`, narrative fix `3fe3da2`) and **X15**
+(pre-reg `2152de7`, runner, landing `d1a40e7`).
 
 **Correction recorded in the same pass:** the docs-only row claimed the G6
 matching measurements were in "ledger `goal_gates.G6`" — that key is the
@@ -42,13 +46,42 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 
 ## 2. OPEN — real pending work
 
+> **THE NEXT TASK (as of the X15 landing, 2026-10-15).** Every named gate in
+> PLAN §7 has now run and landed. Three real items remain open, and only the
+> first needs new measurement — **it is now PRE-REGISTERED (2026-10-15,
+> `derivation.md` §49, bars X16-1..X16-8; runner
+> `experiments/x16_real_errors.py` named, none written)**:
+>
+> 1. **Revocation on a real error stream** — the only open row that is an
+>    EXPERIMENT, and **the next gate (X16)**. X6 proved the revocation path is
+>    safe and mechanical; it did not prove revocation is the right response.
+>    §49 froze the policy comparison (REVOKE vs SCOPE vs NO-ACTION) on a REAL
+>    error stream — WordNet polysemy from the source-pinned E0 registry, with
+>    the tamper hook forbidden — plus the decision rule and its **refutation
+>    path declared in advance**: X16 may PASS while recording that revocation
+>    is *not* the right response. **Next concrete step: build
+>    `experiments/x16_real_errors.py` against the frozen §49** (smoke first,
+>    with the policy-switch mutation flipping, then the 3-seed verdict).
+> 2. **Clay-side multiplication or division** — docs, not an experiment: write
+>    the ARGUMENT (mode B is refuted for addition; multiplication is not
+>    per-position, so nothing in this substrate routes it). Independent of X16
+>    and can be done any time; the sharp form is ROUTED vs DERIVED (a product
+>    is a difference-of-squares recipe over a doubled axis, never a single
+>    routed operation).
+> 3. **Cross-clay derivation** — conditional: fires only IF the topology ever
+>    needs rules separated from their facts (§32.1 co-location ruling). Do not
+>    open it speculatively; it is a P1-style gate, not a cleanup task.
+>
+> **The parked benchmark phase (§3) unblocks when 1–3 close** — its ruling says
+> it runs "only after every other deliverable closes". It needs a **user ruling**
+> to un-park; harness task **BM-0.2** is the first unit of work when it does
+> (per `specs/BENCHMARK.md`, frozen before any of these closed).
+
 | Task | Where | What would close it |
 |---|---|---|
+| **1. Revocation on a real error stream** → **gate X16, PRE-REGISTERED 2026-10-15** (`derivation.md` §49) | handoff §3 open list + PLAN §7 | build `experiments/x16_real_errors.py` against frozen §49 — smoke first (policy-switch mutation must flip), then 3 seeds; X6-4's honesty list is what this closes |
 | Clay-side multiplication or division | PLAN §7 | the ARGUMENT (mode B refuted for addition; multiplication is not per-position, so nothing in this substrate routes it) — docs, not an experiment |
 | Cross-clay derivation | PLAN §7 | a P1-style gate IF the topology ever needs rules separated from their facts (§32.1 co-location ruling) |
-| **X14 — comprehension front-end** (LANDED 2026-10-15, ✓ PASS 3 seeds) | PLAN §7 + derivation §47 | `experiments/x14_comprehension.py` per frozen §47; **450/450 comprehensions + 1,800/1,800 QA exact, wrong 0, min z 6.696–7.036, all nine bars green, gate-running mutation flips**; goal.md's 2026-10-15 amendment records the north-star (rival/beat LLMs axis by axis) with comprehension as the first named unlock — **now measured on the closed template** |
-| **X15 — the coding clay** (LANDED 2026-10-15, ✓ PASS 3 seeds) | PLAN §7 + derivation §48 | `experiments/x15_coding_clay.py` per frozen §48; HD_MOE's CODE_LADDER C0–C4 gold shapes ported through this repo's drivers (their engines not imported); **wrong 0, G0 40/40 kinds + case law, G1 88/88 forms and classes, G2 balance 120/120 executed, G3 21/21 env traces, G4 detect/classify/locate 1.000 with 0 clean false positives, seam + bit-identical restore, vacuity 0 FA, min z 20.556–20.731, all nine bars green, and the gate-running kind-binding mutation FLIPS** — kind is load-bearing |
-| Revocation on a real error stream | handoff §3 open list | a gate driving X6's path from a real error stream (X6 proved revocation safe and mechanical, not that it is the RIGHT response) |
 
 ## 3. DEFERRED by user ruling — do not reopen without a ruling
 
@@ -56,7 +89,7 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 |---|---|---|
 | D expansion (D = 131k/262k+) | PLAN §7 | **RULED 2026-10-14 (user): stays DEFERRED, explicitly NOT re-registered.** D0 stands FAIL as measured (capacity miss, wrong 0 everywhere); goal.md falsification 1 is the live constraint, not dimensionality |
 | Track B / cue-driven reshaping | PLAN §7 | not being done; reasons PLAN §5, redesign sketch derivation §4 |
-| The benchmark phase (BM-0..BM-E) | PLAN §7 + `specs/BENCHMARK.md` | **RULED 2026-10-15 (user): runs ONLY after every other deliverable closes.** Plan frozen first (KGM methodology reused, refusal suite + HD_MOE corpus/ladder shapes ported, GSM8K-class suites deliberately out — no generation path); harness BM-0.2 is the first task when this row unblocks |
+| The benchmark phase (BM-0..BM-E) | PLAN §7 + `specs/BENCHMARK.md` | **RULED 2026-10-15 (user): runs ONLY after every other deliverable closes.** Plan frozen first (KGM methodology reused, refusal suite + HD_MOE corpus/ladder shapes ported, GSM8K-class suites deliberately out — no generation path); harness BM-0.2 is the first task when this row unblocks. **Status note 2026-10-15 (X15 landing):** every named gate has landed; what remains is §2's three items (one experiment, one argument, one conditional gate) — un-parking needs a **user ruling** |
 
 ## 4. UNTICKED BY RULE — measured FAIL/RECORD rows (never tick these)
 
