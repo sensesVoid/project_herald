@@ -574,6 +574,19 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   adds one codebook row by design. Safety: missing_sign mutation probe
   (X10-3) and post-cell digest identity so unswept sign pairs cannot
   accumulate (X10-8).
+  **LANDED 2026-10-15: ✓ PASS, all eight bars, 3 seeds** (`experiments/x10_signed_store.py`,
+  smoke 17/17 first (source-diff confined to the call site), verdict exit 0,
+  106.4 s; `results/x10_signed_store.json`, ledger `goal_gates.X10`, box
+  ticked in clay.md §6.6; derivation §43.7 outcome row). **X10-6 claim bar
+  held on 2 of 3 seeds**: (256, LEFT) recall reads **602 → 315** (seed 1) and
+  **700 → 358** (seed 3); seed 2 flat at 356 (its X8 saving was already
+  guard-free). Per-cell deltas published everywhere: LEFT 56/133/287 (s1),
+  79/167/342 (s3) at 64/128/256; **BAL delta 0 on every seed and depth** —
+  the saving stays spine-shaped. `negative_stored` 9/10/15 with the
+  `missing_sign` mutation probe refusing then restoring exact on every seed;
+  empty-arm replication **6/6 per seed** with min_z delta **+0.106**
+  (published, not barred); wrong 0, all skip causes 0, min z 17.8+ vs 5.0,
+  digest bit-identical at all 18 (cell × seed) points.
 
 - [ ] **Three-clay driver: math/code + the bridge domain.** **DONE 2026-10-14**
   as gate X2 (`derivation.md` §33): three clays live, the bridge rows sit in

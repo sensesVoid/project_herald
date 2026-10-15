@@ -63661,6 +63661,946 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X10": {
+      "gate": "X10",
+      "namespace": "goal_gates",
+      "question": "does the spine-recall saving X8's pre-X4 non-negative store guard blocked come back once negatives are stored through the signed path?",
+      "spec": "derivation.md section 43 (bars X10-1..X10-8)",
+      "date": "2026-10-15",
+      "population": {
+        "all_depths": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "cell_depths": [
+          64,
+          128,
+          256
+        ],
+        "shapes": [
+          "LEFT",
+          "BAL"
+        ],
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "note": "identical cells to X8 so every row is directly comparable (43.2)"
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "z_verdict": 5.0,
+        "z_diag": [
+          4.5,
+          6.5
+        ],
+        "truth": "independent int/Fraction recompute (X2.ev)",
+        "replication_source": "results/x8_beyond64.json",
+        "driver_diff": "solve_signed vs X3.DepthDriver.solve, source-diffed in smoke (43.1)"
+      },
+      "not_measured": [
+        "min_z equality with X8 - deltas published, never barred (build_world_x7 adds one codebook row by design, 43.5)",
+        "mul/fdiv with the signed depth-store (X7 crossed operators to 64 in its own driver; X10 is add/sub on X8's ladder)",
+        "non-integral prior results still skip (a Fraction is not a digit row, X2/X4 standing)",
+        "cross-clay at depth and unbounded store pacing (carried from X8)",
+        "eviction, churn or scheduling - the store is rebuilt per cell",
+        "whether signed storage helps BAL cells as much as LEFT (published per cell, barred only where 43.3 says)"
+      ],
+      "per_seed": [
+        {
+          "seed": 1,
+          "rows": [
+            {
+              "depth": 64,
+              "shape": "LEFT",
+              "nodes": 129,
+              "chain_length": 64,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 156,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 957.3,
+                "emitted": "-1058"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 82,
+                "recalls": 1,
+                "min_z": 19.568,
+                "ms": 465.6,
+                "emitted": "-1058",
+                "store_rows": 6,
+                "signed_rows": 2
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "BAL",
+              "nodes": 129,
+              "chain_length": 7,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 156,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 850.7,
+                "emitted": "722"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 150,
+                "recalls": 3,
+                "min_z": 19.319,
+                "ms": 887.6,
+                "emitted": "722",
+                "store_rows": 6,
+                "signed_rows": 0
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 128,
+              "shape": "LEFT",
+              "nodes": 257,
+              "chain_length": 128,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 310,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 1739.8,
+                "emitted": "-2292"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 159,
+                "recalls": 1,
+                "min_z": 18.973,
+                "ms": 875.1,
+                "emitted": "-2292",
+                "store_rows": 7,
+                "signed_rows": 3
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 128,
+              "shape": "BAL",
+              "nodes": 257,
+              "chain_length": 8,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 310,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 1724.1,
+                "emitted": "626"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 298,
+                "recalls": 6,
+                "min_z": 18.73,
+                "ms": 1627.4,
+                "emitted": "626",
+                "store_rows": 7,
+                "signed_rows": 0
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 256,
+              "shape": "LEFT",
+              "nodes": 513,
+              "chain_length": 256,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 620,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 3484.6,
+                "emitted": "-4866"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 315,
+                "recalls": 1,
+                "min_z": 19.062,
+                "ms": 1854.2,
+                "emitted": "-4866",
+                "store_rows": 8,
+                "signed_rows": 4
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 256,
+              "shape": "BAL",
+              "nodes": 513,
+              "chain_length": 9,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 620,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 3431.3,
+                "emitted": "1108"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 598,
+                "recalls": 11,
+                "min_z": 18.78,
+                "ms": 3194.9,
+                "emitted": "1108",
+                "store_rows": 8,
+                "signed_rows": 0
+              },
+              "digest_restored": true
+            }
+          ],
+          "wrong": 0,
+          "store_skips": {
+            "not_exact": 0,
+            "non_integral": 0,
+            "width": 0,
+            "negative": 0
+          },
+          "negative_stored": 9,
+          "sign_probes": [
+            {
+              "missing_sign_refused": true,
+              "magnitude_never_returned": true,
+              "restored_exact": true,
+              "probe_value": -106
+            }
+          ],
+          "replication": {
+            "64-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "64-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "128-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "128-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "256-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "256-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            }
+          },
+          "claim": {
+            "seed": 1,
+            "x8_recall_reads": 602,
+            "x10_recall_reads": 315,
+            "improved": true
+          },
+          "delta_recall_reads_vs_x8": {
+            "64-LEFT": 56,
+            "64-BAL": 0,
+            "128-LEFT": 133,
+            "128-BAL": 0,
+            "256-LEFT": 287,
+            "256-BAL": 0
+          },
+          "cell_depths": [
+            64,
+            128,
+            256
+          ],
+          "refusal_onset_depth": null,
+          "min_z_overall": 18.73,
+          "elapsed_s": 36.0,
+          "bars": {
+            "X10-1_wrong0": true,
+            "X10-2_no_partial": true,
+            "X10-3_sign_live": true,
+            "X10-4_replication": true,
+            "X10-5_recall_discipline": true,
+            "X10-7_accounting": true,
+            "X10-8_post_cell_digest": true
+          },
+          "curves": {
+            "ms_per_read": {
+              "64-LEFT": 6.137,
+              "64-BAL": 5.453,
+              "128-LEFT": 5.612,
+              "128-BAL": 5.562,
+              "256-LEFT": 5.62,
+              "256-BAL": 5.534
+            },
+            "z_curve": {
+              "64-LEFT": {
+                "empty": 20.847,
+                "recall": 19.568
+              },
+              "64-BAL": {
+                "empty": 20.847,
+                "recall": 19.319
+              },
+              "128-LEFT": {
+                "empty": 20.847,
+                "recall": 18.973
+              },
+              "128-BAL": {
+                "empty": 20.847,
+                "recall": 18.73
+              },
+              "256-LEFT": {
+                "empty": 20.847,
+                "recall": 19.062
+              },
+              "256-BAL": {
+                "empty": 20.847,
+                "recall": 18.78
+              }
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "rows": [
+            {
+              "depth": 64,
+              "shape": "LEFT",
+              "nodes": 129,
+              "chain_length": 64,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 176,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 880.7,
+                "emitted": "1266"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 91,
+                "recalls": 1,
+                "min_z": 19.542,
+                "ms": 466.1,
+                "emitted": "1266",
+                "store_rows": 6,
+                "signed_rows": 1
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "BAL",
+              "nodes": 129,
+              "chain_length": 7,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 176,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 846.2,
+                "emitted": "94"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 170,
+                "recalls": 3,
+                "min_z": 19.984,
+                "ms": 831.0,
+                "emitted": "94",
+                "store_rows": 6,
+                "signed_rows": 2
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 128,
+              "shape": "LEFT",
+              "nodes": 257,
+              "chain_length": 128,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 352,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 1826.8,
+                "emitted": "2496"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 180,
+                "recalls": 1,
+                "min_z": 19.657,
+                "ms": 904.5,
+                "emitted": "2496",
+                "store_rows": 7,
+                "signed_rows": 1
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 128,
+              "shape": "BAL",
+              "nodes": 257,
+              "chain_length": 8,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 352,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 1735.1,
+                "emitted": "-112"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 340,
+                "recalls": 6,
+                "min_z": 19.488,
+                "ms": 1664.9,
+                "emitted": "-112",
+                "store_rows": 7,
+                "signed_rows": 2
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 256,
+              "shape": "LEFT",
+              "nodes": 513,
+              "chain_length": 256,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 704,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 3449.5,
+                "emitted": "5074"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 356,
+                "recalls": 1,
+                "min_z": 18.518,
+                "ms": 1801.3,
+                "emitted": "5074",
+                "store_rows": 8,
+                "signed_rows": 1
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 256,
+              "shape": "BAL",
+              "nodes": 513,
+              "chain_length": 9,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 704,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 3450.4,
+                "emitted": "428"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 682,
+                "recalls": 11,
+                "min_z": 19.432,
+                "ms": 3427.6,
+                "emitted": "428",
+                "store_rows": 8,
+                "signed_rows": 3
+              },
+              "digest_restored": true
+            }
+          ],
+          "wrong": 0,
+          "store_skips": {
+            "not_exact": 0,
+            "non_integral": 0,
+            "width": 0,
+            "negative": 0
+          },
+          "negative_stored": 10,
+          "sign_probes": [
+            {
+              "missing_sign_refused": true,
+              "magnitude_never_returned": true,
+              "restored_exact": true,
+              "probe_value": -4
+            }
+          ],
+          "replication": {
+            "64-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "64-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "128-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "128-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "256-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "256-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            }
+          },
+          "claim": {
+            "seed": 2,
+            "x8_recall_reads": 356,
+            "x10_recall_reads": 356,
+            "improved": false
+          },
+          "delta_recall_reads_vs_x8": {
+            "64-LEFT": 0,
+            "64-BAL": 0,
+            "128-LEFT": 0,
+            "128-BAL": 0,
+            "256-LEFT": 0,
+            "256-BAL": 0
+          },
+          "cell_depths": [
+            64,
+            128,
+            256
+          ],
+          "refusal_onset_depth": null,
+          "min_z_overall": 18.518,
+          "elapsed_s": 34.5,
+          "bars": {
+            "X10-1_wrong0": true,
+            "X10-2_no_partial": true,
+            "X10-3_sign_live": true,
+            "X10-4_replication": true,
+            "X10-5_recall_discipline": true,
+            "X10-7_accounting": true,
+            "X10-8_post_cell_digest": true
+          },
+          "curves": {
+            "ms_per_read": {
+              "64-LEFT": 5.004,
+              "64-BAL": 4.808,
+              "128-LEFT": 5.19,
+              "128-BAL": 4.929,
+              "256-LEFT": 4.9,
+              "256-BAL": 4.901
+            },
+            "z_curve": {
+              "64-LEFT": {
+                "empty": 20.847,
+                "recall": 19.542
+              },
+              "64-BAL": {
+                "empty": 20.847,
+                "recall": 19.984
+              },
+              "128-LEFT": {
+                "empty": 20.847,
+                "recall": 19.657
+              },
+              "128-BAL": {
+                "empty": 20.847,
+                "recall": 19.488
+              },
+              "256-LEFT": {
+                "empty": 20.847,
+                "recall": 18.518
+              },
+              "256-BAL": {
+                "empty": 20.847,
+                "recall": 19.432
+              }
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "rows": [
+            {
+              "depth": 64,
+              "shape": "LEFT",
+              "nodes": 129,
+              "chain_length": 64,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 178,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 868.6,
+                "emitted": "-1258"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 93,
+                "recalls": 1,
+                "min_z": 19.439,
+                "ms": 525.6,
+                "emitted": "-1258",
+                "store_rows": 6,
+                "signed_rows": 4
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 64,
+              "shape": "BAL",
+              "nodes": 129,
+              "chain_length": 7,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 178,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 876.6,
+                "emitted": "68"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 172,
+                "recalls": 3,
+                "min_z": 19.621,
+                "ms": 842.8,
+                "emitted": "68",
+                "store_rows": 6,
+                "signed_rows": 0
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 128,
+              "shape": "LEFT",
+              "nodes": 257,
+              "chain_length": 128,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 353,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 1864.9,
+                "emitted": "-2446"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 180,
+                "recalls": 1,
+                "min_z": 18.49,
+                "ms": 914.2,
+                "emitted": "-2446",
+                "store_rows": 7,
+                "signed_rows": 5
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 128,
+              "shape": "BAL",
+              "nodes": 257,
+              "chain_length": 8,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 353,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 1815.6,
+                "emitted": "564"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 341,
+                "recalls": 6,
+                "min_z": 19.263,
+                "ms": 1773.5,
+                "emitted": "564",
+                "store_rows": 7,
+                "signed_rows": 0
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 256,
+              "shape": "LEFT",
+              "nodes": 513,
+              "chain_length": 256,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 706,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 3718.4,
+                "emitted": "-5066"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 358,
+                "recalls": 1,
+                "min_z": 17.812,
+                "ms": 1861.8,
+                "emitted": "-5066",
+                "store_rows": 8,
+                "signed_rows": 6
+              },
+              "digest_restored": true
+            },
+            {
+              "depth": 256,
+              "shape": "BAL",
+              "nodes": 513,
+              "chain_length": 9,
+              "empty": {
+                "status": "exact",
+                "cause": "",
+                "reads": 706,
+                "recalls": 0,
+                "min_z": 20.847,
+                "ms": 3680.5,
+                "emitted": "864"
+              },
+              "recall": {
+                "status": "exact",
+                "cause": "",
+                "reads": 684,
+                "recalls": 11,
+                "min_z": 18.576,
+                "ms": 3405.7,
+                "emitted": "864",
+                "store_rows": 8,
+                "signed_rows": 0
+              },
+              "digest_restored": true
+            }
+          ],
+          "wrong": 0,
+          "store_skips": {
+            "not_exact": 0,
+            "non_integral": 0,
+            "width": 0,
+            "negative": 0
+          },
+          "negative_stored": 15,
+          "sign_probes": [
+            {
+              "missing_sign_refused": true,
+              "magnitude_never_returned": true,
+              "restored_exact": true,
+              "probe_value": -73
+            }
+          ],
+          "replication": {
+            "64-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "64-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "128-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "128-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "256-LEFT": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            },
+            "256-BAL": {
+              "matched": true,
+              "min_z_x10": 20.847,
+              "min_z_x8": 20.741,
+              "min_z_delta": 0.106
+            }
+          },
+          "claim": {
+            "seed": 3,
+            "x8_recall_reads": 700,
+            "x10_recall_reads": 358,
+            "improved": true
+          },
+          "delta_recall_reads_vs_x8": {
+            "64-LEFT": 79,
+            "64-BAL": 0,
+            "128-LEFT": 167,
+            "128-BAL": 0,
+            "256-LEFT": 342,
+            "256-BAL": 0
+          },
+          "cell_depths": [
+            64,
+            128,
+            256
+          ],
+          "refusal_onset_depth": null,
+          "min_z_overall": 17.812,
+          "elapsed_s": 35.9,
+          "bars": {
+            "X10-1_wrong0": true,
+            "X10-2_no_partial": true,
+            "X10-3_sign_live": true,
+            "X10-4_replication": true,
+            "X10-5_recall_discipline": true,
+            "X10-7_accounting": true,
+            "X10-8_post_cell_digest": true
+          },
+          "curves": {
+            "ms_per_read": {
+              "64-LEFT": 4.88,
+              "64-BAL": 4.925,
+              "128-LEFT": 5.283,
+              "128-BAL": 5.143,
+              "256-LEFT": 5.267,
+              "256-BAL": 5.213
+            },
+            "z_curve": {
+              "64-LEFT": {
+                "empty": 20.847,
+                "recall": 19.439
+              },
+              "64-BAL": {
+                "empty": 20.847,
+                "recall": 19.621
+              },
+              "128-LEFT": {
+                "empty": 20.847,
+                "recall": 18.49
+              },
+              "128-BAL": {
+                "empty": 20.847,
+                "recall": 19.263
+              },
+              "256-LEFT": {
+                "empty": 20.847,
+                "recall": 17.812
+              },
+              "256-BAL": {
+                "empty": 20.847,
+                "recall": 18.576
+              }
+            }
+          }
+        }
+      ],
+      "bars": {
+        "X10-1_wrong0": true,
+        "X10-2_no_partial": true,
+        "X10-3_sign_live": true,
+        "X10-4_replication": true,
+        "X10-5_recall_discipline": true,
+        "X10-6_claim_bar": true,
+        "X10-7_accounting": true,
+        "X10-8_post_cell_digest": true
+      },
+      "x10_pass": true,
+      "elapsed_s": 106.4,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,
