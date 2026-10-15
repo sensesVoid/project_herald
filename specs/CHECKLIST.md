@@ -46,7 +46,7 @@ Mis-cite corrected in the row's closure note and in the clay.md G6 box.
 |---|---|---|
 | Clay-side multiplication or division | PLAN §7 | the ARGUMENT (mode B refuted for addition; multiplication is not per-position, so nothing in this substrate routes it) — docs, not an experiment |
 | Cross-clay derivation | PLAN §7 | a P1-style gate IF the topology ever needs rules separated from their facts (§32.1 co-location ruling) |
-| **X14 — comprehension front-end** (NEXT GATE, user-ruled 2026-10-15) | PLAN §7 + derivation §47 | runner `experiments/x14_comprehension.py` per frozen §47; goal.md's 2026-10-15 amendment records the north-star (rival/beat LLMs axis by axis) with comprehension as the first named unlock |
+| **X14 — comprehension front-end** (LANDED 2026-10-15, ✓ PASS 3 seeds) | PLAN §7 + derivation §47 | `experiments/x14_comprehension.py` per frozen §47; **450/450 comprehensions + 1,800/1,800 QA exact, wrong 0, min z 6.696–7.036, all nine bars green, gate-running mutation flips**; goal.md's 2026-10-15 amendment records the north-star (rival/beat LLMs axis by axis) with comprehension as the first named unlock — **now measured on the closed template** |
 | The coding clay (gate X15) | PLAN §7 + derivation §48 | ruled in scope 2026-10-15 (user), pre-registered same day (§48, runner `experiments/x15_coding_clay.py` named, none written); build after X14 lands |
 | Revocation on a real error stream | handoff §3 open list | a gate driving X6's path from a real error stream (X6 proved revocation safe and mechanical, not that it is the RIGHT response) |
 

@@ -3838,6 +3838,12 @@ mutation flip. Non-flipping on the mutation = the gate does not run.
 |---|---|---|
 | 2026-10-15 | section created; P0's world/compose machinery, M0's rule-recipe mechanism, X0's validate-or-refuse loop and C3's session clay all imported verbatim; three declared additions (frozen tokenizer, inverse composition path, string-only control arm); bars X14-1..X14-9 with the tamper mutation as the gate-running condition and the seam/vacuity batteries; the coding-clay port (HD_MOE CODE_LADDER shapes) ruled in scope AFTER X14, its pre-registration to freeze when its runner is named | pre-registration, no runner exists yet; owner ruling recorded in goal.md the same day |
 
+### 47.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-15 | **PASS, all nine bars, 3 seeds** (`experiments/x14_comprehension.py`, `results/x14_comprehension.json`, exit 0, 1,176.0 s; smoke 22/22 first; ledger `goal_gates.X14`). 450/450 comprehensions exact, 1,800/1,800 QA answers exact, wrong 0 across every class and arm; min z 6.696/6.944/7.036 vs the 5.0 bar. X14-4 refusal battery 20/20 (0 false accepts); X14-5 seam — erase one frozen dictionary entry refuses exactly its dependent sentences, restore digest bit-identical; X14-6 cue-namespace violations 0, reads > 0 everywhere; X14-7 vacuity 0 false accepts; X14-9 provenance strings on every answer, string-only control arm published per class. **The gate-running mutation FLIPS**: the bypassed arm emits wrong on the tampered subject slot and validation-on refuses (X14-8). Three pre-verdict runner repairs disclosed (leftover conditional in `comprehend`; the seam restore wrote at my own address prefix instead of P0's `p0-entry:` so the digest never returned; a `Tokenizer` parameter swap putting stems where dets belong) — all align the runner to the FROZEN bars, no bar text changed. The tamper probe's wrongs are sandbox-counted (X12's published-probe precedent), never in X14-1's tally. Not measured per §47.5 (closed 4-slot template only, no free prose/anaphora/clauses, no world knowledge, grammar taught not induced, no generation, no benchmark suites). |
+
 ## 48. Pre-registration: X15 -- THE CODING CLAY (program comprehension, HD_MOE CODE_LADDER port)
 
 Frozen 2026-10-15, BEFORE `experiments/x15_coding_clay.py` exists

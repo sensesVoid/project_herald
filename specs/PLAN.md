@@ -709,7 +709,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   populate source ladder, the F2 seam's sig selection, the anchor's min_z
   clause) — runner-to-freeze alignment only, no bar text changed, failed run
   preserved at `.artifacts/x13_run1_fail.json` (§46.7 outcome row).
-- [ ] **X14 — the comprehension front-end (text → shapes → QA).** **PRE-REGISTERED
+- [x] **X14 — the comprehension front-end (text → shapes → QA).** **PRE-REGISTERED
   2026-10-15 as the NEXT GATE, user-ruled** (`derivation.md` §47, bars
   X14-1..X14-9; runner `experiments/x14_comprehension.py` named, **none
   written**; goal.md's same-day amendment records the north-star target —
@@ -726,6 +726,7 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   refuse, restore bit-identical. Frozen honesty list: closed 4-slot
   template only (no free prose/anaphora/clauses), no world knowledge,
   grammar is taught not induced, no benchmark-suite runs.
+  **LANDED 2026-10-15: ✓ PASS, all nine bars, 3 seeds** (`experiments/x14_comprehension.py`, `results/x14_comprehension.json`, exit 0, 1,176.0 s; smoke 22/22 first — the gate-running mutation FLIPS; ledger `goal_gates.X14`, clay.md §6.6 box ticked, derivation §47.8 outcome row): **450/450 comprehensions exact, 1,800/1,800 QA answers exact, wrong 0 across every class and arm**; min z 6.696/6.944/7.036 vs the 5.0 bar; refusal battery 20/20 (0 false accepts); the seam refuses exactly its dependent sentences with the digest bit-identical on restore; cue-namespace violations 0; vacuity 0 false accepts; provenance strings on every answer, string-only control arm published per class. Disclosed in §47.8: three pre-verdict runner repairs (leftover conditional in `comprehend`; the seam restore wrote at my own address prefix instead of P0's `p0-entry:` so the digest never returned; a `Tokenizer` parameter swap) — runner-to-freeze alignment only, no bar text changed.
 - [ ] **The coding clay (gate X15 — HD_MOE CODE_LADDER port).** **PRE-REGISTERED
   2026-10-15 as gate X15** (`derivation.md` §48, bars X15-1..X15-9; runner
   `experiments/x15_coding_clay.py` named, **none written**; frozen
