@@ -3501,12 +3501,15 @@ New — three additions only:
    LIBRARY subtree results (F1: each |L| member solved once; F2: the single
    half `bal(seed, depth-1)` solved once). The populate (solve + store)
    cost is measured and published.
-3. **two smoke mutations**: a TAMPERED stored value must produce a
-   REFUSAL through validation, never a wrong (X2-8's tamper precedent
-   carried — the driver validates before emit); and with the recall check
-   DISABLED the INTERNED arm's reads must equal the EMPTY arm's (the
-   saving is the hits' alone). A non-flipping mutation on either means the
-   gate does not run (§44.4's rule carried).
+3. **one gate-running smoke mutation plus one published probe**: with the
+   recall check DISABLED, the INTERNED arm's reads must equal the EMPTY
+   arm's (the saving is the hits' alone — non-flipping = the gate does not
+   run); and a TAMPERED stored value probe, which under X3's imported
+   trust model (recalls are graded against truth at the end but NOT
+   validated in-driver — X3/X7/X8/X10 all ran this model) is expected to
+   emit `wrong` with cause `grade`, so the probe PUBLISHES the store's
+   integrity gap rather than asserting a refusal the mechanism cannot
+   produce (amended pre-runner, 45.7).
 
 ### 45.2 Population and protocol (frozen)
 
@@ -3541,13 +3544,14 @@ New — three additions only:
 ### 45.4 Smoke rules (before any verdict)
 
 Smoke = tiny population (|L| = 2, depth-4 halves, one dag at depth 8)
-exercising every arm and both families, plus both mutations:
+exercising every arm and both families, plus the mutation and the probe:
 
-- the tampered-store mutation must produce a REFUSAL (validation), never a
-  wrong;
-- the recall-disabled mutation must make INTERNED reads equal EMPTY reads;
-
-non-flipping on either = **the gate does not run**.
+- the recall-disabled mutation must make INTERNED reads equal EMPTY reads —
+  the gate-running condition; non-flipping = **the gate does not run**;
+- the tampered-store probe must CHANGE the served value versus truth (the
+  store is load-bearing, never bypassed), and its outcome — under X3's
+  trust model, `wrong` with cause `grade` — is published, not barred
+  (45.7's pre-runner amendment).
 
 ### 45.5 What X12 still will NOT measure (frozen honesty list)
 
@@ -3577,4 +3581,5 @@ non-flipping on either = **the gate does not run**.
 | date | change | why |
 |---|---|---|
 | 2026-10-15 | section created; X2's MClay/kernel/addressing, X3's driver shape/depths/leaf pool and X10's signed store imported verbatim; two declared builders (intra-query `dag`, cross-query library battery with HIGH/LOW sharing and a frozen disjoint index table), three arms per cell, tamper + recall-disabled smoke mutations; bars X12-1..X12-9 with a rule-9 clause on X12-3, the X10-6-style claim bar with the refutation path frozen, and the non-flipping-mutation rule so an unfaithful arm comparison can never reach a verdict. Scope ruled by the user the same day (both axes as separate families, claim bar, depths {16,32,64} on X10's signed store) | pre-registration, no runner exists yet |
+| 2026-10-15 | **pre-runner amendment (no runner exists yet)**: 45.1's first smoke mutation is replaced. Self-critique — X3's imported DepthDriver grades a recalled value against truth at the END but has NO in-driver validation on the recall serve (X3/X7/X8/X10 all ran this trust model), so a tampered stored value emits `wrong` with cause `grade`, not a refusal; a validated serve would cost the same reads as recomputing the subtree, so it is named as follow-on hardening (a checksum row per stored value) and NOT measured here. The gate-running mutation is now the recall-disabled flip; the tamper probe is published | pre-runner amendment, before any runner exists |
 
