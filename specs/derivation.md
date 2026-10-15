@@ -3450,3 +3450,131 @@ New — three additions only:
 | 2026-10-15 | section created; X2's world/driver/grading and X7's signed store imported verbatim; three declared additions (one unary `fn` grammar node with SHA-addressed rows, four kernel-side rule sets with mutation-checked truth independence, a frozen rational-candidate store set); bars X11-1..X11-9 with rule-9 zero-instance clauses on X11-4/6/8 and the smoke-must-fail-on-non-flipping-mutation rule so an unfaithful truth pair can never reach a verdict | pre-registration, no runner exists yet |
 | 2026-10-15 | **RAN and PASSED, all nine bars**: `experiments/x11_math_remainder.py` (smoke 18/18 first — both §44.4 truth mutations flipped: DIFF 12/12, LIMIT 10/12 with the 2 poles correctly unaffected, so the truth pairs are non-tautological and the verdict was permitted; verdict exit 0, 59.4 s; `results/x11_math_remainder.json`, ledger `goal_gates.X11`). **X11-1/2**: wrong 0 and 0 partial emissions — across 174 verdict records the only non-exact results are the declared causes `zero_divisor` and `pole`, emitted null. **X11-3**: F1 10/10 exact per seed, substitution-verified 30/30 (both original equations — a Cramer-shared bug cannot pass), ≥1 solution served from the prior-result store per seed (rule 9 liveness). **X11-4**: singulars 2/2 per seed refuse `zero_divisor` (6/6), never wrong. **X11-5**: F2 12/12 sig-exact per seed — driver_sig == truth_sig on all 36 cases. **X11-6**: F3 10/10 exact Fractions plus 2/2 poles refusing `pole` per seed. **X11-7**: fn rows 3/3 exact per seed (z 23.829–25.576); 4/4 unwritten names per seed refuse, 0 false accepts, probe z 2.089–3.128 published with K1's tail disclosed. **X11-8**: 4/4 rational candidates per seed return `non_integral` with the clay digest bit-identical to pre-population and the address probe-refusing (probe z 2.274–3.139); 8/8 integral candidates per seed store and read back exact, 6 of them signed; served_from_clay ≥ 1 per seed. **X11-9**: reads > 0 everywhere, min z 18.756 vs the 5.0 bar — identical under the read-only z 6.5 / 4.5 diagnostic reruns, both wrong 0 with every family unchanged — cue-namespace violations 0, ms/query published (median 102.4, max 217.8 over 174 records). Disclosures: THREE repairs, all before any verdict number existed — (1) mutation batteries were reachable from the verdict path and were moved to smoke-only, per §44.4's smoke-mutation rule; (2) a missing `emitted` field in the per-seed summary (also JSON-unsafe: Fractions); (3) verdict attempt 1 crashed with `KeyError: 'diff_mutation_flips'` in the summary print — stale smoke-only keys — after all nine seed-runs but BEFORE any file was written and before any verdict line printed, so no data surfaced; fixed by removing the keys and moving the per-seed prints AFTER the JSON/ledger writes (a formatting bug can no longer cost a run), then the recorded run above | outcome recorded |
 
+## 45. Pre-registration: X12 -- THE INTERNED STORE (recursive recall on balanced DAGs: subtree interning vs the depth-ladder policy)
+
+Frozen 2026-10-15, BEFORE `experiments/x12_interned_recall.py` exists. PLAN
+§7's open row "Recursive recall's two measured properties": X3 (§34)
+measured that reads scale with NODE COUNT not chain length, and that the
+recall saving is spine-shaped — the LEFT spine's shallower depths ARE
+subtrees of it, so one maximal recall replaced the tail (176 → 91 reads at
+depth 64), while on BALANCED the shallower trees are NOT subtrees and the
+saving was ~6 reads. The row's named unmeasured design: **interned subtree
+results** — a store keyed by every distinct SUBEXPRESSION — which would make
+the saving depend on the query distribution's sharing rather than on spine
+shape. Scope ruled by the user 2026-10-15: both interning axes as separate
+families, a claim bar with the refutation path frozen, depths {16, 32, 64}
+on X10's signed store.
+
+### 45.1 What is imported unchanged, and what is new
+
+Imported, not reinvented:
+
+- from **X2** (`x2_math.py`): MClay, the exact kernel, canonical postfix
+  SHA-256 addressing (structurally equal expressions share one address),
+  `nodes_of` / `leaves_of` / `sig_of`, the read primitives, z\* = 5.0 with
+  6.5/4.5 diagnostics, the battery pattern with the loud literal guard;
+- from **X3** (`x3_depth.py`): the DepthDriver solve shape — the recall
+  check at EVERY op node, top-down, so a hit serves a MAXIMAL subtree —
+  DEPTHS {16, 32, 64}, the fixed leaf pool and add/sub-only ops (declared:
+  mul explodes values, fdiv adds a zero-divisor axis — out, as in §34);
+- from **X10** (`x10_signed_store.py`) / X7: the signed prior-result store
+  path verbatim — `store_result` / `_write_res` / `erase_res` /
+  `read_res_value` / `build_world_x7` — so negative subtree results STORE
+  (X3 skipped them; those skips become rows and their count is published).
+
+New — three additions only:
+
+1. **two frozen builders**: `dag(seed, depth) = op(bal(seed, depth-1),
+   bal(seed, depth-1))` — the two children are the SAME subtree (identical
+   canonical sig: intra-query DAG sharing, family F2); and the **library
+   battery** (family F1): a per-seed library L of balanced subtrees at
+   depth 6 plus a battery of 6 scale-2 (`op(L[a], L[b])`) and 6 scale-3
+   (`op(op(L[a],L[b]), op(L[c],L[d]))`) queries whose halves are drawn from
+   L under a FROZEN index table (published in the runner), with the
+   scale-3 halves' index pairs DISJOINT from the scale-2 queries' pairs so
+   the control arm's no-hit property holds by construction and is CHECKED,
+   not assumed. Two sharing regimes per seed: HIGH (|L| = 8, every member
+   reused ~4–5×) and LOW (|L| = 36, every half unique).
+2. **three arms per cell**: EMPTY (no store); X3-CONTROL — the store holds
+   WHOLE-QUERY results built by the SAME builder at strictly shallower
+   depth/scale (X3's policy verbatim); INTERNED — the store holds the
+   LIBRARY subtree results (F1: each |L| member solved once; F2: the single
+   half `bal(seed, depth-1)` solved once). The populate (solve + store)
+   cost is measured and published.
+3. **two smoke mutations**: a TAMPERED stored value must produce a
+   REFUSAL through validation, never a wrong (X2-8's tamper precedent
+   carried — the driver validates before emit); and with the recall check
+   DISABLED the INTERNED arm's reads must equal the EMPTY arm's (the
+   saving is the hits' alone). A non-flipping mutation on either means the
+   gate does not run (§44.4's rule carried).
+
+### 45.2 Population and protocol (frozen)
+
+- seeds 1/2/3, z\* = 5.0, diagnostics 6.5/4.5, one world per seed
+  (`build_world_x7`), full population (never sampled), MClay only — zero
+  cross-clay hops by construction;
+- **F1 — the cross-query battery**: per seed, a HIGH-share battery
+  (|L| = 8) and a LOW-share battery (|L| = 36); 12 queries each (6 scale-2,
+  6 scale-3); halves drawn from L via the frozen index table; arms
+  EMPTY / X3-CONTROL / INTERNED per battery;
+- **F2 — intra-query DAG**: depths {16, 32, 64}, `dag(seed, depth)`; arms
+  EMPTY / X3-CONTROL (store = shallower `dag` results) / INTERNED (store =
+  the half's result, solved once);
+- every store write goes through the signed path; store rows are erased
+  after each cell and the MClay digest checked against the pre-cell
+  baseline;
+- ops add/sub only; the leaf pool is X3's fixed pool so the distinct-shape
+  count does not grow with the battery.
+
+### 45.3 Bars -- X12 PASSES iff, on EVERY seed
+
+| **X12-1** | **wrong 0** across every family, arm and depth (standing law, handoff §5 rule 2) |
+| **X12-2** | no partial emission: every non-exact result is a refusal with a DECLARED cause, emitted null |
+| **X12-3** | F2 INTERNED capability: at every depth the query is exact with **≥ 2 served hits per query** (both children of the root) — zero instances = FAIL per rule 9 (instances exist by construction) |
+| **X12-4** | **CLAIM BAR**: at the frozen cells — F2 depth 64 and F1 HIGH-share scale-3 — the INTERNED arm's recall reads are **strictly fewer** than the X3-CONTROL arm's on **≥ 1 seed**; improvement nowhere on every frozen cell = **FAIL as measured**, refutation path pre-declared so it can never be re-graded after data (X10-6 precedent) |
+| **X12-5** | the row's actual question — sharing dependence, measured END-TO-END (populate + query phase): at HIGH-share the interned battery's total reads are **strictly fewer** than EMPTY's total on ≥ 1 seed (the saving survives amortization), while at LOW-share the populate cost is published and the LOW total vs EMPTY total is reported honestly (no win is claimed there); query-phase-only reads are published side-by-side for both regimes |
+| **X12-6** | control sanity: the X3-CONTROL arm's hits are **0** on both families (its whole-query results are not subtrees — §34's BAL account); any nonzero control hit is published with its sig, never hidden |
+| **X12-7** | accounting: reads > 0 on every query, min z vs the 5.0 bar, ms/query and populate ms published per arm, cue-namespace violations 0 (MClay only) |
+| **X12-8** | store discipline: every subtree result stores through the signed path (negatives stored and counted — X3's skips become rows); post-cell digest bit-identical after the erase sweep |
+| **X12-9** | vacuity: N never-written subtree sigs probe-refuse decode, **0 false accepts**, z published |
+
+### 45.4 Smoke rules (before any verdict)
+
+Smoke = tiny population (|L| = 2, depth-4 halves, one dag at depth 8)
+exercising every arm and both families, plus both mutations:
+
+- the tampered-store mutation must produce a REFUSAL (validation), never a
+  wrong;
+- the recall-disabled mutation must make INTERNED reads equal EMPTY reads;
+
+non-flipping on either = **the gate does not run**.
+
+### 45.5 What X12 still will NOT measure (frozen honesty list)
+
+- cross-clay anything, and cross-clay at depth specifically (a separate
+  open row in PLAN §7);
+- operator variety (add/sub only, X3's declared regime);
+- eviction, churn, store-capacity pacing — stores are rebuilt per battery
+  and are small (≤ 36 rows measured; the row count is published, not
+  barred);
+- values stay small (depth ≤ 64, ≤ ~3-digit subtree results) — the width
+  behavior of large interned values is unmeasured;
+- the claim bar measures QUERY-phase reads; populate cost is published and
+  included in X12-5's end-to-end accounting but is not the claim;
+- mode B stays refuted (X2 §33); no gradient, scheduling or cache-
+  replacement claims.
+
+### 45.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | `experiments/x12_interned_recall.py` (with `--smoke` → `results/x12_interned_recall_smoke.json`) |
+| results | `results/x12_interned_recall.json` |
+| ledger | `results/results.json :: goal_gates.X12` |
+
+### 45.7 Amendment log (append before any runner first runs, never after data)
+
+| date | change | why |
+|---|---|---|
+| 2026-10-15 | section created; X2's MClay/kernel/addressing, X3's driver shape/depths/leaf pool and X10's signed store imported verbatim; two declared builders (intra-query `dag`, cross-query library battery with HIGH/LOW sharing and a frozen disjoint index table), three arms per cell, tamper + recall-disabled smoke mutations; bars X12-1..X12-9 with a rule-9 clause on X12-3, the X10-6-style claim bar with the refutation path frozen, and the non-flipping-mutation rule so an unfaithful arm comparison can never reach a verdict. Scope ruled by the user the same day (both axes as separate families, claim bar, depths {16,32,64} on X10's signed store) | pre-registration, no runner exists yet |
+

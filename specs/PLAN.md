@@ -602,6 +602,13 @@ empty; what is open is the `PROPOSED_THINKER.md` line of work below.
   balanced ones, and the store's value depends on the query distribution being
   spine-like. A design that wants the saving on balanced DAGs would need
   interned subtree results, which nothing here measures yet.
+  **PRE-REGISTERED 2026-10-15 as gate X12** (`derivation.md` §45, bars
+  X12-1..X12-9; runner `experiments/x12_interned_recall.py` named, **none
+  written**): scope ruled by the user the same day — both interning axes as
+  separate families (F1 cross-query library battery with HIGH/LOW sharing,
+  F2 intra-query `dag`), a claim bar with the refutation path frozen
+  (X10-6 precedent), depths {16, 32, 64} on X10's signed store; the X3-style
+  depth-ladder store is the control arm.
 - [x] **Negative literals — CLOSED as a correctness risk 2026-10-14 (gate X4)**
   and reopened as capability. `digits_of` taking `abs` was a *latent* silent
   wrong: a negative written under a positive address would have read back as
