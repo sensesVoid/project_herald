@@ -1,0 +1,399 @@
+{
+ "gate": "S2",
+ "namespace": "goal_gates",
+ "spec": "derivation.md section 2 (bars S2-1..S2-8)",
+ "date": "2026-10-16",
+ "smoke": true,
+ "bars": {
+  "S2-1_wrong0": true,
+  "S2-2_domain_general": true,
+  "S2-3_problem_decomposition": true,
+  "S2-4_deliberative_derivation": true,
+  "S2-5_backtracking": true,
+  "S2-6_candidate_comparison": true,
+  "S2-7_final_answer": true,
+  "S2-8_cue_discipline": true
+ },
+ "pass": true,
+ "per_seed": [
+  {
+   "seed": 1,
+   "dims": {
+    "language": [
+     {
+      "id": "lc-0-chain",
+      "domain": "language",
+      "status": "refused",
+      "cause": "unwritten_sentence",
+      "emitted": null,
+      "min_z": null,
+      "ms": 212.25,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "lc-1-chain",
+      "domain": "language",
+      "status": "refused",
+      "cause": "unwritten_sentence",
+      "emitted": null,
+      "min_z": null,
+      "ms": 196.29,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "lc-2-chain",
+      "domain": "language",
+      "status": "refused",
+      "cause": "unwritten_sentence",
+      "emitted": null,
+      "min_z": null,
+      "ms": 208.34,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "lc-3-chain",
+      "domain": "language",
+      "status": "refused",
+      "cause": "unwritten_sentence",
+      "emitted": null,
+      "min_z": null,
+      "ms": 185.35,
+      "reads": 0,
+      "cue_log_delta": 0
+     }
+    ],
+    "math": [
+     {
+      "id": "ma-arith",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "375",
+      "min_z": 21.775,
+      "ms": 36.37,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-arith",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "14069",
+      "min_z": 21.775,
+      "ms": 25.97,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-arith",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "-12356",
+      "min_z": 22.021,
+      "ms": 31.34,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-arith",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "1068",
+      "min_z": 20.741,
+      "ms": 29.19,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-alg",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "144",
+      "min_z": 21.438,
+      "ms": 143.75,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-alg",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "8083",
+      "min_z": 20.741,
+      "ms": 156.94,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-alg",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "110",
+      "min_z": 21.775,
+      "ms": 123.7,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-alg",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "160",
+      "min_z": 21.438,
+      "ms": 132.71,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-calc",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "518",
+      "min_z": 21.775,
+      "ms": 129.42,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-calc",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "424",
+      "min_z": 21.775,
+      "ms": 151.48,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-calc",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "2423",
+      "min_z": 20.741,
+      "ms": 131.6,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "ma-calc",
+      "domain": "math",
+      "status": "exact",
+      "cause": "",
+      "emitted": "1076",
+      "min_z": 21.775,
+      "ms": 123.87,
+      "reads": 0,
+      "cue_log_delta": 0
+     }
+    ],
+    "facts": [
+     {
+      "id": "fe-leaf_0",
+      "domain": "facts",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "leaf": "leaf_0",
+       "tops": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ]
+      },
+      "min_z": 32.374,
+      "ms": 54.91,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "fe-leaf_1",
+      "domain": "facts",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "leaf": "leaf_1",
+       "tops": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ]
+      },
+      "min_z": 32.374,
+      "ms": 54.04,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "fe-leaf_2",
+      "domain": "facts",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "leaf": "leaf_2",
+       "tops": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ]
+      },
+      "min_z": 32.374,
+      "ms": 53.35,
+      "reads": 0,
+      "cue_log_delta": 0
+     },
+     {
+      "id": "fe-leaf_3",
+      "domain": "facts",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "leaf": "leaf_3",
+       "tops": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ]
+      },
+      "min_z": 32.374,
+      "ms": 55.39,
+      "reads": 0,
+      "cue_log_delta": 0
+     }
+    ],
+    "code": [
+     {
+      "id": "co-env-0",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "y": 3
+      },
+      "min_z": 21.408,
+      "ms": 52.74,
+      "reads": 9,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-env-1",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "total": 0
+      },
+      "min_z": 21.408,
+      "ms": 50.02,
+      "reads": 9,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-env-2",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "n": 0
+      },
+      "min_z": 21.408,
+      "ms": 45.22,
+      "reads": 9,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-env-3",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "z": 7
+      },
+      "min_z": 21.408,
+      "ms": 48.11,
+      "reads": 9,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-debug-bug-0",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "class": "BAD_MISSING_OPERAND",
+       "line": 1,
+       "want": "BAD_MISSING_OPERAND",
+       "want_line": 1
+      },
+      "min_z": 21.12,
+      "ms": 142.88,
+      "reads": 0,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-debug-bug-1",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "class": "BAD_MISSING_OPERAND",
+       "line": 1,
+       "want": "BAD_MISSING_OPERAND",
+       "want_line": 1
+      },
+      "min_z": 21.12,
+      "ms": 136.76,
+      "reads": 0,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-debug-bug-2",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "class": "BAD_MISSING_OPERAND",
+       "line": 1,
+       "want": "BAD_MISSING_OPERAND",
+       "want_line": 1
+      },
+      "min_z": 21.408,
+      "ms": 139.59,
+      "reads": 0,
+      "cue_log_delta": 76
+     },
+     {
+      "id": "co-debug-bug-3",
+      "domain": "code",
+      "status": "exact",
+      "cause": "",
+      "emitted": {
+       "class": "BAD_MISSING_OPERAND",
+       "line": 1,
+       "want": "BAD_MISSING_OPERAND",
+       "want_line": 1
+      },
+      "min_z": 21.12,
+      "ms": 140.23,
+      "reads": 0,
+      "cue_log_delta": 76
+     }
+    ]
+   },
+   "elapsed_s": 5.9
+  }
+ ],
+ "elapsed_s": 5.9
+}
