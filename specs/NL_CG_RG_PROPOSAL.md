@@ -131,7 +131,7 @@ Free-form conversation; unbounded open-ended reasoning beyond taught templates; 
 
 ## §3 — NL-1 NATURAL LANGUAGE GENERATION (application of System-1 + System-2)
 
-**Status:** PRE-REGISTERED — runner experiments/nl1_nlg.py named, absent at freeze. Section restructured 2026-10-16 pre-runner at the owner's request (§3.7): policy, population, honest-outcome and will-not-measure subsections added, bar text strengthened in place, **bar IDs NL-1..NL-8 unchanged**.
+**Status:** PRE-REGISTERED — runner experiments/nl1_nlg.py named, absent at freeze. Section restructured 2026-10-16 pre-runner at the owner's request (§3.7): §3.1 policy, §3.2 population, §3.4 honest-outcome, §3.5 will-not-measure, §3.7 amendment log added; §3.3 bars retained; bar text strengthened in place, **bar IDs NL-1..NL-8 unchanged**.
 
 NL generation is an **application** of System-1 + System-2: System-1 (S1, landed) parses input and retrieves facts fast; System-2 (S2, landed) composes sentences, paragraphs, poems, books under enforced rules (grammar, meter, rhyme, paragraph structure, book hierarchy). Every mechanism this gate needs already has a landed measurement: P0/P1 (production), X14 (comprehension round-trip), W0 (dictionary), L0 (rules-as-recipes), M0 (rules + exceptions), C3 (session lifecycle), X18 (internet retrieve-and-cite, landed `goal_gates.X18`).
 
@@ -201,26 +201,60 @@ Code generation is an **application** of System-1 + System-2: System-1 validates
 
 **Owner ruling (2026-10-16):** *the model should produce actual code, not just read it; code generation follows the same rule-bound discipline as NL generation — validity enforced by clay, refusal on invalid shapes, discovery on unknown patterns.* Code generation may be supercharged by internet per X18 pattern for discovering new APIs/libraries: retrieve-and-cite, never absorb, sha256-pinned, 100% cited.
 
+The symbol "surface" remains undefined here (NL-1's §3 restructure had landed the term after CG-2's were entered; §4 catches up so it does not bypass the NL gate's bar-linkage template). §4.1 mirrors NL-1's §3.1/§3.2/§3.7 structure — the §3 restructure added that template; CG-2 inherits it because §4 is the same pre-registered application family (code is another kind of generation): production rules live in X15 as clay entries and are applied at readout (L0/M0 law), blocks are validated by X15's execution path and validated fresh (P0 run-2 law carried over), the unknown-pattern refusal is the discovery-on-refusal law shared with NL-5, and the cue discipline is S2-8's landed multi-namespace reading with the exact assertion that the code clay owns the cg-entry: / cg-shape: prefix and each source clay (P0, X14, L0, X18) its own frozen prefixes — it is the same gating item as NL-8 and shares the NL gate's ready/blocked state.
+
+§4.1 also mirrors NL-1's §3.3/§3.4/§3.5/§3.6 — the §3 restructure added those subsections; CG-2 inherits them because §4 is the application family. §4.3 — the policy (frozen); §4.4 — what CG-2 will NOT measure (frozen); §4.5 — runners and artifacts (named before they exist); §4.6 — amendment log. The §3.4 honest-outcome and §3.5 will-not-measure language is copied verbatim because they are gate-law and carry the same non-sampling, non-guessing, no-after-data change commitments that CG-2 inherits as a generation family.
+
 ### §4.1 Bars — CG PASSES iff, on EVERY seed
 
 | # | bar |
 |---|---|
-| **CG-2-1** | **Code statement synthesis**: compose a single well-formed statement (assignment, expression, return); surface exact, wrong 0, min z >= 5.0. |
-| **CG-2-2** | **Code block synthesis**: compose a multi-statement block with proper indentation and scope; every statement clay-validated; block digest bit-identical across re-render; wrong 0. |
-| **CG-2-3** | **Syntax validity**: generated code passes all 8 X15 violation classes (BAD_MISSING_OPERAND, BAD_DOUBLE_OP, BAD_KEYWORD_FIRST, BAD_UNCLOSED_STRING, BAD_LVALUE, BAD_TRAILING_OP, BAD_INDENT, BAD_ORPHAN_INDENT); wrong 0. |
-| **CG-2-4** | **Execution trace**: generated code executes through X15's execute_trace with correct register state; unbound name refuses; last-write-wins exact; wrong 0. |
-| **CG-2-5** | **Semantic equivalence**: refactored code produces identical register state to original; digest bit-identical for equivalent refactors; wrong 0. |
-| **CG-2-6** | **Discovery-on-refusal**: unknown code pattern → related-code search → candidate synthesis → user validation → clay write on acceptance; never emits broken code. |
-| **CG-2-7** | **Digest bit-identity**: non-writing generation leaves clay.digest() bit-identical; an explicit discovery write changes digest only by intended entry. |
-| **CG-2-8** | **Cue discipline**: every clay read logged; only cg-entry: / cg-shape: cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
+| **CG-2-1** | **Code statement synthesis**: compose a single well-formed statement (assignment, expression, return) through X15's landed compose path; exact = fresh double re-decode AND X15 round-trip back to the same token kinds and register effect; wrong 0; min z >= 5.0; any unwritten or unreadable token kind or keyword refuses the statement, emitted null (cf NL-1's round-trip law). |
+| **CG-2-2** | **Code block synthesis**: compose a multi-statement block with proper indentation and scope (X15's BLOCK_CLASSES); every statement CG-2-1-exact and clay-validated; block digest bit-identical across re-render (composed twice, digests equal, cf NL-2's compose-twice test); wrong 0; min z >= 5.0 over the block's statement reads. |
+| **CG-2-3** | **Syntax validity**: generated code passes all 8 X15 violation classes (BAD_MISSING_OPERAND, BAD_DOUBLE_OP, BAD_KEYWORD_FIRST, BAD_UNCLOSED_STRING, BAD_LVALUE, BAD_TRAILING_OP, BAD_INDENT, BAD_ORPHAN_INDENT); wrong 0 — any violation refuses the block, emitted null, with the class declared; LAW classes (BAD_LVALUE, BAD_UNCLOSED_STRING) must fire ≥ 1 per seed by construction (cf NL-3's rule-9 non-vacuity). |
+| **CG-2-4** | **Execution trace**: generated code executes through X15's execute_trace with correct register state; unbound name refuses; last-write-wins exact; wrong 0 — the block's runtime semantics are validated by the execution path, not by the surface string alone (cf NL-2's clay-validated reads). |
+| **CG-2-5** | **Semantic equivalence**: a refactor of a block produces identical register state to the original; digest bit-identical for equivalent refactors; wrong 0 — the refactor is itself a generated block re-validated by CG-2-1 + CG-2-4 (cf NL-2's paragraph re-render). |
+| **CG-2-6** | **Discovery-on-refusal**: unknown code pattern → related-code search → candidate synthesis → user validation → clay write on acceptance; **no emission before acceptance**; decline leaves the digest bit-identical (cf NL-5); never emits broken code — every unknown resolves to taught code or a cited example (if internet supercharged, via landed X18). |
+| **CG-2-7** | **Digest bit-identity**: non-writing generation leaves clay.digest() bit-identical (cf NL-7); an explicit discovery write changes digest only by the intended entry, verified by erase-and-rewrite. |
+| **CG-2-8** | **Cue discipline**: every clay read logged; the code clay cues only cg-entry: / cg-shape:; each source clay only its own frozen prefixes (p0-entry:, x14-sent:, key:, l0-entry:, x18-entry: — S2-8's landed multi-namespace reading); 0 cue-namespace violations; 0 non-string hops across clay boundaries (cf NL-8 — same gating item). |
 
-### §4.2 Runners and artifacts (named before they exist)
+### §4.2 Bars — CG-2 population (frozen)
+
+Seeds: (1, 2, 3). Frozen code populations per seed, drawn by sha256 rank from X15's landed assets:
+
+- **Statements**: 150 single-statement compositions (assignment, expression, return) from the landed X15 grammar — each composed twice, digests compared, round-tripped through X15's re-decode to identical token kinds and register effect.
+- **Blocks**: 50 multi-statement blocks (≤ 5 statements) with proper indentation and scope, each CG-2-1-exact at the statement level and validated by X15's execute_trace.
+- **Refactor pairs**: 30 original→refactor pairs where the refactor preserves register state; digest bit-identical for equivalent refactors; wrong 0.
+- **Unknown-pattern probes throughout (rule 9)**: unwritten token kind (CG-2-1), unwritten BLOCK_CLASS (CG-2-2), unwritten violation class trigger (CG-2-3), unwritten name in a block (CG-2-4), unwritten refactor target (CG-2-5), unknown code pattern (CG-2-6), unknown API/library (CG-2-6 internet path) — every probe must refuse with a declared cause, emitted null.
+
+### §4.3 The policy (frozen)
+
+- **Generation is rule-bound composition, never sampling.** Every unit (statement, block, refactor) is composed through the landed X15 paths and validated by fresh re-decode. No gradients, weights, or next-token sampling; exact-or-refuse at the unit level — any failed component refuses the WHOLE unit, emitted null (X15's violation-law structure, carried from single statements to multi-statement blocks).
+- **Two thresholds, two roles (stated to remove the §5 diagram's ambiguity).** System-1's syntax-validation decisions act at min_z >= 6.5 and refuse below (S1's frozen bar). Composition emission — the verdict on a generated unit — requires min z >= 5.0, the landed derivation-layer verdict bar (P0/X14/S2-5). z 6.5/4.5 are disclosed diagnostics, never verdicts.
+- **Exactness is round-trip, not self-report** (P0 run-2 law, carried to CG-2-1): a composed statement is exact iff its shape passes a fresh DOUBLE re-decode AND its token kinds and register effect round-trip through X15's re-decode back to the same kinds and effect. Any mismatch is a declared-cause refusal, never a wrong.
+- **Rules live in the clay, applied at readout** (X15 as clay entries, L0/M0 law): BLOCK_CLASSES, violation classes, register-effect rules are stored as clay entries; a rule never written is never applied (D1); conclusions (token kinds, register effects, violation declarations) are derived, never stored.
+- **Cross-unit state is session-scoped** (C3 lifecycle + S2's landed problem-scoped discipline, carried to CG-2-2 block state): block-scope state is written to the session clay, erased by exact subtraction at unit end with the digest returning to H0; leak probes after erase must refuse. Domain clays stay bit-identical throughout non-writing generation.
+- **Refusal is escalation** (S1/S2 law, carried to CG-2-6): an unknown code pattern triggers discovery-on-refusal (related-code search → candidate synthesis → user validation → clay write on acceptance), or internet citation via landed X18 for APIs/libraries outside the taught X15 lexicon. **No emission ever precedes acceptance.**
+- **No guessing** (handoff §5 rule 2): a wrong answer is worse than a refusal; generation never fabricates a token kind, register effect, violation class, or API/library the clay cannot validate.
+
+### §4.4 What CG-2 will NOT measure (frozen)
+
+Fluency, style, or code quality against human or LLM benchmarks — a fluency contest is conceded by design (goal.md's 2026-10-15 amendment, mode A); this gate measures rule-bound exactness, never taste. Open-world generation beyond the taught X15 grammar (PROPOSED_THINKER Gap 3). Free-form conversation; probabilistic sampling; LLM benchmark scores (BENCHMARK.md's exit condition governs those); changes to src/clay.py.
+
+### §4.5 Runners and artifacts (named before they exist)
 
 | item | path |
 |---|---|
 | CG runner | experiments/cg2_code_gen.py (with --smoke -> results/cg2_code_gen_smoke.json) |
 | results | results/cg2_code_gen.json |
 | ledger | results/results.json :: goal_gates.CG2 |
+
+### §4.6 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-16 | section created; bars CG-2-1..CG-2-8 frozen; runner absent. | pre-registration, no runner exists yet |
+| 2026-10-16 | **Pre-runner restructuring at the owner's request (no runner exists, no data exists — GAP-10 amendments legal pre-data, logged here).** Added §4.3 policy, §4.4 will-not-measure, §4.5 runners, §4.6 amendment log (the structure §1/§2 already had). Bar text strengthened in place, **IDs unchanged**: CG-2-1's exactness defined as fresh double re-decode AND X15 round-trip (P0 run-2 law); CG-2-2 gains the compose-twice digest test and a z floor; CG-2-3 gains ≥ 1 LAW-class firing per seed (rule 9 non-vacuity); CG-2-4's runtime semantics validated by the execution path, not the surface string; CG-2-5's refactor re-validated by CG-2-1 + CG-2-4; CG-2-6 gains no-emission-before-acceptance and decline-bit-identity; CG-2-7 gains verify-by-erase-and-rewrite; CG-2-8's cue namespace expanded to the full multi-namespace allowlist per S2-8's landed reading (p0-entry:, x14-sent:, key:, l0-entry:, x18-entry: — the previous "only cg-entry: / cg-shape:" text would have flagged every legitimate source-clay read). §4.2 population added; §4.4 will-not-measure copied verbatim from NL-1's §3.5. Preamble corrected: §1/§2 have landed, only §3/§4 remain pre-registered. | owner-directed review before any runner exists; the frozen bars are the gate, and these bars had never been run |
 
 ## §5 — How System-1 / System-2 / Applications Fit Together
 
