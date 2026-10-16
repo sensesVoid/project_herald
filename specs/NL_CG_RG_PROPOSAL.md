@@ -1,6 +1,6 @@
 # SYSTEM-1 / SYSTEM-2 PROPOSAL — Generalized Deliberate Reasoning for the Clay Model
 
-Proposed capability expansion for the Clay model. All sections are **pre-registered but not yet landed**: runners named but absent at freeze, bars frozen, no data exists. Each section follows the GAP-10 pre-registration discipline (frozen before any runner exists).
+Proposed capability expansion for the Clay model. **§1 (S1) and §2 (S2) have LANDED** (2026-10-16, both ✓ PASS, 3 seeds, wrong 0 — outcome rows in each section's amendment log). **§3 (NL-1) and §4 (CG-2) are pre-registered**: runners named but absent at freeze, bars frozen, no data exists. Each section follows the GAP-10 pre-registration discipline (frozen before any runner exists; amendments legal only pre-data and logged in the section's own amendment log).
 
 ---
 
@@ -131,32 +131,67 @@ Free-form conversation; unbounded open-ended reasoning beyond taught templates; 
 
 ## §3 — NL-1 NATURAL LANGUAGE GENERATION (application of System-1 + System-2)
 
-**Status:** PRE-REGISTERED — runner experiments/nl1_nlg.py named, absent at freeze.
+**Status:** PRE-REGISTERED — runner experiments/nl1_nlg.py named, absent at freeze. Section restructured 2026-10-16 pre-runner at the owner's request (§3.7): policy, population, honest-outcome and will-not-measure subsections added, bar text strengthened in place, **bar IDs NL-1..NL-8 unchanged**.
 
-NL generation is an **application** of System-1 + System-2: System-1 parses input and retrieves facts fast; System-2 composes sentences, paragraphs, poems, books under enforced rules (grammar, meter, rhyme, paragraph structure, book hierarchy).
+NL generation is an **application** of System-1 + System-2: System-1 (S1, landed) parses input and retrieves facts fast; System-2 (S2, landed) composes sentences, paragraphs, poems, books under enforced rules (grammar, meter, rhyme, paragraph structure, book hierarchy). Every mechanism this gate needs already has a landed measurement: P0/P1 (production), X14 (comprehension round-trip), W0 (dictionary), L0 (rules-as-recipes), M0 (rules + exceptions), C3 (session lifecycle), X18 (internet retrieve-and-cite, landed `goal_gates.X18`).
 
-**Owner ruling (2026-10-16):** *produce sentences, paragraphs, poems, books accurately and rule-bound; creativity has a rule set; refusal is a discovery trigger, not a dead end.* Discovery may be supercharged by internet use exactly as X18: retrieve-and-cite, never absorb, 3–5 agreeing INDEPENDENT sources, sha256-pinned snapshot, 100% cited answers.
+**Owner ruling (2026-10-16):** *produce sentences, paragraphs, poems, books accurately and rule-bound; creativity has a rule set; refusal is a discovery trigger, not a dead end.* Discovery is supercharged by internet use exactly as X18 **as landed**: retrieve-and-cite, never absorb, 3–5 agreeing INDEPENDENT sources (identical payload hashes count as one), sha256-pinned snapshot, 100% cited answers, explicit user acceptance before any clay write.
 
-### §3.1 Bars — NL PASSES iff, on EVERY seed
+### §3.1 The policy (frozen)
+
+- **Generation is rule-bound composition, never sampling.** Every unit (sentence, paragraph, poem, chapter) is composed through the landed clay paths and validated by fresh re-decode. No gradients, weights, or next-token sampling; exact-or-refuse at the unit level — any failed component refuses the WHOLE unit, emitted null (P0's structural-refusal law, carried from single words to multi-slot structures).
+- **Two thresholds, two roles (stated to remove the §5 diagram's ambiguity).** System-1's parse/retrieve decisions act at min_z >= 6.5 and escalate below (S1's frozen bar). Composition emission — the verdict on a generated unit — requires min z >= 5.0, the landed derivation-layer verdict bar (P0/X14/S2-5). z 6.5/4.5 are disclosed diagnostics, never verdicts.
+- **Exactness is round-trip, not self-report** (P0 run-2 law, PC-SG's validator): a composed unit is exact iff its shape passes a fresh DOUBLE re-decode AND its surface string round-trips through X14 comprehension back to the same slot fills. Any mismatch is a declared-cause refusal, never a wrong.
+- **Rules live in the clay, applied at readout** (L0/M0 law): grammar, meter, rhyme, hierarchy and cohesion rules are stored as clay entries; a rule never written is never applied (D1); conclusions (surfaces, meter judgments, rhymes) are derived, never stored.
+- **Cross-unit state is session-scoped** (C3 lifecycle + S2's landed problem-scoped discipline): paragraph cohesion and character/plot state are written to the session clay, erased by exact subtraction at unit end with the digest returning to H0; leak probes after erase must refuse. Domain clays stay bit-identical throughout non-writing generation.
+- **Refusal is escalation** (S1/S2 law): an unknown word triggers discovery-on-refusal (related-concept search → candidate synthesis → user validation → clay write on acceptance), or internet citation via landed X18 for concepts outside the taught lexicon. **No emission ever precedes acceptance.**
+- **No guessing** (handoff §5 rule 2): a wrong answer is worse than a refusal; generation never fabricates a word, fact, citation, or metrical judgment the clay cannot validate.
+
+### §3.2 Population (frozen)
+
+Seeds: (1, 2, 3). Frozen unit populations per seed, all drawn by sha256 rank from the landed assets:
+
+- **Sentences**: 150 novel slot fills from P0's closed grammar (59-entry dictionary + 40 stems + 15 tense rules), fresh — none among the seed's trained 150 (PC-SG's novelty law).
+- **Paragraphs**: 30 paragraphs (topic sentence + 2–4 supporting sentences) explaining W0 dictionary facts and L0 rule conclusions (PC-FE's fact base).
+- **Poems**: 20 quatrains over a frozen W0 headword subset whose syllable count, stress pattern and rhyme class are stored as clay entries (teachable via W0's write path; rules-as-entries, L0/M0 law), **plus ≥ 2 violating candidates per seed** (meter break or rhyme break) which must refuse whole — rule 9 non-vacuity, so the poem gate can never pass by all-conforming chance.
+- **Books**: 1 book per seed, bounded as 2 chapters × 2 scenes × 2 paragraphs × NL-1-exact sentences, with ≥ 1 cross-chapter name-string reference per chapter (Gap-9) and character/plot state carried in the session clay.
+- **Never-written probes throughout (rule 9)**: unwritten word/slot fill (NL-1), unwritten fact for a paragraph claim (NL-2), unwritten meter-rule word (NL-3), unwritten character name (NL-4), unknown word (NL-5), unknown concept (NL-6) — every probe must refuse with a declared cause, emitted null.
+
+### §3.3 Bars — NL PASSES iff, on EVERY seed, on EVERY unit family
 
 | # | bar |
 |---|---|
-| **NL-1** | **Sentence synthesis**: compose a well-formed sentence from frozen meaning slots; surface exact, wrong 0, min z >= 5.0. |
-| **NL-2** | **Paragraph synthesis**: topic sentence + 2–4 supporting sentences, each clay-validated, paragraph digest bit-identical across re-render, wrong 0. |
-| **NL-3** | **Poem synthesis**: quatrain meeting frozen meter (iambic tetrameter) and rhyme (ABAB) rules stored as clay entries; any violation refuses the whole poem, wrong 0. |
-| **NL-4** | **Book/chapter synthesis**: hierarchical composition chapter → scene → paragraph → sentence; character/plot state in clay; cross-chapter references via name strings (Gap-9), wrong 0. |
-| **NL-5** | **Discovery-on-refusal**: unknown word triggers related-concept search, candidate synthesis, user validation, clay write on acceptance; never a dead-end refusal. |
-| **NL-6** | **Internet citation**: unknown concepts via X18 retrieve-and-cite; 3–5 independent sources, sha256-pinned, never absorbed; 100% cited; mirrors not extra voices. |
-| **NL-7** | **Digest bit-identity**: non-writing generation leaves clay.digest() bit-identical; an accepted discovery write changes digest only by the intended entry. |
-| **NL-8** | **Cue discipline**: every clay read logged; only nl-entry: / nl-shape: cued; 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
+| **NL-1** | **Sentence synthesis**: compose a well-formed sentence from frozen meaning slots through P0's landed compose path; exact = fresh double re-decode AND X14 surface round-trip to the same slots; wrong 0; min z >= 5.0; any unwritten or unreadable slot ingredient refuses the whole sentence, emitted null. |
+| **NL-2** | **Paragraph synthesis**: topic sentence + 2–4 supporting sentences, each NL-1-exact and clay-validated; paragraph digest bit-identical across re-render (composed twice, digests equal); wrong 0; min z >= 5.0 over the paragraph's sentence reads. |
+| **NL-3** | **Poem synthesis**: quatrain meeting frozen meter (iambic tetrameter) and rhyme (ABAB) rules stored as clay entries and applied at readout; any violation refuses the whole poem, emitted null; **≥ 1 meter-violating and ≥ 1 rhyme-violating candidate refuse per seed (rule 9)**; wrong 0. |
+| **NL-4** | **Book/chapter synthesis**: chapter → scene → paragraph → sentence hierarchy, each level clay-validated; character/plot state written to the **session clay** under C3's lifecycle — session digest returns H0 at book end, leak probes refuse — leaving domain clays bit-identical; cross-chapter references via name strings only (Gap-9), 0 non-string hops; wrong 0. |
+| **NL-5** | **Discovery-on-refusal**: unknown word → related-concept search → candidate synthesis → user validation → clay write on acceptance; **no emission before acceptance**; decline leaves the digest bit-identical; never a dead-end refusal — every unknown resolves to taught knowledge or a cited answer. |
+| **NL-6** | **Internet citation**: unknown concepts via X18 **as landed** (`goal_gates.X18`): retrieve-and-cite, never absorb; 3–5 independent sources (identical payload hashes count as one — mirrors are not extra voices); sha256-pinned snapshot; 100% cited; auto-learning forbidden. |
+| **NL-7** | **Digest bit-identity**: non-writing generation (NL-1..NL-3) leaves clay.digest() bit-identical; session-clay state (NL-4) erases to H0 at unit end; an accepted discovery write (NL-5/NL-6 admission) changes digest only by the intended entry, verified by erase-and-rewrite. |
+| **NL-8** | **Cue discipline**: every clay read logged; the NL clay cues only nl-entry: / nl-shape:; each source clay only its own frozen prefixes (p0-entry:, x14-sent:, key:, l0-entry:, x18-entry: — S2-8's landed multi-namespace reading); 0 cue-namespace violations; 0 non-string hops across clay boundaries. |
 
-### §3.2 Runners and artifacts (named before they exist)
+### §3.4 Honest-outcome rules
+
+A wrong emission is published data and fails the gate outright (none expected — wrong 0 is a bar). Generation slower than a direct clay read is recorded as measured, never claimed (S1-4 precedent; latency published per unit family). Discovery requires explicit user acceptance before any clay write; auto-learning from the internet is forbidden (X18's no-absorption law). No z, seed, population, or grid change after data exists; the full population is checked, never a sample (derivation §25.2 carry). Ledger: results/results.json :: goal_gates.NL1.
+
+### §3.5 What NL-1 will NOT measure (frozen)
+
+Fluency, creativity or style quality against humans or LLMs — a fluency contest is conceded by design (goal.md's 2026-10-15 amendment, mode A); this gate measures rule-bound exactness, never taste. Open-world generation beyond the taught lexicon and grammar (PROPOSED_THINKER Gap 3). Free-form conversation; probabilistic sampling; LLM benchmark scores (BENCHMARK.md's exit condition governs those); changes to src/clay.py.
+
+### §3.6 Runners and artifacts (named before they exist)
 
 | item | path |
 |---|---|
 | NL runner | experiments/nl1_nlg.py (with --smoke -> results/nl1_nlg_smoke.json) |
 | results | results/nl1_nlg.json |
 | ledger | results/results.json :: goal_gates.NL1 |
+
+### §3.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-16 | section created; bars NL-1..NL-8 frozen; runner absent. | pre-registration, no runner exists yet |
+| 2026-10-16 | **Pre-runner restructuring at the owner's request (no runner exists, no data exists — GAP-10 amendments legal pre-data, logged here).** Added §3.1 policy, §3.2 population, §3.4 honest-outcome, §3.5 will-not-measure, §3.7 amendment log (the structure §1/§2 already had). Bar text strengthened in place, **IDs unchanged**: NL-1's exactness defined as the landed double re-decode + X14 round-trip (P0 run-2 law); NL-2 gains the compose-twice digest test and a z floor; NL-3 gains ≥ 1 violating candidate per seed (rule 9 non-vacuity — an all-conforming poem population would have passed vacuously); NL-4's character/plot state moved to the session clay under C3 (resolving its conflict with NL-7's bit-identity law) with session-erase-to-H0 and Gap-9 handoff spelled out; NL-5 gains no-emission-before-acceptance and decline-bit-identity; NL-6 pinned to X18 **as landed** (payload-hash independence) rather than a pattern; NL-7 gains the session-erase clause; NL-8's cue namespace expanded to the full multi-namespace allowlist per S2-8's landed reading (the previous "only nl-entry:/nl-shape:" text would have flagged every legitimate P0/X14/W0/L0/X18 read). Preamble corrected: §1/§2 have landed, only §3/§4 remain pre-registered. | owner-directed review before any runner exists; the frozen bars are the gate, and these bars had never been run |
 
 ## §4 — CG-2 CODE GENERATION (application of System-1 + System-2)
 
