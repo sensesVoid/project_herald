@@ -505,7 +505,7 @@ A0's bar in derivation.md, then writing its runner.
 
 ---
 
-## 7. Pending tasks checklist (snapshot 2026-10-14, after X1–X6 + the \u00a76 ruling pass)
+## 7. Pending tasks checklist (snapshot 2026-10-14, after X1–X6 + the §6 ruling pass)
 
 Single list of everything still open or deferred, with its state. Landed
 gates are NOT listed; boxes in `clay.md` with `[x]` and every ledger
