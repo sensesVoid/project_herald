@@ -1,399 +1,1472 @@
 {
  "gate": "S2",
  "namespace": "goal_gates",
- "spec": "derivation.md section 2 (bars S2-1..S2-8)",
+ "spec": "NL_CG_RG_PROPOSAL.md section 2 (bars S2-1..S2-8, frozen 2026-10-16)",
  "date": "2026-10-16",
  "smoke": true,
+ "checks": [
+  [
+   "language: >= 1 problem (rule 9)",
+   true
+  ],
+  [
+   "language: >= 1 exact",
+   true
+  ],
+  [
+   "math: >= 1 problem (rule 9)",
+   true
+  ],
+  [
+   "math: >= 1 exact",
+   true
+  ],
+  [
+   "facts: >= 1 problem (rule 9)",
+   true
+  ],
+  [
+   "facts: >= 1 exact",
+   true
+  ],
+  [
+   "code: >= 1 problem (rule 9)",
+   true
+  ],
+  [
+   "code: >= 1 exact",
+   true
+  ],
+  [
+   "backtracking instance exists (math+code)",
+   true
+  ],
+  [
+   "tie instance exists",
+   true
+  ],
+  [
+   "selected instance exists",
+   true
+  ],
+  [
+   "discovery accept + decline both ran",
+   true
+  ],
+  [
+   "probe language: never-written refused (rule 9)",
+   true
+  ],
+  [
+   "probe math: never-written refused (rule 9)",
+   true
+  ],
+  [
+   "probe facts: never-written refused (rule 9)",
+   true
+  ],
+  [
+   "probe code: never-written refused (rule 9)",
+   true
+  ],
+  [
+   "0 non-string hops",
+   true
+  ],
+  [
+   "cue namespaces clean (s2 + domain + x14 + x15)",
+   true
+  ],
+  [
+   "wrong 0",
+   true
+  ],
+  [
+   "declared causes only",
+   true
+  ],
+  [
+   "bar S2-1_problem_decomposition",
+   true
+  ],
+  [
+   "bar S2-2_deliberative_derivation",
+   true
+  ],
+  [
+   "bar S2-3_backtracking",
+   true
+  ],
+  [
+   "bar S2-4_candidate_comparison",
+   true
+  ],
+  [
+   "bar S2-5_final_answer_derivation",
+   true
+  ],
+  [
+   "bar S2-6_discovery_on_refusal",
+   true
+  ],
+  [
+   "bar S2-7_digest_bit_identity",
+   true
+  ],
+  [
+   "bar S2-8_cue_discipline",
+   true
+  ]
+ ],
  "bars": {
-  "S2-1_wrong0": true,
-  "S2-2_domain_general": true,
-  "S2-3_problem_decomposition": true,
-  "S2-4_deliberative_derivation": true,
-  "S2-5_backtracking": true,
-  "S2-6_candidate_comparison": true,
-  "S2-7_final_answer": true,
+  "S2-1_problem_decomposition": true,
+  "S2-2_deliberative_derivation": true,
+  "S2-3_backtracking": true,
+  "S2-4_candidate_comparison": true,
+  "S2-5_final_answer_derivation": true,
+  "S2-6_discovery_on_refusal": true,
+  "S2-7_digest_bit_identity": true,
   "S2-8_cue_discipline": true
  },
- "pass": true,
+ "evidence": {
+  "wrong_n": 0,
+  "refused_n": 4,
+  "exact_n": 20,
+  "unjustified_emission_n": 0,
+  "undeclared_causes": [],
+  "coverage_all_domains": true,
+  "backtracks": [
+   {
+    "seed": 1,
+    "id": "ma-two0",
+    "dead_end_cause": "decode",
+    "dead_end_refused": true,
+    "restored": true,
+    "mc_unchanged": true,
+    "new_path_exact": true
+   },
+   {
+    "seed": 1,
+    "id": "co-copy1",
+    "dead_end_cause": "unbound_name",
+    "dead_end_refused": true,
+    "restored": true,
+    "mc_unchanged": true,
+    "new_path_exact": true
+   }
+  ],
+  "candidates_n": 21,
+  "ties_per_seed": [
+   true
+  ],
+  "selected_per_seed": [
+   true
+  ],
+  "exact_by_domain": {
+   "language": 6,
+   "math": 4,
+   "facts": 6,
+   "code": 3
+  },
+  "discovery": [
+   {
+    "id": "disc-leaf_9999",
+    "status": "exact",
+    "verdict": "accept",
+    "emitted": [
+     "top_0",
+     "top_1",
+     "top_2"
+    ]
+   },
+   {
+    "id": "disc-leaf_8888",
+    "status": "refused",
+    "verdict": "decline",
+    "emitted": null
+   }
+  ],
+  "probes_never_written_refused_per_domain": {
+   "language": true,
+   "math": true,
+   "facts": true,
+   "code": true
+  },
+  "probes_n": 8,
+  "session_restored_all_problems": true,
+  "cue": [
+   {
+    "s2_cues": 119,
+    "domain_cues": 63,
+    "x2_cues": 143,
+    "s2_namespace_violations": 0,
+    "domain_namespace_violations": 0,
+    "x14": {
+     "cues": 108,
+     "namespace_violations": 0,
+     "sealed_cues": 0
+    },
+    "x15": {
+     "cues": 145,
+     "namespace_violations": 0
+    }
+   }
+  ],
+  "hops": [
+   {
+    "n": 81,
+    "non_string": 0
+   }
+  ]
+ },
  "per_seed": [
   {
    "seed": 1,
-   "dims": {
-    "language": [
-     {
-      "id": "lc-0-chain",
-      "domain": "language",
-      "status": "refused",
-      "cause": "unwritten_sentence",
-      "emitted": null,
-      "min_z": null,
-      "ms": 212.25,
-      "reads": 0,
-      "cue_log_delta": 0
+   "problems": [
+    {
+     "id": "lc-chain0",
+     "domain": "language",
+     "pid": "p0",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "stem_0",
+      "that"
+     ],
+     "gold": [
+      "stem_0",
+      "that"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "shape_route",
+       "z": 76.480675,
+       "answer": "stem_0"
+      },
+      {
+       "tag": "dict_route",
+       "z": 39.029518,
+       "answer": "stem_0"
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 39.029518,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1339.8,
+     "selected": "shape_route",
+     "session_restored": true
+    },
+    {
+     "id": "lc-chain1",
+     "domain": "language",
+     "pid": "p1",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "stem_0",
+      "that"
+     ],
+     "gold": [
+      "stem_0",
+      "that"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "shape_route",
+       "z": 61.746353,
+       "answer": "stem_0"
+      },
+      {
+       "tag": "dict_route",
+       "z": 39.029518,
+       "answer": "stem_0"
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 39.029518,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1325.0,
+     "selected": "shape_route",
+     "session_restored": true
+    },
+    {
+     "id": "lc-chain2",
+     "domain": "language",
+     "pid": "p2",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "stem_1",
+      "the"
+     ],
+     "gold": [
+      "stem_1",
+      "the"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "shape_route",
+       "z": 47.79493,
+       "answer": "stem_1"
+      },
+      {
+       "tag": "dict_route",
+       "z": 36.138218,
+       "answer": "stem_1"
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 36.138218,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1293.6,
+     "selected": "shape_route",
+     "session_restored": true
+    },
+    {
+     "id": "lc-chain3",
+     "domain": "language",
+     "pid": "p3",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "stem_1",
+      "that"
+     ],
+     "gold": [
+      "stem_1",
+      "that"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "shape_route",
+       "z": 42.730721,
+       "answer": "stem_1"
+      },
+      {
+       "tag": "dict_route",
+       "z": 36.138218,
+       "answer": "stem_1"
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 36.138218,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1293.6,
+     "selected": "shape_route",
+     "session_restored": true
+    },
+    {
+     "id": "lc-chain4",
+     "domain": "language",
+     "pid": "p4",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "stem_1",
+      "the"
+     ],
+     "gold": [
+      "stem_1",
+      "the"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "shape_route",
+       "z": 34.88839,
+       "answer": "stem_1"
+      },
+      {
+       "tag": "dict_route",
+       "z": 36.138218,
+       "answer": "stem_1"
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 34.88839,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1299.3,
+     "selected": "dict_route",
+     "session_restored": true
+    },
+    {
+     "id": "lc-chain5",
+     "domain": "language",
+     "pid": "p5",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "stem_10",
+      "this"
+     ],
+     "gold": [
+      "stem_10",
+      "this"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "shape_route",
+       "z": 34.336426,
+       "answer": "stem_10"
+      },
+      {
+       "tag": "dict_route",
+       "z": 32.777397,
+       "answer": "stem_10"
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 32.777397,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1331.5,
+     "selected": "shape_route",
+     "session_restored": true
+    },
+    {
+     "id": "ma-multi0",
+     "domain": "math",
+     "pid": "p100",
+     "phase": "reasoning",
+     "status": "refused",
+     "cause": "candidate_tie",
+     "emitted": null,
+     "gold": null,
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 0,
+     "steps_verified": null,
+     "chain_rerun_equal": null,
+     "candidates": [
+      {
+       "tag": "route_as_written",
+       "z": 21.814325,
+       "answer": "15"
+      },
+      {
+       "tag": "route_commuted",
+       "z": 21.814325,
+       "answer": "15"
+      }
+     ],
+     "selection": "tie_refused",
+     "premises_validated": false,
+     "final_z": null,
+     "restored": true,
+     "mc_unchanged": true,
+     "elapsed_ms": 160.7,
+     "session_restored": true
+    },
+    {
+     "id": "ma-multi1",
+     "domain": "math",
+     "pid": "p101",
+     "phase": "reasoning",
+     "status": "refused",
+     "cause": "candidate_tie",
+     "emitted": null,
+     "gold": null,
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 0,
+     "steps_verified": null,
+     "chain_rerun_equal": null,
+     "candidates": [
+      {
+       "tag": "route_as_written",
+       "z": 20.741238,
+       "answer": "156"
+      },
+      {
+       "tag": "route_commuted",
+       "z": 20.741238,
+       "answer": "156"
+      }
+     ],
+     "selection": "tie_refused",
+     "premises_validated": false,
+     "final_z": null,
+     "restored": true,
+     "mc_unchanged": true,
+     "elapsed_ms": 172.4,
+     "session_restored": true
+    },
+    {
+     "id": "ma-multi2",
+     "domain": "math",
+     "pid": "p102",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": "16",
+     "gold": "16",
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "staged_derivation",
+       "z": 20.741238,
+       "answer": "16"
+      },
+      {
+       "tag": "direct_lookup",
+       "z": 2.492841,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 20.741238,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 576.9,
+     "selected": "staged_derivation",
+     "session_restored": true
+    },
+    {
+     "id": "ma-multi3",
+     "domain": "math",
+     "pid": "p103",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": "87",
+     "gold": "87",
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "staged_derivation",
+       "z": 21.437531,
+       "answer": "87"
+      },
+      {
+       "tag": "direct_lookup",
+       "z": 2.202637,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 21.437531,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 587.8,
+     "selected": "staged_derivation",
+     "session_restored": true
+    },
+    {
+     "id": "ma-two0",
+     "domain": "math",
+     "pid": "p104",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": "85",
+     "gold": "85",
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "staged_derivation",
+       "z": 21.437531,
+       "answer": "85"
+      },
+      {
+       "tag": "direct_lookup",
+       "z": 2.354319,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 21.437531,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 632.1,
+     "backtrack": {
+      "dead_end_cause": "decode",
+      "dead_end_refused": true,
+      "restored": true,
+      "mc_unchanged": true
      },
-     {
-      "id": "lc-1-chain",
-      "domain": "language",
-      "status": "refused",
-      "cause": "unwritten_sentence",
-      "emitted": null,
-      "min_z": null,
-      "ms": 196.29,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "lc-2-chain",
-      "domain": "language",
-      "status": "refused",
-      "cause": "unwritten_sentence",
-      "emitted": null,
-      "min_z": null,
-      "ms": 208.34,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "lc-3-chain",
-      "domain": "language",
-      "status": "refused",
-      "cause": "unwritten_sentence",
-      "emitted": null,
-      "min_z": null,
-      "ms": 185.35,
-      "reads": 0,
-      "cue_log_delta": 0
-     }
-    ],
-    "math": [
-     {
-      "id": "ma-arith",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "375",
-      "min_z": 21.775,
-      "ms": 36.37,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-arith",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "14069",
-      "min_z": 21.775,
-      "ms": 25.97,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-arith",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "-12356",
-      "min_z": 22.021,
-      "ms": 31.34,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-arith",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "1068",
-      "min_z": 20.741,
-      "ms": 29.19,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-alg",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "144",
-      "min_z": 21.438,
-      "ms": 143.75,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-alg",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "8083",
-      "min_z": 20.741,
-      "ms": 156.94,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-alg",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "110",
-      "min_z": 21.775,
-      "ms": 123.7,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-alg",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "160",
-      "min_z": 21.438,
-      "ms": 132.71,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-calc",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "518",
-      "min_z": 21.775,
-      "ms": 129.42,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-calc",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "424",
-      "min_z": 21.775,
-      "ms": 151.48,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-calc",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "2423",
-      "min_z": 20.741,
-      "ms": 131.6,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "ma-calc",
-      "domain": "math",
-      "status": "exact",
-      "cause": "",
-      "emitted": "1076",
-      "min_z": 21.775,
-      "ms": 123.87,
-      "reads": 0,
-      "cue_log_delta": 0
-     }
-    ],
-    "facts": [
-     {
-      "id": "fe-leaf_0",
-      "domain": "facts",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "leaf": "leaf_0",
-       "tops": [
+     "selected": "staged_derivation",
+     "session_restored": true
+    },
+    {
+     "id": "ma-two1",
+     "domain": "math",
+     "pid": "p105",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": "56",
+     "gold": "56",
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "staged_derivation",
+       "z": 20.741238,
+       "answer": "56"
+      },
+      {
+       "tag": "direct_lookup",
+       "z": 2.122009,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 20.741238,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 580.8,
+     "selected": "staged_derivation",
+     "session_restored": true
+    },
+    {
+     "id": "fe-leaf_0",
+     "domain": "facts",
+     "pid": "p200",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "gold": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "composition",
+       "z": 34.541214,
+       "answer": [
         "top_0",
         "top_1",
         "top_2"
        ]
       },
-      "min_z": 32.374,
-      "ms": 54.91,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "fe-leaf_1",
-      "domain": "facts",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "leaf": "leaf_1",
-       "tops": [
+      {
+       "tag": "direct_conclusion_record",
+       "z": 2.351027,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 34.541214,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 653.8,
+     "chain_kind": "tops",
+     "selected": "composition",
+     "session_restored": true
+    },
+    {
+     "id": "fe-leaf_1",
+     "domain": "facts",
+     "pid": "p201",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "prop_0",
+      "prop_1",
+      "prop_5"
+     ],
+     "gold": [
+      "prop_0",
+      "prop_1",
+      "prop_5"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "composition",
+       "z": 32.374496,
+       "answer": [
+        "prop_0",
+        "prop_1",
+        "prop_5"
+       ]
+      },
+      {
+       "tag": "direct_conclusion_record",
+       "z": 2.318996,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 32.374496,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 649.8,
+     "chain_kind": "props",
+     "selected": "composition",
+     "session_restored": true
+    },
+    {
+     "id": "fe-leaf_2",
+     "domain": "facts",
+     "pid": "p202",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "gold": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "composition",
+       "z": 34.541214,
+       "answer": [
         "top_0",
         "top_1",
         "top_2"
        ]
       },
-      "min_z": 32.374,
-      "ms": 54.04,
-      "reads": 0,
-      "cue_log_delta": 0
-     },
-     {
-      "id": "fe-leaf_2",
-      "domain": "facts",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "leaf": "leaf_2",
-       "tops": [
+      {
+       "tag": "direct_conclusion_record",
+       "z": 2.620931,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 34.541214,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 646.4,
+     "chain_kind": "tops",
+     "selected": "composition",
+     "session_restored": true
+    },
+    {
+     "id": "fe-leaf_3",
+     "domain": "facts",
+     "pid": "p203",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "prop_0",
+      "prop_1",
+      "prop_5"
+     ],
+     "gold": [
+      "prop_0",
+      "prop_1",
+      "prop_5"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "composition",
+       "z": 32.374496,
+       "answer": [
+        "prop_0",
+        "prop_1",
+        "prop_5"
+       ]
+      },
+      {
+       "tag": "direct_conclusion_record",
+       "z": 1.583525,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 32.374496,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 654.5,
+     "chain_kind": "props",
+     "selected": "composition",
+     "session_restored": true
+    },
+    {
+     "id": "fe-leaf_4",
+     "domain": "facts",
+     "pid": "p204",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "gold": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "composition",
+       "z": 35.289822,
+       "answer": [
         "top_0",
         "top_1",
         "top_2"
        ]
       },
-      "min_z": 32.374,
-      "ms": 53.35,
-      "reads": 0,
-      "cue_log_delta": 0
+      {
+       "tag": "direct_conclusion_record",
+       "z": 1.980849,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 35.289822,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 652.9,
+     "chain_kind": "tops",
+     "selected": "composition",
+     "session_restored": true
+    },
+    {
+     "id": "fe-leaf_5",
+     "domain": "facts",
+     "pid": "p205",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "prop_2",
+      "prop_3",
+      "prop_5"
+     ],
+     "gold": [
+      "prop_2",
+      "prop_3",
+      "prop_5"
+     ],
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "composition",
+       "z": 29.650194,
+       "answer": [
+        "prop_2",
+        "prop_3",
+        "prop_5"
+       ]
+      },
+      {
+       "tag": "direct_conclusion_record",
+       "z": 2.123542,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 29.650194,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 656.8,
+     "chain_kind": "props",
+     "selected": "composition",
+     "session_restored": true
+    },
+    {
+     "id": "co-literal0",
+     "domain": "code",
+     "pid": "p300",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": {
+      "y": 3
      },
-     {
-      "id": "fe-leaf_3",
-      "domain": "facts",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "leaf": "leaf_3",
-       "tops": [
+     "gold": {
+      "y": 3
+     },
+     "subs": 1,
+     "subs_validated": 1,
+     "decompose_rerun_equal": true,
+     "steps_written": 1,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "executed_trace",
+       "z": 21.407665,
+       "answer": {
+        "y": 3
+       }
+      },
+      {
+       "tag": "direct_register_cue",
+       "z": 2.46155,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 21.407665,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 488.8,
+     "trace_kind": "literal",
+     "selected": "executed_trace",
+     "session_restored": true
+    },
+    {
+     "id": "co-copy1",
+     "domain": "code",
+     "pid": "p301",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     "gold": {
+      "y": 1,
+      "z": 1,
+      "x": 1
+     },
+     "subs": 3,
+     "subs_validated": 3,
+     "decompose_rerun_equal": true,
+     "steps_written": 3,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "executed_trace",
+       "z": 20.863369,
+       "answer": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+       }
+      },
+      {
+       "tag": "direct_register_cue",
+       "z": 2.638267,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 20.863369,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 1579.6,
+     "trace_kind": "copy",
+     "backtrack": {
+      "dead_end_cause": "unbound_name",
+      "dead_end_refused": true,
+      "restored": true,
+      "mc_unchanged": true
+     },
+     "selected": "executed_trace",
+     "session_restored": true
+    },
+    {
+     "id": "co-unbound2",
+     "domain": "code",
+     "pid": "p302",
+     "phase": "reasoning",
+     "status": "refused",
+     "cause": "unbound_name",
+     "emitted": null,
+     "gold": null,
+     "subs": 1,
+     "subs_validated": 1,
+     "decompose_rerun_equal": true,
+     "steps_written": 0,
+     "steps_verified": null,
+     "chain_rerun_equal": null,
+     "candidates": [],
+     "selection": "single",
+     "premises_validated": false,
+     "final_z": null,
+     "restored": true,
+     "mc_unchanged": true,
+     "elapsed_ms": 154.1,
+     "trace_kind": "unbound",
+     "session_restored": true
+    },
+    {
+     "id": "co-last_wins3",
+     "domain": "code",
+     "pid": "p303",
+     "phase": "reasoning",
+     "status": "exact",
+     "cause": "",
+     "emitted": {
+      "total": 9
+     },
+     "gold": {
+      "total": 9
+     },
+     "subs": 2,
+     "subs_validated": 2,
+     "decompose_rerun_equal": true,
+     "steps_written": 2,
+     "steps_verified": true,
+     "chain_rerun_equal": true,
+     "candidates": [
+      {
+       "tag": "executed_trace",
+       "z": 21.324181,
+       "answer": {
+        "total": 9
+       }
+      },
+      {
+       "tag": "direct_register_cue",
+       "z": 2.46155,
+       "answer": null
+      }
+     ],
+     "selection": "selected",
+     "premises_validated": true,
+     "final_z": 21.324181,
+     "restored": null,
+     "mc_unchanged": true,
+     "elapsed_ms": 793.3,
+     "trace_kind": "last_wins",
+     "selected": "executed_trace",
+     "session_restored": true
+    },
+    {
+     "id": "disc-leaf_9999",
+     "domain": "discovery",
+     "pid": "p400",
+     "phase": "discovery",
+     "status": "exact",
+     "cause": "",
+     "emitted": [
+      "top_0",
+      "top_1",
+      "top_2"
+     ],
+     "gold": null,
+     "subs": 0,
+     "subs_validated": 0,
+     "decompose_rerun_equal": null,
+     "steps_written": 0,
+     "steps_verified": null,
+     "chain_rerun_equal": null,
+     "candidates": [],
+     "selection": "single",
+     "premises_validated": false,
+     "final_z": 34.650539,
+     "restored": null,
+     "mc_unchanged": null,
+     "elapsed_ms": 79.5,
+     "user_validation": "accept",
+     "stages": [
+      {
+       "stage": "unknown_probe",
+       "refused": true,
+       "evidence_z": 2.233293
+      },
+      {
+       "stage": "related_search",
+       "tried": [
+        {
+         "cand": "leaf_9",
+         "resolved": true,
+         "z": 43.14748
+        }
+       ]
+      },
+      {
+       "stage": "candidate_derivation",
+       "related": "leaf_9",
+       "candidate": [
         "top_0",
         "top_1",
         "top_2"
+       ],
+       "candidate_z": 35.56329,
+       "emitted": null
+      },
+      {
+       "stage": "user_validation",
+       "verdict": "accept",
+       "wrote": true,
+       "digests": {
+        "pre": "9707d62d8591c08d87dbdd64e096c9441ebc435ccce9b3e29acfd0d0caa0f89e",
+        "post_write": "0444b97231105f6ec5514b8e0dbdc0de3aa67c55239122417aef7600c8391f0d",
+        "post_erase": "9707d62d8591c08d87dbdd64e096c9441ebc435ccce9b3e29acfd0d0caa0f89e",
+        "post_rewrite": "0444b97231105f6ec5514b8e0dbdc0de3aa67c55239122417aef7600c8391f0d"
+       },
+       "only_intended_entry": true
+      },
+      {
+       "stage": "post_accept_validation",
+       "conclusion": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ],
+       "matches_candidate": true,
+       "link_reads_back": true
+      }
+     ],
+     "digest_only_intended_entry": true,
+     "session_restored": true
+    },
+    {
+     "id": "disc-leaf_8888",
+     "domain": "discovery",
+     "pid": "p401",
+     "phase": "discovery",
+     "status": "refused",
+     "cause": "unwritten_concept",
+     "emitted": null,
+     "gold": null,
+     "subs": 0,
+     "subs_validated": 0,
+     "decompose_rerun_equal": null,
+     "steps_written": 0,
+     "steps_verified": null,
+     "chain_rerun_equal": null,
+     "candidates": [],
+     "selection": "single",
+     "premises_validated": false,
+     "final_z": null,
+     "restored": true,
+     "mc_unchanged": true,
+     "elapsed_ms": 48.0,
+     "user_validation": "decline",
+     "stages": [
+      {
+       "stage": "unknown_probe",
+       "refused": true,
+       "evidence_z": 2.699761
+      },
+      {
+       "stage": "related_search",
+       "tried": [
+        {
+         "cand": "leaf_8",
+         "resolved": true,
+         "z": 33.022751
+        }
        ]
       },
-      "min_z": 32.374,
-      "ms": 55.39,
-      "reads": 0,
-      "cue_log_delta": 0
-     }
-    ],
-    "code": [
-     {
-      "id": "co-env-0",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "y": 3
+      {
+       "stage": "candidate_derivation",
+       "related": "leaf_8",
+       "candidate": [
+        "top_0",
+        "top_1",
+        "top_2"
+       ],
+       "candidate_z": 34.650539,
+       "emitted": null
       },
-      "min_z": 21.408,
-      "ms": 52.74,
-      "reads": 9,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-env-1",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "total": 0
+      {
+       "stage": "user_validation",
+       "verdict": "decline",
+       "wrote": false,
+       "still_refused": true,
+       "digest_identical": true
+      }
+     ],
+     "digest_bit_identity": true,
+     "session_restored": true
+    }
+   ],
+   "probes": [
+    {
+     "domain": "language",
+     "what": "unwritten_sid_qa",
+     "refused": true,
+     "cause": "unwritten_sentence"
+    },
+    {
+     "domain": "math",
+     "what": "direct_lookup_unstored_answer",
+     "refused": true,
+     "z": 2.492841
+    },
+    {
+     "domain": "math",
+     "what": "unstored_literal",
+     "refused": true,
+     "cause": "decode",
+     "z": 2.647849
+    },
+    {
+     "domain": "facts",
+     "what": "never_written_conclusion_record",
+     "refused": true,
+     "z": 2.351027
+    },
+    {
+     "domain": "code",
+     "what": "unwritten_register_slot",
+     "refused": true,
+     "z": 2.46155
+    },
+    {
+     "domain": "code",
+     "what": "use_before_declare",
+     "refused": true,
+     "cause": "unbound_name"
+    },
+    {
+     "domain": "discovery",
+     "what": "unknown_concept:leaf_9999",
+     "refused": true,
+     "z": 2.233293
+    },
+    {
+     "domain": "discovery",
+     "what": "unknown_concept:leaf_8888",
+     "refused": true,
+     "z": 2.699761
+    }
+   ],
+   "domains": {
+    "language": {
+     "probes": [
+      {
+       "domain": "language",
+       "what": "unwritten_sid_qa",
+       "refused": true,
+       "cause": "unwritten_sentence"
+      }
+     ],
+     "cues": 108,
+     "pairs": 6
+    },
+    "math": {
+     "probes": [
+      {
+       "domain": "math",
+       "what": "direct_lookup_unstored_answer",
+       "refused": true,
+       "z": 2.492841
       },
-      "min_z": 21.408,
-      "ms": 50.02,
-      "reads": 9,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-env-2",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "n": 0
+      {
+       "domain": "math",
+       "what": "unstored_literal",
+       "refused": true,
+       "cause": "decode",
+       "z": 2.647849
+      }
+     ],
+     "cues": 143,
+     "problems": 6
+    },
+    "facts": {
+     "probes": [
+      {
+       "domain": "facts",
+       "what": "never_written_conclusion_record",
+       "refused": true,
+       "z": 2.351027
+      }
+     ],
+     "cues": 54
+    },
+    "code": {
+     "probes": [
+      {
+       "domain": "code",
+       "what": "unwritten_register_slot",
+       "refused": true,
+       "z": 2.46155
       },
-      "min_z": 21.408,
-      "ms": 45.22,
-      "reads": 9,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-env-3",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "z": 7
+      {
+       "domain": "code",
+       "what": "use_before_declare",
+       "refused": true,
+       "cause": "unbound_name"
+      }
+     ],
+     "cues": 145,
+     "traces": 4
+    },
+    "discovery": {
+     "probes": [
+      {
+       "domain": "discovery",
+       "what": "unknown_concept:leaf_9999",
+       "refused": true,
+       "z": 2.233293
       },
-      "min_z": 21.408,
-      "ms": 48.11,
-      "reads": 9,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-debug-bug-0",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "class": "BAD_MISSING_OPERAND",
-       "line": 1,
-       "want": "BAD_MISSING_OPERAND",
-       "want_line": 1
-      },
-      "min_z": 21.12,
-      "ms": 142.88,
-      "reads": 0,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-debug-bug-1",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "class": "BAD_MISSING_OPERAND",
-       "line": 1,
-       "want": "BAD_MISSING_OPERAND",
-       "want_line": 1
-      },
-      "min_z": 21.12,
-      "ms": 136.76,
-      "reads": 0,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-debug-bug-2",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "class": "BAD_MISSING_OPERAND",
-       "line": 1,
-       "want": "BAD_MISSING_OPERAND",
-       "want_line": 1
-      },
-      "min_z": 21.408,
-      "ms": 139.59,
-      "reads": 0,
-      "cue_log_delta": 76
-     },
-     {
-      "id": "co-debug-bug-3",
-      "domain": "code",
-      "status": "exact",
-      "cause": "",
-      "emitted": {
-       "class": "BAD_MISSING_OPERAND",
-       "line": 1,
-       "want": "BAD_MISSING_OPERAND",
-       "want_line": 1
-      },
-      "min_z": 21.12,
-      "ms": 140.23,
-      "reads": 0,
-      "cue_log_delta": 76
-     }
-    ]
+      {
+       "domain": "discovery",
+       "what": "unknown_concept:leaf_8888",
+       "refused": true,
+       "z": 2.699761
+      }
+     ],
+     "accepted_n": 1,
+     "lc_restorable_to_base": true
+    }
    },
-   "elapsed_s": 5.9
+   "cue_discipline": {
+    "s2_cues": 119,
+    "domain_cues": 63,
+    "x2_cues": 143,
+    "s2_namespace_violations": 0,
+    "domain_namespace_violations": 0,
+    "x14": {
+     "cues": 108,
+     "namespace_violations": 0,
+     "sealed_cues": 0
+    },
+    "x15": {
+     "cues": 145,
+     "namespace_violations": 0
+    }
+   },
+   "digests": {
+    "start": {
+     "x14_mc": "d82b43c778802a44f63f9cc301a10a7c5d0f0a2e3921308ed3c9cb06e2d27f7c",
+     "x2_mc": "d462f0dc8a9aec9913ec3b63a33bc7b291403a32379cd77c1851526dae29f8cc",
+     "x15_mc": "bc5a3d30bd1588af3c72b377feb9a6541e037d9d48c0fd4d3fddc19edbb366e6",
+     "l0_lc": "9707d62d8591c08d87dbdd64e096c9441ebc435ccce9b3e29acfd0d0caa0f89e"
+    },
+    "end": {
+     "x14_mc": "d82b43c778802a44f63f9cc301a10a7c5d0f0a2e3921308ed3c9cb06e2d27f7c",
+     "x2_mc": "d462f0dc8a9aec9913ec3b63a33bc7b291403a32379cd77c1851526dae29f8cc",
+     "x15_mc": "bc5a3d30bd1588af3c72b377feb9a6541e037d9d48c0fd4d3fddc19edbb366e6",
+     "l0_lc": "0444b97231105f6ec5514b8e0dbdc0de3aa67c55239122417aef7600c8391f0d"
+    },
+    "main_clays_unchanged": true,
+    "lc_restorable_to_base": true
+   },
+   "hops": {
+    "n": 81,
+    "non_string": 0
+   },
+   "elapsed_s": 23.6
   }
  ],
- "elapsed_s": 5.9
+ "elapsed_s": 23.6,
+ "all_pass": true
 }

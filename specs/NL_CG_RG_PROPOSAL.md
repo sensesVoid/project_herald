@@ -61,7 +61,10 @@ Multi-step reasoning (that is System-2); free-form conversation; probabilistic s
 
 | date | change | why |
 |---|---|---|
-| 2026-10-16 | section created. Owner ruling: System-1 is Clay's z-threshold decode, domain-general across language/math/facts/code. Bars S1-1..S1-6 frozen; runner absent. | pre-registration, no runner exists yet |## §2 — SYSTEM-2: DELIBERATE MULTI-STEP REASONING (domain-general)
+| 2026-10-16 | section created. Owner ruling: System-1 is Clay's z-threshold decode, domain-general across language/math/facts/code. Bars S1-1..S1-6 frozen; runner absent. | pre-registration, no runner exists yet |
+| 2026-10-16 | LANDED: \✓ PASS, all six bars, 3 seeds (`experiments/s1_decision.py`, `results/s1_decision.json`, exit 0, 336.7 s; smoke 24/24; ledger `goal_gates.S1`). 3,288 answered (1,096/seed), 9 z-refusals + 36 structural refusals, every cause declared, emitted null, **wrong 0**; per-seed exact language 150 / math 70 / facts 800 / code 76; latency published per \§1.4 \— language median 333.2 ms, math 59.6, facts 42.3, code 50.8 against X17 arm A 35\–38.6 / arm B 72.4\–85.5 ms (slower language recorded as measured, never claimed); digest bit-identity 0 violations; cue-namespace violations 0. | first verdict; bars unchanged from freeze |
+
+## §2 — SYSTEM-2: DELIBERATE MULTI-STEP REASONING (domain-general)
 
 **Status:** PRE-REGISTERED — runner experiments/s2_think.py named, absent at freeze.
 
@@ -121,7 +124,12 @@ Free-form conversation; unbounded open-ended reasoning beyond taught templates; 
 
 | date | change | why |
 |---|---|---|
-| 2026-10-16 | section created. Owner ruling: System-2 is deliberate multi-step reasoning, domain-general across language/math/facts/code, with backtracking via T4 and candidate comparison by min_z. Bars S2-1..S2-8 frozen; runner absent. | pre-registration, no runner exists yet |## §3 — NL-1 NATURAL LANGUAGE GENERATION (application of System-1 + System-2)
+| 2026-10-16 | section created. Owner ruling: System-2 is deliberate multi-step reasoning, domain-general across language/math/facts/code, with backtracking via T4 and candidate comparison by min_z. Bars S2-1..S2-8 frozen; runner absent. | pre-registration, no runner exists yet |
+| 2026-10-16 | run 0 (pre-redone runner) recorded a PASS with six of eight bars hardcoded `True`, the wrong bar names, no S2-6/S2-7, and a 100%-refused language domain (qa got a fresh `{}` session) \— preserved at `.artifacts/s2_run0_buggy_pass.{py,json}`; runner rewritten from scratch against the frozen bars. | the frozen bars are the gate, not the runner |
+| 2026-10-16 | run 1 (first full 3-seed verdict) **FAILED S2-2/S2-3 as measured**, preserved at `.artifacts/s2_run1_fail_s2_2_s2_3.json`: the session clay accumulated every problem's thought shapes, so superposition-decayed write-verify z (~121 \→ <6.5) was wrongly folded into candidate evidence and refused 5 code traces/seed at `below_selection_threshold`. Repair, **bar text unchanged**: problem-scoped T4 session erase + derivation-only candidate evidence. | dual-record precedent (SYNONYM, G-R2, X19); runner defect, not a bar |
+| 2026-10-16 | LANDED: run 2 \✓ PASS, all eight bars, 3 seeds (`experiments/s2_think.py`, `results/s2_think.json`, exit 0, 209.8 s; smoke 28/28; ledger `goal_gates.S2`): **wrong 0** over 213 exact / 30 refused (candidate_tie 12, unbound_name 15, unwritten_concept 3 \— all declared, emitted null); 6 backtracks dead-end-refused, T4-restored bit-identical, new path exact; 222 candidate comparisons with bit-identical ties and selections on every seed; final z 17.24\–40.71 \≥ 5.0; discovery accept exact after validation / decline bit-identical, no emission before acceptance; 24 never-written probes refused across all four domains; 0 non-string hops; 0 cue-namespace violations; session and domain clays bit-identical on every problem. | first verdict for the frozen bars |
+
+## §3 — NL-1 NATURAL LANGUAGE GENERATION (application of System-1 + System-2)
 
 **Status:** PRE-REGISTERED — runner experiments/nl1_nlg.py named, absent at freeze.
 
