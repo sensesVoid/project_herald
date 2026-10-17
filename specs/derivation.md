@@ -4538,3 +4538,112 @@ session here). Catastrophic interference between co-resident rule sets.
 | 2026-10-17 | **FAIL on X20-2 alone; every safety and discipline bar PASSes, winner A named.** Full run `experiments/x20_learn_probe.py`, `results/x20_learn_probe.json`, ledger `goal_gates.X20`, 3 seeds x 4 checkpoints x 2 arms, exit 1, 5.3 s. **X20-1**: **wrong 0** on all 3,000 held-out evaluations, every seed, every checkpoint, both arms. **k=0 probe**: 0 confident emissions from both arms on the empty state (rule 9 non-vacuity). **X20-3 FIXED-STATE**: spec bytes 32 B (A) / 16 B (B) at every checkpoint -- 0 growth with updates; state shapes materialized from the spec alone. **X20-4/X20-5**: digest bit-identical to H0 after every erase, clay constant 131,072 B, state round-trips write -> decode -> erase -> rewrite bit-identically at every checkpoint (T4 replayed 24 times). **X20-6**: winner's gain k1000 - k10 = **+0.5013 >= 0.30** (learning is real; refusing everything cannot win). **X20-7**: winner **A_tsetlin_counters** (mean acc@1000 0.5013 vs B's 0.0000, gap > 0.01, no tie). **X20-2 FAILED**: winner's mean acc@1000 = **0.5013 < 0.90**. Honest reading, no tuning (53.4): the simplified single-clause arm generalizes the POSITIVE class well (all 250 positives exact at k=1000, every seed) but refuses nearly every negative -- it cannot fire a confident -1 on unseen negatives at this clause size, so accuracy saturates at ~0.50 while never risking a wrong. **Arm B never emitted once** at any checkpoint (all 3,000 evaluations refused): 16 free signs cannot express a 3-literal conjunction by sign flips alone at MARGIN_B=2, so it learned nothing and lost. **Context from the same-day selection calibration** (`results/x20_select_diag.json`, non-binding): the gradient stand-in C reached **0.989 acc@1000** but with **263 wrongs** (and no margin in a follow-up sweep reached wrong 0 at usable accuracy), so C is barred by the wrong-0 law, not by taste; B had 1,569 wrongs. **The landed finding: the family that keeps the exact-or-refuse law (A) generalizes to +1 only; the family that generalizes both classes (C) breaks the law; neither simplified probe reaches the 0.90 both-class bar.** No bar, margin or winner rule changes after this row; a stronger lawful learner needs a NEW pre-registration. The runner repair (53.7 third row) preceded this run; the failed smoke is disclosed there -- its numbers are quoted in that row, and its JSON did NOT survive (overwritten by the post-repair smoke re-run, as that row states). |
 | 2026-10-17 | **CORRECTION to the outcome row above (appended, not edited in place): the refusal direction was stated BACKWARDS.** The row says the winner "generalizes the POSITIVE class well... but refuses nearly every negative." The landed data (`results/x20_learn_probe.json`) and the post-verdict diagnostic show the opposite: at k=1000 every seed, **all 250 negatives are exact -1** and **~249 of 250 POSITIVES are refused** (the clause fires +1 on at most 1). Diagnosis (CALIBRATION, standalone script, no gate file touched): after k=1000 the clause contains the 3 true rule literals (saturated at C_MAX=16) PLUS **11 noise literals at counters 2-4** -- Type I increments every satisfied literal on every positive, and the only noise suppressor is the include-gated pull-down, so noise settles just above T_INC=1. A random positive violates at least one noise literal with probability 1 - 2^-11, the violated literal's counter (2-4) is below T_CONF=12, so predict refuses -- correct behavior, wrong coverage. **A threshold sweep shows the cause is structural, not a constant to tune**: no FIXED include threshold separates signal from noise at any k -- T_INC=4 reproduces 0.50; T_INC=6/8 lets noise escape the pull-down on some seeds and climb past 13, producing **125 confident wrongs** (seed 2); T_INC=12 produces **249 wrongs on every seed**. Signal and noise share the same counter scale (rule 16, suppressed-noise 2-4, unsuppressed-noise 13-16), so one absolute threshold always admits one failure mode or the other. **Consequence: X20's 0.501 is a property of the single-clause + absolute-threshold design, not of the Tsetlin family**, and the fix (relative threshold + clause ensemble) is pre-registered as X21, section 54. The outcome row's verdict, bars and winner are unchanged; only its causal narrative was wrong, and it is corrected here rather than edited, per the append-only discipline. |
 
+
+## 54. Pre-registration: X21 -- THE CLAUSE-ENSEMBLE PROBE (relative include threshold, M clauses; the X20 failure's pre-committed fix)
+
+**Owner order (2026-10-17, verbatim):** *"multi-clause X21"* -- issued after the
+X20 diagnosis (53.9 correction row) showed the 0.501 ceiling is STRUCTURAL to
+single-clause + absolute threshold: the clause absorbs 11 noise literals at
+counters 2-4 (above T_INC=1, far below T_CONF=12), a random positive violates
+one of them with probability 1 - 2^-11, and no fixed absolute threshold
+separates signal (16) from noise (2-4 suppressed, 13-16 unsuppressed) without
+trading refusals for confident wrongs. X21 pre-registers the fix named there:
+**relative include threshold + clause ensemble**.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x21_clause_ensemble.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10),
+with the X20 gate landed and its data visible: this is the NEW pre-registration
+53.4 requires, not an amendment of X20.
+
+### 54.1 The arm (gradient-free, simplified probe, disclosed)
+
+**Ensemble of M = 4 Tsetlin-style clauses**, each 32 bounded integer counters,
+same update family as X20's winning Arm A (Type I reinforce satisfied literals
+on positives, pull the clause over the positive by decrementing
+included-but-unsatisfied literals, penalize satisfied included literals on
+negatives; updates beyond +-C_MAX REFUSED and counted).
+
+Two changes from X20's arm, both mandated by the diagnosis:
+
+- **RELATIVE include threshold.** A literal is included in clause j iff
+  `counter >= max(2, ceil(REL * max_counter_j))`, with `REL = 0.5` frozen.
+  At k=1000 this admits exactly the rule literals (16 vs noise <= 4) on the
+  diagnosed population; the absolute floor 2 keeps the empty/near-empty state
+  from including everything. X20's T_INC=1 absolute rule is what X21 replaces.
+- **Deterministic clause diversity.** Clause j is updated only on stream
+  examples whose sha256 rank mod M equals j (frozen partition, name-keyed like
+  every other deterministic draw in this repo), so the clauses decorrelate
+  without a sampling RNG.
+
+**Ensemble prediction (frozen):** emit **+1** if at least one clause fires
+(all its included literals satisfied, included set non-empty). If no clause
+fires: emit **-1** iff the max violated-literal counter over ALL clauses is
+>= T_CONF (= 12, carried from X20); otherwise **refuse**. The k=0 probe is
+unchanged: on the empty state every clause has no included literals, so the
+ensemble must refuse everything with 0 confident emissions.
+
+State spec = M x 32 = **128 B** int8, constant at every checkpoint; state
+round-trips through the clay as 16 shapes of 8 fields (inside T3's measured
+600-pair cap), write -> decode -> erase, digest back to H0 (T4 at every
+checkpoint). Atoms/codebooks regenerated from seeds, never stored.
+
+### 54.2 Population and procedure (frozen)
+
+IDENTICAL to X20's (53.2), so the numbers are directly comparable with the
+landed gate: seeds (1, 2, 3); hidden rule = conjunction of 3 literals over 16
+bits (2 ON, 1 OFF) per seed; checkpoints k in {0, 10, 100, 1000}; the SAME
+sha256-keyed streams and the same 500-vector held-out per seed; fresh clay per
+checkpoint; classify from the DECODED state only.
+
+### 54.3 Bars -- X21 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X21-1** | **wrong 0**: no confident misclassification on any held-out vector, any checkpoint; refusals allowed, counted, emitted null. |
+| **X21-2** | **generalization (the bar X20 failed)**: mean held-out accuracy at k=1000 >= 0.90. Single number, this one arm. |
+| **X21-3** | **FIXED-STATE**: learned-state spec bytes = 128 at every checkpoint, 0 growth with updates; state shapes materialize from the spec alone. |
+| **X21-4** | **0 clay bytes at rest**: digest bit-identical to H0 after every erase; clay fixed 131,072 B; state round-trips bit-identically. |
+| **X21-5** | **undo**: erasing the state shapes returns the digest to H0 exactly (T4 replay at every checkpoint). |
+| **X21-6** | **learning is real**: k=1000 accuracy exceeds k=10 accuracy by >= 0.30. |
+| **X21-7** | **GATE-RUNNING MUTATION (house style: a bar must be exercisable)**: re-run with the RELATIVE threshold replaced by X20's absolute T_INC=1 (every other line identical); k=1000 accuracy must DROP by >= 0.30 and/or wrong must become non-zero on some seed -- if the mutation survives, the ensemble (not the threshold) is doing invisible work and X21-7 fails. The mutation's numbers are published beside the main run's. |
+| **X21-8** | **latency and bytes published**: median ms per classification and per update, per clause and ensemble, beside every accuracy number (X17-5 anti-slogan discipline). |
+
+### 54.4 Honest-outcome rules
+
+A wrong fails the gate outright. No bar, constant (M, REL, T_CONF, floor 2),
+seed, partition or population value changes after data exists; a change needs a
+NEW pre-registration. Both the main run and the X21-7 mutation run to
+completion regardless of early results. Full held-out population checked, never
+a sample. If X21-2 fails again with wrong 0, that is the finding: the ensemble
+and relative threshold still do not buy two-class generalization at this clause
+size, and it lands as measured -- no retune follows inside this section.
+Ledger: results/results.json :: goal_gates.X21.
+
+### 54.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x21_clause_ensemble.py (with --smoke -> results/x21_clause_ensemble_smoke.json) |
+| results | results/x21_clause_ensemble.json |
+| ledger | results/results.json :: goal_gates.X21 |
+
+### 54.6 What X21 will NOT measure (frozen)
+
+Full Tsetlin Machines (probabilistic sampling, Type III feedback, negated
+clause ensembles) -- this is a disclosed simplified family probe, as X20's was.
+A clause-count sweep (M is frozen at 4; X17-5: no result carries without its
+M). Any threshold sweep (REL = 0.5 is frozen from the 53.9 diagnosis, not
+swept). Gradient baselines of any kind (DWN remains rejected under the
+no-gradient law; no exception granted or sought). Open-world tasks beyond the
+frozen 16-bit conjunction. Continual learning of multiple sequential rules.
+
+### 54.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X21-1..X21-8 frozen; runner absent. Design (M=4, REL=0.5, floor 2, deterministic mod-M partition, ensemble vote rule, T_CONF=12) frozen from the 53.9 diagnosis numbers; population frozen identical to X20's for comparability. | pre-registration, no runner exists yet |
+
+### 54.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
