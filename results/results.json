@@ -199189,6 +199189,39 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "X20": {
+      "gate": "X20",
+      "namespace": "goal_gates",
+      "question": "which gradient-free feedback learner owns the fixed-size system: Tsetlin-style literal counters or encoder-sign training, with byte-growth-free learning?",
+      "bar": "X20-1 wrong 0; X20-2 winner mean held-out acc >= 0.90 at k=1000; X20-3 state spec bytes constant across checkpoints; X20-4 digest H0 at rest + clay round-trip bit-identical; X20-5 erase returns H0; X20-6 winner k1000 - k10 >= 0.30; X20-7 frozen winner rule with TIE recorded as TIE; X20-8 latency/bytes published",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "wrong_total": 0,
+      "k0_probe_emissions": 0,
+      "accuracy_at_1000": {
+        "A_tsetlin_counters": 0.5013333333333333,
+        "B_encoder_signs": 0.0
+      },
+      "refusals_at_1000": {
+        "A_tsetlin_counters": 748,
+        "B_encoder_signs": 1500
+      },
+      "state_spec_bytes": {
+        "A_tsetlin_counters": 32,
+        "B_encoder_signs": 16
+      },
+      "winner": "A_tsetlin_counters",
+      "tie": false,
+      "learn_gain_winner": 0.50133,
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
     }
   },
   "headline_z_bar": 6.5,

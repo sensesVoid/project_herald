@@ -4427,3 +4427,114 @@ cold-phase items at the top level, over a frozen library of 1,024 learned items,
 |---|---|
 | 2026-10-15 | **PASS, all eight bars, 3 seeds** (`experiments/x19_two_tier.py`, `results/x19_two_tier.json`, exit 0, 586.2 s; smoke 17/17; ledger `goal_gates.X19`). **The frozen policy holds as written**: 200 hot-phase items queried 3x each (cold -> second-query promotion -> hot read) plus 800 cold-once items, a 1,400-query trace per seed over the frozen 1,024-item library. **X19-1**: **wrong 0** on every hot read, every cold scan, and the 400-query mutation arm, every seed. **X19-3**: promotion fired **exactly on the second query** -- 200 promotions per seed, evictions 136 from the bounded window -- and every promoted item then answered from the resident clay (**200 hot reads** vs **1,201 materializing cold reads** per seed; the tier boundary is real, not nominal). **X19-2**: the window never exceeded `HOT_MAX` (final **63/64**) and the clay's **pair count equalled window x 8 = 504 exactly at every check, drift 0**. **X19-4**: 1,201 cold scans per seed each restored the digest exactly (T4 replayed at scale). **X19-5 STALENESS, the bar that did not exist before X18 made revision routine**: revising a hot item's spec left the stale copy resident for exactly the frozen bound -- the NEXT query evicted it (`stale_evictions` 1) and answered from the **NEW** spec by fresh decode, **0 queries answered from a superseded copy after the bound**. **X19-6 (metric repaired, disclosed below)**: cold tier **0 clay pairs, 0 clay bytes**; hot tier **504 pairs, inside T3's measured 600-pair (75-shape) cap**; the clay published as the FIXED 131,072 B array it is; registry spec 14,250 B for 1,024 items -- the supported phrase is **"0 clay bytes for COLD knowledge"**, never "0-byte learning" unqualified. **X19-7 latency published per tier against X17's own numbers**: hot medians 63.4/69.8/63.4 ms vs cold 97.6/101.6/95.8 ms per seed -- **neither X17 arm is beaten on latency** (arm A alone ran 35-38 ms, arm B 79-85 ms), so per 52.5 this axis is recorded as measured and **not claimed**; what the gate bars instead is both workloads served by ONE system, correct, with invalidation. **X19-8 mutation FLIPS**: promotion disabled -> 0 promotions, empty hot tier, still wrong 0, and the hot workload degrades to **103.2/93.8/99.3 ms** on every seed -- a policy whose tier boundary is never exercised would not have shown this. **DISCLOSED -- THIS GATE WAS RUN TWICE, and the record is the second run.** The **first run** passed all eight bars but published X19-6's hot accounting as `clay_bytes_hot = pairs x N_FILLERS x 2` = **1,032,192 B against a clay that is a FIXED 131,072 B array** -- a category error (a byte figure derived from pair counts that exceeds the whole substrate), caught by inspection AFTER the verdict rather than by any bar. The **second run**'s runner repaired the metric BEFORE re-running: X19-6 now measures what the hot tier actually consumes -- resident PAIRS against T3's measured coexistence cap -- with the clay's fixed size and the cold tier's zero published beside it. **No bar text changed; trace, seeds and every other metric are identical between the runs** (the first run counted the same promotions 200, evictions 136, hot 63/64, pairs 504, reads 200/1,201, wrong 0; only wall-clock medians moved, 71.2/63.6/68.9 vs 63.4/69.8/63.4 ms hot -- timing noise, and no bar depends on absolute latency). First-run evidence is preserved at `.artifacts/x19_run1_claybytes.json` (gitignored, as X13 preserved its failed run); the second run above is the landed record. Not measured stays per 52.6. |
 
+## 53. Pre-registration: X20 -- THE LEARNING-MECHANISM PROBE (which gradient-free feedback learner owns the fixed-size system)
+
+**Owner ruling 1 (2026-10-17, verbatim intent):** *"Let's conduct experimentation
+probe so we find out what's the best... I need the winning one!"* -- after
+`NICHE-DISCOVERY.md` identified Tsetlin-family feedback learning as the lawful
+fit and DWN as gradient-violating, the owner ordered a head-to-head probe of
+the two gradient-free families instead of accepting either on argument.
+
+**Owner ruling 2 (2026-10-17, verbatim intent):** *"Also take into
+consideration the possibility of removing the byte footprint growth from
+learning so we can have a fixed size full system that can learn as much as it
+wants. (ternary shapes as data store, not bytes on disk)."* -- so the probe
+bars FIXED-STATE learning: the learned state must be a bounded integer vector
+reversible through the clay as ternary shape writes (write -> decode -> erase,
+T4-exact), its registry spec must not grow with the number of feedback
+updates, and the clay itself stays the fixed 131,072 B array. This is the
+first gate whose bar is BYTE GROWTH = 0 during learning, not merely 0 clay
+bytes at rest.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x20_learn_probe.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10).
+
+### 53.1 The two arms (both gradient-free; simplified probes, disclosed)
+
+Both arms are **simplified family probes**, not reproductions of the published
+algorithms (no clause ensemble, no FPGA encoder): the question is which
+*update-rule family* fits this substrate, not whether paper numbers replicate.
+
+- **Arm A -- Tsetlin-style literal counters (conjunctive).** 32 bounded integer
+  counters (16 bit-ON + 16 bit-OFF literals), updated by include/exclude
+  feedback (a deterministic simplified variant of Tsetlin Type I/II: positive
+  examples reinforce satisfied literals; negative examples penalize literals
+  included in a wrong fire). Prediction is clause-like: an included literal
+  (counter > T) must be satisfied for the clause to fire. An update that would
+  push a counter beyond +-C is REFUSED (non-saturating, per handoff rule 5's
+  spirit; refusals counted). State = 32 counters -> 4 clay shapes of 8 fields.
+- **Arm B -- encoder-sign training (differential/associative).** 16 learned
+  signs s[i] in {-1, 0, +1} over bit positions (present/negated/dropped),
+  updated by feedback flipping the sign of bits that voted wrong
+  (TrainableHD-flavored encoder training). Prediction is a weighted vote over
+  bundled atoms regenerated from seeds. State = 16 signs -> 2 clay shapes of
+  8 fields.
+
+Both arms: atoms/codebooks regenerated from seeds, never stored (handoff rule
+4). The clay holds only the STATE SHAPES transiently at each checkpoint
+(write -> decode -> classify -> erase); the durable spec is a fixed-width
+integer vector (32 B for A, 16 B for B), constant at every checkpoint.
+
+### 53.2 Population and procedure (frozen)
+
+Seeds (1, 2, 3). Hidden rule per seed, drawn by sha256 rank: a conjunction of
+3 literals over 16 bits (two ON, one OFF, distinct positions). Feedback
+stream: k in {10, 100, 1000} examples, alternating positive/negative by
+construction, both arms shown the SAME stream. Held-out: 500 vectors (250
+positive / 250 negative), never in the feedback stream, evaluated at every
+checkpoint. Session discipline per checkpoint: fresh clay, materialize state
+shapes, decode-verify round-trip, classify, erase, digest-compare to H0.
+
+### 53.3 Bars -- X20 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X20-1** | **wrong 0**: no confident (frozen margin cleared) misclassification on any held-out vector, any checkpoint, any arm; refusals allowed, counted, emitted null. |
+| **X20-2** | **generalization**: the WINNING arm's mean held-out accuracy across 3 seeds at k=1000 >= 0.90; the loser's number published, not barred. |
+| **X20-3** | **FIXED-STATE learning (the owner's new bar)**: learned-state spec bytes identical at every checkpoint k=10/100/1000 for both arms (0 growth with updates); state shapes materialize from the spec alone. |
+| **X20-4** | **0 clay bytes at rest**: digest bit-identical to H0 after every erase; clay file size constant 131,072 B; state round-trips through the clay (write -> decode -> erase -> rewrite) with bit-identical decoded state. |
+| **X20-5** | **undo**: erasing the state shapes returns the digest to H0 exactly (T4 replay at every checkpoint, both arms). |
+| **X20-6** | **learning is real (rule 9 non-vacuity)**: winning arm's held-out accuracy at k=1000 exceeds its k=10 accuracy by >= 0.30; an arm that learns nothing cannot win by refusing everything. |
+| **X20-7** | **winner rule (frozen, X16's TIE precedent)**: winner = higher mean held-out accuracy over 3 seeds at k=1000; if the gap <= 0.01, tie-break by fewer state bytes, then fewer refusals; if still tied, record TIE -- never force a winner. |
+| **X20-8** | **latency and bytes published**: per-arm median ms per classification and per update, and total state bytes, published beside every accuracy number (X17-5 anti-slogan discipline). |
+
+### 53.4 Honest-outcome rules
+
+A wrong fails the gate outright. No bar, seed, margin, or winner rule changes
+after data exists; a change needs a NEW pre-registration. Both arms run to
+completion regardless of early results -- a half-run cannot name a winner.
+Full population checked, never a sample. Ledger: results/results.json ::
+goal_gates.X20.
+
+### 53.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x20_learn_probe.py (with --smoke -> results/x20_learn_probe_smoke.json) |
+| results | results/x20_learn_probe.json |
+| ledger | results/results.json :: goal_gates.X20 |
+
+### 53.6 What X20 will NOT measure (frozen)
+
+Full Tsetlin Machines (clause ensembles, probabilistic sampling) or published
+TrainableHD encoder training -- these are family probes, disclosed as such.
+Gradient baselines of any kind (DWN remains rejected under the no-gradient
+law; no exception has been granted). Open-world tasks beyond the frozen 16-bit
+conjunction. Continual learning of MULTIPLE sequential rules (one rule per
+session here). Catastrophic interference between co-resident rule sets.
+
+### 53.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X20-1..X20-8 frozen; runner absent. | pre-registration, no runner exists yet |
+| 2026-10-17 | **Pre-runner addition (no runner exists, no data exists -- GAP-10 amendments legal pre-data):** a k=0 never-written probe added to the procedure -- before ANY feedback, both arms must refuse every held-out vector with 0 confident emissions (rule 9 non-vacuity on the empty state). Bar IDs unchanged. | an arm that predicts before learning anything would have voided the whole comparison |
+| 2026-10-17 | **RUNNER REPAIR AFTER A FAILED SMOKE, owner-directed, disclosed (calibration only; no verdict data existed, no bar/seed/margin/winner-rule text changed).** The runner's Arm A as first written predicted `1 if inc <= sat else -1` with NO evidence threshold on the negative side, so every non-fire became a confident -1. The `--smoke` run failed X20-1 with **250 wrong** on seed 1 at k=10 (exact 250, refused 0) -- exactly the failure X20-1 exists to bar. **Disclosure: the failed smoke JSON was OVERWRITTEN by the post-repair smoke re-run** (same fixed SMOKE_PATH; the re-run shows 0 wrong), so the failed run survives only as the numbers quoted here, not as a file -- stated rather than claimed preserved. Owner ruling (asked and answered in-session, verbatim choice: "Align runner to selection winner"): the gate runner's Arm A is replaced with the SELECTION probe's winning Arm A verbatim (`diag_x20_select.py` ArmA: `T_CONF = 12` confident-negative threshold on the violated literal; clause pruning of included-but-unsatisfied literals on positives; no wrong-fire gate on negatives; refusals emitted instead of wrongs), plus refusal counting for X20-8. Arm B unchanged. The selection probe's own docstring pre-committed its winner to carry into this gate, so this alignment executes a pre-committed step rather than tuning toward data. **No gate-verdict data existed when this was repaired -- smoke runs are calibration, and the full 3-seed run had not started.** Bars X20-1..X20-8 verbatim unchanged; k=0 probe, population and session discipline unchanged. | the smoke-exposed arm was a different (and strictly worse-predicted) arm than the one the owner ordered compared; carrying the selection winner in was pre-committed |
+
+### 53.9 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **FAIL on X20-2 alone; every safety and discipline bar PASSes, winner A named.** Full run `experiments/x20_learn_probe.py`, `results/x20_learn_probe.json`, ledger `goal_gates.X20`, 3 seeds x 4 checkpoints x 2 arms, exit 1, 5.3 s. **X20-1**: **wrong 0** on all 3,000 held-out evaluations, every seed, every checkpoint, both arms. **k=0 probe**: 0 confident emissions from both arms on the empty state (rule 9 non-vacuity). **X20-3 FIXED-STATE**: spec bytes 32 B (A) / 16 B (B) at every checkpoint -- 0 growth with updates; state shapes materialized from the spec alone. **X20-4/X20-5**: digest bit-identical to H0 after every erase, clay constant 131,072 B, state round-trips write -> decode -> erase -> rewrite bit-identically at every checkpoint (T4 replayed 24 times). **X20-6**: winner's gain k1000 - k10 = **+0.5013 >= 0.30** (learning is real; refusing everything cannot win). **X20-7**: winner **A_tsetlin_counters** (mean acc@1000 0.5013 vs B's 0.0000, gap > 0.01, no tie). **X20-2 FAILED**: winner's mean acc@1000 = **0.5013 < 0.90**. Honest reading, no tuning (53.4): the simplified single-clause arm generalizes the POSITIVE class well (all 250 positives exact at k=1000, every seed) but refuses nearly every negative -- it cannot fire a confident -1 on unseen negatives at this clause size, so accuracy saturates at ~0.50 while never risking a wrong. **Arm B never emitted once** at any checkpoint (all 3,000 evaluations refused): 16 free signs cannot express a 3-literal conjunction by sign flips alone at MARGIN_B=2, so it learned nothing and lost. **Context from the same-day selection calibration** (`results/x20_select_diag.json`, non-binding): the gradient stand-in C reached **0.989 acc@1000** but with **263 wrongs** (and no margin in a follow-up sweep reached wrong 0 at usable accuracy), so C is barred by the wrong-0 law, not by taste; B had 1,569 wrongs. **The landed finding: the family that keeps the exact-or-refuse law (A) generalizes to +1 only; the family that generalizes both classes (C) breaks the law; neither simplified probe reaches the 0.90 both-class bar.** No bar, margin or winner rule changes after this row; a stronger lawful learner needs a NEW pre-registration. The runner repair (53.7 third row) preceded this run; the failed smoke is disclosed there -- its numbers are quoted in that row, and its JSON did NOT survive (overwritten by the post-repair smoke re-run, as that row states). |
+| 2026-10-17 | **CORRECTION to the outcome row above (appended, not edited in place): the refusal direction was stated BACKWARDS.** The row says the winner "generalizes the POSITIVE class well... but refuses nearly every negative." The landed data (`results/x20_learn_probe.json`) and the post-verdict diagnostic show the opposite: at k=1000 every seed, **all 250 negatives are exact -1** and **~249 of 250 POSITIVES are refused** (the clause fires +1 on at most 1). Diagnosis (CALIBRATION, standalone script, no gate file touched): after k=1000 the clause contains the 3 true rule literals (saturated at C_MAX=16) PLUS **11 noise literals at counters 2-4** -- Type I increments every satisfied literal on every positive, and the only noise suppressor is the include-gated pull-down, so noise settles just above T_INC=1. A random positive violates at least one noise literal with probability 1 - 2^-11, the violated literal's counter (2-4) is below T_CONF=12, so predict refuses -- correct behavior, wrong coverage. **A threshold sweep shows the cause is structural, not a constant to tune**: no FIXED include threshold separates signal from noise at any k -- T_INC=4 reproduces 0.50; T_INC=6/8 lets noise escape the pull-down on some seeds and climb past 13, producing **125 confident wrongs** (seed 2); T_INC=12 produces **249 wrongs on every seed**. Signal and noise share the same counter scale (rule 16, suppressed-noise 2-4, unsuppressed-noise 13-16), so one absolute threshold always admits one failure mode or the other. **Consequence: X20's 0.501 is a property of the single-clause + absolute-threshold design, not of the Tsetlin family**, and the fix (relative threshold + clause ensemble) is pre-registered as X21, section 54. The outcome row's verdict, bars and winner are unchanged; only its causal narrative was wrong, and it is corrected here rather than edited, per the append-only discipline. |
+
