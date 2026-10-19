@@ -1,0 +1,275 @@
+# AGI_FINDINGS — every load-bearing finding, consolidated
+
+**Purpose (owner addendum, 2026-10-19):** one file holding everything the
+project has actually established, so the archived specs never need
+revisiting for a fact. If a number, law or ruling is not here and not in
+sqac (`.sqac/project.sqac`, 200 entries), treat it as unestablished.
+
+**Position (owner, 2026-10-19):** *an AGI that doesn't consume bytes to
+learn — it uses shapes to represent knowledge and follows the loop end
+to end.* think → decide → act → debug/solve → repeat → complete. The unit
+of progress is a validated decision, never an emitted token.
+
+Archive map: the 15 pre-AGI specs live in `specs/archive/` (clay.md =
+substrate spec; derivation.md = layer-2 pre-registrations §8–§65;
+goal.md = original twelve criteria + amendments; PLAN/CHECKLIST =
+old trackers; handoff.md = old handoff; the rest named as tagged).
+This file + `AGI_CHECKLIST.md` + `AGI_HANDOFF.md` + `AGI_BENCHMARK.md`
+are the live surface.
+
+---
+
+## 1. The laws (never violate; each cost real time once)
+
+1. **Honest numbers only.** Every claim carries a measured count from its
+   own artifact. Sampled checks are labelled samples and never close a
+   gate alone. Never tick a box on a sampled result.
+2. **Wrong 0 is the pass bar everywhere.** One wrong at any load fails the
+   gate. Exact-or-refuse: a refusal (declared cause, emitted null) is an
+   output; a wrong is a failed gate. A wrong is worse than a refusal.
+3. **GAP-10 pre-registration:** every new domain or refusal class gets its
+   OWN section in derivation.md, bars + predictions frozen BEFORE any
+   runner exists. Runner named, absent at freeze. Outcome rows written
+   AFTER the verdict, appended, never edited in place.
+4. **Landing order:** results/results.json (ledger) → spec tick → sqac
+   teach (`--db .sqac/project.sqac`, ALWAYS) → commit (NO Codebuff footer,
+   NO co-author trailer — standing order, verified footer-free).
+5. **Dual record:** FAIL-as-measured is never re-graded after data. A bar
+   moves only by owner ruling, logged in the amendment log; the
+   as-pre-registered outcome is preserved (G4/K1/SYN/G-R2 precedent).
+6. **Mechanism is IMPORTED, never copied** — runtime identity asserts.
+   Frozen constants asserted at runner start or we refuse to run.
+7. **Name-keyed determinism:** every stream/rule/seed derives from a
+   sha-keyed namespace; 3 seeds minimum on any boundary result.
+8. **Atoms/codebooks/operators regenerate from seeds, never stored.**
+   Codebooks RAM-only. Counters non-saturating int16 — an overflowing
+   write is REFUSED, leaving the clay untouched.
+9. **Capacity is a concurrent working set, not a lifetime total.** Cycle:
+   generate → write → use → erase-by-name → regenerate. Erase is exact
+   subtraction, never FIFO.
+10. **A shape never written is never evoked.** A gate with zero instances
+    is not evidence (rule-9 non-vacuity probes on every gate).
+11. **A wrong is a failed gate, not a shrug; refusal is escalation, never
+    a dead end** — every refusal must route to a resolving stage.
+12. **Adoption is a ruling, not a measurement** (58.7). Deploying a
+    mechanism beyond its certified scope requires a new pre-registration.
+13. **Learning cost is a SHAPE count, never a byte count; the system is
+    FIXED-SIZE** (owner ruling, 2026-10-19, correcting AGI_BENCHMARK
+    honesty rule 4's "byte count, always"): the unit of account is
+    shapes written per learned item at rest (substrate: 0 shapes —
+    X17-2; registry: names/handles per rule). **The whole system must
+    never increase in disk footprint while learning** — clay + registry
+    + vocabulary + signatures under a frozen budget; when the budget
+    binds, learning evicts via A5-exact erase (never grows). Byte
+    figures are disclosed BESIDE a shape figure, never the cost itself.
+    Per-component evidence measured (D4-2 addressing 8.125 B/entry flat;
+    X17-2 0 clay bytes at rest; X19 bounded 63/64 window); the
+    composition — continuous learning at never-increasing total disk —
+    was UNGATED until board card **L3 / FIXED-SIZE-1** (2026-10-19).
+    Precedent chain: goal.md §1 (fixed-size founding goal), D4
+    adoption 2026-10-11 (id-table growth = the LLM bottleneck we refuse),
+    D4-2 ruling 2026-10-14 (growth was the unfalsified part), X17-5
+    (anti-slogan: 0-byte true of the clay, published with registry
+    beside it), this ruling (unit corrected from bytes to shapes).
+    **Mechanism addendum (owner, same day):** *WiRULE learns to
+    IDENTIFY the right shape — fixed-size counter state per rule; the
+    clay REMEMBERS HOW TO BECOME the shape — seeded regeneration, never
+    stored expanded; learning appends 0 bytes at EVERY layer; only the
+    whole architecture has a byte size.* Consequence for every future
+    gate: **0-byte learning is structural, not budgeted** — no append
+    path may exist for a learned item (the X17-5 12 B/item registry
+    figure is a design target to ELIMINATE, not a cost to accommodate);
+    eviction is capacity churn, never the payment for growth. This is
+    clay.md's founding sentence ("the clay does not remember the shape;
+    it remembers how to become it") extended to the WiRULE: recognition
+    state is fixed-size, shape identity comes from the generator.
+
+## 2. Substrate facts (clay) — measured, never re-measure
+
+- **Clay = raw torch int16 tensor, 131,072 B (D = 65,536), fixed forever.**
+  Not a MAPTensor. Decode score = `dot(probe, codebook)/D`, NEVER cosine.
+  Score against a contiguous (D, n_entries) codebook, never cb.T (6.3×).
+- **z-scores, not absolute thresholds** (z adapts to load). Headline
+  **z = 6.5**; verdict bar 5.0; ternary readout own-z 4.5; hop-z 4.5
+  (per-representation, G-R8). 24-seed noise ceiling 6.402 — 5.5 leaks
+  (4 FA/120), 6.5 does not (0 FA, cap 75 unanimous, margin +1.37).
+- **Cap: 75 concurrent shapes (600 pairs) at headline z**, unanimous
+  3 seeds. ~800-pair wall corroborated 3 ways (T3/T7/R1). Sequential
+  reuse removes the lifetime limit (K0: 15,000 cycles drift 0; T4: exact
+  undo 150/150 at 5.5; G4: 10,000 resets).
+- **Wrong 0 holds at EVERY landed gate and grid point** (substrate ~60
+  gates deep). Refusals only, never wrongs, past any wall.
+- **10⁶ entries: p50 55–57 ms, flat ≤1.03×** (G8); warm sharded path
+  36–46 ms (G7); workspace snapshot reuse 0.89–1.23× flat, 133 KB
+  (G-R7); cold path FAIL as measured (G-R6, ~6 ms/shape rebuild).
+- **D-scaling FAILs as measured** (D0: seed-2 miss; B0 block-code worse
+  than dense, dropped). Sparsity does not help (G2, criterion 5 FAIL as
+  measured — kept unsoftened). D expansion deferred by owner ruling.
+- **Sharding lossless:** 16 shards, 800/800 exact, 1 file per recall,
+  2,097,152 B/seed. Superposing clays adds nothing (bit-identical to one
+  directly-written clay).
+- **Sign-in-address** closes negative-literal silent wrongs (X4); signed
+  store reclaims spine recall reads (X10).
+
+## 3. Knowledge + learning facts
+
+- **WordNet 3.0 registry:** 117,659 word IDs, 0 collisions, fresh-process
+  byte-identical; **D4 signature addressing**: address =
+  `atom("sig:"+hex(SHA256(pos:offset)))` — packed 2,662,959 B (was
+  11.4 MB), 0 stored address strings, marginal cost **8.125 B/entry
+  flat** n=100→100k; provenance 1 bit/entry; **erase == recall**
+  (decode-by-sig then invert), measured safe at cap (150/150 digest
+  restore, 225/225 duplicate-refuse, collision guard refuses).
+- **Dictionary pipeline:** G-R0 edges (801,193) → G-R1 K*=1,024 words
+  @ z* 5.0 (wrong 0 only at K*=1024) → G-R4 composition 95.75% exact
+  wrong 0 (controls collapse) → **G-R5 DCT graduation 98.1%** → W0
+  end-to-end 800/800, 42–43 ms/entry.
+- **G-R3 REFUTED:** clause-shared ctx-roles (R-CTX) → 363 wrongs. Rules
+  stay with their facts (census-closed cross-clay derivation).
+- **Harvest/SEAL in-clay (X5/X9):** concepts graduate on repeated
+  evidence, seal structurally refuses, retilt erase bit-identical;
+  harvest under the capacity wall holds at the frozen 304-pair point.
+- **Revocation (X6) on real errors (X16):** REVOKE refuses the correct
+  sense 300/300 at **zero clay reads/bytes** — destroying the concept
+  stops the wrong answer; SCOPE-vs-REVOKE decision rule fired TIE
+  (recorded as TIE, never as "revocation won").
+- **Unlearning is exact everywhere it is measured** (T5/G5/R3/X6/X16/
+  D4-1): erase → digest bit-identical, dependent refusals exact, no
+  wrongs. **No production LLM can do this — a 2026-verified market gap**
+  ("The Right to Be Forgotten Is Dead: Data Lives Forever in AI").
+
+## 4. The X20–X32 learning-mechanism series (2026-10-17→19) — the AGI core
+
+Owner pivot (goal.md amendments 2026-10-17): the goal target mechanism is
+the **decision-solution loop**; Tsetlin-family feedback learning fits the
+laws; DWN/gradients rejected (one fenced exception: X25 only, expired on
+landing).
+
+- **X20–X27 all FAIL as measured** (wrong 0 held everywhere; generalization
+  never did): Tsetlin counters 0.501 ceiling (single clause + absolute
+  threshold — structural, not tunable: threshold sweep produced 125–249
+  wrongs), clause ensemble/vote/gated-feedback variants all failed the
+  ≥0.90 bar; four-arm head-to-head (DWN/Winnow/WiSARD/TM): none usable;
+  VOTE-W best of series at 0.6927 with 461 refusals.
+- **X28 PASS — WiRULE** (our own weightless network): per-class literal
+  counters (32 slots × 2 planes, C_CAP 511 refuse-never-saturate),
+  regenerated-rule readout, confidence gates (barrier t≥500, E_LIT 64,
+  SEP 64). acc@1000 **1.0000, wrong 0, state 132 B constant, 0 clay bytes
+  at rest, digest H0, round-trip bit-identical.** Learned the exact
+  hidden rule on all seeds. Mutation (label flip) flips output — it
+  reads its labels.
+- **ZB1 ZERO-BYTE-1 PASS (2026-10-19, the first AGI-era gate):** the
+  landed WiRULE-clay wiring (X28's WiRULE + roundtrip + classify,
+  imported) learned **3,000 items (3 seeds × k=1000) at 0 appended
+  bytes** — sandbox byte-identical (1→1 files, sha-equal) after every
+  learn→materialize→decode→erase cycle; spec 132 B / fields 72
+  constant; digest H0 at rest every cycle (the state was IN the clay at
+  readout, GONE at rest); acc@1000 **1.0000, wrong 0** (anti-vacuity);
+  k<500 emissions 0; **mutation counterfactual: the deliberate
+  store-path arm grew exactly 132 × 9 = 1,188 B — the byte counter
+  detects growth when a store path exists.** Erase-skip mutation flips
+  (digest stays moved). Disclosure: barrier-bypass at k=10 still emits
+  0 — the confidence gate refuses independently (double protection).
+  7/7 predictions HIT. `experiments/zb1_zero_byte.py`,
+  `results/zb1_zero_byte.json`, ledger `goal_gates.ZB1`, §66 outcome
+  row. NOT covered: registry/dictionary admission paths (L3's 12 B/item
+  target), eviction/churn (L3), decision emission (§67 NTWD).
+- **NTWD1 PASS (2026-10-19) — the atomic act is MEASURED:** a position
+  is DECIDED, never sampled — candidates scored by measured margin (min
+  z over the decoded row), winner emits iff ≥ 5.0, else the position
+  refuses with a declared cause and escalates. 270 positions, 3 seeds:
+  F1 taught facts **150/150 exact** (every emission validated by a fresh
+  second decode), F2 never-written 60/60 refused, F3 winner-not-in-
+  candidates 60/60 refused WHOLE (P0 structural-refusal law, 0 partial
+  emissions), escalation **120/120 processed (rate 1.000, 0 first-stage
+  misses)**, **wrong 0**, **0 append bytes per decision** (450 transient
+  probes all erased, digest + sandbox intact), certificate: emission
+  consumes only decode outputs. Mutations flip: threshold bypass → 20
+  forced wrongs; erase-skip → digest moved. Latency published 24.43
+  ms/position (not barred). WiRULE-v2 not engaged at the atomic level
+  (disclosed — family classification is L1 decide-stage).
+  `experiments/ntwd.py`, `results/ntwd.json`, ledger
+  `goal_gates.NTWD1`, §67 outcome row. Next board item: **L1 LOOP-1**.
+- **X29/X30 FAIL on safety only, boundary mapped:** confidence gates are
+  ARITY/EVIDENCE detectors, not SHAPE detectors. Unsafe iff a
+  non-conjunctive concept presents exactly ~3 strong literals + a noise
+  4th (or3 627 / maj23 552 / impl3 588 confident wrongs, seed-
+  consistent); safe everywhere else (0–2 strong refuse, 4+ near-tied
+  refuse via SEP, parity/noise50 no evidence, adversarial neighbors
+  1.0000 — memorization measured, not assumed). 16/16 pre-data
+  predictions HIT.
+- **X31 PASS — WiRULE-v2:** ONE added condition, coverage(R_i) ≥ COV_MIN
+  0.79 (integer-exact 79/100, no float in the gate path), checked after
+  barrier+E_LIT+SEP. **Hole closed: or3/maj23/impl3 each 1500/1500
+  refused, 0 confident wrongs; wrong 0 across all 17 families; 17/17
+  predictions HIT.** v2 overrides ONLY predict (lineage asserted).
+- **X32 PASS — certificate stress:** nine biased families. 9/9
+  predictions HIT. Pre-named BREACH families crossed exactly as
+  predicted: or3b85 (cov 0.820) 400 wrongs, maj23b80 (cov 0.852) 411
+  wrongs — **bias disguises non-conjunctive concepts as trustworthy
+  once coverage ≥ 0.79.** or4b85 refused via SEP despite cov 0.838
+  (isolates SEP's role). Boundary bracketed; refined by diagnostic
+  2026-10-19 (below).
+- **Owner ruling (NICHE-DISCOVERY §8.3/§8.4, 2026-10-18): fail-safe is
+  the DEFAULT and PER-STAGE.** Act/write path **fail-closed**: must pass
+  the WiRULE-v2 certificate; gate-fail → refuse → escalate; never
+  bypassable. Think path **fail-open with the refusal band**. WiRULE-v2
+  ADOPTED as decide-stage machinery; VOTE-W superseded. Scope = certified
+  families only; beyond needs a new pre-registration.
+- **Decide-stage wiring LANDED 2026-10-19** (`experiments/decide_stage.py`,
+  machinery not a gate): act requires scope (24 certified = 17 frozen +
+  7 non-breach stress) AND certificate; breach families/unknown family
+  refuse `out_of_scope` EVEN WHEN the certificate passes. Smoke 11/11
+  incl. the load-bearing mutation (open the coverage gate → 209 wrongs
+  on or3, matching X29; restore → 500/500 refused). Committed `ea40027`.
+- **Bias crossings pinned (diagnostic, 2026-10-19):** or3 crossing
+  **(0.79, 0.81]** monotone; maj23 first failure **(0.64, 0.68]**, a
+  NON-MONOTONE noisy band (measured coverage straddles 0.79 stochastically),
+  continuous failure **(0.73, 0.75]**. Analytic crossings (0.7818/0.6379)
+  match onsets. **The certificate boundary is fuzzy ±0.02 — fail-safe
+  refusal, not certificate tuning, is what contains wrongs near it.**
+  (`.artifacts/diag_x32_bias.json`, 216 rows, 3 seeds.)
+
+## 5. Loop machinery inventory (what exists, mapped to the loop)
+
+| stage | machinery | evidence |
+|---|---|---|
+| think | S2 decompose + session clay + T4 backtracking | S2 PASS: 6/6 backtracks bit-identical, 222 candidate comparisons, wrong 0 |
+| decide | S1 min_z≥6.5 act/escalate + WiRULE-v2 fail-safe (`decide_stage.py`) | S1 PASS; X28/X31/X32; smoke 11/11 |
+| act | P0/P1 production, X14 comprehension, X15 execute_trace, write-after-acceptance | all PASS, wrong 0 |
+| debug/solve | T4 restore, X6/X16 revocation, discovery-on-refusal, X18 retrieve-and-cite (3–5 independent sources, sha-pinned, never absorb) | all PASS |
+| repeat | exact-or-refuse everywhere | ~60 gates |
+| complete | session erase to H0 (C3: leak 0), landing order | C3 PASS |
+| knowledge | WordNet registry (D4), dictionary pipeline, harvest/SEAL, recipes (R0–R4), morphology (M0–M2), context (C0–C3) | all PASS |
+| learning | WiRULE counters — gradient-free, per-sample update, 132 B, mutation-proof | X28/X31 |
+
+**The named AGI gaps (unchanged since the 2026-10-19 roadmap):**
+1. no loop driver end-to-end (LOOP-1); 2. learning closure unmeasured —
+   encounter→discover→validate→learn→generalize on held-out
+   distributions (LOOP-2, the decisive experiment); 3. open-world
+   language beyond the taught lexicon (PROPOSED_THINKER Gap 3 —
+   refuse-driven discovery is the growth mechanism, never free
+   generation); 4. generalization beyond certified scope at wrong 0.
+
+## 6. Environment + sqac
+
+- `.venv\Scripts\python.exe` — Python 3.11.9, numpy 2.4.6, torch
+  2.14.1+cu130 (RTX 3050 Ti), torch-hd 5.8.4. Atoms stay CPU.
+- **sqac binary:** `C:\Users\geral\AppData\Roaming\Python\Python312\
+  Scripts\sqac.exe` — NOT on PATH, NOT in venv. **`--db
+  .sqac/project.sqac` is NEVER optional** (default writes a stray
+  `memory.sqac`; that exact failure swallowed 60 facts once). Prefix
+  `PYTHONIOENCODING=utf-8` (cp1252 chokes on ⊗). Cartridge: 200 entries.
+- Dependency audit 2026-10-19: only `setuptools 78.1.0` vulnerable
+  (HIGH CVE-2025-47273 + MODERATE CVE-2026-59890; safe ≥ 83.0.0,
+  recommended 84.0.0 — build tooling, not runtime; not yet upgraded).
+- Runtime gotchas: rare biased draws dominate runtime (~76 µs/iter — use
+  BACKGROUND process_type + log file, never SYNC-shell-backgrounding
+  which orphans); with pipefail, grep-no-match exits 1 by design;
+  without-replacement dedupe shifts biased coverage ~−6% (draw WITH
+  replacement); a reused gate file/variable holds the LAST seed's
+  content — give every case its own copy; `WiRULE.predict` is an
+  instance method; git status "M" entries with empty `git diff --stat`
+  are CRLF noise, not content.
+- Git: last commits `ca187be` (X21–X32 wave), `ea40027` (decide-stage +
+  bias pin). 19 `debug_s*/fix_s*` scripts deliberately untracked.

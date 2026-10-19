@@ -201509,6 +201509,91 @@
       "digest_rest_H0": true,
       "roundtrip_exact": true,
       "PASS": true
+    },
+    "ZB1": {
+      "gate": "ZB1",
+      "namespace": "goal_gates",
+      "question": "does the landed WiRULE-clay wiring learn at 0 appended bytes at every layer (structural, per FINDINGS law 13)?",
+      "bar": "ZB-1 sandbox byte-identical at rest, 0 append bytes, 0 new files; ZB-2 state 132 constant, fields 72; ZB-3 roundtrip exact k>=E_MIN + digest H0 at rest; ZB-4 acc@max >= 0.90 wrong 0; ZB-5 k<E_MIN emissions 0; ZB-6 mutation arm grows exactly 132 B per written checkpoint; ZB-7 wrong 0",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "append_bytes_total": 0,
+      "new_files_total": 0,
+      "mutation_spec_bytes": 1188,
+      "acc_at_max_k": 1.0,
+      "mains_wrong_total": 0,
+      "gate_mutations": {
+        "erase_skip_flip": true,
+        "emissions_at_max_k": 500,
+        "barrier_bypass_at_min_k": 0,
+        "disclosure": "barrier bypass at k<EMIN still emits 0: the confidence gate refuses independently (double protection, 66.6 amendment)"
+      },
+      "prediction_scoring": {
+        "P1_append_bytes_0": "HIT",
+        "P2_clay_131072": "HIT",
+        "P3_spec_132_constant": "HIT",
+        "P4_roundtrip_digest": "HIT",
+        "P5_acc_max_ge_090": "HIT",
+        "P6_barrier_emissions_0": "HIT",
+        "P7_mutation_growth_132xN": "HIT"
+      },
+      "bars": {
+        "ZB_1_no_append": true,
+        "ZB_2_state_fixed": true,
+        "ZB_3_clay_transient": true,
+        "ZB_4_learning_real": true,
+        "ZB_5_barrier": true,
+        "ZB_6_mutation_counterfactual": true,
+        "ZB_7_wrong0": true
+      },
+      "PASS": true
+    },
+    "NTWD1": {
+      "gate": "NTWD1",
+      "namespace": "goal_gates",
+      "question": "does the atomic act hold -- candidates scored by measured margin, winner >= 5.0 emits else refuse-escalate, wrong 0, 0 bytes per decision?",
+      "bar": "N-1 exact-or-refuse per position, emissions validated by a fresh second decode; N-2 margin law (emit iff min z >= 5.0); N-3 F3 refuses whole, 0 partial emissions; N-4 escalation resolves 100% of refusals; N-5 sandbox byte-identical at rest and digest back to the post-setup baseline, 0 append bytes per decision; N-6 wrong 0; N-7 emissions read only decoded clay outputs",
+      "seeds": 3,
+      "f1_accuracy": 1.0,
+      "f1_exact": 150,
+      "f1_refused": 0,
+      "wrongs_total": 0,
+      "emissions": 150,
+      "refusals": 120,
+      "escalation_rate": 1.0,
+      "escalation_resolved": 0,
+      "append_bytes_per_decision": 0,
+      "digest_restored": true,
+      "sandbox_identical": true,
+      "ms_per_position_median": 24.4296,
+      "mutations": {
+        "threshold_bypass_wrongs": 20,
+        "erase_skip_flip": true
+      },
+      "prediction_scoring": {
+        "P1_f1_acc_ge_090": "HIT",
+        "P2_f2_refuse_100": "HIT",
+        "P3_f3_refuse_whole": "HIT",
+        "P4_escalation_100": "HIT",
+        "P5_zero_bytes_digest": "HIT",
+        "P6_wrong0": "HIT",
+        "P7_latency_published": "HIT"
+      },
+      "bars": {
+        "N_1_exact_or_refuse": true,
+        "N_2_margin_law": true,
+        "N_3_structural_refusal": true,
+        "N_4_escalation": true,
+        "N_5_zero_bytes_digest": true,
+        "N_6_wrong0": true,
+        "N_7_certificate": true
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

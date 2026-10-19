@@ -1,0 +1,3609 @@
+{
+ "gate": "NTWD1",
+ "namespace": "goal_gates",
+ "question": "does the atomic act hold -- candidates scored by measured margin, winner >= 5.0 emits else refuse-escalate, wrong 0, 0 bytes per decision?",
+ "bar": "N-1 exact-or-refuse per position, emissions validated by a fresh second decode; N-2 margin law (emit iff min z >= 5.0); N-3 F3 refuses whole, 0 partial emissions; N-4 escalation resolves 100% of refusals; N-5 sandbox byte-identical at rest and digest back to the post-setup baseline, 0 append bytes per decision; N-6 wrong 0; N-7 emissions read only decoded clay outputs",
+ "spec": "specs/AGI_DERIVATION.md section 67 (frozen 2026-10-19 before this runner existed; owner: 'Proceed with NTWD')",
+ "date": "2026-10-19",
+ "design": {
+  "dictionary": 64,
+  "roles": 8,
+  "z_emit": 5.0,
+  "families": {
+   "F1": 50,
+   "F2": 20,
+   "F3": 20
+  },
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "probe_materializations": 150,
+  "wiRULE_engaged": false,
+  "wiRULE_note": "atomic level is clay decodes only (67.2); family-classifier mapping engages at L1",
+  "mutations": {
+   "threshold_bypass_wrongs": 20,
+   "erase_skip_flip": true
+  }
+ },
+ "bars": {
+  "N_1_exact_or_refuse": true,
+  "N_2_margin_law": true,
+  "N_3_structural_refusal": true,
+  "N_4_escalation": true,
+  "N_5_zero_bytes_digest": true,
+  "N_6_wrong0": true,
+  "N_7_certificate": true
+ },
+ "prediction_scoring": {
+  "P1_f1_acc_ge_090": "HIT",
+  "P2_f2_refuse_100": "HIT",
+  "P3_f3_refuse_whole": "HIT",
+  "P4_escalation_100": "HIT",
+  "P5_zero_bytes_digest": "HIT",
+  "P6_wrong0": "HIT",
+  "P7_latency_published": "HIT"
+ },
+ "f1_accuracy": 1.0,
+ "f1_exact": 150,
+ "f1_refused": 0,
+ "wrongs_total": 0,
+ "emissions": 150,
+ "refusals": 120,
+ "escalation_rate": 1.0,
+ "escalation_resolved": 0,
+ "append_bytes_per_decision": 0,
+ "digest_restored": true,
+ "sandbox_identical": true,
+ "ms_per_position_median": 24.4296,
+ "rows": [
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 0,
+   "correct": 24,
+   "status": "emitted",
+   "answer": 24,
+   "margin": 8.9142,
+   "ms": 28.749400000378955
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 1,
+   "correct": 10,
+   "status": "emitted",
+   "answer": 10,
+   "margin": 8.4327,
+   "ms": 27.07170000030601
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 2,
+   "correct": 48,
+   "status": "emitted",
+   "answer": 48,
+   "margin": 7.901,
+   "ms": 23.8007000007201
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 3,
+   "correct": 55,
+   "status": "emitted",
+   "answer": 55,
+   "margin": 8.3015,
+   "ms": 22.822400000222842
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 4,
+   "correct": 21,
+   "status": "emitted",
+   "answer": 21,
+   "margin": 9.6371,
+   "ms": 22.923199998331256
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 5,
+   "correct": 1,
+   "status": "emitted",
+   "answer": 1,
+   "margin": 7.767,
+   "ms": 26.04319999954896
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 6,
+   "correct": 28,
+   "status": "emitted",
+   "answer": 28,
+   "margin": 10.3321,
+   "ms": 28.664899999057525
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 7,
+   "correct": 40,
+   "status": "emitted",
+   "answer": 40,
+   "margin": 8.429,
+   "ms": 24.292500000228756
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 8,
+   "correct": 53,
+   "status": "emitted",
+   "answer": 53,
+   "margin": 9.1487,
+   "ms": 23.497000000133994
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 9,
+   "correct": 42,
+   "status": "emitted",
+   "answer": 42,
+   "margin": 8.4318,
+   "ms": 26.578999999401276
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 10,
+   "correct": 9,
+   "status": "emitted",
+   "answer": 9,
+   "margin": 7.9031,
+   "ms": 26.07990000069549
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 11,
+   "correct": 35,
+   "status": "emitted",
+   "answer": 35,
+   "margin": 9.5094,
+   "ms": 25.81599999939499
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 12,
+   "correct": 63,
+   "status": "emitted",
+   "answer": 63,
+   "margin": 10.6833,
+   "ms": 22.796700000981218
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 13,
+   "correct": 2,
+   "status": "emitted",
+   "answer": 2,
+   "margin": 10.1883,
+   "ms": 25.050500000361353
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 14,
+   "correct": 13,
+   "status": "emitted",
+   "answer": 13,
+   "margin": 9.004,
+   "ms": 25.821600000199396
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 15,
+   "correct": 37,
+   "status": "emitted",
+   "answer": 37,
+   "margin": 7.839,
+   "ms": 25.655799998276052
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 16,
+   "correct": 29,
+   "status": "emitted",
+   "answer": 29,
+   "margin": 10.3274,
+   "ms": 26.510800000323798
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 17,
+   "correct": 27,
+   "status": "emitted",
+   "answer": 27,
+   "margin": 10.2443,
+   "ms": 26.68939999966824
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 18,
+   "correct": 5,
+   "status": "emitted",
+   "answer": 5,
+   "margin": 9.3983,
+   "ms": 26.661399999284185
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 19,
+   "correct": 22,
+   "status": "emitted",
+   "answer": 22,
+   "margin": 9.6221,
+   "ms": 26.34360000047309
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 20,
+   "correct": 56,
+   "status": "emitted",
+   "answer": 56,
+   "margin": 9.2558,
+   "ms": 21.96189999995113
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 21,
+   "correct": 2,
+   "status": "emitted",
+   "answer": 2,
+   "margin": 9.1955,
+   "ms": 22.550100000444218
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 22,
+   "correct": 47,
+   "status": "emitted",
+   "answer": 47,
+   "margin": 10.3063,
+   "ms": 26.242599999022787
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 23,
+   "correct": 29,
+   "status": "emitted",
+   "answer": 29,
+   "margin": 10.6204,
+   "ms": 28.846600000179023
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 24,
+   "correct": 22,
+   "status": "emitted",
+   "answer": 22,
+   "margin": 8.7433,
+   "ms": 27.27260000028764
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 25,
+   "correct": 0,
+   "status": "emitted",
+   "answer": 0,
+   "margin": 9.0552,
+   "ms": 22.93190000091272
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 26,
+   "correct": 3,
+   "status": "emitted",
+   "answer": 3,
+   "margin": 8.3392,
+   "ms": 22.66059999965364
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 27,
+   "correct": 0,
+   "status": "emitted",
+   "answer": 0,
+   "margin": 8.9728,
+   "ms": 22.291100000074948
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 28,
+   "correct": 26,
+   "status": "emitted",
+   "answer": 26,
+   "margin": 8.4448,
+   "ms": 26.12330000010843
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 29,
+   "correct": 33,
+   "status": "emitted",
+   "answer": 33,
+   "margin": 8.6043,
+   "ms": 26.780600001075072
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 30,
+   "correct": 58,
+   "status": "emitted",
+   "answer": 58,
+   "margin": 10.4041,
+   "ms": 24.114199999530683
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 31,
+   "correct": 51,
+   "status": "emitted",
+   "answer": 51,
+   "margin": 9.6778,
+   "ms": 25.040600001375424
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 32,
+   "correct": 44,
+   "status": "emitted",
+   "answer": 44,
+   "margin": 7.7107,
+   "ms": 26.28730000105861
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 33,
+   "correct": 8,
+   "status": "emitted",
+   "answer": 8,
+   "margin": 8.3955,
+   "ms": 23.131800000555813
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 34,
+   "correct": 21,
+   "status": "emitted",
+   "answer": 21,
+   "margin": 8.6169,
+   "ms": 28.896699999677367
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 35,
+   "correct": 0,
+   "status": "emitted",
+   "answer": 0,
+   "margin": 9.0984,
+   "ms": 25.949599999876227
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 36,
+   "correct": 40,
+   "status": "emitted",
+   "answer": 40,
+   "margin": 8.7786,
+   "ms": 26.027800000520074
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 37,
+   "correct": 60,
+   "status": "emitted",
+   "answer": 60,
+   "margin": 9.2038,
+   "ms": 25.01979999942705
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 38,
+   "correct": 42,
+   "status": "emitted",
+   "answer": 42,
+   "margin": 9.4214,
+   "ms": 25.330100001156097
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 39,
+   "correct": 7,
+   "status": "emitted",
+   "answer": 7,
+   "margin": 9.7428,
+   "ms": 22.959700001592864
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 40,
+   "correct": 23,
+   "status": "emitted",
+   "answer": 23,
+   "margin": 9.1149,
+   "ms": 23.33619999990333
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 41,
+   "correct": 44,
+   "status": "emitted",
+   "answer": 44,
+   "margin": 8.0154,
+   "ms": 23.308199999519275
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 42,
+   "correct": 55,
+   "status": "emitted",
+   "answer": 55,
+   "margin": 8.3346,
+   "ms": 24.9736000005214
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 43,
+   "correct": 5,
+   "status": "emitted",
+   "answer": 5,
+   "margin": 8.9116,
+   "ms": 33.235000000786385
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 44,
+   "correct": 63,
+   "status": "emitted",
+   "answer": 63,
+   "margin": 9.4904,
+   "ms": 23.076199999195524
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 45,
+   "correct": 21,
+   "status": "emitted",
+   "answer": 21,
+   "margin": 8.6134,
+   "ms": 26.235799999994924
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 46,
+   "correct": 28,
+   "status": "emitted",
+   "answer": 28,
+   "margin": 8.0902,
+   "ms": 28.586799999175128
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 47,
+   "correct": 8,
+   "status": "emitted",
+   "answer": 8,
+   "margin": 10.7395,
+   "ms": 25.63229999941541
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 48,
+   "correct": 43,
+   "status": "emitted",
+   "answer": 43,
+   "margin": 8.9417,
+   "ms": 24.32799999951385
+  },
+  {
+   "seed": 1,
+   "family": "F1",
+   "pos": 49,
+   "correct": 63,
+   "status": "emitted",
+   "answer": 63,
+   "margin": 9.7106,
+   "ms": 22.453599998698337
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 50,
+   "correct": 50,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.7452,
+   "ms": 9.169400000246242
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 51,
+   "correct": 63,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.2593,
+   "ms": 16.627300001346157
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 52,
+   "correct": 16,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.4529,
+   "ms": 8.240400000431691
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 53,
+   "correct": 26,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.5885,
+   "ms": 9.155699999610079
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 54,
+   "correct": 44,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.3005,
+   "ms": 6.421800000680378
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 55,
+   "correct": 50,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.3924,
+   "ms": 6.641899999522138
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 56,
+   "correct": 15,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.7702,
+   "ms": 6.523399999423418
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 57,
+   "correct": 59,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.2188,
+   "ms": 6.730400000378722
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 58,
+   "correct": 22,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.2187,
+   "ms": 6.2764000012975885
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 59,
+   "correct": 46,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.0475,
+   "ms": 6.360600000334671
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 60,
+   "correct": 34,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.3657,
+   "ms": 8.697699999174802
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 61,
+   "correct": 15,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.8067,
+   "ms": 6.528799998704926
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 62,
+   "correct": 16,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.8435,
+   "ms": 6.9948000000295
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 63,
+   "correct": 53,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.0115,
+   "ms": 8.402100000239443
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 64,
+   "correct": 56,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.3343,
+   "ms": 7.873299999118899
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 65,
+   "correct": 10,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.729,
+   "ms": 7.067999998980667
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 66,
+   "correct": 62,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.3185,
+   "ms": 9.326400000645663
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 67,
+   "correct": 18,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.7791,
+   "ms": 9.14319999901636
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 68,
+   "correct": 46,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.8129,
+   "ms": 7.832400000552298
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 69,
+   "correct": 23,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.036,
+   "ms": 7.569100000182516
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 0,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 1,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 2,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 3,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 4,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 5,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 6,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 7,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 8,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 9,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 10,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 11,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 12,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 13,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 14,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 15,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 16,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 17,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 18,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 19,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 0,
+   "correct": 57,
+   "status": "emitted",
+   "answer": 57,
+   "margin": 9.2437,
+   "ms": 23.005400000329246
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 1,
+   "correct": 24,
+   "status": "emitted",
+   "answer": 24,
+   "margin": 9.1453,
+   "ms": 26.35749999899417
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 2,
+   "correct": 4,
+   "status": "emitted",
+   "answer": 4,
+   "margin": 9.6464,
+   "ms": 25.23759999894537
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 3,
+   "correct": 20,
+   "status": "emitted",
+   "answer": 20,
+   "margin": 9.8157,
+   "ms": 22.693400000207475
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 4,
+   "correct": 6,
+   "status": "emitted",
+   "answer": 6,
+   "margin": 9.2556,
+   "ms": 23.814000000129454
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 5,
+   "correct": 42,
+   "status": "emitted",
+   "answer": 42,
+   "margin": 9.5582,
+   "ms": 22.8783000002295
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 6,
+   "correct": 1,
+   "status": "emitted",
+   "answer": 1,
+   "margin": 8.6472,
+   "ms": 26.42060000107449
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 7,
+   "correct": 11,
+   "status": "emitted",
+   "answer": 11,
+   "margin": 10.0317,
+   "ms": 27.363400000467664
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 8,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 8.3932,
+   "ms": 26.64550000008603
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 9,
+   "correct": 47,
+   "status": "emitted",
+   "answer": 47,
+   "margin": 8.7345,
+   "ms": 24.924699999246513
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 10,
+   "correct": 48,
+   "status": "emitted",
+   "answer": 48,
+   "margin": 7.8124,
+   "ms": 27.29440000075556
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 11,
+   "correct": 36,
+   "status": "emitted",
+   "answer": 36,
+   "margin": 8.3482,
+   "ms": 26.257800000166753
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 12,
+   "correct": 19,
+   "status": "emitted",
+   "answer": 19,
+   "margin": 8.8527,
+   "ms": 24.1729999997915
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 13,
+   "correct": 59,
+   "status": "emitted",
+   "answer": 59,
+   "margin": 8.0488,
+   "ms": 22.77680000042892
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 14,
+   "correct": 58,
+   "status": "emitted",
+   "answer": 58,
+   "margin": 8.5291,
+   "ms": 24.474100000588805
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 15,
+   "correct": 25,
+   "status": "emitted",
+   "answer": 25,
+   "margin": 8.1843,
+   "ms": 25.478699999439414
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 16,
+   "correct": 47,
+   "status": "emitted",
+   "answer": 47,
+   "margin": 8.7046,
+   "ms": 27.06900000157475
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 17,
+   "correct": 32,
+   "status": "emitted",
+   "answer": 32,
+   "margin": 9.2725,
+   "ms": 24.42960000007588
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 18,
+   "correct": 16,
+   "status": "emitted",
+   "answer": 16,
+   "margin": 9.4443,
+   "ms": 23.406700000123237
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 19,
+   "correct": 20,
+   "status": "emitted",
+   "answer": 20,
+   "margin": 9.0304,
+   "ms": 25.963999998566578
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 20,
+   "correct": 62,
+   "status": "emitted",
+   "answer": 62,
+   "margin": 9.3006,
+   "ms": 22.933299998840084
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 21,
+   "correct": 45,
+   "status": "emitted",
+   "answer": 45,
+   "margin": 8.1481,
+   "ms": 23.654000000533415
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 22,
+   "correct": 16,
+   "status": "emitted",
+   "answer": 16,
+   "margin": 9.3719,
+   "ms": 23.245000000315486
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 23,
+   "correct": 16,
+   "status": "emitted",
+   "answer": 16,
+   "margin": 9.4712,
+   "ms": 25.154300001304364
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 24,
+   "correct": 27,
+   "status": "emitted",
+   "answer": 27,
+   "margin": 9.2436,
+   "ms": 26.91219999906025
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 25,
+   "correct": 25,
+   "status": "emitted",
+   "answer": 25,
+   "margin": 8.906,
+   "ms": 27.689399999871966
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 26,
+   "correct": 35,
+   "status": "emitted",
+   "answer": 35,
+   "margin": 9.4788,
+   "ms": 27.498399998876266
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 27,
+   "correct": 55,
+   "status": "emitted",
+   "answer": 55,
+   "margin": 7.81,
+   "ms": 24.705900001208647
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 28,
+   "correct": 5,
+   "status": "emitted",
+   "answer": 5,
+   "margin": 9.1356,
+   "ms": 23.681100001340383
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 29,
+   "correct": 11,
+   "status": "emitted",
+   "answer": 11,
+   "margin": 8.6581,
+   "ms": 25.394199999936973
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 30,
+   "correct": 55,
+   "status": "emitted",
+   "answer": 55,
+   "margin": 8.1311,
+   "ms": 26.499199999307166
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 31,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 8.5379,
+   "ms": 25.026600000273902
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 32,
+   "correct": 23,
+   "status": "emitted",
+   "answer": 23,
+   "margin": 9.9712,
+   "ms": 26.540200000454206
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 33,
+   "correct": 47,
+   "status": "emitted",
+   "answer": 47,
+   "margin": 9.7032,
+   "ms": 28.972300000532414
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 34,
+   "correct": 36,
+   "status": "emitted",
+   "answer": 36,
+   "margin": 7.3206,
+   "ms": 28.641200000492972
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 35,
+   "correct": 57,
+   "status": "emitted",
+   "answer": 57,
+   "margin": 9.0953,
+   "ms": 25.010900000779657
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 36,
+   "correct": 19,
+   "status": "emitted",
+   "answer": 19,
+   "margin": 8.7268,
+   "ms": 23.043600000164588
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 37,
+   "correct": 19,
+   "status": "emitted",
+   "answer": 19,
+   "margin": 9.0746,
+   "ms": 23.502100000769133
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 38,
+   "correct": 54,
+   "status": "emitted",
+   "answer": 54,
+   "margin": 9.5884,
+   "ms": 24.5165000014822
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 39,
+   "correct": 31,
+   "status": "emitted",
+   "answer": 31,
+   "margin": 8.7095,
+   "ms": 24.310099999638624
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 40,
+   "correct": 5,
+   "status": "emitted",
+   "answer": 5,
+   "margin": 8.3814,
+   "ms": 24.22619999924791
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 41,
+   "correct": 51,
+   "status": "emitted",
+   "answer": 51,
+   "margin": 9.1247,
+   "ms": 25.322999999843887
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 42,
+   "correct": 0,
+   "status": "emitted",
+   "answer": 0,
+   "margin": 8.9723,
+   "ms": 20.964299999832292
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 43,
+   "correct": 39,
+   "status": "emitted",
+   "answer": 39,
+   "margin": 9.9809,
+   "ms": 27.711200000339886
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 44,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 9.0173,
+   "ms": 26.402299999972456
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 45,
+   "correct": 19,
+   "status": "emitted",
+   "answer": 19,
+   "margin": 9.0787,
+   "ms": 25.48940000087896
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 46,
+   "correct": 57,
+   "status": "emitted",
+   "answer": 57,
+   "margin": 9.6982,
+   "ms": 26.337299999795505
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 47,
+   "correct": 39,
+   "status": "emitted",
+   "answer": 39,
+   "margin": 9.4333,
+   "ms": 26.9508000001224
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 48,
+   "correct": 43,
+   "status": "emitted",
+   "answer": 43,
+   "margin": 9.7927,
+   "ms": 26.533800000834162
+  },
+  {
+   "seed": 2,
+   "family": "F1",
+   "pos": 49,
+   "correct": 49,
+   "status": "emitted",
+   "answer": 49,
+   "margin": 7.8945,
+   "ms": 23.975100000825478
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 50,
+   "correct": 6,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.6834,
+   "ms": 6.2022000001888955
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 51,
+   "correct": 39,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.5077,
+   "ms": 6.617600000026869
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 52,
+   "correct": 18,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.4137,
+   "ms": 10.639699999956065
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 53,
+   "correct": 21,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.9582,
+   "ms": 9.313100001236307
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 54,
+   "correct": 61,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.384,
+   "ms": 6.742600000507082
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 55,
+   "correct": 33,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.9541,
+   "ms": 7.296699999642442
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 56,
+   "correct": 47,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.5105,
+   "ms": 8.957800000644056
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 57,
+   "correct": 60,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.9976,
+   "ms": 7.6747000002796995
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 58,
+   "correct": 32,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.9139,
+   "ms": 6.577099999049096
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 59,
+   "correct": 57,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 7.6106,
+   "ms": 6.262699998842436
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 60,
+   "correct": 45,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.0725,
+   "ms": 6.5533999986655544
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 61,
+   "correct": 7,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 7.847,
+   "ms": 6.616500000745873
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 62,
+   "correct": 50,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.4338,
+   "ms": 6.554199999300181
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 63,
+   "correct": 15,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.0666,
+   "ms": 6.776500000341912
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 64,
+   "correct": 18,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.3174,
+   "ms": 7.0507999989786185
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 65,
+   "correct": 44,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.8502,
+   "ms": 6.158799998956965
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 66,
+   "correct": 10,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 7.8422,
+   "ms": 6.532299999889801
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 67,
+   "correct": 43,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.3191,
+   "ms": 6.582699999853503
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 68,
+   "correct": 27,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.827,
+   "ms": 6.415100000594975
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 69,
+   "correct": 60,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.1166,
+   "ms": 7.612600000356906
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 0,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 1,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 2,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 3,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 4,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 5,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 6,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 7,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 8,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 9,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 10,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 11,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 12,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 13,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 14,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 15,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 16,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 17,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 18,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 19,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 0,
+   "correct": 26,
+   "status": "emitted",
+   "answer": 26,
+   "margin": 9.8492,
+   "ms": 24.71239999977115
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 1,
+   "correct": 2,
+   "status": "emitted",
+   "answer": 2,
+   "margin": 8.8764,
+   "ms": 31.80170000086946
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 2,
+   "correct": 36,
+   "status": "emitted",
+   "answer": 36,
+   "margin": 9.8622,
+   "ms": 22.811699998783297
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 3,
+   "correct": 59,
+   "status": "emitted",
+   "answer": 59,
+   "margin": 9.6682,
+   "ms": 24.918900000557187
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 4,
+   "correct": 36,
+   "status": "emitted",
+   "answer": 36,
+   "margin": 9.9821,
+   "ms": 34.76290000071458
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 5,
+   "correct": 29,
+   "status": "emitted",
+   "answer": 29,
+   "margin": 9.8712,
+   "ms": 30.484599999908824
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 6,
+   "correct": 34,
+   "status": "emitted",
+   "answer": 34,
+   "margin": 9.6536,
+   "ms": 25.108699999691453
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 7,
+   "correct": 42,
+   "status": "emitted",
+   "answer": 42,
+   "margin": 8.8374,
+   "ms": 24.846100001013838
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 8,
+   "correct": 36,
+   "status": "emitted",
+   "answer": 36,
+   "margin": 10.2038,
+   "ms": 24.6662000008655
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 9,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 9.9432,
+   "ms": 25.7142999998905
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 10,
+   "correct": 58,
+   "status": "emitted",
+   "answer": 58,
+   "margin": 9.1545,
+   "ms": 27.293600000120932
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 11,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 8.8812,
+   "ms": 24.269000001368113
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 12,
+   "correct": 27,
+   "status": "emitted",
+   "answer": 27,
+   "margin": 10.0036,
+   "ms": 23.627000000487897
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 13,
+   "correct": 47,
+   "status": "emitted",
+   "answer": 47,
+   "margin": 7.9775,
+   "ms": 27.752300000429386
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 14,
+   "correct": 26,
+   "status": "emitted",
+   "answer": 26,
+   "margin": 9.0245,
+   "ms": 26.796300000569317
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 15,
+   "correct": 50,
+   "status": "emitted",
+   "answer": 50,
+   "margin": 7.8308,
+   "ms": 24.213100001361454
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 16,
+   "correct": 15,
+   "status": "emitted",
+   "answer": 15,
+   "margin": 8.2948,
+   "ms": 24.80970000033267
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 17,
+   "correct": 42,
+   "status": "emitted",
+   "answer": 42,
+   "margin": 9.8939,
+   "ms": 23.01409999927273
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 18,
+   "correct": 43,
+   "status": "emitted",
+   "answer": 43,
+   "margin": 10.5118,
+   "ms": 24.51679999830958
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 19,
+   "correct": 45,
+   "status": "emitted",
+   "answer": 45,
+   "margin": 9.1888,
+   "ms": 25.68009999959031
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 20,
+   "correct": 18,
+   "status": "emitted",
+   "answer": 18,
+   "margin": 8.0434,
+   "ms": 23.610099999132217
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 21,
+   "correct": 13,
+   "status": "emitted",
+   "answer": 13,
+   "margin": 7.8257,
+   "ms": 25.086199999350356
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 22,
+   "correct": 48,
+   "status": "emitted",
+   "answer": 48,
+   "margin": 8.8204,
+   "ms": 27.823300000818563
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 23,
+   "correct": 7,
+   "status": "emitted",
+   "answer": 7,
+   "margin": 8.4944,
+   "ms": 30.088100000284612
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 24,
+   "correct": 26,
+   "status": "emitted",
+   "answer": 26,
+   "margin": 9.6629,
+   "ms": 25.283099999796832
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 25,
+   "correct": 41,
+   "status": "emitted",
+   "answer": 41,
+   "margin": 9.1305,
+   "ms": 25.602499999877182
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 26,
+   "correct": 17,
+   "status": "emitted",
+   "answer": 17,
+   "margin": 10.7405,
+   "ms": 27.5748999993084
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 27,
+   "correct": 28,
+   "status": "emitted",
+   "answer": 28,
+   "margin": 8.2445,
+   "ms": 30.9744000005594
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 28,
+   "correct": 63,
+   "status": "emitted",
+   "answer": 63,
+   "margin": 8.4106,
+   "ms": 33.27680000074906
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 29,
+   "correct": 17,
+   "status": "emitted",
+   "answer": 17,
+   "margin": 7.2638,
+   "ms": 25.431899999603047
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 30,
+   "correct": 28,
+   "status": "emitted",
+   "answer": 28,
+   "margin": 10.1176,
+   "ms": 28.28609999960463
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 31,
+   "correct": 15,
+   "status": "emitted",
+   "answer": 15,
+   "margin": 9.8149,
+   "ms": 30.89170000021113
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 32,
+   "correct": 45,
+   "status": "emitted",
+   "answer": 45,
+   "margin": 9.934,
+   "ms": 26.756400000522262
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 33,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 8.5934,
+   "ms": 25.589799999579554
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 34,
+   "correct": 38,
+   "status": "emitted",
+   "answer": 38,
+   "margin": 8.8755,
+   "ms": 25.58370000042487
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 35,
+   "correct": 16,
+   "status": "emitted",
+   "answer": 16,
+   "margin": 8.7119,
+   "ms": 28.80150000055437
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 36,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 8.0368,
+   "ms": 32.32129999923927
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 37,
+   "correct": 10,
+   "status": "emitted",
+   "answer": 10,
+   "margin": 8.7061,
+   "ms": 26.17660000032629
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 38,
+   "correct": 31,
+   "status": "emitted",
+   "answer": 31,
+   "margin": 9.4486,
+   "ms": 26.66799999860814
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 39,
+   "correct": 51,
+   "status": "emitted",
+   "answer": 51,
+   "margin": 9.1912,
+   "ms": 26.76199999950768
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 40,
+   "correct": 18,
+   "status": "emitted",
+   "answer": 18,
+   "margin": 10.4542,
+   "ms": 26.350099999035592
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 41,
+   "correct": 5,
+   "status": "emitted",
+   "answer": 5,
+   "margin": 8.9883,
+   "ms": 23.075199998856988
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 42,
+   "correct": 55,
+   "status": "emitted",
+   "answer": 55,
+   "margin": 10.4751,
+   "ms": 23.375599999781116
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 43,
+   "correct": 50,
+   "status": "emitted",
+   "answer": 50,
+   "margin": 9.6777,
+   "ms": 27.880200001163757
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 44,
+   "correct": 13,
+   "status": "emitted",
+   "answer": 13,
+   "margin": 9.4645,
+   "ms": 25.02689999892027
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 45,
+   "correct": 23,
+   "status": "emitted",
+   "answer": 23,
+   "margin": 9.5272,
+   "ms": 29.927599998700316
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 46,
+   "correct": 61,
+   "status": "emitted",
+   "answer": 61,
+   "margin": 8.7234,
+   "ms": 24.95979999912379
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 47,
+   "correct": 63,
+   "status": "emitted",
+   "answer": 63,
+   "margin": 9.1204,
+   "ms": 25.61530000093626
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 48,
+   "correct": 60,
+   "status": "emitted",
+   "answer": 60,
+   "margin": 8.1388,
+   "ms": 26.504499999646214
+  },
+  {
+   "seed": 3,
+   "family": "F1",
+   "pos": 49,
+   "correct": 16,
+   "status": "emitted",
+   "answer": 16,
+   "margin": 8.8052,
+   "ms": 24.079900000288035
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 50,
+   "correct": 56,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.3929,
+   "ms": 6.913699999131495
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 51,
+   "correct": 17,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.5769,
+   "ms": 6.774100000257022
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 52,
+   "correct": 11,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.0423,
+   "ms": 8.136000000376953
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 53,
+   "correct": 34,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.5903,
+   "ms": 6.8293000003905036
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 54,
+   "correct": 38,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.4846,
+   "ms": 6.554199999300181
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 55,
+   "correct": 41,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.4616,
+   "ms": 6.7841000000044005
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 56,
+   "correct": 10,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.289,
+   "ms": 6.371100000251317
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 57,
+   "correct": 45,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.0367,
+   "ms": 6.5271999992546625
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 58,
+   "correct": 29,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.5209,
+   "ms": 6.5496000006532995
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 59,
+   "correct": 53,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.9132,
+   "ms": 6.570399998963694
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 60,
+   "correct": 57,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 7.9526,
+   "ms": 6.318699999610544
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 61,
+   "correct": 1,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.523,
+   "ms": 8.920300000681891
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 62,
+   "correct": 33,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.118,
+   "ms": 8.109000000331434
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 63,
+   "correct": 12,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.9498,
+   "ms": 6.849800000054529
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 64,
+   "correct": 36,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.7604,
+   "ms": 7.471599999917089
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 65,
+   "correct": 26,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.1641,
+   "ms": 6.472400000347989
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 66,
+   "correct": 41,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.1582,
+   "ms": 6.665100001555402
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 67,
+   "correct": 11,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 9.1514,
+   "ms": 5.377400000725174
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 68,
+   "correct": 63,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 8.8876,
+   "ms": 7.086199999321252
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 69,
+   "correct": 29,
+   "status": "refused",
+   "cause": "winner_not_in_candidates",
+   "margin": 10.1102,
+   "ms": 6.81570000051579
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 0,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 1,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 2,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 3,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 4,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 5,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 6,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 7,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 8,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 9,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 10,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 11,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 12,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 13,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 14,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 15,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 16,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 17,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 18,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 19,
+   "correct": null,
+   "status": "refused",
+   "cause": "never_written_cue",
+   "margin": null,
+   "ms": 0.0
+  }
+ ],
+ "escalations": [
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 50,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 51,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 52,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 53,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 54,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 55,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 56,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 57,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 58,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 59,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 60,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 61,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 62,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 63,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 64,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 65,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 66,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 67,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 68,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F3",
+   "pos": 69,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 0,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 1,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 2,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 3,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 4,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 5,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 6,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 7,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 8,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 9,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 10,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 11,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 12,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 13,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 14,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 15,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 16,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 17,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 18,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 1,
+   "family": "F2",
+   "pos": 19,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 50,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 51,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 52,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 53,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 54,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 55,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 56,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 57,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 58,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 59,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 60,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 61,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 62,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 63,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 64,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 65,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 66,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 67,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 68,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F3",
+   "pos": 69,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 0,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 1,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 2,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 3,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 4,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 5,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 6,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 7,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 8,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 9,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 10,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 11,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 12,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 13,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 14,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 15,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 16,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 17,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 18,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 2,
+   "family": "F2",
+   "pos": 19,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 50,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 51,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 52,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 53,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 54,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 55,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 56,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 57,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 58,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 59,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 60,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 61,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 62,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 63,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 64,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 65,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 66,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 67,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 68,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F3",
+   "pos": 69,
+   "cause": "winner_not_in_candidates",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 0,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 1,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 2,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 3,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 4,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 5,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 6,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 7,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 8,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 9,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 10,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 11,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 12,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 13,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 14,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 15,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 16,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 17,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 18,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  },
+  {
+   "seed": 3,
+   "family": "F2",
+   "pos": 19,
+   "cause": "never_written_cue",
+   "outcome": "confirmed"
+  }
+ ],
+ "PASS": true,
+ "elapsed_s": 10.5,
+ "env": {
+  "python": "3.11.9"
+ }
+}

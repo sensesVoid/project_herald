@@ -3,7 +3,7 @@
 One place that knows the layout, so gate runners and diagnostics do not each
 hard-code a relative path and silently break when moved.
 
-    specs/      the six documents that define the work
+    specs/      the AGI board, findings and handoff (source of truth); specs/archive/ holds the 15 pre-AGI specs
     src/        the substrate (clay.py) and the fresh-process verifier
     experiments/ gate runners and diagnostics
     results/    the evidence ledger (results.json) and reports
@@ -28,13 +28,14 @@ RESULTS = os.path.join(ROOT, "results")
 ARTIFACTS = os.path.join(ROOT, ".artifacts")
 
 # -- documents ---------------------------------------------------------------
+# The three live AGI documents (2026-10-19). The 15 pre-AGI specs they
+# consolidate live in specs/archive/ and are referenced, never read at runtime.
 
-GOAL = os.path.join(SPECS, "goal.md")
-CLAY = os.path.join(SPECS, "clay.md")
-TRAINING = os.path.join(SPECS, "TRAINING.md")
-DERIVATION = os.path.join(SPECS, "derivation.md")
-PLAN = os.path.join(SPECS, "PLAN.md")
-HANDOFF = os.path.join(SPECS, "handoff.md")
+AGI_CHECKLIST = os.path.join(SPECS, "AGI_CHECKLIST.md")
+AGI_FINDINGS = os.path.join(SPECS, "AGI_FINDINGS.md")
+AGI_HANDOFF = os.path.join(SPECS, "AGI_HANDOFF.md")
+AGI_BENCHMARK = os.path.join(SPECS, "AGI_BENCHMARK.md")
+SPEC_ARCHIVE = os.path.join(SPECS, "archive")
 
 # -- evidence ----------------------------------------------------------------
 
@@ -52,7 +53,7 @@ PIPE_BUDGET = os.path.join(ARTIFACTS, "pipe_stage_budget.json")
 
 RECALL_FRESH = os.path.join(SRC, "recall_fresh.py")
 
-SPEC_FILES = (GOAL, CLAY, TRAINING, DERIVATION, PLAN, HANDOFF)
+SPEC_FILES = (AGI_CHECKLIST, AGI_FINDINGS, AGI_HANDOFF, AGI_BENCHMARK)
 
 
 def ensure_artifacts() -> None:
