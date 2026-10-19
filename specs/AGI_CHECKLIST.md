@@ -29,7 +29,6 @@ an owner ruling blocks in NOW with the question stated on the card.
 
 | # | card | state | done when |
 |---|---|---|---|
-| **L1** | **LOOP-1 pre-registration + runner**: the driver — one runtime runs think→decide→act→debug→repeat→complete on a frozen task suite, human only as escalation endpoint. Bars: goals completed at wrong 0; every refusal resolves (no dead ends); session digest H0 at completion; §8.4 posture enforced end-to-end; 0 cue-namespace violations | **DONE 2026-10-19 ✓ PASS** — all 8 bars, 3 seeds, 12.7 s: 54/54 goals exact (act-authorized + fresh re-decode validated), **9/9 backtracks restored bit-identical then answered exact, 0 dead ends**, session H0 + leak probes refuse, 30/30 out-of-scope refused (posture end-to-end), 0 ns violations, **0 append bytes per goal**, both mutations flip. §68 frozen pre-runner + 2 amendments logged; ledger `goal_gates.LOOP1`, 8/8 predictions HIT | closed |
 | **L2** | **LOOP-2 pre-registration + runner — THE decisive experiment**: learning closure. Full cycle encounter→discover (X18 retrieve-and-cite / discovery-on-refusal)→validate→learn (WiRULE update + harvest, 0 bytes at rest)→re-encounter→**generalize on held-out distributions** at wrong 0. Falsifies the thesis if generalization requires wrongs on the way | blocked by L1 | gate landed; result published whatever it says |
 | **L3** | **FIXED-SIZE-1 pre-registration + runner — the byte problem, composed** (mechanism ruling, owner 2026-10-19: *WiRULE learns to IDENTIFY the right shape — fixed-size counter state; the clay REMEMBERS HOW TO BECOME the shape — seeded regeneration; learning appends 0 bytes at EVERY layer; only the whole system has a byte size*). The claim no single gate has ever measured: **the WHOLE system learns continuously and total disk footprint NEVER increases — byte-neutral BY CONSTRUCTION, not by eviction budget.** The bar is structural: **no append path may exist for a learned item** (names/signatures derived from generators per D4 — 0 stored address strings; WiRULE state fixed per rule; clay recipes regenerated, never stored expanded). The X17-5 12 B/item registry figure is a **design target to ELIMINATE, not a budget to accommodate**; eviction (A5-exact) exists for capacity churn, never to pay for growth. Frozen disk budget (clay + registry + vocabulary + signatures); learn→evict→relearn stream; bars: append-bytes per learned item **0**; max footprint over the whole run ≤ frozen budget AND non-increasing; retained recall exact after every eviction wave; evicted items 0-residue refuse; substrate shapes at rest 0; wrong 0. Per-component evidence exists (D4-2 flat 8.125 B/entry, X17-2 zero clay bytes, X19 63/64 window) — this gate measures the composition, which is the actual AGI claim | blocked by N2 (mechanism: WiRULE + decide_stage + exact erase all landed) | ledger `goal_gates.FIXED1`; result published whatever it says — a FAIL means the fixed-size claim is falsified, not retuned |
 | **B1** | **AGI_BENCHMARK v1 runs** (spec `AGI_BENCHMARK.md`): the model calibrates ITSELF — five suites, frozen streams, published wrong-0/refusal-economics/**shape-count learning-cost**/unlearning/adversarial axes | blocked by L2 and L3 | calibration report in results/, no benchmark-score claims (§ honesty) |
@@ -70,3 +69,14 @@ an owner ruling blocks in NOW with the question stated on the card.
   byte-identical, 3,000 items, acc@1000 1.0000, wrong 0, mutation
   counterfactual 132×9 B detected); the structural 0-byte claim is
   MEASURED, FINDINGS law 13 mechanism addendum vindicated.
+  **NTWD-1 ✓ PASS 2026-10-19** (§67) — the atomic act: positions
+  decided by measured margin, never sampled (150/150 exact at min z ≥
+  5.0, 120/120 refusals escalated, wrong 0, 0 bytes per decision;
+  ledger `goal_gates.NTWD1`).
+  **LOOP-1 ✓ PASS 2026-10-19** (§68) — the driver: one runtime runs
+  think→decide→act→debug→repeat→complete end-to-end — 54/54 goals
+  exact at wrong 0 (fail-closed act authorization), 9/9 backtracks
+  restored bit-identical then answered via the alternate route (0 dead
+  ends), session H0 + leak probes refuse, 30/30 out-of-scope refused
+  (posture end-to-end), 0 ns violations, **0 append bytes per goal**,
+  both mutations flip; ledger `goal_gates.LOOP1`, 8/8 predictions HIT.
