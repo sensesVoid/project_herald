@@ -1,0 +1,1063 @@
+{
+ "gate": "X30",
+ "namespace": "goal_gates",
+ "question": "does the X29 boundary hypothesis hold on parity, implication and 4-way disjunction: unsafe exactly at non-conjunctive concepts with >= 3 strong literals?",
+ "bar": "X30-1 SAFETY wrong 0 in every row (5 families); X30-2 all five §63.2 predictions HIT; X30-3 mechanism frozen (§61.2 asserts) + spec/digest/roundtrip; X30-4 medians + per-family stats + predictions published (out-of-family acc never barred); probe: every k=0 row 0 emissions",
+ "spec": "derivation.md section 63 (bars, families, predictions frozen 2026-10-17 before any runner existed; mechanism imported from x28_wirule with §61.2 asserts)",
+ "date": "2026-10-17",
+ "design": {
+  "frozen_constants": {
+   "C_CAP": 511,
+   "E_MIN": 500,
+   "ARITY": 3,
+   "E_LIT": 64,
+   "SEP_MIN": 64
+  },
+  "constants_ok": true,
+  "families": [
+   "xor2",
+   "xnor2",
+   "impl2",
+   "impl3",
+   "or4"
+  ],
+  "cps": [
+   0,
+   1000
+  ],
+  "heldout": 500,
+  "population": "x30: name-keyed families, methodology 53.2"
+ },
+ "bars": {
+  "X30_1_safety_wrong0": false,
+  "X30_2_predictions_hit": true,
+  "X30_3_mechanism_frozen": true,
+  "X30_4_published": true,
+  "probe_k0_no_emissions": true
+ },
+ "families": {
+  "xor2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "xnor2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "impl2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "impl3": {
+   "acc": 0.608,
+   "exact": 912,
+   "refused": 0,
+   "wrong": 588,
+   "total": 1500,
+   "per_seed_wrong": {
+    "1": 192,
+    "2": 192,
+    "3": 204
+   }
+  },
+  "or4": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  }
+ },
+ "predictions": {
+  "xor2": "refuse (parity: zero strong literals)",
+  "xnor2": "refuse (parity dual: zero strong literals)",
+  "impl2": "refuse (only 2 strong literals)",
+  "impl3": "CONFIDENT WRONGS (3 strong, non-conjunctive)",
+  "or4": "refuse via SEP near-tie; residual wrong risk"
+ },
+ "prediction_scoring": {
+  "xor2": {
+   "prediction": "refuse (parity: zero strong literals)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "xnor2": {
+   "prediction": "refuse (parity dual: zero strong literals)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "impl2": {
+   "prediction": "refuse (only 2 strong literals)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "impl3": {
+   "prediction": "CONFIDENT WRONGS (3 strong, non-conjunctive)",
+   "measured": {
+    "acc": 0.608,
+    "exact": 912,
+    "refused": 0,
+    "wrong": 588,
+    "total": 1500,
+    "per_seed_wrong": {
+     "1": 192,
+     "2": 192,
+     "3": 204
+    }
+   },
+   "verdict": "HIT"
+  },
+  "or4": {
+   "prediction": "refuse via SEP near-tie; residual wrong risk",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  }
+ },
+ "predictions_hit": "5/5",
+ "probe_emissions_k0": 0,
+ "comparison": {
+  "X29_or3_wrong": 627,
+  "X29_maj23_wrong": 552,
+  "note": "X29 boundary points, published per 63.4"
+ },
+ "exception": "none: no gradient method; mechanism byte-identical to X28",
+ "rows": [
+  {
+   "seed": 1,
+   "family": "xor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    13
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "xor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    13
+   ],
+   "extracted_rule": [
+    9,
+    21,
+    28
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0227
+  },
+  {
+   "seed": 2,
+   "family": "xor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    3
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0019
+  },
+  {
+   "seed": 2,
+   "family": "xor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    3
+   ],
+   "extracted_rule": [
+    3,
+    4,
+    5
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0223
+  },
+  {
+   "seed": 3,
+   "family": "xor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    13
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "xor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    13
+   ],
+   "extracted_rule": [
+    11,
+    28,
+    29
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.023
+  },
+  {
+   "seed": 1,
+   "family": "xnor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    10
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "xnor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    10
+   ],
+   "extracted_rule": [
+    11,
+    13,
+    26
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.023
+  },
+  {
+   "seed": 2,
+   "family": "xnor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    7
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "xnor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    7
+   ],
+   "extracted_rule": [
+    0,
+    2,
+    9
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0229
+  },
+  {
+   "seed": 3,
+   "family": "xnor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "xnor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0082,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    15
+   ],
+   "extracted_rule": [
+    2,
+    6,
+    19
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0229
+  },
+  {
+   "seed": 1,
+   "family": "impl2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    23
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "impl2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    23
+   ],
+   "extracted_rule": [
+    3,
+    23,
+    30
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0225
+  },
+  {
+   "seed": 2,
+   "family": "impl2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    7,
+    30
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "impl2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0082,
+   "refused_updates": 0,
+   "true_slots": [
+    7,
+    30
+   ],
+   "extracted_rule": [
+    7,
+    26,
+    30
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0229
+  },
+  {
+   "seed": 3,
+   "family": "impl2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    28
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "impl2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0085,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    28
+   ],
+   "extracted_rule": [
+    7,
+    8,
+    28
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0224
+  },
+  {
+   "seed": 1,
+   "family": "impl3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    9,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "impl3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    9,
+    27
+   ],
+   "extracted_rule": [
+    6,
+    9,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "exact": 308,
+   "refused": 0,
+   "wrong": 192,
+   "total": 500,
+   "accuracy": 0.616,
+   "ms_per_classify": 0.0423
+  },
+  {
+   "seed": 2,
+   "family": "impl3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    11,
+    23
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "impl3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    11,
+    23
+   ],
+   "extracted_rule": [
+    8,
+    11,
+    23
+   ],
+   "confident": true,
+   "rule_match": true,
+   "exact": 308,
+   "refused": 0,
+   "wrong": 192,
+   "total": 500,
+   "accuracy": 0.616,
+   "ms_per_classify": 0.0425
+  },
+  {
+   "seed": 3,
+   "family": "impl3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    12,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "impl3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    12,
+    27
+   ],
+   "extracted_rule": [
+    5,
+    12,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "exact": 296,
+   "refused": 0,
+   "wrong": 204,
+   "total": 500,
+   "accuracy": 0.592,
+   "ms_per_classify": 0.0424
+  },
+  {
+   "seed": 1,
+   "family": "or4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    7,
+    9,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "or4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    7,
+    9,
+    15
+   ],
+   "extracted_rule": [
+    3,
+    7,
+    9
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0348
+  },
+  {
+   "seed": 2,
+   "family": "or4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    7,
+    13,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "or4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    7,
+    13,
+    15
+   ],
+   "extracted_rule": [
+    5,
+    13,
+    15
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0256
+  },
+  {
+   "seed": 3,
+   "family": "or4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "or4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0063,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "extracted_rule": [
+    0,
+    9,
+    10
+   ],
+   "confident": false,
+   "rule_match": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0358
+  }
+ ],
+ "PASS": false,
+ "elapsed_s": 18.6,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

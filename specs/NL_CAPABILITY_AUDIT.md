@@ -25,7 +25,7 @@ These ran before the NL gate; they informed the NL design but are **not** NL bar
 | **PC-SG** | Sentence generation: compose novel fills through P0, validate by produce + string round-trip; dispatch refusal with zero cues | Direct precursor to NL-1 surface rendering |
 | **PC-FE** | Facts explanation: W0 dictionary lookups exact at z 6.5; L0 rule conclusions exact; never-written refusal with margin | Direct precursor to NL-2 paragraph synthesis and NL-6 citation |
 | **PC-MA** | Math solution (mode A): kernel computes, clay orchestrates; kernel truths exact (47, 10000000, 2/3, 1009/7); unbound variable refused | Baseline for factual accuracy that NL-2/NL-4 explanations must preserve |
-| **PC-CO** | Coding skills: copy-chain register exact; `unbound_name` refused; executed balance counter exact; bug class + line located; kind case law both directions | Baseline for rule-bound structure that NL-3 poem meter/rhyme and NL-4 book hierarchy extend |
+| **PC-CO** | Coding skills (X15's bar-linkage frozen in proposal §4.1, CG-2-1..CG-2-8): copy-chain register exact via execute_trace; `unbound_name` refused; executed balance counter exact; bug class + line located; kind case law both directions; unknown token/kind refuses with 0 cues | Baseline for code read that the generation path must compose from (CG-2-1..CG-2-3); the block shape and block digest tests mirror NL-2's compose-twice test over code; the violation taxonomy is the LAN law's L-value and string law (cf NL-3's meter/rhyme LAN laws) |
 
 **Pre-bench result:** 75/75 rows met, wrong 0, 3 seeds, 20.2 s (`results/prebench.json`, CALIBRATION label, no ledger entry). Codes `PC-LC`, `PC-SG`, `PC-FE`, `PC-MA`, `PC-CO` are referenced in sqac under the pre-bench key.
 

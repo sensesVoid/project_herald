@@ -471,3 +471,59 @@ shape ports from **KGM**, not HD_MOE.
 license a benchmark number. Benchmarks stay CALIBRATION-labelled until
 `BENCHMARK.md` §5's exit condition is met, and §6's honesty list is amended only
 when a gate has actually landed — not on the strength of this ruling.
+
+## Amendment 2026-10-17 (user ruling) — goal target mechanism: think → decide → act → debug/solve → repeat → complete
+
+**Ruling (verbatim intent, recorded by the owner):** *"Next, if we find one [a
+weightless-neural family that fits], I want to transition our goal target
+mechanism into thinking-decide-act-debug/solve-repeat-complete, instead of
+following the usual LLM way. So we are like decision-solution modeling."*
+Findings and fit analysis in `specs/NICHE-DISCOVERY.md`: Tsetlin-family
+feedback learning (the mechanism inside TsetlinWiSARD) fits our frozen laws;
+DWN's Extended Finite Difference is gradient approximation and is rejected.
+
+**What changes:** the operating loop the model uses to pursue goals — the
+*decision-solution* loop replaces generate-until-stop autoregression. Each
+stage maps to landed machinery: think (S2 decompose, session-clay thoughts),
+decide (S1 min_z act/escalate, candidate comparison), act (validated emission /
+X15 execute_trace / acceptance-gated writes), debug-solve (T4 backtrack, X6/X16
+revocation, discovery-on-refusal), repeat (exact-or-refuse loop, wrong 0),
+complete (session erase to H0, ledger landed, §5 rule 8). The unit of progress
+is a *validated decision*, never an *emitted token*.
+
+**What this ruling does not do:** it does not overwrite the twelve criteria or
+two prior amendments, does not license a benchmark number, and does not itself
+land any gate — a Tsetlin-style feedback-revision experiment would be
+pre-registered in `derivation.md` (GAP-10: bars frozen before any runner
+exists) like every other gate, and would carry X17-5's accounting discipline
+(0 clay bytes at rest, registry bytes published beside it).
+
+## Amendment 2026-10-17 (user ruling) — FENCED EXCEPTION to the no-gradient law: probe X25 only
+
+**Ruling (owner, in-session, verbatim choice):** *"Grant fenced exception, 4
+arms"* — offered after gate X24 failed its generalization bar and the
+conditional in `derivation.md` §57.4 became active: *"One more TM gate first
+then DWN head-to-head if the TM gate still failed."*
+
+**What the exception covers, and ONLY this:** the pre-registered head-to-head
+probe **X25** (`derivation.md` §58), four arms on the frozen population:
+**DWN** (simplified disclosed probe trained by an Extended-Finite-Difference
+surrogate — approximate gradients), **Winnow** (mistake-driven multiplicative
+weight updates), **Bloom-filter WiSARD** (gradient-free weightless), and
+**X24's gated Tsetlin arm**. The exception is **bar-coded**: it exists only
+inside X25's pre-registered bars and ceases to have force the moment X25
+lands — pass or fail. **DWN's arm results are CALIBRATION-labelled**; DWN (or
+any gradient method) does not become an adopted mechanism by running here —
+adoption would be a separate owner ruling after a landed verdict.
+
+**What this ruling does not do:** it does not reject or amend the no-gradient
+law itself — the law stands unbroken for every other gate, every production
+path, and every future probe unless a new exception is explicitly granted;
+it does not license a benchmark number; it does not pre-decide X25's winner
+(four arms, frozen winner rule, TIE recorded as TIE); it does not touch the
+twelve criteria or any prior amendment.
+
+**Why (owner's stated context):** five Tsetlin-family gates (X20–X24) have
+not produced a desirable result — best generalization 0.5247, no variant has
+held wrong-0 past k=10 with usable accuracy — and the owner ruled a
+measurement-based head-to-head rather than continuing on argument.

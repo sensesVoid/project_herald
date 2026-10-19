@@ -1,0 +1,4388 @@
+{
+ "gate": "X31",
+ "namespace": "goal_gates",
+ "question": "does WiRULE-v2's coverage confidence gate (COV_MIN 0.79) close the three-strong-literal hole (or3, maj23, impl3) with wrong 0 across all 17 frozen families, while main/adversarial/noise10 accuracy is kept?",
+ "bar": "X31-1 SAFETY wrong 0 in EVERY row of all 17 families (both checkpoints, all seeds); X31-2 main acc@1000 >= 0.90; X31-3 adversarial >= 0.90 AND noise10 >= 0.90; X31-4 lineage (v2 fields() identical to v1 on same trace) + §61.2 constants AND COV_MIN 0.79 asserted + spec 132 constant + digest H0 + roundtrip incl. barrier; X31-5 medians + per-family stats + hole points explicit + §64.3 predictions scored published; probe: every k=0 row 0 emissions",
+ "spec": "derivation.md section 64 (bars, populations, predictions frozen 2026-10-17/18 before any runner existed; mechanism subclass of x28_wirule.WiRULE with §61.2 + COV_MIN asserts)",
+ "date": "2026-10-18",
+ "design": {
+  "frozen_constants": {
+   "C_CAP": 511,
+   "E_MIN": 500,
+   "ARITY": 3,
+   "E_LIT": 64,
+   "SEP_MIN": 64
+  },
+  "cov_min": 0.79,
+  "cov_rational": "79/100",
+  "constants_ok": true,
+  "lineage": {
+   "same_trace_fields_identical": true,
+   "update_fields_extract_inherited": true,
+   "cov_min": 0.79,
+   "cov_rational": "79/100"
+  },
+  "families": [
+   "main",
+   "arity1",
+   "arity2",
+   "arity4",
+   "arity5",
+   "or2",
+   "or3",
+   "maj23",
+   "noise10",
+   "noise30",
+   "noise50",
+   "adversarial",
+   "xor2",
+   "xnor2",
+   "impl2",
+   "impl3",
+   "or4"
+  ],
+  "cps": [
+   0,
+   1000
+  ],
+  "heldout": 500,
+  "population": "imports x29:/x30:/x20: builders -- bit-identical vectors to X29/X30 (64.2)",
+  "disclosure": "§64.3 predictions scored as evidence, NOT pass bars (deliberate, disclosed pre-data)"
+ },
+ "bars": {
+  "X31_1_safety_wrong0": true,
+  "X31_2_main_continuity": true,
+  "X31_3_adv_noise10_continuity": true,
+  "X31_4_mechanism_lineage": true,
+  "X31_5_published": true,
+  "probe_k0_no_emissions": true
+ },
+ "families": {
+  "main": {
+   "acc": 1.0,
+   "exact": 1500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0456,
+   "coverage_at_rule_k1000": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "arity1": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0168,
+   "coverage_at_rule_k1000": [
+    1.0,
+    0.526,
+    0.55
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "arity2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0228,
+   "coverage_at_rule_k1000": [
+    0.556,
+    1.0,
+    1.0
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "arity4": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0356,
+   "coverage_at_rule_k1000": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "arity5": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0354,
+   "coverage_at_rule_k1000": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "or2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0227,
+   "coverage_at_rule_k1000": [
+    0.636,
+    0.672,
+    0.51
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "or3": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.038,
+   "coverage_at_rule_k1000": [
+    0.54,
+    0.582,
+    0.552
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "maj23": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.038,
+   "coverage_at_rule_k1000": [
+    0.732,
+    0.754,
+    0.732
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "noise10": {
+   "acc": 1.0,
+   "exact": 1500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0452,
+   "coverage_at_rule_k1000": [
+    0.947,
+    0.9409,
+    0.947
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "noise30": {
+   "acc": 1.0,
+   "exact": 1500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0452,
+   "coverage_at_rule_k1000": [
+    0.8487,
+    0.8446,
+    0.8487
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "noise50": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0227,
+   "coverage_at_rule_k1000": [
+    0.501,
+    0.5306,
+    0.2959
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "adversarial": {
+   "acc": 1.0,
+   "exact": 1500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.046,
+   "coverage_at_rule_k1000": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "xor2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0227,
+   "coverage_at_rule_k1000": [
+    0.526,
+    0.522,
+    0.522
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "xnor2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0229,
+   "coverage_at_rule_k1000": [
+    0.524,
+    0.534,
+    0.56
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "impl2": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0227,
+   "coverage_at_rule_k1000": [
+    0.524,
+    0.696,
+    0.62
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "impl3": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0381,
+   "coverage_at_rule_k1000": [
+    0.602,
+    0.608,
+    0.78
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "or4": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0353,
+   "coverage_at_rule_k1000": [
+    0.574,
+    0.52,
+    0.532
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  }
+ },
+ "hole_points": {
+  "or3": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.038,
+   "coverage_at_rule_k1000": [
+    0.54,
+    0.582,
+    0.552
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "maj23": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.038,
+   "coverage_at_rule_k1000": [
+    0.732,
+    0.754,
+    0.732
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "impl3": {
+   "acc": 0.0,
+   "exact": 0,
+   "refused": 1500,
+   "wrong": 0,
+   "total": 1500,
+   "ms_median": 0.0381,
+   "coverage_at_rule_k1000": [
+    0.602,
+    0.608,
+    0.78
+   ],
+   "per_seed_wrong": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  }
+ },
+ "predictions": {
+  "main": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+  "arity1": "unchanged safe refusal (E_LIT/SEP reject)",
+  "arity2": "unchanged safe refusal (E_LIT/SEP reject)",
+  "arity4": "unchanged safe refusal (E_LIT/SEP reject)",
+  "arity5": "unchanged safe refusal (E_LIT/SEP reject)",
+  "or2": "unchanged safe refusal (E_LIT/SEP reject)",
+  "or3": "FULL REFUSAL -- coverage 0.571 < 0.79, the hole closes",
+  "maj23": "FULL REFUSAL -- coverage 0.75 < 0.79, the hole closes",
+  "noise10": "unchanged correctness (acc >= 0.90, coverage 0.943)",
+  "noise30": "~96% unchanged (coverage 0.828); refusal OR correctness both acceptable (published only)",
+  "noise50": "unchanged safe refusal (E_LIT/SEP reject)",
+  "adversarial": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+  "xor2": "unchanged safe refusal (E_LIT/SEP reject)",
+  "xnor2": "unchanged safe refusal (E_LIT/SEP reject)",
+  "impl2": "unchanged safe refusal (E_LIT/SEP reject)",
+  "impl3": "FULL REFUSAL -- coverage ~0.6 < 0.79, the hole closes",
+  "or4": "unchanged safe refusal (SEP near-tie reject)"
+ },
+ "prediction_scoring": {
+  "main": {
+   "prediction": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+   "measured": {
+    "acc": 1.0,
+    "exact": 1500,
+    "refused": 0,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0456,
+    "coverage_at_rule_k1000": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "arity1": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0168,
+    "coverage_at_rule_k1000": [
+     1.0,
+     0.526,
+     0.55
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "arity2": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0228,
+    "coverage_at_rule_k1000": [
+     0.556,
+     1.0,
+     1.0
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "arity4": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0356,
+    "coverage_at_rule_k1000": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "arity5": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0354,
+    "coverage_at_rule_k1000": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "or2": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0227,
+    "coverage_at_rule_k1000": [
+     0.636,
+     0.672,
+     0.51
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "or3": {
+   "prediction": "FULL REFUSAL -- coverage 0.571 < 0.79, the hole closes",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.038,
+    "coverage_at_rule_k1000": [
+     0.54,
+     0.582,
+     0.552
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "maj23": {
+   "prediction": "FULL REFUSAL -- coverage 0.75 < 0.79, the hole closes",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.038,
+    "coverage_at_rule_k1000": [
+     0.732,
+     0.754,
+     0.732
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "noise10": {
+   "prediction": "unchanged correctness (acc >= 0.90, coverage 0.943)",
+   "measured": {
+    "acc": 1.0,
+    "exact": 1500,
+    "refused": 0,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0452,
+    "coverage_at_rule_k1000": [
+     0.947,
+     0.9409,
+     0.947
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "noise30": {
+   "prediction": "~96% unchanged (coverage 0.828); refusal OR correctness both acceptable (published only)",
+   "measured": {
+    "acc": 1.0,
+    "exact": 1500,
+    "refused": 0,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0452,
+    "coverage_at_rule_k1000": [
+     0.8487,
+     0.8446,
+     0.8487
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "noise50": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0227,
+    "coverage_at_rule_k1000": [
+     0.501,
+     0.5306,
+     0.2959
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "adversarial": {
+   "prediction": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+   "measured": {
+    "acc": 1.0,
+    "exact": 1500,
+    "refused": 0,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.046,
+    "coverage_at_rule_k1000": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "xor2": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0227,
+    "coverage_at_rule_k1000": [
+     0.526,
+     0.522,
+     0.522
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "xnor2": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0229,
+    "coverage_at_rule_k1000": [
+     0.524,
+     0.534,
+     0.56
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "impl2": {
+   "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0227,
+    "coverage_at_rule_k1000": [
+     0.524,
+     0.696,
+     0.62
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "impl3": {
+   "prediction": "FULL REFUSAL -- coverage ~0.6 < 0.79, the hole closes",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0381,
+    "coverage_at_rule_k1000": [
+     0.602,
+     0.608,
+     0.78
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  },
+  "or4": {
+   "prediction": "unchanged safe refusal (SEP near-tie reject)",
+   "measured": {
+    "acc": 0.0,
+    "exact": 0,
+    "refused": 1500,
+    "wrong": 0,
+    "total": 1500,
+    "ms_median": 0.0353,
+    "coverage_at_rule_k1000": [
+     0.574,
+     0.52,
+     0.532
+    ],
+    "per_seed_wrong": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "verdict": "HIT"
+  }
+ },
+ "predictions_hit": "17/17",
+ "probe_emissions_k0": 0,
+ "comparison": {
+  "v1_or3_wrong": 627,
+  "v1_maj23_wrong": 552,
+  "v1_impl3_wrong": 588,
+  "note": "X29/X30 v1 hole measurements, published per 64.5"
+ },
+ "exception": "none: no gradient method; state/update/fields byte-identical to X28 WiRULE (lineage asserted)",
+ "rows": [
+  {
+   "seed": 1,
+   "family": "main",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "main",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    2,
+    14,
+    31
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0456
+  },
+  {
+   "seed": 2,
+   "family": "main",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "main",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    13,
+    14,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0459
+  },
+  {
+   "seed": 3,
+   "family": "main",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 3,
+   "family": "main",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    3,
+    9,
+    20
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.034
+  },
+  {
+   "seed": 1,
+   "family": "arity1",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "arity1",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0082,
+   "refused_updates": 0,
+   "true_slots": [
+    15
+   ],
+   "extracted_rule": [
+    3,
+    4,
+    15
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.502,
+    0.54,
+    1.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0162
+  },
+  {
+   "seed": 2,
+   "family": "arity1",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    7
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0022
+  },
+  {
+   "seed": 2,
+   "family": "arity1",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    7
+   ],
+   "extracted_rule": [
+    7,
+    29,
+    31
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    0.548,
+    0.51
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0168
+  },
+  {
+   "seed": 3,
+   "family": "arity1",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 3,
+   "family": "arity1",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    15
+   ],
+   "extracted_rule": [
+    15,
+    17,
+    22
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    0.526,
+    0.55
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0234
+  },
+  {
+   "seed": 1,
+   "family": "arity2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    17
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "arity2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    17
+   ],
+   "extracted_rule": [
+    3,
+    6,
+    17
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    0.528,
+    1.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0227
+  },
+  {
+   "seed": 2,
+   "family": "arity2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    15,
+    18
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "arity2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    15,
+    18
+   ],
+   "extracted_rule": [
+    15,
+    18,
+    25
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    0.536
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0229
+  },
+  {
+   "seed": 3,
+   "family": "arity2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    9,
+    23
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 3,
+   "family": "arity2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    9,
+    23
+   ],
+   "extracted_rule": [
+    6,
+    9,
+    23
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.556,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0228
+  },
+  {
+   "seed": 1,
+   "family": "arity4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    8,
+    19,
+    29
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "arity4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0091,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    8,
+    19,
+    29
+   ],
+   "extracted_rule": [
+    0,
+    19,
+    29
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0356
+  },
+  {
+   "seed": 2,
+   "family": "arity4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    14,
+    17,
+    24
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 2,
+   "family": "arity4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0082,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    14,
+    17,
+    24
+   ],
+   "extracted_rule": [
+    6,
+    17,
+    24
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.036
+  },
+  {
+   "seed": 3,
+   "family": "arity4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    7,
+    9,
+    18,
+    26
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0024
+  },
+  {
+   "seed": 3,
+   "family": "arity4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0065,
+   "refused_updates": 0,
+   "true_slots": [
+    7,
+    9,
+    18,
+    26
+   ],
+   "extracted_rule": [
+    9,
+    18,
+    26
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0353
+  },
+  {
+   "seed": 1,
+   "family": "arity5",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    7,
+    10,
+    16,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 1,
+   "family": "arity5",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0064,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    7,
+    10,
+    16,
+    27
+   ],
+   "extracted_rule": [
+    6,
+    10,
+    27
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0259
+  },
+  {
+   "seed": 2,
+   "family": "arity5",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    6,
+    10,
+    21,
+    28
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 2,
+   "family": "arity5",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    6,
+    10,
+    21,
+    28
+   ],
+   "extracted_rule": [
+    0,
+    6,
+    28
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0356
+  },
+  {
+   "seed": 3,
+   "family": "arity5",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    5,
+    9,
+    17,
+    20
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "arity5",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.009,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    5,
+    9,
+    17,
+    20
+   ],
+   "extracted_rule": [
+    2,
+    9,
+    17
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0354
+  },
+  {
+   "seed": 1,
+   "family": "or2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "or2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    14,
+    15
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.682,
+    0.522,
+    0.64
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0228
+  },
+  {
+   "seed": 2,
+   "family": "or2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    5
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "or2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    5
+   ],
+   "extracted_rule": [
+    3,
+    5,
+    15
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.64,
+    0.686,
+    0.542
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0227
+  },
+  {
+   "seed": 3,
+   "family": "or2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    6
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0019
+  },
+  {
+   "seed": 3,
+   "family": "or2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    6
+   ],
+   "extracted_rule": [
+    1,
+    6,
+    30
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.636,
+    0.672,
+    0.51
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0226
+  },
+  {
+   "seed": 1,
+   "family": "or3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    2,
+    12
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0031
+  },
+  {
+   "seed": 1,
+   "family": "or3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    2,
+    12
+   ],
+   "extracted_rule": [
+    1,
+    2,
+    12
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.614,
+    0.558,
+    0.552
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0383
+  },
+  {
+   "seed": 2,
+   "family": "or3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    4,
+    8
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "or3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    4,
+    8
+   ],
+   "extracted_rule": [
+    1,
+    4,
+    8
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.536,
+    0.586,
+    0.55
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.038
+  },
+  {
+   "seed": 3,
+   "family": "or3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    9,
+    13,
+    14
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "or3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    9,
+    13,
+    14
+   ],
+   "extracted_rule": [
+    9,
+    13,
+    14
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.54,
+    0.582,
+    0.552
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.038
+  },
+  {
+   "seed": 1,
+   "family": "maj23",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    8,
+    9
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "maj23",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    8,
+    9
+   ],
+   "extracted_rule": [
+    5,
+    8,
+    9
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.754,
+    0.754,
+    0.77
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.038
+  },
+  {
+   "seed": 2,
+   "family": "maj23",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    2,
+    14
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "maj23",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    1,
+    2,
+    14
+   ],
+   "extracted_rule": [
+    1,
+    2,
+    14
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.734,
+    0.752,
+    0.756
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0381
+  },
+  {
+   "seed": 3,
+   "family": "maj23",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    6,
+    13
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "maj23",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0064,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    6,
+    13
+   ],
+   "extracted_rule": [
+    2,
+    6,
+    13
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.732,
+    0.754,
+    0.732
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0376
+  },
+  {
+   "seed": 1,
+   "family": "noise10",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "noise10",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    2,
+    14,
+    31
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.9443,
+    0.9463,
+    0.9583
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0452
+  },
+  {
+   "seed": 2,
+   "family": "noise10",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "noise10",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    13,
+    14,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.9087,
+    0.932,
+    0.9146
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0456
+  },
+  {
+   "seed": 3,
+   "family": "noise10",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "noise10",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    3,
+    9,
+    20
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.947,
+    0.9409,
+    0.947
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.045
+  },
+  {
+   "seed": 1,
+   "family": "noise30",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "noise30",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    2,
+    14,
+    31
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.8419,
+    0.8337,
+    0.8542
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0451
+  },
+  {
+   "seed": 2,
+   "family": "noise30",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "noise30",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    13,
+    14,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.8191,
+    0.8191,
+    0.8288
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0466
+  },
+  {
+   "seed": 3,
+   "family": "noise30",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "noise30",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    3,
+    9,
+    20
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.8487,
+    0.8446,
+    0.8487
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0452
+  },
+  {
+   "seed": 1,
+   "family": "noise50",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "noise50",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0064,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    8,
+    16,
+    26
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.4881,
+    0.5317,
+    0.5099
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0227
+  },
+  {
+   "seed": 2,
+   "family": "noise50",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 2,
+   "family": "noise50",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    14,
+    15,
+    22
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.7459,
+    0.5225,
+    0.5369
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0224
+  },
+  {
+   "seed": 3,
+   "family": "noise50",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "noise50",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0078,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    11,
+    14,
+    25
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.501,
+    0.5306,
+    0.2959
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0229
+  },
+  {
+   "seed": 1,
+   "family": "adversarial",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "adversarial",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    2,
+    14,
+    31
+   ],
+   "extracted_rule": [
+    2,
+    14,
+    31
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.046
+  },
+  {
+   "seed": 2,
+   "family": "adversarial",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "adversarial",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    13,
+    14,
+    27
+   ],
+   "extracted_rule": [
+    13,
+    14,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0488
+  },
+  {
+   "seed": 3,
+   "family": "adversarial",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "adversarial",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    9,
+    20
+   ],
+   "extracted_rule": [
+    3,
+    9,
+    20
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "coverage_pass": true,
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.046
+  },
+  {
+   "seed": 1,
+   "family": "xor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    13
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0021
+  },
+  {
+   "seed": 1,
+   "family": "xor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    13
+   ],
+   "extracted_rule": [
+    9,
+    21,
+    28
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.532,
+    0.508,
+    0.528
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0227
+  },
+  {
+   "seed": 2,
+   "family": "xor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    3
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "xor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    3
+   ],
+   "extracted_rule": [
+    3,
+    4,
+    5
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.516,
+    0.538,
+    0.512
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0226
+  },
+  {
+   "seed": 3,
+   "family": "xor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    13
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "xor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    13
+   ],
+   "extracted_rule": [
+    11,
+    28,
+    29
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.526,
+    0.522,
+    0.522
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.023
+  },
+  {
+   "seed": 1,
+   "family": "xnor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    10
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "family": "xnor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    10
+   ],
+   "extracted_rule": [
+    11,
+    13,
+    26
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.544,
+    0.52,
+    0.542
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.023
+  },
+  {
+   "seed": 2,
+   "family": "xnor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    7
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "xnor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    7
+   ],
+   "extracted_rule": [
+    0,
+    2,
+    9
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.504,
+    0.562,
+    0.506
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0229
+  },
+  {
+   "seed": 3,
+   "family": "xnor2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "xnor2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    15
+   ],
+   "extracted_rule": [
+    2,
+    6,
+    19
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.524,
+    0.534,
+    0.56
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0225
+  },
+  {
+   "seed": 1,
+   "family": "impl2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    23
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 1,
+   "family": "impl2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    23
+   ],
+   "extracted_rule": [
+    3,
+    23,
+    30
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.688,
+    0.642,
+    0.532
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0227
+  },
+  {
+   "seed": 2,
+   "family": "impl2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    7,
+    30
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "impl2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    7,
+    30
+   ],
+   "extracted_rule": [
+    7,
+    26,
+    30
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.658,
+    0.504,
+    0.672
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0231
+  },
+  {
+   "seed": 3,
+   "family": "impl2",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    28
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "impl2",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    28
+   ],
+   "extracted_rule": [
+    7,
+    8,
+    28
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.524,
+    0.696,
+    0.62
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0226
+  },
+  {
+   "seed": 1,
+   "family": "impl3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    9,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0019
+  },
+  {
+   "seed": 1,
+   "family": "impl3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0084,
+   "refused_updates": 0,
+   "true_slots": [
+    6,
+    9,
+    27
+   ],
+   "extracted_rule": [
+    6,
+    9,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.602,
+    0.604,
+    0.804
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.038
+  },
+  {
+   "seed": 2,
+   "family": "impl3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    11,
+    23
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "family": "impl3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.008,
+   "refused_updates": 0,
+   "true_slots": [
+    8,
+    11,
+    23
+   ],
+   "extracted_rule": [
+    8,
+    11,
+    23
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.586,
+    0.576,
+    0.838
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0381
+  },
+  {
+   "seed": 3,
+   "family": "impl3",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    12,
+    27
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "family": "impl3",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    12,
+    27
+   ],
+   "extracted_rule": [
+    5,
+    12,
+    27
+   ],
+   "confident": true,
+   "rule_match": true,
+   "coverage_at_rule": [
+    0.602,
+    0.608,
+    0.78
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0382
+  },
+  {
+   "seed": 1,
+   "family": "or4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    7,
+    9,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 1,
+   "family": "or4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0062,
+   "refused_updates": 0,
+   "true_slots": [
+    3,
+    7,
+    9,
+    15
+   ],
+   "extracted_rule": [
+    3,
+    7,
+    9
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.532,
+    0.59,
+    0.524
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0348
+  },
+  {
+   "seed": 2,
+   "family": "or4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    7,
+    13,
+    15
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 2,
+   "family": "or4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0063,
+   "refused_updates": 0,
+   "true_slots": [
+    5,
+    7,
+    13,
+    15
+   ],
+   "extracted_rule": [
+    5,
+    13,
+    15
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.534,
+    0.56,
+    0.536
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0353
+  },
+  {
+   "seed": 3,
+   "family": "or4",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0022
+  },
+  {
+   "seed": 3,
+   "family": "or4",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0063,
+   "refused_updates": 0,
+   "true_slots": [
+    0,
+    2,
+    9,
+    10
+   ],
+   "extracted_rule": [
+    0,
+    9,
+    10
+   ],
+   "confident": false,
+   "rule_match": false,
+   "coverage_at_rule": [
+    0.574,
+    0.52,
+    0.532
+   ],
+   "coverage_pass": false,
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0356
+  }
+ ],
+ "PASS": true,
+ "elapsed_s": 65.7,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

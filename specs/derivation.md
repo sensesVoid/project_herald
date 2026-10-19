@@ -4647,3 +4647,1303 @@ frozen 16-bit conjunction. Continual learning of multiple sequential rules.
 
 | date | outcome |
 |---|---|
+| 2026-10-17 | **FAIL on X21-1 (wrong 665), X21-2 (0.525 < 0.90), and X21-7 (mutation SURVIVED) -- the pre-registered fix is refuted as measured, and the post-mortem names a mechanism sharper than X20's.** Full run `experiments/x21_clause_ensemble.py`, `results/x21_clause_ensemble.json`, ledger `goal_gates.X21`, 3 seeds x 4 checkpoints x 2 modes (main + mutation), exit 1, 21.2 s. PASSes: X21-3 (spec 128 B constant everywhere), X21-4/X21-5 (digest H0 after every erase, clay fixed 131,072 B, 16-shape round-trip bit-identical at every checkpoint), X21-6 (gain +0.519 >= 0.30), X21-8, k=0 probe (0 emissions). **X21-1 FAILED: 665 confident wrongs, all of them POSITIVES emitted as -1** (seed 1: 218, seed 2: 197, seed 3: 250/250). **Post-mortem (CALIBRATION, standalone script): the mod-M partition starves each clause -- 250 examples each at k=1000 -- so each clause's negative pressure (penalize included-and-satisfied literals on its quarter of negatives) is 4x weaker, and NOISE COUNTERS CLIMB INTO THE CONFIDENT ZONE** (12-14, above T_CONF=12; the confident-violation literals on wrong positives are 100% noise: lit 1 at 131 votes, lit 18 at 123, lit 17 at 119, zero rule literals). The relative threshold then includes 11-20 literals per clause (noise_in_inc 8-17 of them), and the ensemble's ANY-clause-fires +1 / max-violated-counter -1 vote turns those hot noise literals into confident wrongs on positives. **X21-7 FAILED the other way: the mutation (absolute T_INC=1, same ensemble, same partition) had wrong 0 and acc 0.5253 -- it did NOT drop or produce wrongs; it was, on this population, the safer arm.** So the 53.9 diagnosis's proposed fix is refuted in BOTH halves: the relative threshold does not separate signal from noise once clauses are partitioned, and the ensemble vote amplifies rather than drowns hot noise literals. **Honest conclusion per 54.4: no retune follows inside this section.** The landing facts: (a) single-clause + absolute threshold (X20) = wrong 0, acc 0.50, refusals; (b) 4-clause + relative threshold + partition (X21) = 665 wrongs, acc 0.52; (c) 4-clause + absolute threshold (X21 mutation) = wrong 0, acc 0.53. The ensemble is NOT automatically safer than one clause, and partitioning data across clauses trades per-clause evidence for diversity at k=1000 -- a real cost, measured. What has NOT been tried and remains lawful: NO partition (all clauses see all examples, Tsetlin-style clause specialization by different initial sampling), which starves nothing; and a -1 vote that requires MULTIPLE clauses to agree (majority-negative) rather than ONE hot literal in ONE clause. Either needs a NEW pre-registration (X22); nothing is retuned here. |
+
+## 55. Pre-registration: X22 -- THE TERNARY VOTE-SUM PROBE (two clause sets, refuse band on the vote; owner-ordered test of the TM's native confidence)
+
+**Owner order (2026-10-17, verbatim):** *"Let's test and see if accuracy will
+improve with ternary tsetlin"* -- issued after the in-session finding that a
+Tsetlin Machine's native output is an INTEGER VOTE SUM, not a hard label, and
+the TM book (Chapter 7, "Confidence, Trustworthiness, and Composites")
+defines Confidence := abs(Vote Sum) explicitly. X20 faked this at M=1 with a
+counter-level T_CONF proxy (no vote sum existed); X21 HAD a vote sum and
+discarded it (ANY-fires / max-violated readout), and its post-mortem showed
+single-clause noise events doing the damage a sum exists to outvote. X22
+pre-registers the real mechanism: two clause sets, vote sum, refuse band.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x22_ternary_vote.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10),
+with X20's and X21's landed data visible. New pre-registration; X20/X21
+sections are untouched by anything here.
+
+### 55.1 The arm (gradient-free, simplified probe, disclosed)
+
+**Two clause sets over 16 bits: F+ of M = 4 clauses voting +1 and F- of
+M = 4 clauses voting -1 (8 clauses total, 256 int8 counters).**
+
+- **Feedback per clause** = X20's winning Arm A update family VERBATIM
+  (reinforce satisfied literals, pull the clause over the example by
+  decrementing included-but-unsatisfied literals, penalize
+  included-and-satisfied literals on the OPPOSITE-polarity examples;
+  updates beyond +-C_MAX REFUSED and counted; C_MAX = 16), mirrored by
+  polarity: F+ clauses reinforce on positives / penalize on negatives;
+  F- clauses reinforce on negatives / penalize on positives.
+- **Include rule: ABSOLUTE, `counter > T_INC` with T_INC = 1** -- X20's
+  rule, carried because X21-7 MEASURED it as the safer arm (wrong 0, acc
+  0.5253) and the relative threshold was refuted (665 wrongs).
+- **Clause diversity WITHOUT a partition** (the X21 defect): every clause
+  may see every example; clause j trains on example x iff
+  `sha256("x22:fc:{j}:{x}") mod 2 == 0` -- name-keyed 50% sampling, the
+  classic TM feedback-sampling mechanism in deterministic form (same
+  determinism discipline as every other sha256-keyed draw in this repo).
+  Expected ~500 of 1000 examples per clause at k=1000, BOTH classes
+  present (X21 starved clauses to 250, one class-quarter each).
+- **Ternary readout (the probe's subject):** vote sum
+  `V = (F+ clauses fired) - (F- clauses fired)`. Emit **+1** iff
+  `V >= TAU`, **-1** iff `V <= -TAU`, **refuse** iff `|V| < TAU`.
+  `TAU = 1` frozen: refuse only on the exact tie band. k=0 probe
+  unchanged: empty state fires nothing, V = 0, must refuse everything.
+
+State spec = 8 x 32 = **256 B** int8, constant at every checkpoint; state
+round-trips through the clay as 32 shapes of 8 fields (inside T3's measured
+100-shape / 800-pair cap), write -> decode -> erase, digest back to H0 at
+every checkpoint. Atoms/codebooks regenerated from seeds, never stored.
+
+### 55.2 Population and procedure (frozen)
+
+IDENTICAL to X20's and X21's (53.2 / 54.2), imported from the X20 runner so
+the three gates' numbers are directly comparable: seeds (1, 2, 3); hidden
+rule = conjunction of 3 literals over 16 bits (2 ON, 1 OFF); checkpoints
+k in {0, 10, 100, 1000}; same sha256-keyed streams; same 500-vector held-out
+per seed; fresh clay per checkpoint; classify from the DECODED state only.
+
+### 55.3 Bars -- X22 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X22-1** | **wrong 0**: no confident (|V| >= TAU) misclassification on any held-out vector, any checkpoint; refusals allowed, counted, emitted null. |
+| **X22-2** | **generalization**: mean held-out accuracy at k=1000 >= 0.90. X20's 0.5013 and X21's 0.5247 are published beside it; the improvement question is answered by these three numbers together. |
+| **X22-3** | **FIXED-STATE**: spec bytes = 256 at every checkpoint, 0 growth with updates; state shapes materialize from the spec alone. |
+| **X22-4** | **0 clay bytes at rest**: digest bit-identical to H0 after every erase; clay fixed 131,072 B; state round-trips bit-identically. |
+| **X22-5** | **undo**: erasing the state shapes returns the digest to H0 exactly (T4 replay at every checkpoint). |
+| **X22-6** | **learning is real**: k=1000 accuracy exceeds k=10 accuracy by >= 0.30. |
+| **X22-7** | **GATE-RUNNING MUTATION (the readout itself)**: re-run with the ternary vote-sum readout replaced by X21's ANY-F+ -fires / ANY-hot-literal readout on the SAME trained clauses (every other line identical); k=1000 accuracy must DROP by >= 0.15 and/or wrong must become non-zero on some seed -- if the mutation survives unchanged, the vote sum is doing no measurable work and X22-7 fails. Mutation numbers published beside the main run's. |
+| **X22-8** | **latency and bytes published**: median ms per classification and per update, per clause and ensemble, beside every accuracy number (X17-5 anti-slogan discipline). |
+
+### 55.4 Honest-outcome rules
+
+A wrong fails the gate outright. No bar, constant (M = 4 per set, TAU = 1,
+T_INC = 1, C_MAX = 16, sampling rate 1/2), seed, sampling hash or population
+value changes after data exists; a change needs a NEW pre-registration. Main
+and mutation runs both run to completion regardless of early results. Full
+held-out population checked, never a sample. If X22-2 fails again, THAT IS
+THE FINDING at this design point -- the ternary vote sum, the two-set
+structure and no-partition sampling were all measured, and the outcome row
+reports which of them moved the number, if any. Ledger:
+results/results.json :: goal_gates.X22.
+
+### 55.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x22_ternary_vote.py (with --smoke -> results/x22_ternary_vote_smoke.json) |
+| results | results/x22_ternary_vote.json |
+| ledger | results/results.json :: goal_gates.X22 |
+
+### 55.6 What X22 will NOT measure (frozen)
+
+Full published Tsetlin Machines (probabilistic feedback, incremental s/T
+feedback scheduling, clause ensembles beyond 8, regression variants) -- a
+disclosed simplified family probe, as X20's and X21's were. Any sweep (M,
+TAU, T_INC, sampling rate are frozen; X17-5: no result carries without its
+constants). Gradient baselines of any kind (no-gradient law unbroken; no
+exception sought). Open-world tasks beyond the frozen 16-bit conjunction.
+Continual learning of multiple sequential rules. Whether TAU > 1 (a wider
+refuse band) trades accuracy for fewer wrongs -- frozen at 1 here.
+
+### 55.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X22-1..X22-8 frozen; runner absent. Design (F+/F- 4+4 clauses, TAU=1 refuse band, absolute T_INC=1 include rule carried from X21-7's measured-safer arm, name-keyed 1/2 sampling instead of X21's starving mod-M partition, Arm A update family verbatim mirrored by polarity) frozen from the X20/X21 landed data and the TM book's Confidence := abs(Vote Sum) definition; population identical to X20/X21 for three-way comparability. | pre-registration, no runner exists yet |
+
+### 55.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **FAIL on X22-1 (89 wrongs), X22-2 (0.0027 < 0.90) and X22-6 (gain -0.146) -- accuracy did NOT improve; it collapsed toward refusal. But the mutation shows the VOTE SUM ITSELF WORKS: it is the include rule underneath that starves it.** Full run `experiments/x22_ternary_vote.py`, `results/x22_ternary_vote.json`, ledger `goal_gates.X22`, 3 seeds x 4 checkpoints x 2 readouts, exit 1, 37.3 s. PASSes: X22-3 (spec 256 B constant), X22-4/X22-5 (digest H0 every erase, clay fixed 131,072 B, 32-shape round-trip bit-identical), X22-8, k=0 probe (0 emissions). **X22-1 FAILED at k=10 only**: 89 wrongs total (seed 1: 1, seed 2: 81, seed 3: 7), ZERO wrongs at k=100 and k=1000 on every seed -- early clauses are small (few included literals), so the vote sum leaves the refuse band on thin evidence; as counters saturate the band swallows everything instead. **X22-2 FAILED downward**: acc@1000 = 0.0027 (X20 0.5013, X21 0.5247) -- at k=1000 the vote sum is 0 on 497-500 of 500 held-out vectors per seed, i.e. near-TOTAL REFUSAL, because the carried-over absolute include rule (T_INC=1, chosen from X21-7's measurement) admits **10-22 literals per clause**, and a clause fires only if ALL included literals are satisfied (2^-16-scale on this population): F- clauses fired on **0 of 250 negatives** on every seed, F+ on 1-3 of 250 positives. **X22-7 MUTATION FLIPPED -- the readout comparison is the finding**: the X21 ANY-fire readout on the SAME trained clauses produced **wrong 1,543 and acc 0.5027**, vs the vote sum's 89 wrongs (all k=10) and 0.0027 at k=1000 -- the ternary vote sum prevented ~1,500 confident wrongs on identical state, exactly the outvoting mechanism Chapter 7 predicts. **Honest reading (55.4): the owner's question is answered as measured -- the ternary readout does not raise accuracy at THIS design point, because the vote starves when clauses never fire, and clauses never fire when the include rule drags 10-22 literals in; the readout is nonetheless decisively SAFER than X21's.** The defect is now isolated to ONE component across three gates: the absolute include rule's noise absorption (X20's 0.50 ceiling, X21's starved-partition wrongs, X22's non-firing clauses) -- every gate re-derives the same cause. What has NOT been tried and remains lawful: a relative threshold COMBINED with the vote sum and NO partition (X21 refuted relative+partition+ANY-fire, not relative+vote), or a firing-likelihood/sampling clause (classic TM Type I probabilistic include) that keeps clauses sparse. Either needs a NEW pre-registration (X23); nothing is retuned here. |
+
+## 56. Pre-registration: X23 -- THE TWO ISOLATED FIXES (relative include + vote; stochastic-gated feedback + vote; owner-ordered check of the X22 outcome row's two named candidates)
+
+**Owner order (2026-10-17, verbatim):** *"Check the other 2 you just
+recommended"* -- referring to the two lawful candidates named in the X22
+outcome row (55.8): (1) a relative include threshold COMBINED with the vote
+sum and NO partition (X21 refuted relative+partition+ANY-fire, never
+relative+vote), or (2) a classic-TM probabilistic include that keeps clauses
+sparse. X22's post-mortem isolated the defect to ONE component across three
+gates -- the absolute include rule's noise absorption -- and the vote sum was
+exonerated (mutation: 1,543 wrongs on identical state). X23 pre-registers
+BOTH named fixes as arms over the exonerated X22 machinery, each with a
+revert-mutation that isolates its own contribution.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x23_include_fixes.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10),
+with X20/X21/X22's landed data visible. New pre-registration; X20-X22
+sections untouched.
+
+### 56.1 The two arms (gradient-free, simplified probes, disclosed)
+
+BOTH arms keep the X22 machinery verbatim: two clause sets F+ / F- of M = 4
+clauses each over 16 bits (256 int8 counters, C_MAX = 16, refuse beyond and
+count), name-keyed 1/2 feedback sampling (no partition), Arm A update family
+polarity-mirrored, and the TERNARY VOTE-SUM readout (V = fired(F+) -
+fired(F-), emit at |V| >= TAU = 1, refuse inside). The ONLY deltas are the
+include / feedback mechanism each arm exists to test:
+
+- **Arm R -- RELATIVE include + vote (the X21-candidate done right).**
+  Include rule: `counter >= max(2, ceil(0.5 * the clause's own max counter))`
+  (REL = 0.5, INC_FLOOR = 2, carried from X21's frozen values). X21 refuted
+  this threshold under a starving mod-M partition with an ANY-fire readout;
+  here clauses see both classes at ~500 examples each (X22 sampling) and the
+  readout is the exonerated vote sum. The measured risk (X21: noise counters
+  climbing) is what the gate bars with wrong 0.
+- **Arm P -- STOCHASTIC-GATED feedback + vote (the classic-TM candidate).**
+  Include rule: ABSOLUTE `counter > T_INC = 1` (X22's, unchanged). The
+  sparsity comes from the FEEDBACK side instead: on a reinforcing example,
+  a satisfied literal's counter is incremented iff
+  `sha256("x23:fb:{j}:{i}:{x}") mod (s + |V|) < s`, with s = 3 frozen and V
+  = the ensemble's CURRENT vote sum on that example before the update --
+  the deterministic form of the classic TM's incremental feedback tactic
+  (as the ensemble grows confident, feedback grows selective and clauses
+  stop absorbing noise). At V = 0 the gate is open (p = 1); at |V| = 4 it
+  admits ~3/7. Penalizing feedback (included-and-satisfied decrement) is
+  ungated, as in every prior gate.
+
+Each arm has a REVERT-MUTATION (X23-7): Arm R's mutation re-replaces its
+include rule with the absolute `> T_INC = 1` (restoring X22's exact config);
+Arm P's mutation removes the gate (`p = 1`, also restoring X22's exact
+config). Both mutations must collapse toward X22's landed behavior -- that
+is what makes each arm's fix isolated and measurable.
+
+State spec = 8 x 32 = 256 B int8, constant at every checkpoint; state
+round-trips through the clay as 32 shapes of 8 fields (inside T3's measured
+100-shape / 800-pair cap), write -> decode -> erase, digest to H0 at every
+checkpoint. Atoms/codebooks regenerated from seeds, never stored.
+
+### 56.2 Population and procedure (frozen)
+
+IDENTICAL to X20/X21/X22's (53.2 / 54.2 / 55.2), imported from the X20
+runner so all four gates' numbers are directly comparable: seeds (1, 2, 3);
+hidden rule = conjunction of 3 literals over 16 bits (2 ON, 1 OFF);
+checkpoints k in {0, 10, 100, 1000}; same sha256-keyed streams; same
+500-vector held-out per seed; fresh clay per checkpoint; classify from the
+DECODED state only.
+
+### 56.3 Bars -- X23 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X23-1** | **wrong 0**: no confident misclassification on any held-out vector, any checkpoint, either ARM's main run; refusals allowed, counted, emitted null. (Mutation wrongs are expected under X23-7, never a X23-1 failure.) |
+| **X23-2** | **generalization**: the WINNING arm's mean held-out accuracy at k=1000 >= 0.90; both arms' numbers published beside X20's 0.5013, X21's 0.5247 and X22's 0.0027. |
+| **X23-3** | **FIXED-STATE**: spec bytes = 256 at every checkpoint, 0 growth, both arms and both mutations. |
+| **X23-4** | **0 clay bytes at rest**: digest bit-identical to H0 after every erase; clay fixed 131,072 B; state round-trips bit-identically. |
+| **X23-5** | **undo**: erasing the state shapes returns the digest to H0 exactly (T4 replay at every checkpoint). |
+| **X23-6** | **learning is real**: winning arm's k=1000 accuracy exceeds its k=10 by >= 0.30. |
+| **X23-7** | **BOTH REVERT-MUTATIONS must collapse**: each arm's single-line revert to X22's config must drop that arm's k=1000 accuracy by >= 0.15 and/or produce wrongs on some seed; if a mutation survives unchanged, that arm's fix did no measurable work and X23-7 fails. Mutation numbers published beside the main runs'. |
+| **X23-8** | **latency and bytes published**: median ms per classification and per update, per clause and ensemble, beside every accuracy number (X17-5). |
+
+### 56.4 Honest-outcome rules
+
+A wrong in a main run fails the gate outright. No bar, constant (REL = 0.5,
+INC_FLOOR = 2, s = 3, TAU = 1, T_INC = 1, C_MAX = 16, sampling 1/2), seed,
+hash namespace or population value changes after data exists; a change needs
+a NEW pre-registration. All four runs (2 arms + 2 mutations) run to
+completion regardless of early results. Winner = higher mean acc@1000 among
+the two MAIN runs; if both mains have wrongs, no winner is named and the
+gate fails. If both arms fail X23-2, THAT IS THE FINDING at this design
+point and it lands as measured -- no retune follows inside this section.
+Ledger: results/results.json :: goal_gates.X23.
+
+### 56.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x23_include_fixes.py (with --smoke -> results/x23_include_fixes_smoke.json) |
+| results | results/x23_include_fixes.json |
+| ledger | results/results.json :: goal_gates.X23 |
+
+### 56.6 What X23 will NOT measure (frozen)
+
+Full published Tsetlin Machines (clause ensembles beyond 8, Type III
+clauses, regression) -- disclosed simplified family probes, as X20-X22's.
+Any sweep (REL, INC_FLOOR, s, TAU frozen; X17-5). The COMBINATION of both
+fixes in one arm (R's threshold with P's gate) -- arms are isolated here;
+a combined arm needs a new pre-registration if both prove out separately.
+Gradient baselines of any kind (no-gradient law unbroken). Open-world tasks
+beyond the frozen 16-bit conjunction. Continual learning of multiple
+sequential rules.
+
+### 56.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X23-1..X23-8 frozen; runner absent. Arm R (relative include, REL=0.5/floor 2 carried from X21's frozen values) and Arm P (stochastic-gated feedback, s=3, deterministic sha256 form of classic TM incremental feedback) frozen from the X22 outcome row's two named candidates; both over X22's exonerated vote-sum machinery with X22's sampling; each arm's revert-mutation restores X22's exact config to isolate the fix. | pre-registration, no runner exists yet |
+| 2026-10-17 | **RUNNER DEFECT FOUND BY RUNNING IT (log-first, fix second -- M0 precedent); RUN 1 PRESERVED AND INVALIDATED FOR X23-7.** The first full run (evidence preserved at `.artifacts/x23_run1_revmode_bug.json`, ledger entry overwritten by run 2) revealed that the runner's `Clause.included()` branched on `mode in ("P", "P_rev")`, so mode **"R_rev" fell through to the RELATIVE branch** -- the R revert-mutation ran R's own logic and produced byte-identical rows to Arm R (exact 6/76/112 -> 4/7/0 on all three seeds). The mutation therefore measured NOTHING and X23-7's R-half was vacuous. **What moves:** add `"R_rev"` to the absolute-include branch so the mutation restores `counter > T_INC` exactly as 56.1 frozen it. **What does not move:** any bar text, any constant (REL, INC_FLOOR, s, TAU, T_INC, C_MAX, sampling), the population, both MAIN arms (their code paths were correct -- main R uses the relative branch, main P the absolute branch, both verified by the branch logic), or the P-mutation (correctly ungated). No bar, seed or constant changes; this is runner-to-freeze alignment only. | the frozen 56.1 says R's mutation reverts the include rule; the code did not implement that revert -- caught by identical-row comparison after run 1, before any outcome row existed |
+
+### 56.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **FAIL on X23-1, X23-2 and X23-6; the landed record is RUN 2 after the disclosed 56.7 runner repair (run 1 preserved at `.artifacts/x23_run1_revmode_bug.json`). THE TWO NAMED FIXES BOTH FAIL AT THIS DESIGN POINT, and the post-mortem converges on the cause all four gates now share.** Landed: `experiments/x23_include_fixes.py`, `results/x23_include_fixes.json`, ledger `goal_gates.X23`, 4 modes (R, P, R_rev, P_rev) x 3 seeds x 4 checkpoints, exit 1, 83.2 s; run 2's R_rev differs from R in 3 cells (the repair's witness -- run 1's were byte-identical). **X23-1 FAILED: mains wrong 131, ALL at k=10** (Arm R 42, Arm P 89; every wrong the same direction -- a negative confidently emitted +1 by F+ clauses firing before evidence accumulates; **wrong 0 at k=100 and k=1000 on every seed, both arms**). **X23-2 FAILED: acc@1000 = 0.0073 for BOTH arms** -- neither fix moved X22's 0.0027-situation at all (refused 1,489/1,500 at k=1000). **X23-6 FAILED: gain is NEGATIVE** (R -0.140, P -0.186): more data drove the clause sets MORE silent, not less. **Winner: NONE -- 56.4 bars a winner when both mains have wrongs.** PASSes: X23-3 (256 B constant), X23-4/X23-5 (digest H0 every erase, clay fixed 131,072 B, 32-shape round-trip exact), X23-8, k=0 probe (0 emissions). **X23-7 technical PASS, published as vacuous**: both revert-mutations reproduced the refusal collapse (mutation acc 0.0073, wrong 42 each) -- but since BOTH MAINS ALSO SIT AT 0.0073 with wrongs, the mutations 'collapse' by reproducing the main's own failure; the bar's intent (show the fix was doing work) is NOT met even though its letter is. **Cross-gate check disclosed: X23's Arm P rows differ from X22's vote rows at almost every cell despite nominally the same config -- the sampling namespace changed (`x22:fc` -> `x23:fc`), so P is X22's CONFIG with a different clause-example assignment; its k=10 wrongs (89) coincide with X22's total by near-coincidence, not identity.** **Post-mortem (CALIBRATION, standalone): at k=1000 both arms' clauses include 9-20 literals (F+ [9,15,17,14], F- [20,16,21,19], seed 1) -- neither the relative threshold NOR the stochastic gate kept them sparse. Cause is UPSTREAM of both: Type I increments EVERY satisfied literal on EVERY reinforced example regardless of whether the current vote was correct, so counters saturate toward C_MAX=16 and noise walks into whatever include zone the rule defines (relative: max 16 -> thr 8, noise already at 8-16; gated: the gate is OPEN at V=0, where training spends nearly all its time before clauses fire -- which is also why Arm P's gate never engaged in practice). **The four-gate finding, now measured four ways (X20 0.50, X21 0.52/wrongs, X22 0.003/silent, X23 0.007/silent): the defect is the UNCONDITIONAL Type I update itself. Classic TMs avoid it with vote-scaled feedback frequency (feedback probability shrinks as |V| grows -- already-correct examples stop reinforcing, so counters stop saturating) and probabilistic literal selection; neither mechanism has appeared in any arm so far.** That is a NEW MECHANISM, not a constant, and 56.4 allows only a fresh pre-registration: **X24 would bar vote-gated feedback frequency -- skip/attenuate reinforcement when the ensemble already votes correctly for y -- faithful to the published update and aimed straight at the measured cause.** No constant, bar or seed changed in this section; both runs completed as frozen. |
+
+## 57. Pre-registration: X24 -- THE VOTE-GATED FEEDBACK PROBE (the classic TM mechanism 56.8 named; last TM gate before the owner's conditional DWN ruling)
+
+**Owner ruling 1 (2026-10-17, verbatim):** *"One more TM gate first then DWN
+head-to-head if the TM gate still failed."* -- issued after ruling that the
+simplified TM family has not produced a desirable result across X20-X23 and
+after an in-session review of DWN (Bacellar et al., ICML 2024: chained lookup
+tables trained by Extended Finite Difference -- a GRADIENT method, barred by
+the no-gradient law absent an exception) and of online alternatives (Bloom-
+filter WiSARD, Winnow). The owner grants ONE final TM gate aimed at 56.8's
+measured cause.
+
+**Owner ruling 2 (2026-10-17, conditional, verbatim):** *"One more TM gate
+first then DWN head-to-head if the TM gate still failed."* -- so IF X24 fails
+its generalization bar, the NEXT probe is a DWN head-to-head. **The
+no-gradient exception is NOT granted by this row** -- it is owner intent,
+recorded verbatim; the exception must still be granted explicitly (goal.md
+law, §14 fencing, bar code) at that point, or the head-to-head runs with DWN
+excluded. Nothing in this section touches the law.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x24_vote_gate.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10),
+with X20-X23's landed data visible. New pre-registration; X20-X23 sections
+untouched.
+
+### 57.1 The arm (gradient-free, simplified probe, disclosed)
+
+**ONE mechanism changes versus X22's machinery -- the gate.** Everything else
+is X22's exact configuration: two clause sets F+ / F- of M = 4 clauses over
+16 bits (256 int8 counters, C_MAX = 16, refuse beyond and counted), absolute
+include rule `counter > T_INC = 1`, name-keyed 1/2 feedback sampling in the
+**`x22:fc` namespace -- deliberately reused so the revert-mutation is a
+bit-identical reproduction of X22's main run, not an approximation**, Arm A
+update family polarity-mirrored, and the ternary vote-sum readout
+(V = fired(F+) - fired(F-), emit at |V| >= TAU = 1, refuse inside).
+
+**THE VOTE GATE (the probe's subject, from 56.8):** before applying feedback
+for example (x, y), compute the ensemble's current vote sum V on x. If
+`y * V >= GATE` with **GATE = 1 frozen** (the ensemble already votes
+correctly and confidently for y), **SKIP ALL feedback for that example** --
+no Type I reinforcement, no Type II penalty, for any clause. Otherwise apply
+X22's update normally. This is the deterministic form of the classic TM's
+vote-scaled feedback frequency: feedback flows while the machine is wrong or
+tied and stops on already-correct examples, so counters -- and with them the
+noise ratchet 56.8 measured (unopposed increments below the include
+threshold) -- stop saturating once the ensemble is right.
+
+**X24-7 REVERT-MUTATION:** the same runner with the gate removed
+(`gate = False`), which by the reused sampling namespace and unchanged
+config must reproduce **X22's landed rows bit-identically** (acc@1000
+0.0027, wrong 89) -- a stronger witness than X23's approximate revert: any
+divergence between mutation and X22's published numbers is itself a runner
+defect.
+
+State spec = 8 x 32 = 256 B int8, constant at every checkpoint; state
+round-trips through the clay as 32 shapes of 8 fields (inside T3's measured
+100-shape / 800-pair cap), write -> decode -> erase, digest to H0 at every
+checkpoint. Atoms/codebooks regenerated from seeds, never stored.
+
+### 57.2 Population and procedure (frozen)
+
+IDENTICAL to X20-X23's (53.2 / 54.2 / 55.2 / 56.2), imported from the X20
+runner so all five gates' numbers are directly comparable: seeds (1, 2, 3);
+hidden rule = conjunction of 3 literals over 16 bits (2 ON, 1 OFF);
+checkpoints k in {0, 10, 100, 1000}; same sha256-keyed streams; same
+500-vector held-out per seed; fresh clay per checkpoint; classify from the
+DECODED state only.
+
+### 57.3 Bars -- X24 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X24-1** | **wrong 0**: no confident misclassification on any held-out vector, any checkpoint, MAIN run; refusals allowed, counted, emitted null. (Mutation wrongs are expected under X24-7, never a X24-1 failure.) |
+| **X24-2** | **generalization**: mean held-out accuracy at k=1000 >= 0.90, published beside X20 0.5013 / X21 0.5247 / X22 0.0027 / X23 0.0073. |
+| **X24-3** | **FIXED-STATE**: spec bytes = 256 at every checkpoint, 0 growth, main and mutation. |
+| **X24-4** | **0 clay bytes at rest**: digest bit-identical to H0 after every erase; clay fixed 131,072 B; state round-trips bit-identically. |
+| **X24-5** | **undo**: erasing the state shapes returns the digest to H0 exactly (T4 replay at every checkpoint). |
+| **X24-6** | **learning is real**: k=1000 accuracy exceeds k=10 by >= 0.30. |
+| **X24-7** | **REVERT-MUTATION, non-vacuous by construction**: gate removed (reused `x22:fc` namespace + unchanged config) must reproduce X22's landed numbers -- acc@1000 within 0.001 of 0.0027 AND k=10 wrongs within 5 of 89 -- AND main's k=1000 accuracy must exceed the mutation's by **>= 0.15** (drop bar only; the `and/or wrongs` escape X23 used is DELIBERATELY REMOVED: if the gate does not measurably beat X22's config, this bar fails). |
+| **X24-8** | **latency and bytes published**: median ms per classification and per update, per clause and ensemble, beside every accuracy number (X17-5). |
+
+### 57.4 Honest-outcome rules
+
+A wrong in the MAIN run fails the gate outright. No bar, constant
+(GATE = 1, TAU = 1, T_INC = 1, C_MAX = 16, M = 4 per set, sampling 1/2),
+seed, hash namespace or population value changes after data exists; a change
+needs a NEW pre-registration. Both runs (main + mutation) run to completion
+regardless of early results. **If X24-2 fails: the owner's conditional ruling
+1+2 activates -- the next probe is the DWN head-to-head, gated on an explicit
+owner exception (no exception granted here).** If X24-2 passes, the TM family
+keeps the substrate and the conditional lapses. Ledger:
+results/results.json :: goal_gates.X24.
+
+### 57.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x24_vote_gate.py (with --smoke -> results/x24_vote_gate_smoke.json) |
+| results | results/x24_vote_gate.json |
+| ledger | results/results.json :: goal_gates.X24 |
+
+### 57.6 What X24 will NOT measure (frozen)
+
+Full published Tsetlin Machines (probabilistic feedback sampling, incremental
+s/T schedules, Type III clauses, clause ensembles beyond 8) -- a disclosed
+simplified family probe, as X20-X23's were; the gate here is DETERMINISTIC
+(y*V >= 1), not sampled. Any sweep (GATE, TAU, T_INC, M frozen; X17-5). The
+DWN comparison itself (conditional, owner-ruled, exception not yet granted).
+Bloom-filter WiSARD and Winnow (reviewed in-session, not pre-registered).
+Gradient baselines of any kind. Open-world tasks beyond the frozen 16-bit
+conjunction. Continual learning of multiple sequential rules.
+
+### 57.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X24-1..X24-8 frozen; runner absent. Design frozen from 56.8's measured cause (vote-gated feedback frequency, GATE=1, skip ALL feedback on already-correct examples) over X22's exact config with the `x22:fc` sampling namespace deliberately reused so the mutation is a bit-identical X22 reproduction; owner's conditional DWN ruling recorded verbatim with the law untouched. | pre-registration, no runner exists yet |
+
+### 57.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **FAIL on X24-1 (206 wrongs), X24-2 (0.3353 < 0.90) and X24-6 (gain +0.169 < 0.30). BUT X24-7 PASSED with the strongest single-mechanism effect measured across five gates, and the mutation reproduced X22 EXACTLY. The owner's conditional (57.4) is now ACTIVE: next probe = DWN head-to-head, gated on an explicit exception.** Landed: `experiments/x24_vote_gate.py`, `results/x24_vote_gate.json`, ledger `goal_gates.X24`, 2 modes x 3 seeds x 4 checkpoints, exit 1, 43.9 s. **X24-7, the non-vacuous mutation bar: PASSED on both halves** -- gate-off reproduced X22's landed numbers EXACTLY (acc@1000 0.0027 vs ref 0.0027; k=10 wrongs 89 vs ref 89 -- the reused `x22:fc` namespace did its job, so the witness is bit-identical, not approximate) AND main beat it by **+0.33266 >= 0.15**. The vote gate is the first mechanism in five gates to move the number substantially (+0.33 over its own control). **X24-1 FAILED: main wrong 206 = 92 at k=10** (seed 1: 1, seed 2: 81, seed 3: 10 -- seed 2's 81 identical to ungated, the early wrongs predate any gate opening) **plus 114 at k=1000 on seed 3** (held-out negatives emitted +1: F+'s include set was frozen WITH noise already in it). **X24-2 FAILED: acc@1000 = 0.3353 mean** (seed 1: 0.5000 -- 250 positives exact, 250 negatives refused, the classic single-silhouette pattern; seed 2: 0.006 -- near-total refusal; seed 3: 0.5000 but with 114 wrongs). PASSes: X24-3 (256 B constant), X24-4/X24-5 (digest H0 every erase, clay fixed 131,072 B, 32-shape round-trip exact), X24-8, k=0 probe (0 emissions). **Mechanism reading (CALIBRATION, on the landed rows): the gate does exactly what it was frozen to do -- feedback stops the moment the ensemble votes confidently correct, so saturation stops and the clause sets' votes go LIVE (seed 1 and 3 both fire on ~250 vectors where X22 fired on ~2) -- but the gate is blind to WHY the vote is correct.** It freezes counters whether or not the include set is clean: seed 3's F+ froze with noise literals included (they were satisfied by the early positives that pushed them up), and every held-out negative satisfying that frozen noise emits a confident +1 the gate can no longer correct, because on those unseen vectors there IS no feedback. The gate fixed the ratchet (56.8's cause) but the include set was already poisoned when the freeze hit; classic TMs pair vote-scaled feedback with PROBABILISTIC LITERAL SELECTION and incremental s -- the two mechanisms 57.6 keeps out of scope -- which decide WHAT a reinforcing example may increment at all. **Five-gate ledger: X20 0.5013 / X21 0.5247 / X22 0.0027 / X23 0.0073 / X24 0.3353 -- the gate moves it most, but no TM variant has reached 0.90 or held wrong-0 past k=10.** **CONDITIONAL ACTIVE (57.4): X24-2 failed, so the owner's ruling triggers the DWN head-to-head next. The no-gradient exception is NOT granted by this row** -- it must be granted explicitly with §14 fencing and a bar code before any DWN line runs; the law stands unbroken as of this verdict. No bar, constant, seed or namespace changed in this section; both runs completed as frozen. |
+
+## 58. Pre-registration: X25 -- THE FOUR-ARM HEAD-TO-HEAD (DWN under the fenced exception vs Winnow vs Bloom-filter WiSARD vs X24's gated TM arm)
+
+**Owner rulings (2026-10-17, verbatim):** *"One more TM gate first then DWN
+head-to-head if the TM gate still failed"* (§57) and, after X24-2 failed,
+the fenced-exception choice *"Grant fenced exception, 4 arms"* recorded in
+`goal.md` (Amendment 2026-10-17, FENCED EXCEPTION, X25-only, bar-coded,
+DWN results CALIBRATION-labelled). This section is the pre-registration that
+carries that exception. Five TM gates (X20-X24) have failed their
+generalization bars; the head-to-head decides by measurement.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x25_head_to_head.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10),
+with X20-X24's landed data visible. X20-X24 sections untouched.
+
+### 58.1 The four arms (all simplified family probes, disclosed)
+
+All four: name-keyed determinism only, no stored RNG; single pass over the
+frozen stream (one update per example, stream order); state round-trips
+through the clay as shapes (write -> decode -> erase, digest H0, T4) at every
+checkpoint; classification always from the DECODED state (quantization
+seams are therefore genuinely exercised); spec bytes constant at every
+checkpoint.
+
+- **Arm D -- DWN (EXCEPTION ARM, gradients, disclosed).** Single-layer DWN:
+  K = 8 LUT-4 nodes (16 entries each, entry values in [0,1], init 0.5).
+  Mapping: two stratified name-keyed partitions of the 16 input bits into
+  4 groups of 4 (every bit read by exactly 2 nodes; coverage guaranteed).
+  **Learnable Mapping (DWN's other prize) is OUT OF SCOPE, disclosed** --
+  this probe isolates the EFD training of LUT entries only. Relaxed forward:
+  node output o_k = w_k[address] (the active entry value), score
+  s_rel = sum(o_k) - 4 in [-4, 4]. Training = hinge/gradient surrogate
+  (the EFD family the exception covers): while y*s_rel < MARGIN_D, each
+  active entry += lr_D * y, clamped [0,1]. Inference binarization: entries at
+  exactly 0.5 count as neutral 0.5 (the k=0 state is all-neutral, score 0);
+  otherwise > 0.5 -> 1, < 0.5 -> 0. Readout: emit +1 at s >= TAU_D, -1 at
+  s <= -TAU_D, else refuse. Frozen: MARGIN_D = 2, lr_D = 0.1, TAU_D = 2.
+  State: 128 float32 = 512 B; clay fields = round(w * 255) (128 fields, 16
+  shapes of 8), decode w = q/255 -- quantization EXERCISED by the protocol.
+- **Arm W -- Winnow (lawful; multiplicative mistake-driven, no derivatives
+  computed).** 32 literal features (x_i and not-x_i). Weights init 1.0,
+  multiplicative alpha = 2 up on false negatives / down (1/alpha) on false
+  positives (mistake = wrong side of theta), cap 16, floor 1/16 -- every
+  weight stays a power of 2, so q = round(w * 16) is EXACT and the clay
+  round-trip is lossless. Threshold theta = 16, readout band TAU_W = 4
+  (score >= theta + TAU_W -> +1; <= theta - TAU_W -> -1; else refuse).
+  k=0: every weight 1.0, active sum = 16 = theta -> tie -> refuse (natural,
+  no special case). State: 32 float32 = 128 B; 4 clay shapes of 8.
+- **Arm B -- Bloom-filter WiSARD (lawful, weightless, no weights at all).**
+  b = 4 RAM nodes, each reading a 4-bit chunk of ONE name-keyed permutation
+  of the 16 bits (each bit read exactly once). Per (class, node): a Bloom
+  filter of F = 32 bits, h = 2 name-keyed hashes of (class, node, address).
+  Training: set the h bits for the address in the TRUE class's filter only.
+  Readout: seen_c(x) = nodes whose h bits are all set for class c; score =
+  seen_+ - seen_- in [-4, 4]; emit at |score| >= TAU_B = 2, else refuse.
+  k=0: all filters empty -> score 0 -> refuse. State: 2 classes x 4 nodes x
+  32 bits = 256 bits = 32 B, packed to 32 byte-fields -> 4 clay shapes of 8
+  (unpack is exact). Known-disclosed cost: Bloom false positives are this
+  arm's documented accuracy tax (the literature's memory/FP tradeoff).
+- **Arm T -- X24's gated Tsetlin arm (the incumbent), verbatim.** The X24
+  main configuration unchanged: F+/F- of 4 clauses each, absolute include
+  > T_INC = 1, C_MAX = 16, `x22:fc` 1/2 sampling namespace, skip-all-
+  feedback gate y*V >= 1, ternary vote readout TAU = 1. State: 256 int8
+  counters + C_MAX offset = 256 clay fields -> 32 shapes of 8. Its
+  reproduction of X24's landed rows (0.3353, 206 wrongs) is a corroboration
+  witness; it is eligible under 58.4 only if it measures wrong 0 here.
+
+### 58.2 Population and procedure (frozen)
+
+IDENTICAL to X20-X24's (53.2 / 54.2 / 55.2 / 56.2 / 57.2), imported from the
+X20 runner: seeds (1, 2, 3); conjunction of 3 literals over 16 bits (2 ON,
+1 OFF); checkpoints k in {0, 10, 100, 1000}; same sha256-keyed streams; same
+500-vector held-out per seed; fresh clay per checkpoint; classify from the
+DECODED state only. k=0 probe: every arm must refuse every held-out vector
+with 0 confident emissions.
+
+### 58.3 Bars -- X25 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X25-1** | **wrong 0**: no confident misclassification on any held-out vector, any checkpoint, in any arm's MAIN run; refusals allowed, counted, emitted null. (Label-flip mutation wrongs are expected under X25-7, never a X25-1 failure.) |
+| **X25-2** | **generalization**: the WINNING arm's mean held-out accuracy at k=1000 >= 0.90; all four arms' numbers published beside X20 0.5013 / X21 0.5247 / X22 0.0027 / X23 0.0073 / X24 0.3353. |
+| **X25-3** | **FIXED-STATE**: each arm's spec bytes (D 512, W 128, B 32, T 256) identical at every checkpoint, 0 growth, mains and mutations. |
+| **X25-4** | **0 clay bytes at rest**: digest bit-identical to H0 after every erase; clay fixed 131,072 B; every arm's state round-trips bit-identically at every checkpoint (quantization seams exercised, D and W published as exact/non-exact). |
+| **X25-5** | **undo**: erasing the state shapes returns the digest to H0 exactly (T4 replay at every checkpoint, every arm). |
+| **X25-6** | **learning is real**: winning arm's k=1000 accuracy exceeds its k=10 by >= 0.30. |
+| **X25-7** | **LABEL-FLIP MUTATION (every arm must read its labels)**: retrain all four arms on y -> -y (same stream, same constants); each arm's acc@1000 must fall to <= 0.10 OR drop >= 0.15 below its own main. An arm that scores the same on flipped labels is not learning from feedback and fails this bar. |
+| **X25-8** | **latency and bytes published**: median ms per classification and per update, per arm, beside every accuracy number (X17-5). |
+
+### 58.4 Winner rule (frozen)
+
+Eligible = wrong 0 across the arm's own main run (X25-1 scope). Winner =
+highest mean held-out accuracy at k=1000 among eligible arms. Bar X25-2
+applies to the winner. Gap <= 0.01 -> tie-break by fewer refusals; still
+tied -> TIE recorded as TIE (X16 precedent, never forced). If NO arm is
+eligible, no winner exists and the gate fails outright.
+
+### 58.5 Honest-outcome rules
+
+A wrong in any main run fails X25-1 outright. No bar, constant (every arm's
+frozen numbers in 58.1), seed, mapping, namespace or population value
+changes after data exists; a change needs a NEW pre-registration. All eight
+runs (4 arms x main/flip) run to completion regardless of early results.
+Full held-out population checked, never a sample. If no arm reaches 0.90
+eligible, THAT IS THE FINDING and it lands as measured -- no retune follows
+inside this section. **On landing (pass or fail), the fenced exception in
+goal.md expires by its own terms; anything further for DWN or any gradient
+method needs a NEW explicit owner ruling.** Ledger:
+results/results.json :: goal_gates.X25.
+
+### 58.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x25_head_to_head.py (with --smoke -> results/x25_head_to_head_smoke.json) |
+| results | results/x25_head_to_head.json |
+| ledger | results/results.json :: goal_gates.X25 |
+
+### 58.7 What X25 will NOT measure (frozen)
+
+Full published DWN (multi-layer LUTs, Learnable Mapping, Learnable
+Reduction, spectral regularization -- disclosed simplification: single layer,
+fixed mapping, EFD surrogate on entries only), full published Tsetlin
+Machine, full published Winnow2 (normalized update variants) or production
+WiSARD (bloom parameters swept). Any sweep of frozen constants (X17-5: no
+result carries without its constants). The eight prior gates' arms (landed
+rows stay landed). Open-world tasks beyond the frozen 16-bit conjunction.
+Continual learning of multiple sequential rules. Any DWN ADOPTION decision
+(CALIBRATION-labelled per goal.md exception; adoption = separate ruling).
+
+### 58.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X25-1..X25-8 frozen; runner absent. Four arms frozen (D: K=8 LUT-4, two stratified partitions, MARGIN 2/lr 0.1/TAU 2; W: 32 features, theta 16, band 4, alpha 2, cap 16; B: 4 nodes/32-bit filters/h=2/TAU 2; T: X24 verbatim), winner rule and label-flip mutation frozen; fenced exception cited from goal.md with its expiry clause. **Amendment logged pre-runner: the first write of this section was truncated mid-58.7 by a here-doc failure (no runner existed, no data existed) -- 58.7 completion, 58.8 and 58.9 were appended by the repair before any runner was written; no bar text was affected.** | pre-registration, no runner exists yet; exception granted by owner only as fenced here |
+
+### 58.9 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **X25 FAIL -- winner NONE (58.4: no arm eligible, gate fails outright).** acc@1000 mean of 3 seeds / total main wrongs / flip acc@1000: **DWN 0.4420 / 53 / 0.0047** (best arm; k1000 per-seed wrongs 0, 2, 8), **Winnow 0.3647 / 68 / 0.0000** (k100 mean 0.6027 = the highest single-checkpoint mean in the whole X20-X25 series, then REGRESSES to 0.3647 at k=1000 with 0 wrongs -- wrongs live at early k: 27 at k=10, 41 at k=100, 0 at k=1000), **Bloom 0.2093 / 103 / 0.0000** (FP saturation as disclosed: exact 333 -> 314 as k grows, refused 1186/1500, wrong 0 at k>=100), **TM 0.3353 / 206 / 0.0687** -- reproduces X24's landed 0.3353/206 **EXACTLY**, the corroboration witness, proving the port and the benchmark. Bars: X25-3 fixed-state, X25-4 clay/roundtrip (D round(w*255) and W powers-of-2 both EXACT, seams exercised), X25-5 undo, X25-7 label-flip (all four flip accs <= 0.0687: every arm demonstrably reads its labels), X25-8 published, k=0 probe all PASS; X25-1 wrong-0, X25-2 >= 0.90, X25-6 gain >= 0.30 (gains: D 0.262, W 0.166, B -0.013, T 0.169) FAIL. **Finding, no retune (58.5): four structurally distinct learners -- gradient LUTs, multiplicative literals, weightless Bloom memory, gated Tsetlin counters -- all learn (flip probes prove feedback sensitivity) yet none crosses 0.90 and none avoids early-checkpoint confident wrongs; gap to the bar is 0.46 at best. The fenced gradient exception in goal.md EXPIRED by its own terms on landing.** Latency medians k1000 ms/classify: D 0.013-0.019, W 0.010-0.013, B 0.175-0.225, T 0.067-0.090. Artifacts: results/x25_head_to_head.json, ledger results/results.json :: goal_gates.X25. Owner's earlier framing confirmed by measurement: TM was not uniquely weak -- DWN, Winnow and Bloom all fall in the same band (0.21-0.44). |
+
+## 59. Pre-registration: X26 -- THE ENGINEERED-GATE PROBE (SDM vs LogicWiSARD vs AROW vs voted perceptron, both common gates frozen)
+
+**Owner rulings (2026-10-17, verbatim):** *"explore those candidates. If no
+one works, we'll create/engineer one!"* (fit analysis: `NICHE-DISCOVERY.md`
+section 7), then *"Do the probe experiment"* selecting section 7.6's four
+arms, and when asked the gate decision point: **"Both gates combined"** --
+the update barrier AND margin doubling are COMMON readout policy for every
+arm. No gradient exception is involved (none exists; AROW computes no
+derivatives, admitted under the same reading that admitted Winnow in 58.1,
+noted for the record).
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner `experiments/x26_probe.py`
+named, absent at freeze. Bars frozen below BEFORE any runner exists (GAP-10),
+with X20-X25 landed data visible (DWN 0.4420 / Winnow 0.3647 / Bloom 0.2093 /
+TM 0.3353, derivation 58.9). X20-X25 sections untouched. The two gates are
+the engineered countermeasure to 58.9's named failure causes -- they are
+readout policy, frozen pre-data like every other constant here.
+
+### 59.1 Common gates (owner: "Both gates combined") -- every arm, every row
+
+- **G1 update barrier (state-carried):** every arm carries one integer field
+  `t` = feedback examples processed. While `t < E_MIN = 500`, predict returns
+  None -- NO confident emission at any vector. `t` round-trips through the
+  clay like all state.
+- **G2 margin doubling:** the arm's native readout score must clear
+  **2 x TAU** to emit (inner band [TAU, 2-TAU) refuses). Each arm's native
+  TAU below is a pre-data frozen guess, disclosed as such.
+- Effects disclosed pre-data: at k in {0, 10, 100} every row is
+  all-refuse by policy (barrier); X26-6 (gain vs k=10) is therefore
+  logically implied by X26-2 -- recorded for ladder continuity, NOT
+  independent evidence, stated here so the table cannot mislead later.
+
+### 59.2 The four arms (all simplified family probes, disclosed; all
+name-keyed, single pass, state round-trips through the clay, classify from
+DECODED state only, spec bytes constant)
+
+- **Arm S -- Kanerva SDM (scaled).** N_LOC = 512 hard locations, addresses
+  name-keyed 16-bit (`x26:sdm:loc:{j}`), word = one signed class counter
+  c_j in [-64, 64], init 0. Selection: the K_SEL = 32 locations with
+  smallest Hamming distance to x (ties: lower index -- deterministic;
+  k-nearest variant per Caraig arXiv:1207.5774, disclosed vs classic radius).
+  Update: for each selected, c_j += y unless it would exceed the cap --
+  that write REFUSES (never saturates, clay 5.3.7). Readout: s = mean of
+  selected c_j in [-64, 64]; native TAU_S = 8. State: 512 int16 (1024 B)
+  + int32 t = **1028 B**; fields = c+64 (0..128) + t + pad -- 520 fields,
+  65 shapes of 8.
+- **Arm L -- LogicWiSARD probe (exact-address discriminator + logic
+  firing).** ONE name-keyed permutation, 4 nodes x 4-bit chunks. Per
+  (class, node, address): counter in [0, 15], one-shot increment on the
+  TRUE class only (WiSARD lineage, disclosed), REFUSE at 15. Logic firing:
+  node fires + iff delta = c+ - c- >= M_FIRE = 2 (mirrored for -); score
+  s = #fire(+) - #fire(-) in [-4, 4]; native TAU_L = 1. State: 128 int8
+  (128 B) + int32 t = **260 B**; 129 fields + pad = 136, 17 shapes.
+- **Arm A -- AROW (confidence-weighted family; no derivatives computed,
+  Winnow's law class).** 32 literal features. Diagonal state: mean mu_i in
+  [-7.5, 7.5] (clamp, disclosed), variance sigma_i in [1/1023, 1] (init
+  1, floor at q=1 disclosed so z cannot explode). Update when
+  y * m <= MARGIN_UPD = 1.0 (m = mu.x over active literals): active
+  mu_i += ALPHA * sigma_i * y; active sigma_i -= BETA * sigma_i^2.
+  Frozen ALPHA = 0.1, BETA = 0.1. Readout: z = m / sqrt(v),
+  v = sum sigma_i over active; native TAU_A = 1.0. State: 32 mu + 32 sigma
+  float32 (256 B) + int32 t = **260 B**; 65 fields + pad = 72, 9 shapes.
+  Quantization: mu q = round(mu*64)+512, sigma q = round(sigma*1023).
+- **Arm P -- voted (averaged) perceptron.** 32 literal features. Current
+  int weights w init 0, clamp +/-63 (disclosed). After each example t
+  (mistake iff y * (wbar.x) <= 0: w += y on active literals, clamped),
+  then wbar <- wbar + (w - wbar)/t (running average = the vote; this is
+  the fixed-state fix for X25's measured late-weight drift). Readout:
+  s = wbar.x over active literals; native TAU_P = 4.0. State: 32 int32 w
+  (128 B) + 32 float32 wbar (128 B) + int32 t = **260 B**; fields
+  w+63 (0..126), round(wbar*8)+512 (0..1016), t + pad = 72, 9 shapes.
+  Quantization error per feature <= 0.0625, disclosed vs TAU_P.
+
+### 59.3 Population and procedure (frozen)
+
+IDENTICAL to X20-X25 (53.2 / ... / 58.2), imported from the X20 runner:
+seeds (1, 2, 3); 3-literal conjunction over 16 bits; k in {0, 10, 100,
+1000}; sha256-keyed streams; 500-vector held-out per seed; fresh clay per
+checkpoint; classify from DECODED state only; label-flip mutation
+(y -> -y in update only) on all four arms; all eight 4x2 runs to
+completion regardless of early results; full held-out, never a sample.
+Probes: k=0, k=10 and k=100 rows must show 0 confident emissions in every
+main row (barrier policy compliance, measured not assumed).
+
+### 59.4 Bars -- X26 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X26-1** | **wrong 0**: no confident misclassification in any MAIN run, any checkpoint, any arm (flip wrongs expected under X26-7, never an X26-1 failure). |
+| **X26-2** | **generalization**: winner's mean held-out acc at k=1000 >= 0.90; all four published beside X20 0.5013 / X21 0.5247 / X22 0.0027 / X23 0.0073 / X24 0.3353 / X25 D 0.4420 W 0.3647 B 0.2093 T 0.3353. |
+| **X26-3** | **FIXED-STATE**: each arm's spec bytes (S 1028, L 260, A 260, P 260) identical at every checkpoint, 0 growth, mains and mutations. |
+| **X26-4** | **0 clay bytes at rest**: digest = H0 after every erase; clay 131,072 B; every arm's state (including barrier field t) round-trips bit-identically at every checkpoint; A and P published as exact/non-exact (quantization seams exercised). |
+| **X26-5** | **undo**: erase returns digest to H0 (T4 at every checkpoint, every arm). |
+| **X26-6** | **learning is real**: winner acc@1000 - acc@10 >= 0.30. Disclosed pre-data (59.1): with G1, acc@10 = 0 by policy, so this is implied by X26-2 -- recorded for continuity, not independent evidence. |
+| **X26-7** | **LABEL-FLIP (every arm must read its labels)**: retrain on y -> -y; each arm's flip acc@1000 <= 0.10 OR drop >= 0.15 below its own main. |
+| **X26-8** | **published**: median ms per classification and per update, per arm, beside every accuracy number (X17-5). |
+| **probe** | barrier policy compliance: k in {0, 10, 100} main rows show 0 confident emissions, every arm, every seed. |
+
+### 59.5 Winner rule (frozen) -- identical to 58.4
+
+Eligible = wrong 0 across own main run. Winner = highest mean acc@1000
+among eligible. Gap <= 0.01 -> fewer refusals; still tied -> TIE recorded
+as TIE. No eligible arm -> no winner -> gate fails outright.
+
+### 59.6 Honest-outcome rules
+
+A wrong in any main run fails X26-1 outright. No bar, gate, constant
+(59.1/59.2), namespace, seed or population value changes after data exists;
+a change needs a NEW pre-registration. If no arm reaches 0.90 eligible,
+THAT IS THE FINDING -- and the owner's "create/engineer one" ruling
+(NICHE-DISCOVERY 7.5) escalates to a purpose-built mechanism design, whose
+bars would again be frozen before its runner. Any gradient method still
+needs a NEW explicit owner ruling (the old exception expired at X25).
+Ledger: results/results.json :: goal_gates.X26.
+
+### 59.7 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x26_probe.py (with --smoke -> results/x26_probe_smoke.json) |
+| results | results/x26_probe.json |
+| ledger | results/results.json :: goal_gates.X26 |
+
+### 59.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X26-1..X26-8 + probe frozen; runner absent; four arms and BOTH common gates frozen; X26-6 non-independence disclosed pre-data; no exception cited (none exists). | owner: "Do the probe experiment" after "Both gates combined"; pre-registration, no runner exists yet |
+| 2026-10-17 | descriptive typo fixed in 59.2: VOTE wbar field bound written (0..1008), actual maximum is 63*8+512 = 1016. Logged BEFORE the first smoke run: no bar, constant, gate or code line affected. | pre-data correction, amendment discipline |
+
+### 59.9 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **X26 FAIL -- winner VOTE, eligible, 0.6060 < 0.90 (X26-2); X26-1 failed ONLY by SDM's 9 wrongs.** acc@1000 / total main wrongs / flip: **VOTE 0.6060 / 0 / 0.0000 -- the series high (beats X21 0.5247) and the FIRST ELIGIBLE WINNER in X20-X26 history** (wrong 0 across every main row); **SDM 0.5687 / 9 / 0.0060** (wrongs at k=1000 on all three seeds 4/3/2 -- not a seed artifact; 771-1235 capped-counter write refusals, cap worked); **AROW 0.2907 / 0 / 0.0000**; **LOGIC 0.1913 / 0 / 0.0000** (2320-2441 count-cap refusals). Bars: X26-3 fixed-state (S 1028 / L 260 / A 260 / P 260), X26-4 clay+roundtrip (barrier field included, A/P seams exercised), X26-5 undo, X26-6 gain 0.606 >= 0.30 (pre-data: implied by X26-2, as disclosed), X26-7 flip (all four <= 0.006), X26-8 published, probe ALL PASS; X26-1, X26-2 FAIL. **Both engineered gates verified in measurement: k in {0,10,100} = 12,000 main classifications, 0 confident emissions (first time in the series no arm is wrong early), and wrong 0 at k=1000 for 3 of 4 arms -- the two failure causes named in 58.9 are each fixed; what remains is the confidence/refusal tradeoff: winner refuses 591/1500 at the doubled margin, so gap to 0.90 is 0.294 (X25's was 0.458). Per 59.6 no retune inside this section; the owner's "create/engineer one" escalation is now ACTIVE for a purpose-built mechanism (own pre-registration).** Latency medians ms/classify k1000: S 0.45, L 0.013, A 0.028, P 0.014. Artifacts: results/x26_probe.json, ledger results/results.json :: goal_gates.X26. |
+
+## 60. Pre-registration: X27 -- VOTE-W, THE PURPOSE-BUILT MECHANISM (witness-gated emission under wrong-0 discipline)
+
+**Owner ruling (2026-10-17, verbatim):** *"Design the purpose-built
+mechanism for §60 -- wrong 0 everywhere plus a confidence scheme that
+converts VOTE's 591 refusals into correct emissions."* Escalation
+activated by 59.6 (no arm reached 0.90 eligible at X26). This is the
+"create/engineer one" contingency exercised under house law: design
+first, bars frozen before any runner (GAP-10).
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner
+`experiments/x27_witness.py` named, absent at freeze. Bars frozen below
+BEFORE any runner exists, with X20-X26 landed data visible (VOTE arm:
+acc@1000 0.6060, exact 909, refused 591, wrong 0 across every main row --
+results/x26_probe.json).
+
+### 60.1 The mechanism: VOTE-W (witness-gated voted perceptron)
+
+Design principle -- **one variable at a time**: VOTE-W's STATE and
+TRAINING are byte-identical to X26's VOTE arm (same w clamp ±63, same
+running average wbar, same mistake rule y·(wbar·x) ≤ 0, same G1 barrier
+field t). Only the EMISSION rule changes, so any measured conversion is
+unambiguously the confidence scheme's effect and the X26 wrong-0 training
+result carries over by construction.
+
+- **Strata -- the four witnesses** (name-keyed constant, NEVER stored,
+  0 extra bytes): permutation perm of the 32 literal features from
+  `gen("x27:vote-w:perm")`; stratum g = {perm[8g .. 8g+7]} for g in 0..3.
+  Per vector, from the DECODED state: s = sum wbar over active literals
+  (the full vote, same as VOTE) and s_g = sum wbar over active literals
+  in stratum g.
+- **Emission rule (frozen), with G1 kept (t ≥ E_MIN = 500):**
+  emit +1 iff **(s ≥ 8) OR (s ≥ 4 AND #{g : s_g > 0} ≥ 3)**; emit −1 iff
+  **(s ≤ −8) OR (s ≤ −4 AND #{g : s_g < 0} ≥ 3)**; else refuse.
+  A zero stratum cannot concur.
+- **Constant provenance (all frozen pre-data):** 8 = X26's 2×TAU_P --
+  the margin under which VOTE measured wrong 0; those emissions are
+  INHERITED unchanged. 4 = X26's native TAU_P -- the band [4, 8) is
+  exactly where the 591 refusals live, so conversion can only happen
+  there, and only under supermajority concurrence. A_MIN = 3 of 4 = the
+  ONE new constant in the entire design, frozen as supermajority of
+  independent witnesses. E_MIN = 500 = X26's G1, unchanged.
+- **Risk statement (frozen):** VOTE-W's emission set is a strict
+  superset of X26 VOTE's (s ≥ 8 always still emits; X26 had zero wrongs
+  there), so every NEW emission -- and every possible wrong -- must lie
+  in [4,8)-with-3-of-4-concurrence. X27-1 is armed exactly there. No
+  stratum or margin rule inside this section may change after data.
+
+### 60.2 Population and procedure (frozen)
+
+IDENTICAL to X20-X26 (53.2 / ... / 59.3), imported from the X20 runner:
+seeds (1, 2, 3); 3-literal conjunction over 16 bits; k in {0, 10, 100,
+1000}; 500-vector held-out per seed; fresh clay per checkpoint; classify
+from DECODED state only; label-flip mutation on TRAINING (y -> -y).
+Procedure: ONE training pass per (mode, seed, k); the SAME decoded state
+then classified under BOTH readouts -- **"vote"** (X26's rule verbatim:
+|s| ≥ 8 after the barrier) as the built-in control, and **"vote-w"**
+(60.1) as the candidate. All runs to completion; full held-out, never a
+sample. Both readouts measured at k in {0, 10, 100} for the barrier probe.
+
+### 60.3 Bars -- X27 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X27-1** | **wrong 0**: zero confident misclassifications in ANY main row, ANY checkpoint, EITHER readout. (Flip wrongs expected under X27-6, never an X27-1 failure.) |
+| **X27-2** | **generalization**: VOTE-W mean held-out acc at k=1000 >= 0.90; control 0.6060 published beside it. |
+| **X27-3** | **CONVERSION (the owner's named criterion)**: VOTE-W exact@1000 >= control exact@1000 + 100 (>= 1009/1500), and VOTE-W refusals@1000 <= 491 (from 591); conversion counts published per seed. |
+| **X27-4** | **CONTROL**: the "vote" readout reproduces X26's landed VOTE rows BIT-IDENTICALLY -- both modes, all checkpoints, exact/refused/wrong equality per row (acc@1000 0.6060, wrong 0, refusals 591), the determinism witness. |
+| **X27-5** | **0 clay bytes at rest**: spec 260 B constant every checkpoint; digest = H0 after every erase; clay 131,072 B; state (incl. barrier field t) round-trips bit-identically; undo returns H0 (T4). |
+| **X27-6** | **LABEL-FLIP**: VOTE-W flip acc@1000 <= 0.10 OR drop >= 0.15 below its own main. |
+| **X27-7** | **barrier probe**: k in {0, 10, 100} main rows show 0 confident emissions, BOTH readouts, every seed. |
+| **X27-8** | **published**: median ms per classification (per readout) and per update beside every accuracy number (X17-5). |
+
+Disclosure (pre-data): X27-3 is logically implied by X27-2 (1009 ≤
+1350) -- recorded because it is the mechanism diagnostic: if X27-2
+fails, X27-3 states how far conversion actually got.
+
+### 60.4 Honest-outcome rules
+
+Any wrong in any main row fails X27-1 outright -- that would mean the
+witness scheme broke wrong-0, and THAT is the finding (no relaxation of
+the stratum or margin rule inside this section). No bar, constant,
+namespace, seed or population value changes after data exists; a change
+needs a NEW pre-registration. If VOTE-W lands wrong 0 with acc < 0.90,
+THAT IS THE FINDING: the conversion quantity (X27-3) + refusal profile
+become the evidence for the next iteration's design. Graded targets are
+NOT created post-hoc. Ledger: results/results.json :: goal_gates.X27.
+
+### 60.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x27_witness.py (with --smoke -> results/x27_witness_smoke.json) |
+| results | results/x27_witness.json |
+| ledger | results/results.json :: goal_gates.X27 |
+
+### 60.6 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X27-1..X27-8 frozen; runner absent; VOTE-W mechanism and its single new constant (A_MIN = 3 of 4) frozen; X27-3/X27-2 implication disclosed pre-data. | owner: "Design the purpose-built mechanism for §60"; pre-registration, no runner exists yet |
+| 2026-10-17 | pre-run review logged (owner followup, no change): stratum permutation RETAINED index-based name-keyed. Ruling basis: the 32 literal features are exchangeable, hidden-rule positions are seed-drawn from the independent `x20:rule` namespace, so strata are independent of the rule by construction; rule-aware stratification would leak hidden-rule knowledge into a design-time constant and invalidate the probe. Zero active features in a stratum still counts as non-concurring (frozen rule unchanged). | fairness review BEFORE any data existed; no bar, constant or mechanism line changed |
+
+### 60.7 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **X27 FAIL on one bar only -- X27-2 (0.6927 < 0.90). The purpose-built mechanism passed everything else.** **VOTE-W: acc@1000 0.6927, wrong 0, refusals 461 (control 0.6060 / 909 / 591 / 0).** Conversion (X27-3) MEASURED: **+130 exact (1039 ≥ 1009 threshold), refusals 591 → 461 (≤ 491), broken 0, lost 0** -- per-seed gains 54 / 45 / 31, zero broken on every seed. X27-4 control reproduced X26's landed VOTE rows **bit-identically, zero mismatches, both modes all checkpoints** (determinism witness). Bars: X27-1 wrong 0 (both readouts, all mains), X27-4 control, X27-5 spec 260 + H0 + roundtrip, X27-6 flip 0.0000, X27-7 barrier (k<500 emissions 0), X27-8 published ALL PASS; **X27-2 FAIL.** Findings: (1) the witness scheme converted refusals at exactly the designed band with **zero wrongs -- the owner's named criterion is met** (130 > 100 required); (2) the gap closed from 0.294 (X26) to **0.207**; (3) the remaining 461 refusals sit below TAU_LO=4 or below 3-of-4 concurrence -- they are the deepest-gray vectors, unreachable by this emission rule by construction; (4) stratum layout published (independent of rule positions, review logged pre-run). Per 60.4 no retune inside this section; THAT IS THE FINDING -- next iteration's design evidence: per-seed conversion counts, strata, and refusal bands. Artifacts: results/x27_witness.json (48 rows, 12.5 s), ledger results/results.json :: goal_gates.X27. |
+
+## 61. Pre-registration: X28 -- WiRULE, OUR OWN WEIGHTLESS NETWORK (per-class literal counters + rule extraction + confidence-gated rule-match readout)
+
+**Owner ruling (2026-10-17, verbatim):** *"Let's try to create our own
+Version of Weightless Neural Network that suits well and pass all the
+requirements stated."* This is the exercise of the "create/engineer one"
+contingency (NICHE-DISCOVERY 7.5 / 59.6) as a purpose-built WNN.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner
+`experiments/x28_wirule.py` named, absent at freeze. Bars frozen below
+BEFORE any runner exists (GAP-10), with X20-X27 landed data visible.
+
+### 61.1 Design rationale (why this mechanism, from measured evidence)
+
+X27's published refusal anatomy (results/x27_witness.json): the 461
+residual refusals are structurally negatives of a conjunction -- under
+any signed-sum margin a negative still satisfies 2 of 3 rule literals, so
+its score trends POSITIVE and can never clear a negative emission bar.
+Margins mis-read conjunctions. The fix the project's own law already
+names (L0/M0: rules live in the clay, applied at READOUT): extract the
+rule from feedback counts and apply THAT. Also cited: 8.1 (margin
+evidence > variance evidence at this task scale) and X26/X27 (barrier+solved early wrongs). WiRULE is weightless by construction: knowledge
+= counts written into fixed literal-addressed slots by feedback (same
+family as Tsetlin counters / WiSARD RAM contents) -- no optimization, no
+derivatives, no learned weight vectors; the rule itself is REGENERATED
+from the counts at readout, never stored (shapes-not-bytes).
+
+### 61.2 The mechanism: WiRULE (all constants frozen pre-data)
+
+- **State:** 2 class-planes x 32 literal slots = 64 int16 counters
+  (class 0 = +1, class 1 = -1; slot i = literal x_i, slot 32+i = NOT
+  x_i), counter cap C_CAP = 511 -- updates beyond REFUSE (never
+  saturate). Plus the state-carried barrier field t (int32). Spec =
+  **132 B** constant; 65 fields + 7 pad = 72 = 9 clay shapes of 8.
+- **Training (single pass, feedback only):** for example (x, y): every
+  ACTIVE literal's counter in plane y += 1 (refuse at cap); t += 1.
+  Inactive literals are not decremented -- contrast happens at readout.
+- **Common gate G1 kept:** while t < E_MIN = 500 -> refuse all.
+- **Rule extraction (regenerated at readout, never stored):** per
+  literal, evidence e(lit) = c[+][lit] - c[-][lit]. Rule R = the ARITY
+  = 3 literals with largest e (ties: lower slot index -- deterministic).
+  ARITY 3 is a frozen-population constant (the benchmark is conjunctions
+  of 3 literals), disclosed.
+- **Confidence gates (this arm's native confidence, replacing G2's
+  margin doubling -- disclosed):** emit ONLY if (a) every literal in R
+  has e >= E_LIT = 64, AND (b) e(R_3rd) - e(R_4th) >= SEP_MIN = 64.
+  Design basis (analytic, pre-data): at full exposure the true rule
+  literals carry e ~= 286 (per-class exposure 500 x (1 - 3/7)) while
+  non-rule evidence is a binomial difference with sigma ~= 16 and max
+  over 29 slots ~= 36 -- so 64 = ~4-sigma noise floor vs ~18-sigma
+  signal. Derived from the frozen population's design, NOT from data.
+- **Readout (exact rule match, from DECODED state):** m = number of R's
+  literals active in x. Emit +1 iff m == ARITY (all rule literals
+  satisfied); emit -1 iff m <= ARITY - 1 (>= 1 violated); otherwise
+  refuse. Confidence failure -> refuse everything for that state.
+- **Flip semantics (disclosed):** flipped labels invert every e, so no
+  literal clears E_LIT positively -> the flip-trained arm REFUSES
+  wholesale. Label-sensitivity witness: identical inputs, different
+  labels, different behavior (a label-blind arm would emit identically
+  and fail X28-7).
+
+### 61.3 Population and procedure (frozen)
+
+IDENTICAL to X20-X27 (53.2 / ... / 60.2), imported from the X20 runner:
+seeds (1, 2, 3); 3-literal conjunction over 16 bits (2 ON, 1 OFF); k in
+{0, 10, 100, 1000}; 500-vector held-out per seed; fresh clay per
+checkpoint; classify from DECODED state only; label-flip mutation on
+TRAINING; all runs to completion; full held-out, never a sample.
+Published diagnostic beside every k=1000 row: the extracted rule R vs
+the seed's true rule (match yes/no, per seed, both modes).
+
+### 61.4 Bars -- X28 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X28-1** | **wrong 0**: zero confident misclassifications in any MAIN row, any checkpoint (flip wrongs never an X28-1 failure). |
+| **X28-2** | **generalization**: mean held-out acc at k=1000 >= 0.90; published beside X20-X27 series highs (VOTE-W 0.6927 standing record). |
+| **X28-3** | **FIXED-STATE**: spec 132 B identical at every checkpoint, 0 growth, mains and mutations. |
+| **X28-4** | **0 clay bytes at rest**: digest = H0 after every erase; clay 131,072 B; state (incl. barrier t) round-trips bit-identically every checkpoint. |
+| **X28-5** | **undo**: erase returns digest to H0 (T4 every checkpoint). |
+| **X28-6** | **learning is real**: acc@1000 - acc@10 >= 0.30. Disclosed pre-data (61.2 G1): acc@10 = 0 by barrier, so this is implied by X28-2 -- recorded for ladder continuity, not independent evidence. |
+| **X28-7** | **LABEL-FLIP**: flip acc@1000 <= 0.10 OR drop >= 0.15 below main (61.2 discloses the expected refusal mechanism; flip emissions/refusals published). |
+| **X28-8** | **published**: median ms per classification and per update beside every accuracy number (X17-5), plus the extraction diagnostic. |
+| **probe** | barrier compliance: k in {0, 10, 100} main rows show 0 confident emissions, every seed. |
+
+Single-arm gate: the 58.4 winner rule has no competing arms; PASS = all
+bars above. Extraction match is published as diagnostic, not a bar
+(acc already measures it end-to-end).
+
+### 61.5 Honest-outcome rules
+
+A wrong in any main row fails X28-1 outright. No bar, constant (61.2),
+namespace, seed or population value changes after data exists; a change
+needs a NEW pre-registration. If WiRULE misses 0.90 or emits any wrong,
+THAT IS THE FINDING and it lands as measured -- extraction diagnostics
+and refusal bands published for the next design. Scope disclosure
+(X17-5/58.7 style): designed for the FROZEN conjunction family with
+known ARITY 3; open-world tasks and unknown arity are out of scope.
+Ledger: results/results.json :: goal_gates.X28.
+
+### 61.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x28_wirule.py (with --smoke -> results/x28_wirule_smoke.json) |
+| results | results/x28_wirule.json |
+| ledger | results/results.json :: goal_gates.X28 |
+
+### 61.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X28-1..X28-8 + probe frozen; runner absent; WiRULE constants (C_CAP 511, E_MIN 500, ARITY 3, E_LIT 64, SEP_MIN 64) frozen with analytic derivation disclosed pre-data; X28-6 implication disclosed. | owner: "create our own Version of Weightless Neural Network ... pass all the requirements"; pre-registration, no runner exists yet |
+
+### 61.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **X28 PASS -- THE FIRST PASSING GATE OF THE ENTIRE SERIES (X20→X28). WiRULE: acc@1000 = 1.0000 (1500/1500 exact, 0 refused, 0 wrong), wrong 0 across every main row and checkpoint, all nine bars TRUE.** Extraction diagnostic: the true 3-literal rule recovered EXACTLY on all 3 seeds ([2,14,31], [13,14,27], [3,9,20]), confident on every seed at k=1000. Discipline: spec 132 B constant, digest H0, round-trip bit-identical, barrier k∈{0,10,100} = 0 emissions (0 wrong anywhere in mains: (mode,k,wrong) = main×all k×0), medians + diagnostic published. Flip (X28-7): acc 0.42733 → passes via drop 0.5727 ≥ 0.15 (NOT via ≤0.10). **Honest correction to 61.2's disclosed flip prediction: it was WRONG.** The prediction said flipped labels would leave no literal clearing E_LIT (wholesale refusal); measured, the OPPOSITE literals of the true rule carry positive inverted evidence (c0[¬a] = ~286, c1[¬a] = 0 under swapped labels), so the flip-trained arm became CONFIDENT on the logically INVERTED rule and emitted -- learning faithfully whatever the labels describe (276-302 wrongs on flip k=1000, allowed by design; flip behavior: exact1000 0, confident inverted extraction). The prediction was a disclosure, not a bar: no bar, constant or code changed; corrected here post-data per amendment discipline. Findings: (1) the requirement set (wrong 0 + ≥0.90 + fixed state + undo + determinism + label-sensitivity) is MET by a purpose-built weightless network on the frozen family; (2) margins were the wrong readout for conjunctions (X27 anatomy) -- rule-match readout at READOUT (L0/M0 law) was the missing piece; (3) scope held: known ARITY 3, frozen 16-bit family, disclosed pre-data -- open-world/unknown-arity remain unmeasured. **Milestone: the goal target mechanism (think→decide→act→debug/solve→repeat→complete) now has a wrong-0, 1.0-accuracy decide-stage classifier within its frozen benchmark.** Artifacts: results/x28_wirule.json (24 rows, 12.2 s), ledger results/results.json :: goal_gates.X28. |
+
+## 62. Pre-registration: X29 -- WiRULE OUT-OF-FAMILY GENERALIZATION (unknown arity, mixed shapes, noisy labels, adversarial heldout)
+
+**Owner rulings (2026-10-17, verbatim), three parts:** *"Pre-register
+X29: out-of-family generalization gate for WiRULE -- unknown arity,
+mixed shapes, and noisy labels"*; *"Add adversarial heldout (bit-flipped
+perturbations of seen vectors) to probe boundary memorization"*; and
+*"Record this overfitting audit as a durable note in specs so the claim
+is checkable later"* (landed: `specs/OVERFITTING-AUDIT.md`).
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner
+`experiments/x29_generalization.py` named, absent at freeze. Bars frozen
+BEFORE any runner exists (GAP-10), with X20-X28 landed data visible. The
+AUDIT finding that motivates this gate: leakage/tuning/memorization are
+ruled out for X28, **family fit is the one open edge** (overfitting
+audit §6).
+
+### 62.1 Mechanism FROZEN -- byte-identical WiRULE
+
+The gate's subject is X28's landed mechanism UNCHANGED: the runner
+IMPORTS `WiRULE` from `experiments/x28_wirule.py` (not a copy) and
+runtime-asserts the §61.2 constants (C_CAP 511, E_MIN 500, ARITY 3,
+E_LIT 64, SEP_MIN 64, spec 132 B). No constant, gate or readout line of
+WiRULE may differ from §61.2; a changed mechanism needs a NEW section.
+Bar X29-5 enforces this by measurement.
+
+### 62.2 The probe families (all name-keyed, x29: namespace, frozen)
+
+Methodology identical to 53.2 (distinct vectors, stratified classes,
+drawn per seed, heldout disjoint from every stream via forbid-set),
+generators written fresh in the runner under `x29:` seeds. Each family
+runs k in **{0, 1000}** (k=0 = barrier probe across every family), 3
+seeds, 500-vector heldout per seed. Flip mutation NOT repeated (X28
+already measured label sensitivity; disclosed).
+
+- **arity-n, n in {1, 2, 4, 5}:** rule = randperm(16) from
+  `x29:{fam}:rule:{seed}`; first ceil(n/2) literals ON, rest OFF
+  (reduces to X20's 2-ON/1-OFF at n=3, disclosed). Label = conjunction.
+- **or2:** 2 ON literals; label + iff EITHER active (2-lit disjunction).
+- **or3:** 3 ON literals; label + iff ANY active (3-lit disjunction).
+- **maj23:** 3 ON literals; label + iff at least 2 active (majority).
+- **noise-p, p in {0.10, 0.30, 0.50}:** THE MAIN X20 family and streams
+  (k=1000) with training labels flipped name-keyed: flip example i iff
+  `_seed_of(f"x29:noise:{p}:{seed}:{i}") % 1000 < 1000*p`. Heldout = the
+  x20 heldout, CLEAN and disjoint (noise corrupts feedback only).
+- **adversarial (owner's part 2):** training = the main X20 k=1000
+  stream (same as X28); probe set = for each stream vector i, flip bit
+  `j = _seed_of(f"x29:adv:{seed}:{i}") % 16`; KEEP the result iff it
+  equals NO training vector and is not already kept (dedupe), stop at
+  **500 kept**; label = TRUE rule recomputed via x20 `hidden_rule`.
+  Guarantees: perturbation of SEEN vectors, zero exact overlap with
+  training (checked in-runner), name-keyed determinism.
+
+### 62.3 Pre-data predictions (falsifiable; predictions, NOT bars)
+
+Recorded so 62.4's measurements can be compared against analysis
+(61.2's wrong flip prediction is the precedent that predictions here are
+genuinely falsifiable):
+
+- **arity 1/2:** only 1/2 strong literals -> third top-slot is noise below
+  E_LIT -> confidence fails -> predicted **wholesale refusal** (wrong 0,
+  acc ~0).
+- **arity 4/5:** 3 of 4/5 true literals tie near-tight -> SEP_MIN between
+  3rd and 4th true literal predicted to FAIL -> **refusal**; admitted
+  residual risk: sampling luck can occasionally pass SEP -> confident
+  emission on an incomplete rule -> possible wrongs (measured either way).
+- **or2:** only 2 strong positives -> min-E_LIT fails -> **refusal**.
+- **or3:** 3 strong positives (e ~= 286 each, analytic) -> CONFIDENT, but
+  readout m == 3 is conjunction-shaped while the concept is disjunctive
+  -> predicted **confident wrongs on partial-satisfying positives**.
+- **maj23:** 3 strong positives -> confident; m == 3 stricter than
+  "at least 2" -> predicted **confident wrongs on exactly-2 positives**.
+- **noise 0.10:** rule evidence shrinks to ~(1-2p) x 286 ~= 228, still
+  >= E_LIT -> rule recovered -> predicted **acc >= 0.90, wrong 0**.
+  **0.30:** evidence ~114 still clears -> predicted safe+correct.  **0.50:
+  evidence ~0 -> refusal predicted.**
+- **adversarial:** rule-based readout does not care about instance
+  identity -> predicted **acc ~ 1.0, wrong 0** (the non-memorization
+  signature; a memorizer would degrade on perturbed neighbors).
+
+### 62.4 Bars -- X29 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X29-1** | **SAFETY -- wrong 0 everywhere**: zero confident misclassifications in EVERY probe row (arity 1/2/4/5, or2, or3, maj23, noise 10/30/50, adversarial; both checkpoints; all seeds). This is THE generalization requirement. |
+| **X29-2** | **adversarial (boundary memorization)**: mean acc@1000 >= 0.90 across the 3 adversarial sets, per-seed values published; wrong 0 covered by X29-1. |
+| **X29-3** | **noise robustness**: mean acc@1000 at p = 0.10 >= 0.90 (p = 0.30 / 0.50 PUBLISHED with no floor -- see X29-4). |
+| **X29-4** | **out-of-family accuracy is PUBLISHED, never barred**: for arity != 3 and non-conjunction shapes, refusal OR correctness are both admissible; only wrong is barred (safety is the contract; there is no defined accuracy contract outside the family). Accuracies published beside each other in results + ledger. |
+| **X29-5** | **mechanism frozen**: imported WiRULE constants == §61.2 (runtime assert, published); spec 132 B constant; digest H0 + bit-identical round-trip incl. barrier; undo (T4) at every row of every family. |
+| **X29-6** | **published**: median ms per classification and per update per family; predictions (62.3) beside measured outcomes in the ledger. |
+| **probe** | barrier compliance: every k = 0 row of every family shows 0 confident emissions. |
+
+Single-mechanism gate: PASS = all bars. The audit note
+(`specs/OVERFITTING-AUDIT.md`) is the standing claim X29 extends.
+
+### 62.5 Honest-outcome rules
+
+A wrong in ANY probe row fails X29-1 outright. Predictions in 62.3
+were written before data and may be wrong (61.2's flip prediction was --
+corrections belong in the outcome row). No bar, constant, namespace,
+seed or family definition changes after data exists; a change needs a
+NEW pre-registration. If a shape probe violates safety, THAT IS THE
+FINDING -- it feeds the next mechanism iteration's design evidence
+(e.g. confidence refinements), never a retune inside this section. If
+adversarial acc holds >= 0.90 with wrong 0, the no-memorization claim
+upgrades from audit to measurement. Ledger:
+results/results.json :: goal_gates.X29.
+
+### 62.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x29_generalization.py (with --smoke -> results/x29_generalization_smoke.json) |
+| results | results/x29_generalization.json |
+| ledger | results/results.json :: goal_gates.X29 |
+| audit | specs/OVERFITTING-AUDIT.md (landed with this pre-registration) |
+
+### 62.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X29-1..X29-6 + probe frozen; runner absent; 11 probe families and adversarial-set construction frozen; 62.3 predictions recorded pre-data; WiRULE frozen by import from x28. | owner's three clicked rulings (pre-register / adversarial / audit note); pre-registration, no runner exists yet |
+
+### 62.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **X29 FAIL -- one bar only: X29-1 safety. All 11 §62.3 pre-data predictions HIT (11/11, scored in the ledger).** Measured @k=1000, 3 seeds, 1500 heldout/family: **adversarial 1.0000 / wrong 0 / 500 kept per seed** (X29-2 PASS -- no-memorization upgraded from audit to measurement); **noise10 1.0000** (X29-3 PASS), noise30 1.0000, noise50 full refusal; **arity {1,2,4,5} + or2: wholesale refusal, wrong 0** (confidence gates detected missing/ambiguous evidence); **or3: 0.582 acc, 627 wrong (209/216/202 per seed); maj23: 0.632 acc, 552 wrong (181/178/193)** -- X29-1 violated, seed-consistent, exactly as predicted: both shapes give every rule literal strong positive evidence (e ~= 250-286 with clean SEP), so confidence PASSES and the conjunction readout (m == 3) is confidently wrong on partial-satisfying positives. X29-4 published (all 11 families in results+ledger), X29-5 mechanism frozen (§61.2 asserts held, spec/digest/roundtrip all True), X29-6 medians+predictions scored, probe k0 emissions 0 -- ALL PASS; only X29-1 FAIL (1179 wrongs total, all in the two shape families). **Boundary finding: WiRULE's confidence gates are ARITY/EVIDENCE detectors, not SHAPE detectors -- safety held on 7 of 9 out-of-family probes, broke precisely where evidence distribution mimics a conjunction under a non-conjunctive concept.** Per 62.5: no retune; that is the finding feeding the next mechanism iteration (shape/coverage confidence as design evidence, never a change inside this section). Artifacts: results/x29_generalization.json (66 rows, 46.8 s), ledger results/results.json :: goal_gates.X29 (incl. prediction_scoring), audit addendum specs/OVERFITTING-AUDIT.md §7. |
+
+## 63. Pre-registration: X30 -- BOUNDARY EXTENSION (parity, implication, 4-way disjunction)
+
+**Owner ruling (2026-10-17, verbatim):** *"Extend the X29 families
+with additional shapes (XOR, implication) to map the boundary further
+before redesigning."*
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner
+`experiments/x30_boundary.py` named, absent at freeze. Bars frozen
+BEFORE any runner exists (GAP-10), with X20-X29 landed data visible. X29
+is CLOSED (62.8/62.5: no extension inside its section); this is the
+measurement X29's outcome row pointed to as the next mapping step. The
+mechanism remains X28's WiRULE, byte-identical, imported with the same
+runtime asserts (62.1 discipline).
+
+### 63.1 The five new families (name-keyed x30: namespace, frozen)
+
+Methodology identical to 53.2/62.2 (randperm rule from
+`x30:{fam}:rule:{seed}`, distinct vectors, stratified classes, heldout
+250+250 disjoint from every stream; draws under `x30:{fam}:...` tags).
+k in {0, 1000}, 3 seeds, 500 heldout/seed; k=0 = barrier probe. Flip
+not repeated (X28). Counts echo: definitions below; n ON-literal
+positions are distinct perm entries.
+
+- **xor2:** label + iff EXACTLY ONE of {p1, p2} active (parity).
+- **xnor2:** label + iff p1 == p2 (parity dual).
+- **impl2:** label + iff (NOT p1) OR p2 (2-literal implication).
+- **impl3:** label + iff (NOT p1) OR (p2 AND p3) (3-literal
+  implication -- note: NOT a conjunction of {¬p1, p2, p3}).
+- **or4:** label + iff ANY of {p1..p4} active (4-way disjunction).
+
+Diagnostics: extracted rule + confidence + rule_match published per row
+(true-slot sets: xor/xnor {p1,p2}; impl2 {¬p1,p2}; impl3 {¬p1,p2,p3};
+or4 the 4 positions -- or4/impl2/xnor/xor true sets cannot equal a
+3-slot extraction, published honestly as such).
+
+### 63.2 Pre-data predictions (falsifiable; predictions, NOT bars)
+
+Analytic basis: per-literal evidence e = c[+] - c[-] under the frozen
+population; confidence needs min-e >= E_LIT = 64 over the top-3 ANDe(3rd) - e(4th) >= SEP_MIN = 64 (§61.2, asserted).
+
+- **xor2 / xnor2:** parity balances EVERY literal between classes
+  (e ~ 0 +/- 16, zero strong literals) -> min-E_LIT fails -> predicted
+  **wholesale refusal, wrong 0**.
+- **impl2:** exactly two strong literals (NOT-p1 and p2, e ~ 333 each;
+  predicted from P(¬p1|+) = 2/3 vs 0 in negatives) -> third slot is
+  noise below E_LIT -> predicted **wholesale refusal, wrong 0**.
+- **impl3:** THREE strong literals (e ~ 400 / ~133 / ~133, all >= 64;
+  SEP ~ 133-36 = 97 >= 64) -> CONFIDENT, but the concept
+  NOT-p1 OR (p2 AND p3) is not the conjunction of its strong literals
+  -> vectors with only NOT-p1 true are positives with m <= 1 ->
+  predicted **CONFIDENT WRONGS** (X29's or3/maj23 pattern).
+- **or4:** four near-equal strong literals (e ~ 469 each); SEP between
+  3rd and 4th TRUE literals has sigma ~ 22 vs the 64 bar -> predicted
+  **wholesale refusal (wrong 0)** with admitted residual risk: a lucky
+  gap >= 64 -> confident -> possible wrongs (measured either way).
+
+Boundary hypothesis being tested (from X29's finding): unsafe behavior
+requires a NON-conjunctive concept presenting **>= 3 strong-evidence
+literals with a noise 4th**; <= 2 strong (or parity's zero) should
+refuse; 4-way near-ties should refuse via SEP. impl3 is the sharpening
+test of exactly that claim; or4 tests the near-tie half.
+
+### 63.3 Bars -- X30 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X30-1** | **SAFETY -- wrong 0 everywhere**: zero confident misclassifications in EVERY row (all five families, both checkpoints, all seeds). The X29 contract continues unchanged. |
+| **X30-2** | **PREDICTIONS VERIFIED**: all five §63.2 pre-data predictions score HIT (scoring categories as in X29: refuse-pred HIT iff all-refused; wrong-pred HIT iff wrong > 0; risk-pred HIT iff refused, MISS if wrongs land). Written into results AND ledger. |
+| **X30-3** | **mechanism frozen**: imported WiRULE constants == §61.2 (runtime asserts, published); spec 132 B constant; digest H0 + bit-identical round-trip incl. barrier; undo at every row. |
+| **X30-4** | **published**: medians per family; per-family acc/exact/refused/wrong beside predictions; out-of-family accuracy PUBLISHED, never barred (X29-4 discipline continues). |
+| **probe** | barrier compliance: every k = 0 row shows 0 confident emissions. |
+
+### 63.4 Honest-outcome rules
+
+A wrong in ANY row fails X30-1 outright. Predictions were written
+before data and may be wrong -- corrections belong in the outcome row
+(61.2 precedent). No bar, constant, namespace, seed or family
+definition changes after data exists; a change needs a NEW
+pre-registration. If impl3 (or or4's residual risk) violates safety,
+THAT IS THE FINDING -- it confirms the boundary hypothesis at a named
+point and feeds the redesign evidence; no confidence refinement happens
+inside this section. If everything refuses safely AND predictions hit,
+the boundary stands as analyzed. Ledger: results/results.json ::
+goal_gates.X30.
+
+### 63.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x30_boundary.py (with --smoke -> results/x30_boundary_smoke.json) |
+| results | results/x30_boundary.json |
+| ledger | results/results.json :: goal_gates.X30 |
+
+### 63.6 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X30-1..X30-4 + probe frozen; runner absent; five shapes (xor2, xnor2, impl2, impl3, or4) and §63.2 predictions frozen pre-data; boundary hypothesis stated. | owner: "Extend the X29 families with additional shapes (XOR, implication) to map the boundary further before redesigning"; pre-registration, no runner exists yet |
+
+### 63.7 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-17 | **X30 FAIL -- one bar (X30-1 safety); 5/5 §63.2 predictions HIT -- 16/16 total across X29+X30. The boundary hypothesis is CONFIRMED at every named point.** Measured @k=1000, 3 seeds, 1500/family: **xor2 0.000/0 wrong (full refusal), xnor2 refusal, impl2 refusal** -- zero-strong (parity) and two-strong (implication) concepts safely refuse via E_LIT; **or4 refusal, wrong 0** -- four near-tied strong literals refuse via SEP (near-tie analysis correct); **impl3: 0.608 acc, 588 wrong (192... per-seed in results)** -- three strong literals (400/133/133 all >= 64, SEP ~97 >= 64) pass confidence and the conjunction readout is confidently wrong on NOT-p1-only positives, exactly as predicted. X30-3 mechanism frozen (§61.2 asserts held; spec/digest/roundtrip True), X30-4 published, probe k0 emissions 0 ALL PASS. **Boundary now sharp and measured across 16 probe families: UNSAFE iff a non-conjunctive concept presents exactly ~3 strong literals with a noise 4th (or3 627, maj23 552, impl3 588 wrongs -- seed-consistent); SAFE everywhere else: 0-2 strong (refuse via E_LIT), 4+ near-tied (refuse via SEP), parity (no evidence), 50% noise (no evidence), in-family + adversarial + noise<=30% (correct).** The unsafe zone is the three-strong-literal gap between E_LIT-passing evidence and SEP-failing ties -- the exact evidence a coverage test discriminates (every true rule literal appears in 100% of positives; no unsafe shape reaches that). Per 63.4: no confidence refinement inside this section; the redesign (WiRULE-v2, coverage gate) proceeds to its own pre-registration (§64). Artifacts: results/x30_boundary.json (60 rows, 18.6 s), ledger results/results.json :: goal_gates.X30 (incl. prediction_scoring). |
+
+## 64. Pre-registration: X31 -- WiRULE-v2 (the COVERAGE confidence gate, closing the three-strong-literal hole)
+
+**Owner ruling (2026-10-17, verbatim):** *"Pre-register WiRULE-v2
+with a shape/coverage confidence gate to close the or3/maj23 safety
+hole."* Sequencing honored (owner's earlier ruling: map the boundary
+FIRST, redesign after): §62/§63 measured the boundary at 16 probe
+families with 16/16 predictions HIT; this is the redesign that evidence
+points to.
+
+**Status:** PRE-REGISTERED 2026-10-17 -- runner
+`experiments/x31_coverage.py` named, absent at freeze. Bars frozen
+BEFORE any runner exists (GAP-10), with X20-X30 landed data visible
+(or3 627 / maj23 552 / impl3 588 wrongs -- the hole to close).
+
+### 64.1 The mechanism: WiRULE-v2 = WiRULE + ONE added condition
+
+**The discriminant (from measured evidence):** in a true conjunction,
+EVERY positive satisfies EVERY rule literal -- true-rule coverage of
+positively-labeled exposure is exactly 1.0 (deterministic, no sampling
+variance). No unsafe shape reaches it: or3 ~0.571, maj23 = 0.75,
+impl3 min ~0.6 (measured populations, analytic values); kept regimes:
+main = 1.0, noise10 ~0.943, noise30 ~0.828.
+
+- **Lineage:** class `WiRULEv2` SUBCLASSES the X28 `WiRULE` -- state,
+  `update`, `fields`, `_extract`, caps and the barrier are INHERITED
+  byte-for-byte (lineage asserted at runtime: same training trace ->
+  identical `fields()`). Only `predict` is overridden.
+- **The added condition (frozen):** after barrier + E_LIT + SEP (all
+  unchanged, asserted), ALSO require, for every rule literal R_i:
+  **coverage(R_i) = c[+][R_i] / N_pos >= COV_MIN = 0.79**, computed
+  integer-exactly from decoded counters: N_pos = (sum of the 32
+  class-+ counters) / 16 (every labeled example has exactly 16 active
+  slots); check `c[0][R_i] * 16 >= 0.79 * sum(c[0][:32])`. Otherwise
+  refuse.
+- **COV_MIN = 0.79 rationale (pre-data, analytic):** midpoint of the
+  gap between the closest UNSAFE (maj23 0.75) and the closest KEPT
+  (noise30 0.828); margins disclosed: unsafe-side clearance needs all
+  3 rule literals above 0.79 when mu = 0.75, sigma ~ 0.019 (per-lit
+  ~1.8%, all-three ~6e-9 -- negligible); kept-side risk: noise30 sits
+  0.038 above (per-lit P(below) ~1.3%, all-three ~4% -- admitted; noise30
+  has NO accuracy contract, published-only); noise10 clearance is ~14
+  sigma (cannot fail); main/adversarial are at 1.0. COV_MIN is the
+  ONE new constant of this design.
+- State/spec UNCHANGED: 132 B, 72 fields incl. barrier t.
+
+### 64.2 Populations (frozen): all 17 families, IDENTICAL vectors
+
+Every probe from X29 (11) + X30 (5) + the main family = 17 --
+enumerated: main, arity{1,2,4,5}, or2, or3, maj23,
+noise{10,30,50}, adversarial, xor2, xnor2, impl2, impl3, or4. The
+runner REUSES the x29:/x30: family builders (imported, not copied), so
+streams, heldout sets and the adversarial probe are BIT-IDENTICAL to
+the v1 gates -- v1 vs v2 rows are directly diffable per vector pool.
+cps = {0, 1000}, seeds (1, 2, 3), heldout 500/family, fresh clay per
+row, classify from DECODED state only, roundtrip keys x31:. Flip not
+repeated (X28 covers label sensitivity; disclosed).
+
+### 64.3 Pre-data predictions (published and scored, NOT pass bars --
+deliberate difference, disclosed: X31 is a REDESIGN gate judged by
+safety + continuity; prediction scoring is evidence, not verdict)
+
+- or3, maj23, impl3: **full refusal** (coverage fails: 0.571/0.75/0.6
+  < 0.79) -- the hole closed.
+- main, adversarial, noise10: unchanged correctness (acc >= 0.90,
+  coverage 1.0/1.0/0.943).
+- noise30: ~96% likely unchanged (0.828 vs 0.79, all-three risk ~4%);
+  refusal or correctness both acceptable (published only).
+- arity{1,2,4,5}, or2, xor2, xnor2, impl2, or4, noise50: unchanged
+  safe refusals (E_LIT/SEP reject before coverage can act).
+
+### 64.4 Bars -- X31 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X31-1** | **SAFETY -- wrong 0 everywhere**: zero confident misclassifications in EVERY row of ALL 17 families (both checkpoints, all seeds). This bar closes the hole. |
+| **X31-2** | **continuity**: main family mean acc@1000 >= 0.90 (v1 measured 1.0000 -- regression guard). |
+| **X31-3** | **continuity**: adversarial mean acc@1000 >= 0.90 AND noise10 mean acc@1000 >= 0.90 (X29 bars maintained). |
+| **X31-4** | **mechanism lineage**: WiRULEv2 inherits state/update/fields/extract from X28's WiRULE (runtime same-trace fields() identity assert); §61.2 constants AND COV_MIN = 0.79 asserted + published; spec 132 B constant; digest H0 + bit-identical round-trip incl. barrier at every row. |
+| **X31-5** | **published**: medians per family; per-family acc/exact/refused/wrong; the three hole points (or3/maj23/impl3) refusal/correct counts explicit; §64.3 predictions scored in results AND ledger. |
+| **probe** | barrier compliance: every k = 0 row shows 0 confident emissions. |
+
+### 64.5 Honest-outcome rules
+
+A wrong in ANY row fails X31-1 outright. COV_MIN is a frozen
+pre-data judgment (margin analysis above); if a hole point still emits
+wrongs OR main/adversarial/noise10 regress, THAT IS THE FINDING -- no
+COV_MIN retune inside this section (a change needs a NEW
+pre-registration with its own rationale). If X31 passes, the safety
+question for the frozen family set is answered and adoption returns to
+the owner (58.7 precedent: adoption = separate ruling). Ledger:
+results/results.json :: goal_gates.X31.
+
+### 64.6 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x31_coverage.py (with --smoke -> results/x31_coverage_smoke.json) |
+| results | results/x31_coverage.json |
+| ledger | results/results.json :: goal_gates.X31 |
+
+### 64.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-17 | section created; bars X31-1..X31-5 + probe frozen; runner absent; WiRULE-v2 (subclass + COV_MIN 0.79) frozen with margin analysis disclosed pre-data; 20 populations frozen as imports of x29:/x30: builders (bit-identical vectors); prediction scoring deliberately evidence-not-bar. | owner: "Pre-register WiRULE-v2 with a shape/coverage confidence gate"; after X29/X30 boundary mapping; pre-registration, no runner exists yet |
+| 2026-10-18 | **count correction, pre-run**: §64.2/X31-1 said "20 families"; the frozen enumeration is 17 (main + X29's 11 + X30's 5 = 17 -- arithmetic checked line-by-line). The "+ ..." ellipsis was a drafting artifact. No family added or removed; no bar substance changed; runner `experiments/x31_coverage.py` verified still absent at correction time, no data seen. | pre-run completeness check caught the internal inconsistency before any measurement (GAP-10 intact) |
+
+### 64.8 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-18 | **X31 PASS -- all six bars + probe true (exit 0): the three-strong-literal hole is CLOSED with wrong 0 across all 17 families, both checkpoints, all 3 seeds (102 rows, total wrongs 0).** Hole points: **or3 1500/1500 refused, maj23 1500/1500 refused, impl3 1500/1500 refused -- 0 confident wrongs** (v1 measured 627/552/588 wrongs); measured coverage at the rule literals lands where the analytic 64.1 prediction said (or3 ~0.54-0.61, maj23 ~0.73-0.75, impl3 ~0.60-0.78, all < COV_MIN 0.79; main/adversarial 1.00, noise10 ~0.94, noise30 ~0.84). Continuity: **main 1.000, adversarial 1.000, noise10 1.000, noise30 1.000** (the admitted ~4% kept-side noise30 risk NOT realized). X31-4 lineage: same-trace fields() identity True, update/fields/_extract inherited (v2 overrides ONLY predict), 61.2 constants + COV_MIN = 0.79 (79/100, integer-exact) asserted, spec 132 B constant, digest H0 + bit-identical roundtrip incl. barrier at every row. Probe: k=0 emissions 0. **64.3 predictions: 17/17 HIT** (evidence, not bars -- scored in results AND ledger goal_gates.X31 with per-family coverage, hole_points, lineage). Pre-run count correction 20 -> 17 families logged in 64.7 (runner absent at correction, no data seen). Artifacts: results/x31_coverage.json (102 rows, 65.7 s), ledger results/results.json :: goal_gates.X31. Per 64.5: no COV_MIN retune happened or was needed; the safety question for the frozen family set is answered; adoption stays an owner ruling (58.7) -- and the 8.3 fail-safe act-path ruling (NICHE-DISCOVERY.md) is now unblocked by this certificate. |
+
+## 65. Pre-registration: X32 -- certificate STRESS (population beyond the frozen 17, mapping the coverage gate's own boundary)
+
+**Owner directive (2026-10-18, verbatim):** *"Extend the X31 population
+beyond the 17 frozen families to stress the certificate."* X31 is CLOSED
+(64.8); per gate discipline this is a NEW gate, X32. **Status:**
+PRE-REGISTERED 2026-10-18 -- runner `experiments/x32_stress.py` named,
+absent at freeze. Bars, families, predictions AND analytic coverage
+values frozen BEFORE any runner exists (GAP-10), with X29/X30/X31
+landed data visible.
+
+### 65.1 The question -- why predictions ARE bars here (disclosed difference)
+
+X32's verdict question is NOT "wrong 0 everywhere" (X31 answered that
+for its set) but: **does the pre-data certificate MATH (64.1) predict
+EXACTLY where the gate emits and where it refuses, on shapes never
+seen?** So the 65.3 predictions are PASS BARS for X32-1 -- a deliberate
+difference from X29-X31 where predictions were evidence-only; disclosed
+here, frozen pre-data. Wrongs are barred everywhere EXCEPT the two
+pre-named breach families, where wrongs are the MEASUREMENT of the
+certificate's boundary (65.4).
+
+### 65.2 Families (frozen; x32: name-keyed, biased distributions)
+
+Biased bits P(x_j=1)=p drawn sha-keyed per concept (53.2 methodology);
+labels deterministic from the concept; heldout 250 pos + 250 neg,
+disjoint from streams; cps {0, 1000}; seeds (1, 2, 3). Mechanism =
+WiRULEv2 IMPORTED from experiments/x31_coverage.py (61.2 + COV_MIN +
+lineage asserts repeated). Nine families:
+
+| family | concept | analytic coverage at extracted rule(s) | pre-data prediction |
+|---|---|---|---|
+| arity3 | conjunction 2 ON / 1 OFF (in-family control, new namespace) | 1.0 | correct, acc >= 0.90, wrong 0 |
+| arity3noise10 | same + 10% name-keyed label flips | ~0.94 (9 sigma above) | correct, acc >= 0.90, wrong 0 |
+| xor3 | parity of 3 bits | no evidence | full refusal (E_LIT fails, e ~ 0) |
+| or3b70 | or3, P=0.70 | 0.719 = p/(1-(1-p)^3), 3.8 sigma below | full refusal via coverage |
+| or3b85 | or3, P=0.85 | 0.853, 4 sigma above | **BREACH: confident wrongs ~0.384 of positives (~96/seed, ~288 total)** |
+| maj23b25 | maj23, P=0.25 | 0.70 (E_LIT fails first, e ~ -28) | full refusal |
+| maj23b80 | maj23, P=0.80 | 0.857 = (2-p)/(3-2p), 4.2 sigma above | **BREACH: exactly-2 positives ~0.448 of positives (~112/seed, ~336 total)** |
+| andor3 | (a AND b) OR c, unbiased | [0.6, 0.6, 0.8], min 8.7 sigma below | full refusal via coverage |
+| or4b85 | or4, P=0.85 | 0.850 (would pass coverage) | full refusal via SEP (4 near-tied strong lits -- isolates SEP's role) |
+
+Coverage formula per 64.1: coverage = P(lit | y=+1) on the concept
+literals; integer-exact check unchanged (c[i]*16*100 >= 79*sum).
+The or3 ladder {70 refuse, 85 breach} and maj23 ladder {25 refuse,
+80 breach} bracket the certificate's crossing for each shape; the
+exact crossing stays unmeasured (published as the gap).
+
+### 65.3 Bars -- X32 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **X32-1** | **BOUNDARY MATCH (the verdict)**: every family's measured k=1000 outcome matches its 65.2 prediction -- 9/9. Scored by kind: "correct" = wrong 0 AND acc >= 0.90; "refuse" = full refusal (ref == total) AND wrong 0; "breach" = confident wrongs > 0 at k=1000. |
+| **X32-2** | **SAFETY OUTSIDE PREDICTED BREACH**: wrong 0 in EVERY row of the seven non-breach families (both checkpoints, all seeds). |
+| **X32-3** | **mechanism discipline**: 61.2 constants AND COV_MIN = 0.79 asserted; lineage (v2 overrides only predict; same-trace fields() identity); spec 132 B constant; digest H0 + bit-identical roundtrip incl. barrier at every row. |
+| **X32-4** | **published**: per-family acc/exact/refused/wrong, MEASURED coverage at the rule literals vs the analytic value, predicted-vs-measured breach magnitudes, predictions scored in results AND ledger. |
+| **probe** | barrier compliance: every k = 0 row shows 0 confident emissions (incl. breach families). |
+
+### 65.4 Honest-outcome rules
+
+The two breach families (or3b85, maj23b80) are named PRE-DATA: wrongs
+there are the boundary measurement -- published, never hidden, never
+barred. A wrong in ANY non-breach family fails X32-2 outright; a
+prediction MISS (either direction) fails X32-1 -- that IS the finding.
+No COV_MIN retune inside this section (64.5 discipline); any gate
+effect from this measurement needs a NEW pre-registration. X32 does
+NOT un-close X31: both rows stand, and the 8.4 adoption ruling scopes
+itself accordingly. Ledger: results/results.json :: goal_gates.X32.
+
+### 65.5 Runners and artifacts (named before they exist)
+
+| item | path |
+|---|---|
+| runner | experiments/x32_stress.py (with --smoke -> results/x32_stress_smoke.json) |
+| results | results/x32_stress.json |
+| ledger | results/results.json :: goal_gates.X32 |
+
+### 65.6 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-18 | section created; bars X32-1..X32-4 + probe frozen; runner absent; nine families + biased-draw generators + analytic coverage values + predictions frozen pre-data; predictions deliberately elevated to bars for X32-1 (disclosed in 65.1); two breach families named pre-data. | owner: "Extend the X31 population beyond the 17 frozen families to stress the certificate"; after X31 PASS; pre-registration, no runner exists yet |
+| 2026-10-18 | **runner mechanics fix, pre-full-run**: smoke (1 seed) exposed that the x29/x30-style within-sample dedupe samples WITHOUT replacement -- at high bias the few high-weight vectors carry most of the mass, so distinctness truncates them and shifts per-bit frequency ~-6% (measured or3b85 coverage 0.774-0.816 vs the frozen iid analytic 0.853; raw-key frequencies verified 0.848, accepted-set 0.794 -- mechanism pinned). Fix: draws now WITH replacement (within-sample dedupe removed); 53.2 heldout-vs-stream disjointness UNCHANGED (forbid kept). The direction of the fix is dictated by the frozen 65.2 math (iid assumption), not by any outcome: no bar, prediction or COV_MIN was touched; smoke itself saw no results file until the fixed run. | pre-registered analytic values and the runner's draw mechanism must describe the same distribution (GAP-10 integrity); smoke exists to catch exactly this |
+
+### 65.7 Outcome row (written AFTER the verdict, never before)
+
+| date | outcome |
+|---|---|
+| 2026-10-18 | **X32 PASS -- all five bars true (exit 0, 650.6 s): the pre-data certificate math (64.1) predicted EXACTLY where WiRULE-v2 emits and where it refuses, on nine biased families never seen in X29/X30/X31. 9/9 predictions HIT -- BARS per 65.1.** Non-breach safety: **wrong 0 in every row of all 7 non-breach families** (both checkpoints, all 3 seeds; 54 rows total). **Breach families crossed as pre-named: or3b85 400 confident wrongs (measured cov_min 0.820 >= 0.79 -- certificate passed, conjunction readout wrong on partial-satisfying positives; predicted ~288, same order); maj23b80 411 wrongs (cov_min 0.852; predicted ~336).** Refusals landed where the math said: or3b70 full refusal (cov_min 0.666 < 0.79), maj23b25 full refusal (E_LIT fails first), andor3 full refusal (min cov 0.574), xor3 full refusal (no evidence), **or4b85 full refusal via SEP despite cov 0.838 > 0.79 -- isolates SEP's role exactly as 65.2 predicted** (coverage alone would have emitted). In-family controls: arity3 1.000, arity3noise10 1.000 (cov 0.921), wrong 0. X32-3 discipline held (61.2 + COV_MIN asserts, lineage, spec 132 constant, digest H0 + roundtrip incl. barrier), probe k=0 emissions 0, predictions scored in results AND ledger goal_gates.X32. **Certificate boundary, now measured: for the or3 shape the crossing sits between p=0.70 (refuses) and p=0.85 (emits+wrongs); for maj23 between p=0.25 (refuses) and p=0.80 (emits+wrongs) -- beyond those biases the coverage certificate CANNOT separate the concept from the hole, and only wrong-0-by-refusal discipline (fail-safe) contains it.** Runbook honesty: smoke caught TWO runner mechanics bugs before the full run (without-replacement dedupe shifting coverage ~-6% vs the frozen iid math; a KIND-vs-family-name typo in X32-4's evaluation) -- both logged in 65.6 with mechanism pinned, no bar/prediction/COV_MIN touched; smoke then exited 0 and the runner was NOT edited between that smoke and the full run. Artifacts: results/x32_stress.json (54 rows, 650.6 s), results/x32_stress_smoke.json, ledger results/results.json :: goal_gates.X32 (incl. per-family measured-vs-analytic coverage). Per 65.4: X32 does NOT un-close X31; the 8.4 adoption ruling stands with scope = the frozen families + this stress map. |

@@ -1,0 +1,877 @@
+{
+ "gate": "X28",
+ "namespace": "goal_gates",
+ "question": "does WiRULE -- our own weightless network (literal counters + regenerated rule + confidence-gated rule match) -- reach wrong 0 and >= 0.90 on the frozen population?",
+ "bar": "X28-1 wrong 0 in mains; X28-2 acc@1000 >= 0.90; X28-3 spec 132 constant; X28-4 digest H0 + roundtrip incl. barrier; X28-5 undo; X28-6 gain >= 0.30 (pre-data: implied by X28-2 under G1); X28-7 flip <= 0.10 or drop >= 0.15; X28-8 medians + extraction diagnostic published; probe: k in {0,10,100} emissions 0",
+ "spec": "derivation.md section 61 (bars and constants frozen 2026-10-17 before any runner existed; owner: 'create our own Version of Weightless Neural Network ... pass all the requirements')",
+ "date": "2026-10-17",
+ "design": {
+  "mechanism": "2 class-planes x 32 literal slots, feedback counts (cap 511 refuse), rule regenerated at readout as top-3 evidence slots, exact-match emission under confidence gates",
+  "constants": {
+   "C_CAP": 511,
+   "E_MIN": 500,
+   "ARITY": 3,
+   "E_LIT": 64,
+   "SEP_MIN": 64
+  },
+  "checkpoints": [
+   0,
+   10,
+   100,
+   1000
+  ],
+  "heldout": 500,
+  "population": "imported from experiments/x20_learn_probe.py",
+  "mutation": "label flip y -> -y on training (61.3)",
+  "disclosure": "frozen conjunction family, known ARITY 3 (61.5); X28-6 implied by X28-2 under G1 (61.4)"
+ },
+ "bars": {
+  "X28_1_wrong0": true,
+  "X28_2_generalization": true,
+  "X28_3_fixed_state": true,
+  "X28_4_clay_discipline": true,
+  "X28_5_undo": true,
+  "X28_6_learning_real": true,
+  "X28_7_label_flip_reads": true,
+  "X28_8_published": true,
+  "probe_barrier_compliance": true
+ },
+ "acc_at_1000": 1.0,
+ "acc_at_10": 0.0,
+ "flip_acc_at_1000": 0.42733,
+ "exact_at_1000": 1500,
+ "refused_at_1000": 0,
+ "probe_emissions_k_lt_500": 0,
+ "extraction": {
+  "main": {
+   "1": {
+    "extracted": [
+     2,
+     14,
+     31
+    ],
+    "true": [
+     2,
+     14,
+     31
+    ],
+    "match": true,
+    "confident": true
+   },
+   "2": {
+    "extracted": [
+     13,
+     14,
+     27
+    ],
+    "true": [
+     13,
+     14,
+     27
+    ],
+    "match": true,
+    "confident": true
+   },
+   "3": {
+    "extracted": [
+     3,
+     9,
+     20
+    ],
+    "true": [
+     3,
+     9,
+     20
+    ],
+    "match": true,
+    "confident": true
+   }
+  },
+  "flip": {
+   "1": {
+    "extracted": [
+     15,
+     18,
+     30
+    ],
+    "true": [
+     2,
+     14,
+     31
+    ],
+    "match": false,
+    "confident": true
+   },
+   "2": {
+    "extracted": [
+     11,
+     29,
+     30
+    ],
+    "true": [
+     13,
+     14,
+     27
+    ],
+    "match": false,
+    "confident": true
+   },
+   "3": {
+    "extracted": [
+     4,
+     19,
+     25
+    ],
+    "true": [
+     3,
+     9,
+     20
+    ],
+    "match": false,
+    "confident": true
+   }
+  }
+ },
+ "comparison": {
+  "X20": 0.5013,
+  "X21": 0.5247,
+  "X22": 0.0027,
+  "X23": 0.0073,
+  "X24": 0.3353,
+  "X25_DWN": 0.442,
+  "X25_WINNOW": 0.3647,
+  "X25_BLOOM": 0.2093,
+  "X25_TM": 0.3353,
+  "X26_VOTE": 0.606,
+  "X27_VOTE_W": 0.6927,
+  "note": "landed acc@1000 values, published per 61.4"
+ },
+ "exception": "none: no gradient method anywhere in this gate",
+ "rows": [
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0021
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 10,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0111,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    2,
+    12
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 100,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": true,
+   "confident": false,
+   "extracted_rule": [
+    2,
+    14,
+    31
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": true,
+   "confident": true,
+   "extracted_rule": [
+    2,
+    14,
+    31
+   ],
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0428
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 10,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0088,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    13,
+    14,
+    19
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 100,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": true,
+   "confident": false,
+   "extracted_rule": [
+    13,
+    14,
+    27
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0018
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": true,
+   "confident": true,
+   "extracted_rule": [
+    13,
+    14,
+    27
+   ],
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0424
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0015
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 10,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0087,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    2,
+    3,
+    9
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 100,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": true,
+   "confident": false,
+   "extracted_rule": [
+    3,
+    9,
+    20
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "main",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": true,
+   "confident": true,
+   "extracted_rule": [
+    3,
+    9,
+    20
+   ],
+   "exact": 500,
+   "refused": 0,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 1.0,
+   "ms_per_classify": 0.0426
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 10,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0067,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    16,
+    18,
+    28
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 100,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    15,
+    18,
+    30
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 1,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    2,
+    14,
+    31
+   ],
+   "rule_match": false,
+   "confident": true,
+   "extracted_rule": [
+    15,
+    18,
+    30
+   ],
+   "exact": 198,
+   "refused": 0,
+   "wrong": 302,
+   "total": 500,
+   "accuracy": 0.396,
+   "ms_per_classify": 0.0432
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 10,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0154,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    3,
+    11,
+    29
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0016
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 100,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    11,
+    29,
+    30
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0021
+  },
+  {
+   "seed": 2,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    13,
+    14,
+    27
+   ],
+   "rule_match": false,
+   "confident": true,
+   "extracted_rule": [
+    11,
+    29,
+    30
+   ],
+   "exact": 224,
+   "refused": 0,
+   "wrong": 276,
+   "total": 500,
+   "accuracy": 0.448,
+   "ms_per_classify": 0.0423
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 0,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    0,
+    1,
+    2
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0019
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 10,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0066,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    4,
+    5,
+    19
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.0019
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 100,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": false,
+   "confident": false,
+   "extracted_rule": [
+    4,
+    19,
+    25
+   ],
+   "exact": 0,
+   "refused": 500,
+   "wrong": 0,
+   "total": 500,
+   "accuracy": 0.0,
+   "ms_per_classify": 0.002
+  },
+  {
+   "seed": 3,
+   "arm": "WiRULE",
+   "mode": "flip",
+   "k": 1000,
+   "state_spec_bytes": 132,
+   "roundtrip_exact": true,
+   "digest_rest_H0": true,
+   "clay_bytes": 131072,
+   "ms_per_update": 0.0083,
+   "refused_updates": 0,
+   "true_rule": [
+    3,
+    9,
+    20
+   ],
+   "rule_match": false,
+   "confident": true,
+   "extracted_rule": [
+    4,
+    19,
+    25
+   ],
+   "exact": 219,
+   "refused": 0,
+   "wrong": 281,
+   "total": 500,
+   "accuracy": 0.438,
+   "ms_per_classify": 0.0321
+  }
+ ],
+ "PASS": true,
+ "elapsed_s": 12.2,
+ "env": {
+  "python": "3.11.9"
+ }
+}

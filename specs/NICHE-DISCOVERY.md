@@ -120,3 +120,276 @@ If/when the owner pre-registers it (GAP-10: bars frozen **before** a runner exis
 - LogicWiSARD: Memoryless Synthesis of Weightless Neural Networks — Miranda et al., ASAP 2022 (WiSARD without stored RAM) — https://labs.engineering.asu.edu/advent/wp-content/uploads/sites/123/2023/09/LogicWisard_ASAP22_May20.pdf
 - What are Tsetlin machines? — Literal Labs explainer (Granmo 2018 origin, clauses as readable logic) — https://www.literal-labs.ai/tsetlin-machines/
 - WiSARD background — RAMnets/WiSARD lineage, winner-take-all discrimination — https://en.wikipedia.org/wiki/RAMnets
+
+---
+
+## 7. Round 2 — exploration of the REMAINING candidates (2026-10-17, post-X25)
+
+**Owner ruling (verbatim):** *"explore those candidates. If no one works, we'll
+create/engineer one!"*
+
+**Context:** X25's four-arm head-to-head FAILED (DWN 0.4420 / Winnow 0.3647 /
+Bloom 0.2093 / TM 0.3353, all arms wrong-0-ineligible; derivation §58.9). The
+fenced gradient exception expired on landing. This section explores only what
+has NOT been measured: the remaining candidate list. Fit scale: **✓** = plausible
+with no new exception, **⚠** = seam/law review before adoption, **❌** = needs a
+new explicit owner ruling.
+
+### 7.1 Honesty corrections first (two names did not survive verification)
+
+- **"Span-NN / ED-SPANN"** — REMOVED. Two exact-phrase searches returned zero
+  organic results; the name cannot be verified and was likely a false memory.
+  No candidate in this document may cite it.
+- **"CLIQUE (symbolic baseline in TM benchmarks)"** — REMOVED as named. Two
+  searches surfaced only the unrelated subspace-clustering paper  (CLIQUE/DBSCAN, 1998). The *category* it stood for (non-gradient symbolic concept learners) is
+  kept, cited instead to the verified modern rule-based line (§7.3).
+
+### 7.2 Tier 1 — recommended for a §59 pre-registration
+
+| # | candidate | mechanism in one line | fit | honest risk |
+|---|---|---|---|---|
+| 1 | **Kanerva SDM (scaled-down)** | hard locations within a Hamming radius; read = aggregate counters → majority per bit; write = ±delta on selected locations | ✓ | capacity vs address-space size; counters must cap + REFUSE (clay 5.3.7), never saturate; scale (n_locations × word) is the frozen design choice |
+| 2 | **LogicWiSARD** | WiSARD discriminator compiled to pure logic functions — zero RAM, zero arithmetic at inference | ✓ | training lineage is one-shot WiSARD (memorization criticism applies unless feedback-gated); reported >80% (target is 0.90); synthesis-flavored, we run CPU |
+| 3 | **SCW/AROW (confidence-weighted)** | per-feature Gaussian confidence, closed-form multiplicative updates — NO derivative loop; variance IS the confidence | ⚠ | floats → quantization seam; law-read needed: derived from online convex optimization but computes no derivatives (same class of ruling Winnow got in §58.1) |
+| 4 | **Voted perceptron** | additive mistake-driven weight updates; prediction = average of past weight vectors (the vote) | ⚠ | same law-read class as Winnow; averaging directly targets X25's measured regression (Winnow 0.6027 @ k100 → 0.3647 @ k1000 is late-weight drift that voting cancels) |
+
+Why these four: X25 showed the failure was **not** family-specific — it was
+(a) confident wrongs at immature checkpoints and (b) readout regression as
+training continued. Tiers 1-2 candidates were chosen for a **native confidence
+state**: SDM's activation count (margin = how many locations fired),
+LogicWiSARD's discriminator agreement, CW's variance, voted-perceptron's
+moving average — all give a principled refuse band that can suppress early
+emissions without touching frozen bars.
+
+### 7.3 Tier 2 — reserve (lawful, but weaker fit to the measured problem)
+
+| candidate | mechanism | fit | note |
+|---|---|---|---|
+| Online Naive Bayes | saturating count tables, posterior band → refuse | ✓ | counts grow → needs frozen cap/decay ("leaky" counts); classic interpretable baseline |
+| Context-Tree Weighting / KT probability trees | fixed-depth Bayesian multiplicative counts; mid-band → refuse | ✓ | same count-cap seam as NB; beautiful fixed-state story (depth freezes size) |
+| LVQ2 / competitive Hebbian | fixed prototype set; mistake moves nearest prototype | ✓/⚠ | prototypes as codebook indices = bounded ints; z-band readout reuses clay machinery |
+| Fixed-cap exemplar k-NN over the clay | store ≤ C examples, vote by nearest | ✓ | flagged on principle: this is capped memorization — the same one-shot criticism X17 measured for WiSARD arm A |
+| Winnow2 (normalized) | reserved explicitly at §58.7 | ✓ | same family as the tested W arm; its regression risk is inherited, not fixed |
+
+### 7.4 Tier 3 — needs rulings or too costly now
+
+- **STDP spiking classifiers** ⚠ — literature verified active (SSTDP, Liu et al.
+  2021; Vigneron survey 2020), fixed synapse count, Hebbian timing rule (no
+  gradients). Engineering cost is high for a static 16-bit task: temporal coding
+  + name-keyed spike timing must be designed. Reserve for when the task is
+  genuinely temporal.
+- **Grow-When-Required networks** ⚠ — grow node count = violates fixed-state as
+  published; only admissible with a pre-frozen cap.
+- **Growing-tree learners (VFDT/C4.5 streaming)** ❌ as published — tree grows
+  during learning; frozen max-size redesign needed.
+- **Full DWN (multi-layer, Learnable Mapping), any gradient method** ❌ —
+  exception expired at X25 landing (derivation §58.5/§58.7).
+- **Classic probabilistic TM** ❌ — owner closed the TM chapter (recorded ruling).
+
+### 7.5 The contingency — "create/engineer one" (owner ruling, recorded)
+
+Verbatim ruling: *"If no one works, we'll create/engineer one!"* If every arm
+in §59 also fails, the next mechanism is purpose-built rather than adopted.
+Named target it would be designed against (X25's measured causes, §58.9):
+
+1. **Evidence-gated emission** — no confident emission until evidence ≥ E
+   (state-carried, name-keyed); kills k=10/k=100 confident wrongs at the source.
+2. **Stable readout under continued training** — averaging, hysteresis, or
+   freeze-on-convergence; kills the regression X25 saw in Winnow/TM.
+3. All existing laws unchanged: no gradients, fixed state, exact undo,
+   name-keyed determinism, wrong 0, refuse band.
+
+A designed mechanism gets its own pre-registration (GAP-10: bars frozen
+BEFORE the runner) like every gate before it — engineering does not waive
+pre-registration.
+
+### 7.6 Recommendation for §59
+
+Four arms on the same frozen X20 population (continuity with X20–X25): **SDM
+(scaled), LogicWiSARD, SCW-soft, voted-perceptron** + the label-flip mutation,
+with evidence-gated emission frozen COMMON to all four arms (it is readout
+policy, not a bar change — bars stay X25-style, frozen first). Decision point
+for the owner: evidence gate as common policy vs arms as-published.
+
+### 7.7 Round 2 sources
+
+- Kanerva SDM — chapter "Sparse Distributed Memory and Related Models" (1993):
+  https://redwood.berkeley.edu/wp-content/uploads/2020/08/KanervaP_SDMrelated_models1993.pdf ;
+  training for non-random data — Caraig, arXiv:1207.5774 — https://arxiv.org/abs/1207.5774
+- LogicWiSARD — Miranda et al., ASAP 2022 (verified landing pages):
+  https://experts.azregents.edu/en/publications/logicwisard-memoryless-synthesis-of-weightless-neural-networks/ ,
+  https://repositorio.iscte-iul.pt/entities/publication/99483660-2b08-4ab8-abdd-14586ba4e277 ;
+  2026 follow-up "Weightless Neural Networks on Flexible Substrates":
+  https://www.computer.org/csdl/journal/si/2026/02/11267783/2bW63Wnh3PO
+- CW — Crammer et al., "Exact Convex Confidence-Weighted Learning", NIPS 2008:
+  https://proceedings.neurips.cc/paper_files/paper/2008/file/68ce199ec2c5517597ce0a4d89620f55-Paper.pdf
+- SCW — Wang et al., ICML 2012, arXiv:1206.4612 — https://arxiv.org/abs/1206.4612
+- AROW — Crammer, Kulesza, Pontil, MLJ 2013: https://www.alexkulesza.com/pubs/arow_mlj13.pdf
+- STDP line — SSTDP (Liu et al. 2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8603828/ ;
+  survey: https://hal.science/hal-02948642/document
+- WNN survey (WiSARD siblings: BSC, n-tuple, stratified) — França, ESANN:
+  https://www.esann.org/sites/default/files/proceedings/legacy/es2014-7.pdf
+- H-WNN — Jadhao et al. 2025: https://par.nsf.gov/servlets/purl/10636417 —
+  ⚠ training-rule PDF fetch timed out this round; **unverified, flagged**: do not
+  adopt without reading its training rule.
+
+---
+
+## 8. Round 3 — post-X27 followup analyses (owner: "Do all the suggested followups")
+
+Two pending followups from the X26 verdict, both answered from LANDED data
+(results/x26_probe.json, results/x27_witness.json) — no new measurement, no
+new bars, nothing frozen.
+
+### 8.1 Evidence comparison: AROW's z-confidence vs VOTE's margin
+
+Apples-to-apples at k=1000 mains (identical barrier E_MIN=500, identical
+×2 doubling, same population, both wrong 0):
+
+| evidence | acc@1000 | refusals/1500 | flip acc | median ms |
+|---|---|---|---|---|
+| AROW z = m/√v (X26) | 0.2907 | 1064 | 0.0000 | 0.028 |
+| VOTE margin s (X26) | 0.6060 | 591 | 0.0000 | 0.014 |
+| VOTE + witnesses (X27) | 0.6927 | 461 | 0.0000 | 0.014 |
+
+**Verdict: the margin wins decisively on this task** — better accuracy AND
+fewer refusals at half the latency, and its derived witness form (VOTE-W)
+beat both. The z-scale's theoretical appeal (scale-free, calibrated) did
+not survive contact: with the σ-floor frozen at 1/1023, m stayed small
+(α = 0.1) relative to √v, so z under-cleared 2σ and the arm over-refused
+(1064). z remains attractive as a *concurrence witness* in a future design
+— but any such hybrid gate = a NEW pre-registration (owner decision), and
+the landed numbers above are the standing evidence for prioritizing margin
+-derived confidence over variance-derived confidence at this task scale.
+
+### 8.2 Adoption review: VOTE(-W) as landed subsystem machinery
+
+Review against the frozen criteria (goal.md twelve criteria, X17-5
+accounting, T4 exact undo, name-keyed determinism, wrong 0, exact-or-refuse):
+
+| criterion | VOTE-W status |
+|---|---|
+| fixed state, 0 growth | ✅ 260 B constant at every checkpoint (X27-5) |
+| 0 clay bytes at rest | ✅ clay transient, digest H0 after every erase |
+| exact undo / bit-identity | ✅ T4 round-trip exact, all seeds, all k |
+| name-keyed determinism | ✅ streams, strata perm, all seeds sha-keyed; control reproduced X26 bit-identically (X27-4, zero mismatches) |
+| wrong 0 | ✅ mains, both readouts, every checkpoint (X27-1) |
+| exact-or-refuse identity | ✅ refusal is an output: 461/1500 refused at k=1000, never guessed (barrier holds k<500) |
+| feedback-driven (no gradients) | ✅ mistake-driven averaging; no exception used |
+| mutation-proof | ✅ label flip → acc 0.0000 (reads its labels) |
+| published constants | ✅ TAU_HI 8, TAU_LO 4, A_MIN 3/4, E_MIN 500 (X17-5 discipline) |
+| latency | ✅ 0.014 ms/classify median |
+
+**Review verdict: RECOMMEND adoption of the VOTE-W package (state +
+training + dual readout + both gates) as the decide-stage classifier;
+VOTE alone (0.6060) is superseded by VOTE-W (0.6927) at zero state cost,
+since the two share state and differ only at readout.** Honest caveats the
+owner must weigh: (1) 0.6927 on the frozen 16-bit conjunction — open-world
+behavior untested (58.7-style scope); (2) ~31% refusal rate at k=1000 is
+the price of wrong 0 — consistent with exact-or-refuse identity, but a
+subsystem that declines every third question must escalate gracefully
+(the decision-solution loop already has that stage: escalate); (3)
+adoption is a RULING, not a measurement — precedent 58.7 ("adoption =
+separate ruling"). This review recommends; the owner rules.
+
+### 8.3 Fail-safe mode review: should the subsystem refuse out-of-family inputs ENTIRELY?
+
+**Question (owner, 2026-10-17):** *is refusing out-of-family inputs
+entirely ("fail-safe mode") the desired subsystem behavior?* Review only —
+no measurement, no bars; adoption is a ruling (precedent 58.7).
+
+**What the evidence says out-of-family actually looks like** (X29/X30,
+16 probe families, 3 seeds, results/x29_generalization.json +
+results/x30_boundary.json): the current detectors already refuse most of it
+safely — 0–2 strong literals refuse via E_LIT (xor2, xnor2, impl2 all
+refused, wrong 0), 4+ near-tied strong literals refuse via SEP (or4
+refused, wrong 0), parity has no evidence to score on, >30% noise has no
+evidence. The ONE hole is measured and named: exactly ~3 strong literals
+with a noise 4th (or3 627, maj23 552, impl3 588 confident wrongs,
+seed-consistent). So "out-of-family" is not a detectable category today —
+the three unsafe shapes ARE out-of-family, yet they pass every detector v1
+has. **A fail-safe mode keyed on the existing confidence gates would not
+have caught the hole;** the coverage test is the first mechanism that
+correctly separates them (no unsafe shape presents every true rule literal
+in 100% of positives — §63 analysis, frozen pre-data in §64).
+
+**The case FOR fail-safe (refuse-first):**
+1. Wrong 0 is a frozen law (goal.md), and clay.md rule 2 — a wrong is
+   worse than a refusal. When in-family-ness is uncertain, refuse is the
+   only option consistent with the law; attempt-and-hope produced exactly
+   the 588-wrong rows.
+2. The decision-solution loop already carries the cost of refusal:
+   *escalate* is a stage, so a refusal is not a dead end — it routes to a
+   higher-capability path rather than dropping the input.
+3. Precedent: VOTE-W's ~31% refusal at k=1000 was accepted as the price of
+   wrong 0 (§8.2); fail-safe is the generalization of that stance to the
+   family boundary.
+
+**The case AGAINST refusing everything unproven:**
+1. Coverage/family membership must be *provable per input* — a hard
+   "refuse unless certified in-family" gate is only as good as the
+   certificate, and until X31 runs, no certificate exists that catches
+   or3/maj23/impl3 (see above). Fail-safe declared before the gate is
+   verified is theater, not safety.
+2. Refusals are not free: a subsystem that refuses everything novel
+   degenerates into a verifier of what it already knows — useful and safe
+   for the *act* path (writes, validated emissions, where wrong 0 must
+   hold absolutely), corrosive for the *think* path, whose job is exactly
+   to encounter out-of-family input.
+3. Fail-safe is a MODE, not a fact: the same rung that computes the gate
+   decides what to do on gate-fail (refuse vs attempt-with-wide-band).
+   Mixing the two decisions means a future tuning of the refuse band
+   silently rewrites the safety posture — the exact amendment-through-
+   measurement pattern §58.7's audit exists to prevent.
+
+**Recommendation (not a ruling):** adopt fail-safe as the DEFAULT and make
+it per-stage, not global — **fail-closed on the act/write path** (any input
+failing the WiRULE-v2 coverage certificate at COV_MIN refuses → escalate;
+zero confident wrongs ever emitted), **fail-open-with-refusal-band on the think path** (v1 behavior: attempt, but every output still subject to
+E_LIT/SEP/coverage refusal, wrong 0 enforced at readout either way). This
+is exactly the landed architecture — clay.md's exact-or-refuse identity
+plus the loop's escalate stage — so no new machinery is required; only the
+*ruling* that the act path may never bypass the certificate. The ruling
+should be made explicit AFTER X31's verdict: if X31 passes, the
+certificate exists and fail-closed on act is enforceable; if X31 fails,
+there is no certificate and fail-safe mode would be a blanket abstention —
+in that case the redesign proceeds first (§64.5's honest-outcome rule).
+
+**RULING (owner, 2026-10-18):** *Adopted as recommended.* Fail-safe is
+the DEFAULT and is PER-STAGE, not global — (a) **act/write path is
+fail-closed**: any input failing the WiRULE-v2 coverage certificate
+(COV_MIN, §64.1) refuses → escalate; the act path may never bypass the
+certificate; (b) **think path is fail-open with the refusal band**: v1
+behavior — attempt, every output still subject to E_LIT/SEP/coverage
+refusal, wrong 0 enforced at readout either way. Enforcement of (a) is
+conditional on §64/X31 passing: no certificate, no fail-closed (§8.3's
+verdict-dependence stands). Recorded per 58.7 — adoption is a ruling;
+this is it. Cross-reference: outcome of X31 lands in derivation.md §64.8.
+
+**Condition met (2026-10-18): X31 PASS** — wrong 0 across all 17 frozen
+families, or3/maj23/impl3 each 1500/1500 refused, continuity kept
+(derivation.md §64.8 outcome row). The coverage certificate EXISTS for
+the frozen family set, so fail-closed enforcement on the act path is
+now live under this ruling; scope remains the 17 frozen families —
+open-world input stays think-path territory (§9 of the audit).
+
+### 8.4 Adoption ruling: WiRULE-v2 + fail-safe act path as landed decide-stage machinery
+
+Adoption review against the frozen criteria (evidence: results/x31_coverage.json, results/x28_wirule.json, ledger goal_gates.X28/X31; 58.7 precedent: adoption = separate ruling):
+
+| criterion | WiRULE-v2 status |
+|---|---|
+| fixed state, 0 growth | ✅ 132 B spec constant at every one of 102 rows (X31-4); no counter caps hit (refused_updates 0 everywhere) |
+| 0 clay bytes at rest | ✅ clay transient; digest H0 after every erase, every row |
+| exact undo / bit-identity | ✅ round-trip bit-identical incl. barrier t, every row |
+| name-keyed determinism | ✅ x29:/x30:/x31: namespaces; population builders imported — v1 vs v2 rows diffable per vector pool |
+| wrong 0 | ✅ 102/102 X31 rows; hole points or3/maj23/impl3 each 1500/1500 refused, 0 confident wrongs (v1: 627/552/588) |
+| exact-or-refuse identity | ✅ refusal is an output everywhere; barrier at k=0, coverage refuses rather than guesses |
+| feedback-driven (no gradients) | ✅ counter updates only; predict is the sole v2 override (runtime lineage assert) |
+| mutation-proof | ✅ X28-7: label flip → acc ≤ 0.448 vs main 1.0 (drop ≥ 0.15 bar held) |
+| published constants | ✅ C_CAP 511, E_MIN 500, ARITY 3, E_LIT 64, SEP_MIN 64, COV_MIN 79/100 |
+| latency | ✅ 0.017–0.046 ms/classify median across 17 families |
+| safety certificate | ✅ coverage gate closes the measured three-strong-literal hole (X29/X30 627/552/588 wrongs → X31 0) |
+
+**RULING (owner, 2026-10-18): ADOPTED.** WiRULE-v2 — state + update + regenerated-rule readout + the barrier/E_LIT/SEP/coverage gate chain (COV_MIN 79/100) — is landed **decide-stage machinery** of the decision-solution loop, under the §8.3 fail-safe posture: **act/write path fail-closed** (input must pass the coverage certificate; gate-fail → refuse → escalate; the act path may never bypass it), **think path fail-open-with-refusal-band**. **VOTE-W's §8.2 recommendation is SUPERSEDED on the decide path**: WiRULE-v2 measures 1.0000 vs VOTE-W's 0.6927 at k=1000, with wrong 0 and 132 B vs 260 B state; VOTE-W stays landed evidence, not machinery. Scope discipline (58.7): the certificate is validated on the 17 frozen families ONLY — any deployment beyond that set requires a new pre-registration; §65/X32 (certificate stress beyond the 17) is the next gate, and any X32 breach finding LIMITS this adoption's scope accordingly.
+

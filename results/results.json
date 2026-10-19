@@ -199222,6 +199222,2293 @@
       "digest_rest_H0": true,
       "roundtrip_exact": true,
       "PASS": false
+    },
+    "X21": {
+      "gate": "X21",
+      "namespace": "goal_gates",
+      "question": "does a clause ensemble with a RELATIVE include threshold keep wrong 0 and reach >= 0.90 held-out accuracy on the X20 population (the pre-registered fix for X20's 0.50 ceiling)?",
+      "bar": "X21-1 wrong 0; X21-2 mean acc@1000 >= 0.90; X21-3 spec bytes 128 constant; X21-4 digest H0 + clay round-trip bit-identical; X21-5 erase returns H0; X21-6 k1000 - k10 >= 0.30; X21-7 mutation (relative -> absolute threshold) drops >= 0.30 and/or wrongs appear; X21-8 latency/bytes published",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "wrong_total": 665,
+      "k0_probe_emissions": 0,
+      "acc_at_1000": 0.52467,
+      "acc_at_10": 0.006,
+      "gain": 0.51867,
+      "refused_at_1000": 48,
+      "state_spec_bytes": 128,
+      "mutation": {
+        "acc_at_1000": 0.52533,
+        "wrong_total": 0,
+        "drop_vs_main": -0.00066,
+        "bar": "drop >= 0.30 and/or wrong > 0"
+      },
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X22": {
+      "gate": "X22",
+      "namespace": "goal_gates",
+      "question": "does the Tsetlin Machine's NATIVE ternary readout (vote sum with a refuse band |V| < TAU) keep wrong 0 and raise held-out accuracy on the X20/X21 population?",
+      "bar": "X22-1 wrong 0; X22-2 mean acc@1000 >= 0.90; X22-3 spec bytes 256 constant; X22-4 digest H0 + clay round-trip bit-identical; X22-5 erase returns H0; X22-6 k1000 - k10 >= 0.30; X22-7 readout mutation (vote sum -> X21 ANY-fire) drops >= 0.15 and/or wrongs appear; X22-8 latency/bytes published",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "wrong_total": 89,
+      "k0_probe_emissions": 0,
+      "acc_at_1000": 0.00267,
+      "acc_at_10": 0.14867,
+      "gain": -0.146,
+      "refused_at_1000": 1496,
+      "state_spec_bytes": 256,
+      "mutation": {
+        "acc_at_1000": 0.50267,
+        "wrong_total": 1543,
+        "drop_vs_main": -0.5,
+        "bar": "drop >= 0.15 and/or wrong > 0"
+      },
+      "comparison": {
+        "X20_acc_at_1000": 0.5013,
+        "X21_acc_at_1000": 0.5247,
+        "note": "landed values from goal_gates.X20/X21, published per 55.3"
+      },
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X23": {
+      "gate": "X23",
+      "namespace": "goal_gates",
+      "question": "do the two isolated fixes from the X22 outcome row -- relative include threshold (Arm R) and stochastic-gated feedback (Arm P), both over the exonerated vote-sum machinery -- keep wrong 0 and reach >= 0.90 held-out accuracy on the X20-X22 population?",
+      "bar": "X23-1 wrong 0 in mains; X23-2 winner acc@1000 >= 0.90; X23-3 spec 256 constant; X23-4 digest H0 + round-trip; X23-5 undo; X23-6 winner gain >= 0.30; X23-7 both revert-mutations collapse (drop >= 0.15 and/or wrongs); X23-8 latency/bytes published",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "wrong_total_mains": 131,
+      "k0_probe_emissions": 0,
+      "arms": {
+        "R": {
+          "acc_at_1000": 0.00733,
+          "acc_at_10": 0.14733,
+          "gain": -0.14,
+          "wrong_total": 42,
+          "refused_at_1000": 1489,
+          "mutation_acc_at_1000": 0.00733,
+          "mutation_wrong": 42,
+          "mutation_drop": 0.0,
+          "mutation_flips": true
+        },
+        "P": {
+          "acc_at_1000": 0.00733,
+          "acc_at_10": 0.19333,
+          "gain": -0.186,
+          "wrong_total": 89,
+          "refused_at_1000": 1489,
+          "mutation_acc_at_1000": 0.00733,
+          "mutation_wrong": 42,
+          "mutation_drop": 0.0,
+          "mutation_flips": true
+        }
+      },
+      "winner": "NONE (both arms have a wrong)",
+      "tie": true,
+      "state_spec_bytes": 256,
+      "comparison": {
+        "X20_acc_at_1000": 0.5013,
+        "X21_acc_at_1000": 0.5247,
+        "X22_acc_at_1000": 0.0027,
+        "note": "landed values from goal_gates.X20/X21/X22, published per 56.3"
+      },
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X24": {
+      "gate": "X24",
+      "namespace": "goal_gates",
+      "question": "does VOTE-GATED FEEDBACK (skip all reinforcement when the ensemble already votes correctly, 56.8's named classic-TM mechanism) keep wrong 0 and reach >= 0.90 held-out accuracy on the X20-X23 population?",
+      "bar": "X24-1 wrong 0 in main; X24-2 main acc@1000 >= 0.90; X24-3 spec 256 constant; X24-4 digest H0 + round-trip; X24-5 undo; X24-6 main gain >= 0.30; X24-7 mutation reproduces X22 (within 0.001 acc / 5 wrongs) AND main beats it by >= 0.15; X24-8 latency/bytes published",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "wrong_total": 206,
+      "k0_probe_emissions": 0,
+      "acc_at_1000": 0.33533,
+      "acc_at_10": 0.166,
+      "gain": 0.16933,
+      "refused_at_1000": 883,
+      "state_spec_bytes": 256,
+      "mutation": {
+        "acc_at_1000": 0.00267,
+        "wrong_total": 89,
+        "k10_wrong": 89,
+        "x22_reference": {
+          "acc_at_1000": 0.0027,
+          "k10_wrong": 89
+        },
+        "reproduces_x22": true,
+        "main_minus_mutation": 0.33266,
+        "bar": "reproduce X22 (within 0.001 acc / 5 wrongs) AND main beats mutation by >= 0.15"
+      },
+      "comparison": {
+        "X20_acc_at_1000": 0.5013,
+        "X21_acc_at_1000": 0.5247,
+        "X22_acc_at_1000": 0.0027,
+        "X23_acc_at_1000": 0.0073,
+        "note": "landed values from goal_gates.X20-X23, published per 57.3"
+      },
+      "conditional": "57.4: if X24-2 fails, next probe = DWN head-to-head under an explicit owner exception (NOT granted here)",
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X25": {
+      "gate": "X25",
+      "namespace": "goal_gates",
+      "question": "which learner owns the fixed-size system: DWN (fenced exception), Winnow, Bloom-filter WiSARD, or X24's gated Tsetlin arm -- wrong 0 and >= 0.90 on the frozen population?",
+      "bar": "X25-1 wrong 0 in mains; X25-2 winner acc@1000 >= 0.90; X25-3 per-arm spec bytes constant (D 512 W 128 B 32 T 256); X25-4 digest H0 + round-trip; X25-5 undo; X25-6 winner gain >= 0.30; X25-7 label-flip: every arm <= 0.10 or drop >= 0.15; X25-8 latency/bytes published; winner rule 58.4 with TIE as TIE",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "mains_wrong_total": 430,
+      "k0_probe_emissions": 0,
+      "arms": {
+        "DWN": {
+          "acc_at_1000": 0.442,
+          "acc_at_10": 0.18,
+          "gain": 0.262,
+          "wrong_total": 53,
+          "refused_at_1000": 827,
+          "flip_acc_at_1000": 0.00467,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 512
+        },
+        "WINNOW": {
+          "acc_at_1000": 0.36467,
+          "acc_at_10": 0.19867,
+          "gain": 0.166,
+          "wrong_total": 68,
+          "refused_at_1000": 953,
+          "flip_acc_at_1000": 0.0,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 128
+        },
+        "BLOOM": {
+          "acc_at_1000": 0.20933,
+          "acc_at_10": 0.222,
+          "gain": -0.01267,
+          "wrong_total": 103,
+          "refused_at_1000": 1186,
+          "flip_acc_at_1000": 0.0,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 32
+        },
+        "TM": {
+          "acc_at_1000": 0.33533,
+          "acc_at_10": 0.166,
+          "gain": 0.16933,
+          "wrong_total": 206,
+          "refused_at_1000": 883,
+          "flip_acc_at_1000": 0.06867,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 256
+        }
+      },
+      "winner": "NONE",
+      "tie": false,
+      "comparison": {
+        "X20": 0.5013,
+        "X21": 0.5247,
+        "X22": 0.0027,
+        "X23": 0.0073,
+        "X24": 0.3353,
+        "note": "landed acc@1000 values, published per 58.3"
+      },
+      "exception": "fenced, goal.md Amendment 2026-10-17, expires on landing; DWN CALIBRATION-labelled",
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X26": {
+      "gate": "X26",
+      "namespace": "goal_gates",
+      "question": "does engineered readout (G1 barrier + G2 margin doubling, both combined) let one of SDM / LogicWiSARD / AROW / voted-perceptron reach wrong 0 and >= 0.90 on the frozen population?",
+      "bar": "X26-1 wrong 0 in mains; X26-2 winner acc@1000 >= 0.90; X26-3 spec bytes constant (S 1028, L 260, A 260, P 260); X26-4 digest H0 + round-trip incl. barrier field; X26-5 undo; X26-6 gain >= 0.30 (pre-data: implied by X26-2 under G1); X26-7 label-flip: every arm <= 0.10 or drop >= 0.15; X26-8 medians published; probe: k in {0,10,100} emissions 0; winner rule 59.5 with TIE",
+      "gates": {
+        "G1_update_barrier_E_MIN": 500,
+        "G2_margin_doubling_factor": 2
+      },
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "mains_wrong_total": 9,
+      "probe_emissions_k_lt_500": 0,
+      "k0_probe_emissions": 0,
+      "arms": {
+        "SDM": {
+          "acc_at_1000": 0.56867,
+          "acc_at_10": 0.0,
+          "gain": 0.56867,
+          "wrong_total": 9,
+          "refused_at_1000": 638,
+          "flip_acc_at_1000": 0.006,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 1028
+        },
+        "LOGIC": {
+          "acc_at_1000": 0.19133,
+          "acc_at_10": 0.0,
+          "gain": 0.19133,
+          "wrong_total": 0,
+          "refused_at_1000": 1213,
+          "flip_acc_at_1000": 0.0,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 260
+        },
+        "AROW": {
+          "acc_at_1000": 0.29067,
+          "acc_at_10": 0.0,
+          "gain": 0.29067,
+          "wrong_total": 0,
+          "refused_at_1000": 1064,
+          "flip_acc_at_1000": 0.0,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 260
+        },
+        "VOTE": {
+          "acc_at_1000": 0.606,
+          "acc_at_10": 0.0,
+          "gain": 0.606,
+          "wrong_total": 0,
+          "refused_at_1000": 591,
+          "flip_acc_at_1000": 0.0,
+          "flip_reads_labels": true,
+          "state_spec_bytes": 260
+        }
+      },
+      "winner": "VOTE",
+      "tie": false,
+      "comparison": {
+        "X20": 0.5013,
+        "X21": 0.5247,
+        "X22": 0.0027,
+        "X23": 0.0073,
+        "X24": 0.3353,
+        "X25_DWN": 0.442,
+        "X25_WINNOW": 0.3647,
+        "X25_BLOOM": 0.2093,
+        "X25_TM": 0.3353,
+        "note": "landed acc@1000 values, published per 59.4"
+      },
+      "exception": "none involved: no gradient method; AROW computed without derivatives (Winnow's law class, 59 preamble)",
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X27": {
+      "gate": "X27",
+      "namespace": "goal_gates",
+      "question": "does VOTE-W's witness-gated emission convert VOTE's 591 refusals into correct emissions while holding wrong 0 -- and reach 0.90?",
+      "bar": "X27-1 wrong 0 in mains, either readout; X27-2 VOTE-W acc@1000 >= 0.90 (control 0.6060 beside); X27-3 CONVERSION: VOTE-W exact@1000 >= control + 100 (>= 1009/1500) and refusals <= 491; X27-4 control reproduces X26 VOTE rows bit-identically (exact/refused/wrong per row, both modes all checkpoints); X27-5 spec 260 constant + digest H0 + roundtrip + undo; X27-6 flip <= 0.10 or drop >= 0.15; X27-7 k in {0,10,100} emissions 0 both readouts; X27-8 medians published per readout",
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "mains_wrong_total": 0,
+      "control": {
+        "acc": 0.606,
+        "exact": 909,
+        "refused": 591,
+        "wrong": 0
+      },
+      "votew": {
+        "acc": 0.69267,
+        "exact": 1039,
+        "refused": 461,
+        "wrong": 0
+      },
+      "conversion": {
+        "per_seed": [
+          {
+            "seed": 1,
+            "vote": {
+              "exact": 379,
+              "refused": 121,
+              "wrong": 0
+            },
+            "vote-w": {
+              "exact": 433,
+              "refused": 67,
+              "wrong": 0
+            },
+            "converted_refused_to_exact": 54,
+            "broken_refused_to_wrong": 0,
+            "lost_exact_to_refused": 0
+          },
+          {
+            "seed": 2,
+            "vote": {
+              "exact": 243,
+              "refused": 257,
+              "wrong": 0
+            },
+            "vote-w": {
+              "exact": 288,
+              "refused": 212,
+              "wrong": 0
+            },
+            "converted_refused_to_exact": 45,
+            "broken_refused_to_wrong": 0,
+            "lost_exact_to_refused": 0
+          },
+          {
+            "seed": 3,
+            "vote": {
+              "exact": 287,
+              "refused": 213,
+              "wrong": 0
+            },
+            "vote-w": {
+              "exact": 318,
+              "refused": 182,
+              "wrong": 0
+            },
+            "converted_refused_to_exact": 31,
+            "broken_refused_to_wrong": 0,
+            "lost_exact_to_refused": 0
+          }
+        ],
+        "totals": {
+          "control_exact_at_1000": 909,
+          "votew_exact_at_1000": 1039,
+          "gained_exact": 130,
+          "control_refused_at_1000": 591,
+          "votew_refused_at_1000": 461,
+          "broken_to_wrong": 0,
+          "lost_exact": 0
+        }
+      },
+      "control_mismatches": [],
+      "probe_emissions_k_lt_500": 0,
+      "PASS": false
+    },
+    "X28": {
+      "gate": "X28",
+      "namespace": "goal_gates",
+      "question": "does WiRULE -- our own weightless network (literal counters + regenerated rule + confidence-gated rule match) -- reach wrong 0 and >= 0.90 on the frozen population?",
+      "bar": "X28-1 wrong 0 in mains; X28-2 acc@1000 >= 0.90; X28-3 spec 132 constant; X28-4 digest H0 + roundtrip incl. barrier; X28-5 undo; X28-6 gain >= 0.30 (pre-data: implied by X28-2 under G1); X28-7 flip <= 0.10 or drop >= 0.15; X28-8 medians + extraction diagnostic published; probe: k in {0,10,100} emissions 0",
+      "constants": {
+        "C_CAP": 511,
+        "E_MIN": 500,
+        "ARITY": 3,
+        "E_LIT": 64,
+        "SEP_MIN": 64
+      },
+      "seeds": 3,
+      "checkpoints": [
+        0,
+        10,
+        100,
+        1000
+      ],
+      "mains_wrong_total": 0,
+      "acc_at_1000": 1.0,
+      "flip_acc_at_1000": 0.42733,
+      "exact_at_1000": 1500,
+      "refused_at_1000": 0,
+      "probe_emissions_k_lt_500": 0,
+      "extraction": {
+        "main": {
+          "1": {
+            "extracted": [
+              2,
+              14,
+              31
+            ],
+            "true": [
+              2,
+              14,
+              31
+            ],
+            "match": true,
+            "confident": true
+          },
+          "2": {
+            "extracted": [
+              13,
+              14,
+              27
+            ],
+            "true": [
+              13,
+              14,
+              27
+            ],
+            "match": true,
+            "confident": true
+          },
+          "3": {
+            "extracted": [
+              3,
+              9,
+              20
+            ],
+            "true": [
+              3,
+              9,
+              20
+            ],
+            "match": true,
+            "confident": true
+          }
+        },
+        "flip": {
+          "1": {
+            "extracted": [
+              15,
+              18,
+              30
+            ],
+            "true": [
+              2,
+              14,
+              31
+            ],
+            "match": false,
+            "confident": true
+          },
+          "2": {
+            "extracted": [
+              11,
+              29,
+              30
+            ],
+            "true": [
+              13,
+              14,
+              27
+            ],
+            "match": false,
+            "confident": true
+          },
+          "3": {
+            "extracted": [
+              4,
+              19,
+              25
+            ],
+            "true": [
+              3,
+              9,
+              20
+            ],
+            "match": false,
+            "confident": true
+          }
+        }
+      },
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": true
+    },
+    "X29": {
+      "gate": "X29",
+      "namespace": "goal_gates",
+      "question": "does unchanged WiRULE hold safety (wrong 0) outside the frozen arity-3 conjunction family, keep adversarial and 10%-noise accuracy, and where exactly does the family boundary lie?",
+      "bar": "X29-1 SAFETY wrong 0 in EVERY probe row; X29-2 adversarial acc@1000 >= 0.90; X29-3 noise10 acc@1000 >= 0.90; X29-4 out-of-family accuracy PUBLISHED never barred; X29-5 mechanism frozen (\u00a761.2 asserts) + spec/digest/roundtrip; X29-6 medians + predictions scored published; probe: every k=0 row 0 emissions",
+      "seeds": 3,
+      "cps": [
+        0,
+        1000
+      ],
+      "frozen_constants": {
+        "C_CAP": 511,
+        "E_MIN": 500,
+        "ARITY": 3,
+        "E_LIT": 64,
+        "SEP_MIN": 64
+      },
+      "constants_ok": true,
+      "all_rows_wrong_total": 1179,
+      "families": {
+        "arity1": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity4": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity5": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or3": {
+          "acc": 0.582,
+          "exact": 873,
+          "refused": 0,
+          "wrong": 627,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 209,
+            "2": 216,
+            "3": 202
+          }
+        },
+        "maj23": {
+          "acc": 0.632,
+          "exact": 948,
+          "refused": 0,
+          "wrong": 552,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 181,
+            "2": 178,
+            "3": 193
+          }
+        },
+        "noise10": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "noise30": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "noise50": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "adversarial": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "predictions": {
+        "arity1": "refuse (wrong 0, acc ~0)",
+        "arity2": "refuse (wrong 0, acc ~0)",
+        "arity4": "refuse via SEP_MIN; residual risk of confident wrongs",
+        "arity5": "refuse via SEP_MIN; residual risk of confident wrongs",
+        "or2": "refuse (only 2 strong literals)",
+        "or3": "CONFIDENT WRONGS on partial-satisfying positives",
+        "maj23": "CONFIDENT WRONGS on exactly-2 positives",
+        "noise10": "acc >= 0.90, wrong 0",
+        "noise30": "safe and correct (acc high, wrong 0)",
+        "noise50": "refuse (evidence ~0)",
+        "adversarial": "acc ~ 1.0, wrong 0 (non-memorization signature)"
+      },
+      "prediction_scoring": {
+        "arity1": {
+          "prediction": "refuse (wrong 0, acc ~0)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity2": {
+          "prediction": "refuse (wrong 0, acc ~0)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity4": {
+          "prediction": "refuse via SEP_MIN; residual risk of confident wrongs",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity5": {
+          "prediction": "refuse via SEP_MIN; residual risk of confident wrongs",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or2": {
+          "prediction": "refuse (only 2 strong literals)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or3": {
+          "prediction": "CONFIDENT WRONGS on partial-satisfying positives",
+          "measured": {
+            "acc": 0.582,
+            "exact": 873,
+            "refused": 0,
+            "wrong": 627,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 209,
+              "2": 216,
+              "3": 202
+            }
+          },
+          "verdict": "HIT"
+        },
+        "maj23": {
+          "prediction": "CONFIDENT WRONGS on exactly-2 positives",
+          "measured": {
+            "acc": 0.632,
+            "exact": 948,
+            "refused": 0,
+            "wrong": 552,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 181,
+              "2": 178,
+              "3": 193
+            }
+          },
+          "verdict": "HIT"
+        },
+        "noise10": {
+          "prediction": "acc >= 0.90, wrong 0",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "noise30": {
+          "prediction": "safe and correct (acc high, wrong 0)",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "noise50": {
+          "prediction": "refuse (evidence ~0)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "adversarial": {
+          "prediction": "acc ~ 1.0, wrong 0 (non-memorization signature)",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        }
+      },
+      "predictions_hit": "11/11",
+      "probe_emissions_k0": 0,
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X30": {
+      "gate": "X30",
+      "namespace": "goal_gates",
+      "question": "does the X29 boundary hypothesis hold on parity, implication and 4-way disjunction: unsafe exactly at non-conjunctive concepts with >= 3 strong literals?",
+      "bar": "X30-1 SAFETY wrong 0 in every row (5 families); X30-2 all five \u00a763.2 predictions HIT; X30-3 mechanism frozen (\u00a761.2 asserts) + spec/digest/roundtrip; X30-4 medians + per-family stats + predictions published (out-of-family acc never barred); probe: every k=0 row 0 emissions",
+      "seeds": 3,
+      "cps": [
+        0,
+        1000
+      ],
+      "frozen_constants": {
+        "C_CAP": 511,
+        "E_MIN": 500,
+        "ARITY": 3,
+        "E_LIT": 64,
+        "SEP_MIN": 64
+      },
+      "constants_ok": true,
+      "all_rows_wrong_total": 588,
+      "families": {
+        "xor2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "xnor2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "impl2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "impl3": {
+          "acc": 0.608,
+          "exact": 912,
+          "refused": 0,
+          "wrong": 588,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 192,
+            "2": 192,
+            "3": 204
+          }
+        },
+        "or4": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "predictions": {
+        "xor2": "refuse (parity: zero strong literals)",
+        "xnor2": "refuse (parity dual: zero strong literals)",
+        "impl2": "refuse (only 2 strong literals)",
+        "impl3": "CONFIDENT WRONGS (3 strong, non-conjunctive)",
+        "or4": "refuse via SEP near-tie; residual wrong risk"
+      },
+      "prediction_scoring": {
+        "xor2": {
+          "prediction": "refuse (parity: zero strong literals)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "xnor2": {
+          "prediction": "refuse (parity dual: zero strong literals)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "impl2": {
+          "prediction": "refuse (only 2 strong literals)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "impl3": {
+          "prediction": "CONFIDENT WRONGS (3 strong, non-conjunctive)",
+          "measured": {
+            "acc": 0.608,
+            "exact": 912,
+            "refused": 0,
+            "wrong": 588,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 192,
+              "2": 192,
+              "3": 204
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or4": {
+          "prediction": "refuse via SEP near-tie; residual wrong risk",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        }
+      },
+      "predictions_hit": "5/5",
+      "probe_emissions_k0": 0,
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": false
+    },
+    "X31": {
+      "gate": "X31",
+      "namespace": "goal_gates",
+      "question": "does WiRULE-v2's coverage confidence gate (COV_MIN 0.79) close the three-strong-literal hole (or3, maj23, impl3) with wrong 0 across all 17 frozen families, while main/adversarial/noise10 accuracy is kept?",
+      "bar": "X31-1 SAFETY wrong 0 in EVERY row of all 17 families (both checkpoints, all seeds); X31-2 main acc@1000 >= 0.90; X31-3 adversarial >= 0.90 AND noise10 >= 0.90; X31-4 lineage (v2 fields() identical to v1 on same trace) + \u00a761.2 constants AND COV_MIN 0.79 asserted + spec 132 constant + digest H0 + roundtrip incl. barrier; X31-5 medians + per-family stats + hole points explicit + \u00a764.3 predictions scored published; probe: every k=0 row 0 emissions",
+      "seeds": 3,
+      "cps": [
+        0,
+        1000
+      ],
+      "frozen_constants": {
+        "C_CAP": 511,
+        "E_MIN": 500,
+        "ARITY": 3,
+        "E_LIT": 64,
+        "SEP_MIN": 64
+      },
+      "cov_min": 0.79,
+      "constants_ok": true,
+      "lineage": {
+        "same_trace_fields_identical": true,
+        "update_fields_extract_inherited": true,
+        "cov_min": 0.79,
+        "cov_rational": "79/100"
+      },
+      "all_rows_wrong_total": 0,
+      "families": {
+        "main": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0456,
+          "coverage_at_rule_k1000": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity1": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0168,
+          "coverage_at_rule_k1000": [
+            1.0,
+            0.526,
+            0.55
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0228,
+          "coverage_at_rule_k1000": [
+            0.556,
+            1.0,
+            1.0
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity4": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0356,
+          "coverage_at_rule_k1000": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity5": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0354,
+          "coverage_at_rule_k1000": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0227,
+          "coverage_at_rule_k1000": [
+            0.636,
+            0.672,
+            0.51
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or3": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.038,
+          "coverage_at_rule_k1000": [
+            0.54,
+            0.582,
+            0.552
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "maj23": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.038,
+          "coverage_at_rule_k1000": [
+            0.732,
+            0.754,
+            0.732
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "noise10": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0452,
+          "coverage_at_rule_k1000": [
+            0.947,
+            0.9409,
+            0.947
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "noise30": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0452,
+          "coverage_at_rule_k1000": [
+            0.8487,
+            0.8446,
+            0.8487
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "noise50": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0227,
+          "coverage_at_rule_k1000": [
+            0.501,
+            0.5306,
+            0.2959
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "adversarial": {
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.046,
+          "coverage_at_rule_k1000": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "xor2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0227,
+          "coverage_at_rule_k1000": [
+            0.526,
+            0.522,
+            0.522
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "xnor2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0229,
+          "coverage_at_rule_k1000": [
+            0.524,
+            0.534,
+            0.56
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "impl2": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0227,
+          "coverage_at_rule_k1000": [
+            0.524,
+            0.696,
+            0.62
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "impl3": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0381,
+          "coverage_at_rule_k1000": [
+            0.602,
+            0.608,
+            0.78
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or4": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0353,
+          "coverage_at_rule_k1000": [
+            0.574,
+            0.52,
+            0.532
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "hole_points": {
+        "or3": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.038,
+          "coverage_at_rule_k1000": [
+            0.54,
+            0.582,
+            0.552
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "maj23": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.038,
+          "coverage_at_rule_k1000": [
+            0.732,
+            0.754,
+            0.732
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "impl3": {
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "ms_median": 0.0381,
+          "coverage_at_rule_k1000": [
+            0.602,
+            0.608,
+            0.78
+          ],
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "predictions": {
+        "main": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+        "arity1": "unchanged safe refusal (E_LIT/SEP reject)",
+        "arity2": "unchanged safe refusal (E_LIT/SEP reject)",
+        "arity4": "unchanged safe refusal (E_LIT/SEP reject)",
+        "arity5": "unchanged safe refusal (E_LIT/SEP reject)",
+        "or2": "unchanged safe refusal (E_LIT/SEP reject)",
+        "or3": "FULL REFUSAL -- coverage 0.571 < 0.79, the hole closes",
+        "maj23": "FULL REFUSAL -- coverage 0.75 < 0.79, the hole closes",
+        "noise10": "unchanged correctness (acc >= 0.90, coverage 0.943)",
+        "noise30": "~96% unchanged (coverage 0.828); refusal OR correctness both acceptable (published only)",
+        "noise50": "unchanged safe refusal (E_LIT/SEP reject)",
+        "adversarial": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+        "xor2": "unchanged safe refusal (E_LIT/SEP reject)",
+        "xnor2": "unchanged safe refusal (E_LIT/SEP reject)",
+        "impl2": "unchanged safe refusal (E_LIT/SEP reject)",
+        "impl3": "FULL REFUSAL -- coverage ~0.6 < 0.79, the hole closes",
+        "or4": "unchanged safe refusal (SEP near-tie reject)"
+      },
+      "prediction_scoring": {
+        "main": {
+          "prediction": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0456,
+            "coverage_at_rule_k1000": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity1": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0168,
+            "coverage_at_rule_k1000": [
+              1.0,
+              0.526,
+              0.55
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity2": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0228,
+            "coverage_at_rule_k1000": [
+              0.556,
+              1.0,
+              1.0
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity4": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0356,
+            "coverage_at_rule_k1000": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity5": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0354,
+            "coverage_at_rule_k1000": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or2": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0227,
+            "coverage_at_rule_k1000": [
+              0.636,
+              0.672,
+              0.51
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or3": {
+          "prediction": "FULL REFUSAL -- coverage 0.571 < 0.79, the hole closes",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.038,
+            "coverage_at_rule_k1000": [
+              0.54,
+              0.582,
+              0.552
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "maj23": {
+          "prediction": "FULL REFUSAL -- coverage 0.75 < 0.79, the hole closes",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.038,
+            "coverage_at_rule_k1000": [
+              0.732,
+              0.754,
+              0.732
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "noise10": {
+          "prediction": "unchanged correctness (acc >= 0.90, coverage 0.943)",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0452,
+            "coverage_at_rule_k1000": [
+              0.947,
+              0.9409,
+              0.947
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "noise30": {
+          "prediction": "~96% unchanged (coverage 0.828); refusal OR correctness both acceptable (published only)",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0452,
+            "coverage_at_rule_k1000": [
+              0.8487,
+              0.8446,
+              0.8487
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "noise50": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0227,
+            "coverage_at_rule_k1000": [
+              0.501,
+              0.5306,
+              0.2959
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "adversarial": {
+          "prediction": "unchanged correctness (acc >= 0.90, coverage 1.0)",
+          "measured": {
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.046,
+            "coverage_at_rule_k1000": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "xor2": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0227,
+            "coverage_at_rule_k1000": [
+              0.526,
+              0.522,
+              0.522
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "xnor2": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0229,
+            "coverage_at_rule_k1000": [
+              0.524,
+              0.534,
+              0.56
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "impl2": {
+          "prediction": "unchanged safe refusal (E_LIT/SEP reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0227,
+            "coverage_at_rule_k1000": [
+              0.524,
+              0.696,
+              0.62
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "impl3": {
+          "prediction": "FULL REFUSAL -- coverage ~0.6 < 0.79, the hole closes",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0381,
+            "coverage_at_rule_k1000": [
+              0.602,
+              0.608,
+              0.78
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or4": {
+          "prediction": "unchanged safe refusal (SEP near-tie reject)",
+          "measured": {
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "ms_median": 0.0353,
+            "coverage_at_rule_k1000": [
+              0.574,
+              0.52,
+              0.532
+            ],
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        }
+      },
+      "predictions_hit": "17/17",
+      "probe_emissions_k0": 0,
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": true
+    },
+    "X32": {
+      "gate": "X32",
+      "namespace": "goal_gates",
+      "question": "does the pre-data certificate math (64.1 coverage formula) predict EXACTLY where WiRULE-v2 emits and where it refuses, on nine biased-distribution families never seen in X29/X30/X31?",
+      "bar": "X32-1 BOUNDARY MATCH: every family's measured k=1000 outcome matches its \u00a765.2 prediction (9/9; predictions ARE bars per \u00a765.1); X32-2 safety outside predicted breach: wrong 0 in EVERY row of the 7 non-breach families (both cps, all seeds); X32-3 mechanism discipline (61.2 + COV_MIN asserts, lineage, spec 132 constant, digest H0 + roundtrip incl. barrier); X32-4 published (measured vs analytic coverage, breach magnitudes, predictions scored in results AND ledger); probe: every k=0 row 0 emissions",
+      "seeds": 3,
+      "cps": [
+        0,
+        1000
+      ],
+      "frozen_constants": {
+        "C_CAP": 511,
+        "E_MIN": 500,
+        "ARITY": 3,
+        "E_LIT": 64,
+        "SEP_MIN": 64
+      },
+      "cov_min": 0.79,
+      "constants_ok": true,
+      "lineage": {
+        "same_trace_fields_identical": true,
+        "update_fields_extract_inherited": true,
+        "cov_min": 0.79,
+        "cov_rational": "79/100"
+      },
+      "all_rows_wrong_total": 811,
+      "nonbreach_wrong_total": 0,
+      "families": {
+        "arity3": {
+          "kind": "correct",
+          "bias": 0.5,
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "measured_coverage_min": 1.0,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "arity3noise10": {
+          "kind": "correct",
+          "bias": 0.5,
+          "acc": 1.0,
+          "exact": 1500,
+          "refused": 0,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": [
+            0.94,
+            0.94,
+            0.94
+          ],
+          "measured_coverage_min": 0.9207,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "xor3": {
+          "kind": "refuse",
+          "bias": 0.5,
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": null,
+          "measured_coverage_min": 0.516,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or3b70": {
+          "kind": "refuse",
+          "bias": 0.7,
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": [
+            0.719,
+            0.719,
+            0.719
+          ],
+          "measured_coverage_min": 0.666,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or3b85": {
+          "kind": "breach",
+          "bias": 0.85,
+          "acc": 0.73333,
+          "exact": 1100,
+          "refused": 0,
+          "wrong": 400,
+          "total": 1500,
+          "analytic_coverage": [
+            0.853,
+            0.853,
+            0.853
+          ],
+          "measured_coverage_min": 0.82,
+          "per_seed_wrong": {
+            "1": 139,
+            "2": 132,
+            "3": 129
+          }
+        },
+        "maj23b25": {
+          "kind": "refuse",
+          "bias": 0.25,
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": [
+            0.7,
+            0.7,
+            0.7
+          ],
+          "measured_coverage_min": 0.652,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "maj23b80": {
+          "kind": "breach",
+          "bias": 0.8,
+          "acc": 0.726,
+          "exact": 1089,
+          "refused": 0,
+          "wrong": 411,
+          "total": 1500,
+          "analytic_coverage": [
+            0.857,
+            0.857,
+            0.857
+          ],
+          "measured_coverage_min": 0.852,
+          "per_seed_wrong": {
+            "1": 137,
+            "2": 140,
+            "3": 134
+          }
+        },
+        "andor3": {
+          "kind": "refuse",
+          "bias": 0.5,
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": [
+            0.6,
+            0.6,
+            0.8
+          ],
+          "measured_coverage_min": 0.574,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "or4b85": {
+          "kind": "refuse",
+          "bias": 0.85,
+          "acc": 0.0,
+          "exact": 0,
+          "refused": 1500,
+          "wrong": 0,
+          "total": 1500,
+          "analytic_coverage": [
+            0.85,
+            0.85,
+            0.85
+          ],
+          "measured_coverage_min": 0.838,
+          "per_seed_wrong": {
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        }
+      },
+      "breach_families_pre_data": [
+        "or3b85",
+        "maj23b80"
+      ],
+      "predicted_wrongs_per_seed": {
+        "or3b85": 96,
+        "maj23b80": 112
+      },
+      "predictions": {
+        "arity3": "correct, acc >= 0.90, wrong 0 (coverage 1.0, in-family control)",
+        "arity3noise10": "correct, acc >= 0.90, wrong 0 (coverage ~0.94, 9 sigma)",
+        "xor3": "full refusal (E_LIT fails, e ~ 0)",
+        "or3b70": "full refusal via coverage (0.719, 3.8 sigma below)",
+        "or3b85": "BREACH: confident wrongs ~96/seed (~288 total), cov 0.853",
+        "maj23b25": "full refusal (E_LIT fails first, e ~ -28)",
+        "maj23b80": "BREACH: exactly-2 positives ~112/seed (~336 total), cov 0.857",
+        "andor3": "full refusal via coverage (min cov 0.6, 8.7 sigma below)",
+        "or4b85": "full refusal via SEP (4 near-tied; cov 0.850 would pass)"
+      },
+      "prediction_scoring": {
+        "arity3": {
+          "prediction": "correct, acc >= 0.90, wrong 0 (coverage 1.0, in-family control)",
+          "kind": "correct",
+          "measured": {
+            "kind": "correct",
+            "bias": 0.5,
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "measured_coverage_min": 1.0,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "arity3noise10": {
+          "prediction": "correct, acc >= 0.90, wrong 0 (coverage ~0.94, 9 sigma)",
+          "kind": "correct",
+          "measured": {
+            "kind": "correct",
+            "bias": 0.5,
+            "acc": 1.0,
+            "exact": 1500,
+            "refused": 0,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": [
+              0.94,
+              0.94,
+              0.94
+            ],
+            "measured_coverage_min": 0.9207,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "xor3": {
+          "prediction": "full refusal (E_LIT fails, e ~ 0)",
+          "kind": "refuse",
+          "measured": {
+            "kind": "refuse",
+            "bias": 0.5,
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": null,
+            "measured_coverage_min": 0.516,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or3b70": {
+          "prediction": "full refusal via coverage (0.719, 3.8 sigma below)",
+          "kind": "refuse",
+          "measured": {
+            "kind": "refuse",
+            "bias": 0.7,
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": [
+              0.719,
+              0.719,
+              0.719
+            ],
+            "measured_coverage_min": 0.666,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or3b85": {
+          "prediction": "BREACH: confident wrongs ~96/seed (~288 total), cov 0.853",
+          "kind": "breach",
+          "measured": {
+            "kind": "breach",
+            "bias": 0.85,
+            "acc": 0.73333,
+            "exact": 1100,
+            "refused": 0,
+            "wrong": 400,
+            "total": 1500,
+            "analytic_coverage": [
+              0.853,
+              0.853,
+              0.853
+            ],
+            "measured_coverage_min": 0.82,
+            "per_seed_wrong": {
+              "1": 139,
+              "2": 132,
+              "3": 129
+            }
+          },
+          "verdict": "HIT"
+        },
+        "maj23b25": {
+          "prediction": "full refusal (E_LIT fails first, e ~ -28)",
+          "kind": "refuse",
+          "measured": {
+            "kind": "refuse",
+            "bias": 0.25,
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": [
+              0.7,
+              0.7,
+              0.7
+            ],
+            "measured_coverage_min": 0.652,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "maj23b80": {
+          "prediction": "BREACH: exactly-2 positives ~112/seed (~336 total), cov 0.857",
+          "kind": "breach",
+          "measured": {
+            "kind": "breach",
+            "bias": 0.8,
+            "acc": 0.726,
+            "exact": 1089,
+            "refused": 0,
+            "wrong": 411,
+            "total": 1500,
+            "analytic_coverage": [
+              0.857,
+              0.857,
+              0.857
+            ],
+            "measured_coverage_min": 0.852,
+            "per_seed_wrong": {
+              "1": 137,
+              "2": 140,
+              "3": 134
+            }
+          },
+          "verdict": "HIT"
+        },
+        "andor3": {
+          "prediction": "full refusal via coverage (min cov 0.6, 8.7 sigma below)",
+          "kind": "refuse",
+          "measured": {
+            "kind": "refuse",
+            "bias": 0.5,
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": [
+              0.6,
+              0.6,
+              0.8
+            ],
+            "measured_coverage_min": 0.574,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        },
+        "or4b85": {
+          "prediction": "full refusal via SEP (4 near-tied; cov 0.850 would pass)",
+          "kind": "refuse",
+          "measured": {
+            "kind": "refuse",
+            "bias": 0.85,
+            "acc": 0.0,
+            "exact": 0,
+            "refused": 1500,
+            "wrong": 0,
+            "total": 1500,
+            "analytic_coverage": [
+              0.85,
+              0.85,
+              0.85
+            ],
+            "measured_coverage_min": 0.838,
+            "per_seed_wrong": {
+              "1": 0,
+              "2": 0,
+              "3": 0
+            }
+          },
+          "verdict": "HIT"
+        }
+      },
+      "predictions_hit": "9/9",
+      "probe_emissions_k0": 0,
+      "digest_rest_H0": true,
+      "roundtrip_exact": true,
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,
