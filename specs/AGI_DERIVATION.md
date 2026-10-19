@@ -201,3 +201,111 @@ beyond the atomic act.
 | 2026-10-19 | section frozen; bars N-1..N-7, predictions P1..P7, mutations (a)(b); runner `experiments/ntwd.py` named and absent. | owner: "Proceed with NTWD" — after ZB1 proved the 0-byte wiring |
 | 2026-10-19 | **N-5 semantic clarification (pre-run, before any data):** the taught facts are resident by design (they ARE the world), so "digest returns H0 at rest" is read as **the digest returns exactly to the post-setup taught-world baseline after every probe erase** — probes are the only per-decision writes and they must erase to nothing. The empty-clay H0 is recorded as the setup's own reference. Sandbox byte-identity at rest is unchanged as written. | wording precision; no bar changed |
 | 2026-10-19 | **LANDED: ✓ PASS, all seven bars, 3 seeds** (`experiments/ntwd.py`, `results/ntwd.json`, exit 0, 10.5 s; ledger `goal_gates.NTWD1` incl. prediction_scoring 7/7 HIT). **The atomic act holds: 270 positions (3 seeds × [50 F1 + 20 F2 + 20 F3]), every verdict exact-or-refuse at measured margin.** N-1: **F1 150/150 exact, refused 0, wrong 0** — every emission validated by a fresh second decode. N-2: every emission's margin (min z over the decoded row) ≥ 5.0, 0 emissions below the bar. N-3: F3 (winner-not-in-candidates) 60/60 refused whole, 0 partial emissions. N-2/F2: never-written cues 60/60 refused `never_written_cue`. N-4: escalation processed **120/120 refusals (rate 1.000)**, all confirmed, **0 resolved-to-answer** (no first-stage misses). N-5: **append-bytes per decision 0** — 450 probe materializations, every one erased; digest back to the taught-world baseline at rest; sandbox byte-identical. N-6: **wrong 0** across all families and seeds. N-7: emission consumes only the decode return (by construction). Mutations flip: threshold bypass at z 0.0 on F2 → **20 forced wrongs** (the refusal law was load-bearing); erase-skip → digest moved. Latency **published** 24.43 ms/position median (no bar). Predictions: P1 1.0000 ≥ 0.90 HIT; P2–P7 HIT. **NTWD as designed is now MEASURED: a position is decided by margin, never sampled; refusal is escalation, never a dead end; deciding appends 0 bytes.** | first verdict for the frozen bars |
+
+---
+
+## 68. Pre-registration: LOOP-1 — the driver: think → decide → act → debug → repeat → complete
+
+**Status:** FROZEN 2026-10-19, before `experiments/loop1.py` existed.
+Board L1. Owner order: "Okay let's do the Loop 1." LOOP-1 composes the
+landed pieces into the FIRST end-to-end run of the decision-solution
+loop: NTWD-1 (§67, atomic act), decide_stage (WiRULE-v2 fail-closed
+act path / fail-open think path, the §8.4 ruling), C3-style session
+lifecycle (exact erase to H0), S2's backtrack discipline (restore then
+new path). ZB1 (§66) proved 0-byte learning; NTWD1 proved 0-byte
+deciding; LOOP-1 measures whether the LOOP holds together end-to-end.
+
+### 68.1 Question
+
+Can one runtime run think→decide→act→debug→repeat→complete on a frozen
+task suite — goals completed at wrong 0, every refusal resolved (no
+dead ends), the session erased to H0 at every goal end, the §8.4
+posture enforced through the whole loop, and zero bytes appended per
+goal?
+
+### 68.2 Mechanism (imported, identity-asserted; nothing re-implemented)
+
+- **Atomic act:** the §67 decision discipline (decode at Z_EMIT 5.0,
+  margin = min z over the decoded row, fresh re-decode validation,
+  transient probes erased).
+- **Decide stage:** `experiments/decide_stage.py` `Decider` — act path
+  FAIL-CLOSED (certified scope AND full WiRULE-v2 certificate; refuse
+  → escalate; no bypass parameter exists), think path FAIL-OPEN with
+  the refusal band (never escalates). `CERTIFIED` is the module's
+  class-level constant, never a call argument. WiRULE state for the
+  certificate comes from X28's landed population (`make_stream(seed,
+  1000)` trained) materialized through `x28.roundtrip` — decoded state
+  only, never self-report.
+- **Session:** separate session `Clay`; bindings written under
+  `loop1:sess:` keys; backtrack = exact erase to the checkpoint digest
+  (S2 law); goal end = erase all session writes, digest returns to the
+  empty-clay H0, leak probes of session addresses refuse.
+- **World:** per seed a frozen two-route chain DAG (every node has a
+  primary and an alternate parent, so a dead edge has a resolving
+  route): node facts are 8-slot rows (`loop1:fact:` keys, seeded
+  codebook vocabulary, RAM-only). Goals: 12 each at depths {1, 2, 4}
+  = 36 goals/seed, sha-keyed. Out-of-scope suite: 5 queries with
+  family=None (open world) + 5 with family in BREACH_OUT (or3b85 —
+  certificate PASSES yet must refuse, X32's limitation enforced).
+  Never-written probes: 10/seed (rule 9). Full population, 3 seeds.
+
+### 68.3 The loop, one goal
+
+think (choose next hop from state; fail-open, never escalates) →
+decide (NTWD margin law on the hop) → act (write binding to session;
+the FINAL answer emission additionally requires a `Decider.act`
+authorization with the goal's declared family) → debug (hop refusal:
+backtrack to the last checkpoint by exact erase, mark the dead edge,
+retry via the alternate route; act-path refusal: escalate) → repeat
+until complete (final answer validated by a fresh re-decode) → session
+erased to H0. The escalation endpoint is a FROZEN resolver (recorded,
+confirmed-or-resolved); no live human exists inside the gate —
+disclosed: the board's "human as escalation endpoint" is represented
+by the resolver's record.
+
+### 68.4 Bars — LOOP-1 PASSES iff, on EVERY seed
+
+| # | bar |
+|---|---|
+| **L1-1 goals, wrong 0** | all 36 goals/seed complete with the exact terminal value; every final answer validated by a fresh re-decode; wrong 0. |
+| **L1-2 every refusal resolves** | 100% of refusals processed — backtrack→alternate route or escalation→declared resolution; unresolved refusals (dead ends) **0**. |
+| **L1-3 session lifecycle** | digest returns to the empty-clay H0 at EVERY goal end; post-goal leak probes of session addresses refuse (0 accepts). |
+| **L1-4 posture end-to-end (§8.4)** | all 10 out-of-scope act queries/seed refuse with cause `out_of_scope` — family=None fail-closed AND breach family refused even though its certificate passes; 0 act-path emissions outside CERTIFIED. |
+| **L1-5 cue-namespace** | every key used carries its declared prefix (`loop1:sess:` session, `loop1:fact:` domain, `loop1:val:` probes); 0 namespace violations. |
+| **L1-6 backtracks** | every backtrack restores the session digest bit-identical to its checkpoint; the alternate route then answers exact; backtrack count published. |
+| **L1-7 zero bytes per goal** | sandbox at rest byte-identical across the whole run; append-bytes per goal 0 (probes transient and erased). |
+| **L1-8 wrong 0 everywhere** | goals + out-of-scope + probes; latency published per goal (no bar). |
+
+### 68.5 Pre-data predictions (predictions ARE bars)
+
+P1 36/36 goals exact per seed (chain world is single-answer by
+construction; NTWD margins measured ~12–19 at load ≤ 32 rows) · P2
+refusal resolution 100%, dead ends 0 · P3 session digest H0 at every
+goal end, leak probes refuse · P4 out-of-scope 10/10 refused per seed
+· P5 0 namespace violations · P6 backtracks restore bit-identical
+(at least one backtrack expected per seed — the dead-edge family is
+frozen into the DAG) · P7 append-bytes 0 · P8 latency published.
+
+### 68.6 Gate-running mutations (must flip before verdict)
+
+(a) **Posture bypass:** authorize an out-of-scope emission directly
+(skip Decider.act) — must produce emissions on refuse-families (the
+posture was load-bearing). (b) **Session erase-skip:** skip one
+session erase at goal end — digest must NOT return to H0 (L1-3 flips).
+Smoke runs both; both gate the verdict.
+
+### 68.7 Will-not-measure
+
+The certificate's discrimination (X31/X32 measured it; LOOP-1 uses it
+— the act raw is the same trained state per seed, disclosed as
+ceremonial at this scope); learning during the loop (L2); open-world
+comprehension (G1); generation quality; latency barred (published);
+multi-session persistence (C3 measured the primitive).
+
+### 68.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-19 | section frozen; bars L1-1..L1-8, predictions P1..P8, mutations (a)(b); runner `experiments/loop1.py` named and absent. | owner: "Okay let's do the Loop 1" — NTWD1 + ZB1 landed first |
+| 2026-10-19 | **PRE-RUN amendment (before smoke, before any data): population 36 → 18 goals/seed** (6 per depth in {1,2,4}). The 36-goal DAG would need 84 resident rows — ABOVE the measured exact-cap zone (T3 75 @ 6.5; K1's z-5.0 tail risk), which would put L1-1's wrong-0 at risk from superposition load rather than from the loop under test. 18 goals → 42 rows, deep inside the safe zone with margin ~12+. Bars, depths, dead-edge-per-depth, out-of-scope and probe counts unchanged; P1 text updates to "18/18 goals exact per seed". | keep the load out of the measurement's way; the loop is the subject, not capacity |
+| 2026-10-19 | **LANDED: ✓ PASS, all eight bars, 3 seeds** (`experiments/loop1.py`, `results/loop1.json`, exit 0, 12.7 s; ledger `goal_gates.LOOP1` incl. prediction_scoring 8/8 HIT). **The loop holds end-to-end: 54/54 goals (3 seeds × 18) completed at wrong 0**, every final answer authorized by a fail-closed `Decider.act` AND validated by a fresh re-decode; **9 backtracks (3/seed, one per frozen dead edge) each restored the session digest bit-identical to its checkpoint, then answered exact via the alternate route — 0 unresolved refusals (no dead ends)**; session digest returned to H0 at every goal end with leak probes refusing (0 accepts); **posture enforced end-to-end: 30/30 out-of-scope act queries refused `out_of_scope`** (family=None fail-closed + or3b85 breach refused although its certificate passes — X32's limitation enforced through the whole loop); 0 cue-namespace violations; **sandbox byte-identical, 0 append bytes per goal** (the ZB1/NTWD1 discipline carried into the loop). Mutations flip: posture bypass would have forced 10 unauthorized emissions (the posture was the only guard); session erase-skip moved the digest. Latency published: 72.2 ms/goal median (not barred). Disclosures: the act certificate's `raw` is the same trained state per seed (ceremonial at this scope — 68.7, discrimination is X31/X32's measurement); the escalation endpoint is the frozen resolver, no live human in-gate; runner repairs pre-verdict (domain-clay instance split, hole sentinel codebook range, depth-1 dead-edge resume, answer validation + ground-truth comparison added before smoke passed). **MEANING: think→decide→act→debug→repeat→complete is now a MEASURED runtime, not a diagram.** | first verdict for the frozen bars |

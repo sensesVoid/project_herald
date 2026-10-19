@@ -190,6 +190,26 @@ landing).
   (disclosed — family classification is L1 decide-stage).
   `experiments/ntwd.py`, `results/ntwd.json`, ledger
   `goal_gates.NTWD1`, §67 outcome row. Next board item: **L1 LOOP-1**.
+- **LOOP1 PASS (2026-10-19) — the loop holds end-to-end:** ONE runtime
+  runs **think→decide→act→debug→repeat→complete** on a frozen two-route
+  DAG suite. 54/54 goals exact at **wrong 0** (every emission authorized
+  by fail-closed `Decider.act` AND validated by a fresh re-decode);
+  **9/9 backtracks** (frozen dead edges, 3/seed) restored the session
+  digest **bit-identical** to their checkpoint, then answered exact via
+  the alternate route — **0 dead ends**; session digest H0 at every
+  goal end, leak probes refuse (0 accepts); **posture enforced
+  end-to-end: 30/30 out-of-scope act queries refused** (family=None
+  fail-closed + or3b85 breach refused although its certificate passes —
+  X32's limitation enforced through the loop); 0 cue-namespace
+  violations; **0 append bytes per goal** (sandbox byte-identical).
+  Mutations flip: posture bypass would force 10 unauthorized emissions
+  (the posture was the only guard); erase-skip moved the digest.
+  Latency published 72.2 ms/goal. Disclosures: act-certificate raw =
+  same trained state per seed (ceremonial at this scope, §68.7);
+  escalation endpoint = frozen resolver (no live human in-gate).
+  `experiments/loop1.py`, `results/loop1.json`, ledger
+  `goal_gates.LOOP1`, §68 outcome row. Next board item: **L2 LOOP-2**
+  (learning closure — the decisive experiment).
 - **X29/X30 FAIL on safety only, boundary mapped:** confidence gates are
   ARITY/EVIDENCE detectors, not SHAPE detectors. Unsafe iff a
   non-conjunctive concept presents exactly ~3 strong literals + a noise

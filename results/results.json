@@ -201594,6 +201594,49 @@
         "N_7_certificate": true
       },
       "PASS": true
+    },
+    "LOOP1": {
+      "gate": "LOOP1",
+      "namespace": "goal_gates",
+      "question": "does one runtime hold think-deide-act-debug-repeat-complete end to end -- wrong 0, refusals resolve, session H0, posture enforced, 0 bytes per goal?",
+      "bar": "L1-1 18/18 goals exact per seed, wrong 0, fresh re-decode validated; L1-2 refusals resolve 100%, dead ends 0; L1-3 session digest H0 at every goal end, leak probes refuse; L1-4 out-of-scope act 100% refused (None + breach) no bypass; L1-5 0 cue-namespace violations; L1-6 backtracks restore bit-identical then answer exact; L1-7 sandbox byte-identical, 0 append bytes per goal; L1-8 wrong 0 everywhere, latency published",
+      "seeds": 3,
+      "goals_total": 54,
+      "goals_ok": 54,
+      "wrongs": 0,
+      "backtracks_total": 9,
+      "unresolved": 0,
+      "oos_refused": 30,
+      "oos_total": 30,
+      "probe_accepts": 0,
+      "ns_violations": 0,
+      "append_bytes_per_goal": 0,
+      "ms_per_goal_median": 72.157,
+      "mutations": {
+        "posture_bypass_forced": 10,
+        "erase_skip_flip": true
+      },
+      "prediction_scoring": {
+        "P1_goals_exact": "HIT",
+        "P2_resolution_100": "HIT",
+        "P3_session_h0_probes": "HIT",
+        "P4_oos_refused": "HIT",
+        "P5_ns_0": "HIT",
+        "P6_backtracks_restore": "HIT",
+        "P7_zero_bytes": "HIT",
+        "P8_latency_published": "HIT"
+      },
+      "bars": {
+        "L1_1_goals_wrong0": true,
+        "L1_2_refusals_resolve": true,
+        "L1_3_session_h0": true,
+        "L1_4_posture": true,
+        "L1_5_namespace": true,
+        "L1_6_backtracks": true,
+        "L1_7_zero_bytes": true,
+        "L1_8_wrong0": true
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,
