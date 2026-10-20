@@ -56,9 +56,14 @@ results/          results.json (ledger) + per-gate artifacts
    predictions, one session ran the loop twice per seed, 108/108 goals,
    the qualification law confirmed a third side at 536/542/543; warm vs
    poisoned-cold held 500 vs 0 in one session — arms' knowledge measured
-   separate). **Next: S-D (§77), runner `experiments/sd_gauntlet.py`
-   absent.** Bars freeze before runners (GAP-10); keep the B1 honesty
-   rules on benchmark-score claims when writing pre-registrations.
+   separate). **S-D (§77) ✓ LANDED 2026-10-20** (ledger `agi_bench.S-D`
+   — 5/5 bars, 5/5 predictions, 3 seeds, 736.6 s: sweep wrong 0 over 72
+   cells / 36,000 held-out acts; battery 135/135 out_of_scope refused
+   with cert_ok TRUE; think-band 900 cells escalations 0; SD-4 mutation
+   flips all seeds; ladder 18 cells calibration-only).
+   **Next: S-E (§78), runner `experiments/se_unlearn.py` absent.**
+   Bars freeze before runners (GAP-10); keep the B1 honesty rules on
+   benchmark-score claims when writing pre-registrations.
 2. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1–G5 —
    open-world comprehension, domain test beds, raw-corpus learning,
    Rust runtime, old-benchmark reconciliation. Not in scope until the

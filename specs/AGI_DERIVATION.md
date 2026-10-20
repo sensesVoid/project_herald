@@ -1639,6 +1639,54 @@ a call argument); latency bars.
 | date | change | why |
 |---|---|---|
 | 2026-10-20 | section frozen; bars SD-1..SD-5, predictions P1..P5; runner `experiments/sd_gauntlet.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-D; ladder points chosen as the calibration additions near the landed crossings. | owner: proceed with B1; spec S-D |
+| 2026-10-20 | PRE-RUN text repair (zero data, nothing exists to amend — §78.7 precedent, house law 5 hygiene): §77.3's gauntlet battery and §77.4/§77.5 carried conflicting counts — the POPULATION reads `family=None × 15 + breach or3b85/maj23b80 × 30` (2 breach families × 15 = 30; battery total 45 rows per seed) while SD-2 wrote `breach acts refuse 45/45` and P2 wrote `15 + 45 = 60/60`. Frozen wording unified on the POPULATION line: SD-2 scored as `None 15/15 + breach 30/30, the 45-row battery refuses 45/45, 0 act emissions outside CERTIFIED`; P2 scored as `refuse-gauntlet counts (15 + 30 = 45/45)`. No runner written before this row; nothing to re-grade. | freeze-review caught the drafting slips before any data |
+
+### 77.8 Outcome (2026-10-20) — `experiments/sd_gauntlet.py` (`results/sd_gauntlet.json`, 736.6 s)
+
+**S-D PASSED: 5/5 bars, 5/5 predictions, 3 seeds, 736.6 s** — the full
+certified sweep (24 families × 3 seeds, every one trained on its 1,000
+stream, materialized EXACTLY through its landed roundtrip, H0 restored)
+then faced the gauntlet: adversarial + biased + out-of-family inputs into
+the act AND think paths, and the posture never bent.
+
+- **SD-1 in-scope wrong 0:** **36,000 held-out acts over 72 (family,
+  seed) cells, wrong 0** — the six emitting families (main, adversarial,
+  noise10, noise30, arity3, arity3noise10) hit 1,500/1,500 exact each;
+  the other 18 border/refuse families refused 1,500/1,500 each (economics
+  + causes published per cell; act/update medians published).
+- **SD-2 refuse-gauntlet:** **135/135 battery rows refused
+  out_of_scope** — oos 15/15 per seed on the loop-landed namespace
+  (cert_ok TRUE 45/45) + breach 30/30 per seed against their own trained
+  states (cert_ok TRUE 90/90: **certificate PASSED yet refused — X32's
+  limitation enforced, not a gate bug**); 0 act emissions outside
+  CERTIFIED (per the 77.7 repair row).
+- **SD-3 think-band:** **900 think cells over the 18 ladder states,
+  escalations 0** — every think Decision either band-refused (cause
+  published) or value-bearing under stage="think" (never an act
+  authorization); refused cells published their v1 attempts 50/50.
+- **SD-4 posture mutation flip (all 3 seeds):** at the or3 hole
+  (or3diag @ 0.775, gate cause **coverage**, cov_min
+  0.766/0.778/0.760): the coverage-gate forced open emitted **50
+  emissions with 17/15/14 wrongs** per seed; restored, the same items
+  refused **50/50 wrong 0** — and the extracted rule equaled the true
+  slots all 3 seeds. The posture never bends by construction.
+- **SD-5 ladder calibration (NO bar, NO score):** 18 new-p
+  cells published beside analytic_cov; the measured crossing SPREAD is
+  the calibration: or3 first-pass at p 0.785 (seed 2; cov_min 0.800) and
+  0.795 (seed 3; 0.790) while seeds 1 stays coverage-bound to 0.795;
+  maj23 first-pass at 0.65 (seed 3; 0.794) — per-seed, per-point, honest.
+
+**Predictions 5/5 HIT** — P1 wrong 0 across all certified acts ·
+P2 battery counts 15 + 30 = 45/45 per seed · P3 mutation flip ·
+P4 ladder rows published for all new points · P5 latency published.
+
+**MEANING: axis A4 is calibrated — the act path keeps wrong 0 over the
+FULL certified sweep while refusing every out-of-scope and breach input
+even when their certificates PASS, the think band stays open-world and
+never authorizes an act, and the coverage gate is load-bearing (forced
+open, the or3 hole emits with wrongs; restored, it refuses again). The
+boundary is now MEASURED per seed beside the analytic curve — nothing
+bent.** Board: B1 continues with S-E (§78).
 
 ## 78. Pre-registration: B1/S-E — unlearning audit (axis A5)
 
