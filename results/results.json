@@ -201747,6 +201747,69 @@
         "FS_9_counter_fails": true
       },
       "PASS": false
+    },
+    "FIXED1R": {
+      "gate": "FIXED1R",
+      "namespace": "goal_gates",
+      "recalibration_of": "FIXED1",
+      "question": "does the whole-system fixed-size claim hold under the recalibrated headline bar 6.5 on both sides?",
+      "bar": "FS-1..FS-4, FS-6..FS-9 verbatim section 70; FS-5R evicted refuse at the HEADLINE bar 6.5 (960/960) with digest == independent reference (30/30) and retained/relearned decodes exact AT 6.5 (960/960 each); footprint constant 2,794,031 B, 0 append bytes, wrong 0, all three mutations flip",
+      "seeds": 3,
+      "waves": 10,
+      "resident_z": 6.5,
+      "learned_total": 1920,
+      "relearned_total": 960,
+      "budget_bytes": 2794031,
+      "footprint_max": 2794031,
+      "append_bytes_per_learned_item": 0,
+      "shapes_at_rest": 0,
+      "resident_peak_shapes": 64,
+      "verify_min_z": 7.9486,
+      "retained_total": 960,
+      "evicted_total": 960,
+      "digest_ref_waves": 30,
+      "wrongs_total": 0,
+      "mutations": {
+        "a_store_path": {
+          "growth_bytes": 1200,
+          "expected": 1200,
+          "detected": true
+        },
+        "b_eviction_skip": {
+          "residue": 4,
+          "digest_miss": true
+        },
+        "c_expanded_store": {
+          "new_files": 10,
+          "growth_bytes": 20971520,
+          "detected": true
+        }
+      },
+      "prediction_scoring": {
+        "P1_zero_append": "HIT",
+        "P2_budget_constant": "HIT",
+        "P3_components_static": "HIT",
+        "P4_retained_all": "HIT",
+        "P5_evicted_refused_reference": "HIT",
+        "P6_relearn_all": "HIT",
+        "P7_rest_and_t_budget": "HIT",
+        "P8_heldout_confident_wave_6_8": "HIT",
+        "P9_mutations_exact": "HIT",
+        "P10_peak_within_cap": "HIT",
+        "P11_latency_published": "HIT"
+      },
+      "bars": {
+        "FS_1_no_append": true,
+        "FS_2_budget": true,
+        "FS_3_components": true,
+        "FS_4_retained": true,
+        "FS_5R_evicted_refuse_headline": true,
+        "FS_6_relearn": true,
+        "FS_7_rest": true,
+        "FS_8_wrong0": true,
+        "FS_9_counter_fails": true
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

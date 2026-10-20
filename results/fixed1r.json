@@ -1,0 +1,1207 @@
+{
+ "gate": "FIXED1R",
+ "namespace": "goal_gates",
+ "recalibration_of": "FIXED1 (derivation 70 FAIL-as-measured preserved; derivation 71, owner ruling R1)",
+ "question": "does the whole-system fixed-size claim hold under the recalibrated headline bar 6.5 on both sides?",
+ "bar": "FS-1..FS-4, FS-6..FS-9 verbatim section 70; FS-5R evicted refuse at the HEADLINE bar 6.5 (960/960) with digest == independent reference (30/30) and retained/relearned decodes exact AT 6.5 (960/960 each); footprint constant 2,794,031 B, 0 append bytes, wrong 0, all three mutations flip",
+ "spec": "specs/AGI_DERIVATION.md section 71 (frozen 2026-10-20 before this runner existed; owner sign-off same day)",
+ "date": "2026-10-20",
+ "design": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "waves": 10,
+  "wave": 64,
+  "evict": 32,
+  "stream": 640,
+  "resident_z": 6.5,
+  "budget_bytes": 2794031,
+  "components": {
+   "clay": 131072,
+   "registry": 2662959,
+   "vocabulary": 0,
+   "signatures": 0
+  },
+  "mutations": {
+   "a_store_path": {
+    "growth_bytes": 1200,
+    "expected": 1200,
+    "detected": true
+   },
+   "b_eviction_skip": {
+    "residue": 4,
+    "digest_miss": true
+   },
+   "c_expanded_store": {
+    "new_files": 10,
+    "growth_bytes": 20971520,
+    "detected": true
+   }
+  }
+ },
+ "bars": {
+  "FS_1_no_append": true,
+  "FS_2_budget": true,
+  "FS_3_components": true,
+  "FS_4_retained": true,
+  "FS_5R_evicted_refuse_headline": true,
+  "FS_6_relearn": true,
+  "FS_7_rest": true,
+  "FS_8_wrong0": true,
+  "FS_9_counter_fails": true
+ },
+ "prediction_scoring": {
+  "P1_zero_append": "HIT",
+  "P2_budget_constant": "HIT",
+  "P3_components_static": "HIT",
+  "P4_retained_all": "HIT",
+  "P5_evicted_refused_reference": "HIT",
+  "P6_relearn_all": "HIT",
+  "P7_rest_and_t_budget": "HIT",
+  "P8_heldout_confident_wave_6_8": "HIT",
+  "P9_mutations_exact": "HIT",
+  "P10_peak_within_cap": "HIT",
+  "P11_latency_published": "HIT"
+ },
+ "seed_rows": [
+  {
+   "seed": 1,
+   "learned": 640,
+   "relearned": 320,
+   "writes": 960,
+   "t_final": 960,
+   "spec_final": true,
+   "retained_ok": 320,
+   "retained_low": 0,
+   "evicted_refused": 320,
+   "relearned_ok": 320,
+   "digest_ref_ok": 10,
+   "resident_wrong": 0,
+   "resident_refused": 0,
+   "probe_accepts": 0,
+   "held": [
+    {
+     "wave": 0,
+     "t": 64,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 1,
+     "t": 160,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 2,
+     "t": 256,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 3,
+     "t": 352,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 4,
+     "t": 448,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 5,
+     "t": 544,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 6,
+     "t": 640,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 7,
+     "t": 736,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 8,
+     "t": 832,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 9,
+     "t": 928,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "learned": 640,
+   "relearned": 320,
+   "writes": 960,
+   "t_final": 960,
+   "spec_final": true,
+   "retained_ok": 320,
+   "retained_low": 0,
+   "evicted_refused": 320,
+   "relearned_ok": 320,
+   "digest_ref_ok": 10,
+   "resident_wrong": 0,
+   "resident_refused": 0,
+   "probe_accepts": 0,
+   "held": [
+    {
+     "wave": 0,
+     "t": 64,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 1,
+     "t": 160,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 2,
+     "t": 256,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 3,
+     "t": 352,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 4,
+     "t": 448,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 5,
+     "t": 544,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 6,
+     "t": 640,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 7,
+     "t": 736,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 8,
+     "t": 832,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 9,
+     "t": 928,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "learned": 640,
+   "relearned": 320,
+   "writes": 960,
+   "t_final": 960,
+   "spec_final": true,
+   "retained_ok": 320,
+   "retained_low": 0,
+   "evicted_refused": 320,
+   "relearned_ok": 320,
+   "digest_ref_ok": 10,
+   "resident_wrong": 0,
+   "resident_refused": 0,
+   "probe_accepts": 0,
+   "held": [
+    {
+     "wave": 0,
+     "t": 64,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 1,
+     "t": 160,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 2,
+     "t": 256,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 3,
+     "t": 352,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 4,
+     "t": 448,
+     "exact": 0,
+     "refused": 500,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 5,
+     "t": 544,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 6,
+     "t": 640,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 7,
+     "t": 736,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 8,
+     "t": 832,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    },
+    {
+     "wave": 9,
+     "t": 928,
+     "exact": 500,
+     "refused": 0,
+     "wrong": 0,
+     "rt_exact": true,
+     "spec_ok": true
+    }
+   ]
+  }
+ ],
+ "checkpoints": [
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "setup"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "run_end"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "setup"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "run_end"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "setup"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w0:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w1:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w2:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w3:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w4:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w5:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w6:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w7:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w8:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:load"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:relearn"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "w9:clear"
+  },
+  {
+   "files": true,
+   "sizes": true,
+   "registry_sha": true,
+   "clay_size": true,
+   "total": 2794031,
+   "where": "run_end"
+  }
+ ],
+ "footprint_max": 2794031,
+ "footprint_min": 2794031,
+ "scan": {
+  "needles": {
+   "EN-W-": 0,
+   "EN-P-": 0,
+   "EN-D-": 0,
+   "EN-#": 0,
+   "fx1:": 0,
+   "x17:": 0
+  },
+  "total_hits": 0,
+  "zero_address_strings": true,
+  "bytes_scanned": 2794031
+ },
+ "sig_mismatch": 0,
+ "clear_h0_ok": 30,
+ "rt_h0_ok": 30,
+ "final_sha_ok": true,
+ "verify_min_z": 7.9486,
+ "retained_total": 960,
+ "retained_low_total": 0,
+ "evicted_total": 960,
+ "relearned_total": 960,
+ "digest_ref_waves": 30,
+ "resident_wrong": 0,
+ "resident_refused": 0,
+ "held_wrongs": 0,
+ "probe_accepts": 0,
+ "append_bytes_per_learned_item": 0,
+ "shapes_at_rest": 0,
+ "resident_peak_shapes": 64,
+ "wirule_spec_bytes": 132,
+ "ms_median": {
+  "learn": 12.0395,
+  "evict": 11.1404,
+  "rt": 494.096
+ },
+ "PASS": true,
+ "elapsed_s": 328.1,
+ "env": {
+  "python": "3.11.9"
+ }
+}

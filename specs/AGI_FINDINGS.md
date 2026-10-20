@@ -69,7 +69,10 @@ are the live surface.
     which then **MEASURED it 2026-10-20: accounting HELD (footprint
     constant, 0 append bytes over 2,880 admissions, wrong 0) but the
     gate's overall verdict is FAIL-as-measured on FS-5's refusal
-    threshold — see §4 and derivation §70; owner ruling R1 pending.**
+    threshold — see §4 and derivation §70. **RESOLVED 2026-10-20 by
+    owner ruling R1: §71 recalibration landed ✓ PASS at the headline
+    bar 6.5 (9/9 bars, 11/11 predictions) — both records stand (FAIL
+    at 5.0, PASS at 6.5), ledger `goal_gates.FIXED1R`.**
     Precedent chain: goal.md §1 (fixed-size founding goal), D4
     adoption 2026-10-11 (id-table growth = the LLM bottleneck we refuse),
     D4-2 ruling 2026-10-14 (growth was the unfalsified part), X17-5
@@ -283,6 +286,32 @@ landing).
   never retuned; a recalibrated refusal bar is a NEW pre-registration
   by owner ruling (G-R2 vehicle) — board card R1.** The fixed-size
   claim remains falsified-as-measured UNTIL that ruling.
+- **FIXED1R ✓ PASS (2026-10-20) — the owner-ruled recalibration closes
+  R1: BOTH records stand** (derivation §71 frozen before the runner,
+  same-day sign-off; `experiments/fixed1r.py`, `results/fixed1r.json`,
+  exit 0, 328.1 s; ledger `goal_gates.FIXED1R` PASS=true while
+  `goal_gates.FIXED1` PASS=false is never touched). The single change:
+  every resident decode judged at the **headline z 6.5** (evidence:
+  refusal side max 5.0827, accept side min 7.8615 — clean gap, both
+  `diag_fixed1_*` runs). Result: **9/9 bars, 11/11 predictions HIT, 3
+  seeds** — evicted-refused **960/960** (§70's lone 5.0214 accept now
+  refuses), retained 960/960 at 6.5 with verify_min_z **7.9486**, relearn
+  960/960 at 0 bytes, digest-reference 30/30, footprint **2,794,031 B
+  constant across every checkpoint (0 append bytes over 1,920 learned +
+  960 relearned admissions)**, 0 shapes at rest, wrong 0, scans 0,
+  mutations exact (eviction-skip residue 4 even at 6.5 —
+  threshold-independent). **P8 HIT with the frozen 1-indexed fix** —
+  confidence at wave 6 (t = 576) on every seed, proving §70's recorded
+  MISS was the numbering defect alone (§70's MISS stands, never
+  re-scored). Disclosure: the re-run's resident codebook namespace is
+  its own (`fx1rv:`); population draws/names/rows imported unchanged;
+  the independently measured accept margin (7.9486) re-clears the
+  evidence bar (7.8615) — no bar, population or prediction moved.
+  **MEANING: the whole-system fixed-size claim holds at the landed
+  noise discipline — byte-neutral by construction, measured end-to-end —
+  and the pair of records (FAIL at 5.0 / PASS at 6.5) is the honest
+  map of where the margin lives: ≥ 1.45 z on both sides of the
+  headline.**
 - **X29/X30 FAIL on safety only, boundary mapped:** confidence gates are
   ARITY/EVIDENCE detectors, not SHAPE detectors. Unsafe iff a
   non-conjunctive concept presents exactly ~3 strong literals + a noise

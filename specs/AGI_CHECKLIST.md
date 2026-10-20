@@ -21,7 +21,7 @@ an owner ruling blocks in NOW with the question stated on the card.
 
 | # | card | state | done when |
 |---|---|---|---|
-| **R1** | **FIXED-SIZE-1 refusal-bar ruling (owner)** — L3 landed ✗ FAIL-as-measured on FS-5 (959/960 at frozen z 5.0; the 1 accept scored z = 5.0214; digest-reference exact 30/30 — the ERASURE never had residue; diagnostics: `diag_fixed1_residue.py`, `diag_fixed1_verifyz.py`) | **RULED 2026-10-20: "Order §71 recalibration"** — §70's FAIL preserved (never re-graded); §71 frozen with evidence (refusal side ≤ 5.09, accept side ≥ 7.86, headline 6.5 sits in the clean gap) and runner `experiments/fixed1r.py` named + ABSENT; P8 numbering fix logged pre-run | **owner sign-off on §71, then build + run** |
+| **R1** | **FIXED-SIZE-1 refusal-bar ruling (owner)** — L3 landed ✗ FAIL-as-measured on FS-5 (959/960 at frozen z 5.0; the 1 accept scored z = 5.0214; digest-reference exact 30/30 — the ERASURE never had residue; diagnostics: `diag_fixed1_residue.py`, `diag_fixed1_verifyz.py`) | **CLOSED 2026-10-20** — ruled "Order §71 recalibration", §71 frozen + owner-signed-off same day, **FIXED-SIZE-1-R ✓ PASS landed** (9/9 bars, 11/11 predictions, 3 seeds): both records stand — §70 FAIL at 5.0, §71 PASS at 6.5 | closed |
 | **N0** | **ZERO-BYTE-1 — prove the 0-byte wiring before NTWD** (owner order 2026-10-19): WiRULE-clay wiring learns at 0 appended bytes — sandbox byte-snapshots, store-path mutation counterfactual. Pre-registered `AGI_DERIVATION.md` §66 | **DONE 2026-10-19 ✓ PASS** — all 7 bars, 3 seeds, 16.8 s: sandbox byte-identical at rest after every cycle (1→1 files, 0 append bytes across 3,000 learned items), acc@1000 1.0000 wrong 0, mutation arm grew exactly 132×9 B (counter detects growth). `experiments/zb1_zero_byte.py`, `results/zb1_zero_byte.json`, ledger `goal_gates.ZB1` (7/7 predictions HIT) | closed |
 | **N1** | **NTWD-1 pre-registration** (AGI_DERIVATION §67): Next-Token Weighted Decision | **DONE 2026-10-19** — §67 frozen pre-runner, bars + predictions + mutations; N-5 H0 wording clarified pre-run | closed via N2 |
 | **N2** | **NTWD-1 runner** (`experiments/ntwd.py`) + smoke + 3-seed run + landing order | **DONE 2026-10-19 ✓ PASS** — all 7 bars, 3 seeds, 10.5 s: F1 150/150 exact at margin ≥ 5.0, F2/F3 120/120 refused whole, escalation 1.000 (0 first-stage misses), **0 append bytes per decision** (450 probes all erased, digest + sandbox intact), wrong 0, both mutations flip (20 forced wrongs / digest moved), median 24.43 ms/position. Ledger `goal_gates.NTWD1`, 7/7 predictions HIT | closed |
@@ -114,4 +114,15 @@ an owner ruling blocks in NOW with the question stated on the card.
   written; recorded MISS stands, never re-scored). Dual record: FAIL
   published, never retuned; **bar ruling parked with the owner as
   card R1** (G-R2 vehicle). `experiments/fixed1.py`,
-  `results/fixed1.json`, ledger `goal_gates.FIXED1` PASS=false.
+  `results/fixed1.json`, ledger `goal_gates.FIXED1` PASS=false. **FIXED-SIZE-1-R
+  ✓ PASS 2026-10-20** (§71, owner ruling R1 + same-day sign-off) — the
+  recalibrated re-run at headline z 6.5 on BOTH sides: **9/9 bars,
+  11/11 predictions HIT, 3 seeds** — evicted-refused **960/960**,
+  retained 960/960 at 6.5 (0 below), relearn 960/960 at 0 bytes,
+  digest-reference 30/30, verify_min_z 7.9486, footprint **2,794,031 B
+  constant** (0 append bytes over 1,920 + 960 admissions), wrong 0,
+  mutations exact (skip-residue 4 even at 6.5); **P8 HIT with the
+  frozen 1-indexed fix — wave 6 (t = 576) on every seed**, confirming
+  §70's MISS was the numbering defect alone (both records stand:
+  FAIL at 5.0, PASS at 6.5). `experiments/fixed1r.py`,
+  `results/fixed1r.json`, ledger `goal_gates.FIXED1R`.
