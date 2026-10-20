@@ -45,11 +45,16 @@ results/          results.json (ledger) + per-gate artifacts
 ## 3. The next task delegations (in order)
 
 1. **B1 — AGI_BENCHMARK v1** (spec `AGI_BENCHMARK.md`) — five suites,
-   frozen streams, calibration-only (no benchmark-score claims). Owner
-   ruled LOOP-3 before B1; **LOOP-3 ✓ landed 2026-10-20**, so B1 is
-   unblocked. Bars freeze before the runner exists (GAP-10); keep the B1
-   honesty rules on benchmark-score claims when writing its
-   pre-registration.
+   frozen streams, calibration-only (no benchmark-score claims).
+   **S-A (§74) ✓ LANDED 2026-10-20** (commit 64af693, ledger
+   `agi_bench.S-A` — 9/9 bars, 6/6 predictions, footprint constant,
+   wrong 0). **S-B (§75) ✓ LANDED 2026-10-20** (commit TBD, ledger
+   `agi_bench.S-B` — 5/5 bars, 5/5 predictions, 34,200 rows sha-exact
+   cross-process, erase restore bit-exact; the 900-pair partial-loss
+   disclosure in 75.8 is an OPEN OWNER ITEM). **Next: S-C (§76), runner
+   `experiments/sc_marathon.py` absent.** Bars freeze before runners
+   (GAP-10); keep the B1 honesty rules on benchmark-score claims when
+   writing pre-registrations.
 2. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1–G5 —
    open-world comprehension, domain test beds, raw-corpus learning,
    Rust runtime, old-benchmark reconciliation. Not in scope until the

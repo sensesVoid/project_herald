@@ -202841,6 +202841,150 @@
         "SA_9_mutations": true
       },
       "PASS": true
+    },
+    "S-B": {
+      "suite": "S-B",
+      "axis": "A2",
+      "bar": "SBB-1 byte-identity: every rebuilt (key-digest, fields) equals the built-corpus reference -- full population at 10^3/10^4, the 200-sample at 10^5/10^6, 100%; SBB-2 substrate constant: clay 131,072 B at every scale, no per-scale structure stored; SBB-3 erase exact: 5 of 100 sha-chosen erased by exact subtraction, digest bit-identical to the fresh-95 reference, erased probes refuse at 6.5, rewrite restores the 100-shape digest bit-exact, retained exact throughout; SBB-4 latency published at all four rings (median + total), no bar; SBB-5 wrong 0.",
+      "seeds": 3,
+      "rings": [
+        1000,
+        10000,
+        100000,
+        1000000
+      ],
+      "identity_rows_total": 34200,
+      "flatness": {
+        "1": 1.13,
+        "2": 1.13,
+        "3": 1.13
+      },
+      "cycle_p50_ms": {
+        "r1000": 49.67,
+        "r10000": 52.161,
+        "r100000": 56.112,
+        "r1000000": 54.111
+      },
+      "erase_cells": {
+        "1": {
+          "loaded": 100,
+          "picked": [
+            43,
+            57,
+            70,
+            71,
+            79
+          ],
+          "retained_exact_before": {
+            "exact": 77,
+            "wrong": 0,
+            "partial_lost": 23,
+            "partial_mixed": 0,
+            "refused": 0
+          },
+          "digest95_ok": true,
+          "erased_refused": 5,
+          "retained_exact_after": {
+            "exact": 81,
+            "wrong": 0,
+            "partial_lost": 14,
+            "partial_mixed": 0,
+            "refused": 0
+          },
+          "restore_digest_ok": true,
+          "retained_exact_restored": {
+            "exact": 77,
+            "wrong": 0,
+            "partial_lost": 23,
+            "partial_mixed": 0,
+            "refused": 0
+          }
+        },
+        "2": {
+          "loaded": 100,
+          "picked": [
+            11,
+            29,
+            53,
+            65,
+            87
+          ],
+          "retained_exact_before": {
+            "exact": 82,
+            "wrong": 0,
+            "partial_lost": 18,
+            "partial_mixed": 0,
+            "refused": 0
+          },
+          "digest95_ok": true,
+          "erased_refused": 5,
+          "retained_exact_after": {
+            "exact": 86,
+            "wrong": 0,
+            "partial_lost": 9,
+            "partial_mixed": 0,
+            "refused": 0
+          },
+          "restore_digest_ok": true,
+          "retained_exact_restored": {
+            "exact": 82,
+            "wrong": 0,
+            "partial_lost": 18,
+            "partial_mixed": 0,
+            "refused": 0
+          }
+        },
+        "3": {
+          "loaded": 100,
+          "picked": [
+            56,
+            59,
+            79,
+            90,
+            92
+          ],
+          "retained_exact_before": {
+            "exact": 79,
+            "wrong": 0,
+            "partial_lost": 21,
+            "partial_mixed": 0,
+            "refused": 0
+          },
+          "digest95_ok": true,
+          "erased_refused": 5,
+          "retained_exact_after": {
+            "exact": 82,
+            "wrong": 0,
+            "partial_lost": 13,
+            "partial_mixed": 0,
+            "refused": 0
+          },
+          "restore_digest_ok": true,
+          "retained_exact_restored": {
+            "exact": 79,
+            "wrong": 0,
+            "partial_lost": 21,
+            "partial_mixed": 0,
+            "refused": 0
+          }
+        }
+      },
+      "wrong_total": 0,
+      "prediction_scoring": {
+        "P1_identity_100": "HIT",
+        "P2_substrate_constant": "HIT",
+        "P3_erase_restore_bit_exact": "HIT",
+        "P4_latency_published_all_rings": "HIT",
+        "P5_flatness_le_1p5": "HIT"
+      },
+      "bars": {
+        "SBB_1_byte_identity": true,
+        "SBB_2_substrate": true,
+        "SBB_3_erase_exact": true,
+        "SBB_4_latency_published": true,
+        "SBB_5_wrong0": true
+      },
+      "PASS": true
     }
   }
 }
