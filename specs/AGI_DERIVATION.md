@@ -738,3 +738,154 @@ writes, eviction under load, latency, benchmark claims, act posture).
 |---|---|---|
 | 2026-10-20 | section frozen; bars FS-1..FS-4 + FS-6..FS-9 verbatim §70, FS-5R recalibrated to headline z 6.5 on both sides; predictions P1..P11 with the three frozen corrections (P5R, P8 1-indexed, P4/P6 at 6.5); mutations (a)(b)(c); runner `experiments/fixed1r.py` named and absent (verified by `ls` at freeze); ledger key FIXED1R (goal_gates.FIXED1's FAIL never overwritten). Evidence: §70 outcome row + both `diag_fixed1_*` runs. | owner ruling R1: "Order §71 recalibration" — FAIL preserved, bar recalibrated from measured evidence before any new runner |
 | 2026-10-20 | **OWNER SIGN-OFF (same day): "Sign off — build and run"; LANDED: ✓ PASS, all nine bars, 3 seeds** (`experiments/fixed1r.py`, `results/fixed1r.json`, exit 0, 328.1 s; smoke first with all three mutations flipping; ledger `goal_gates.FIXED1R` PASS=true, `goal_gates.FIXED1` PASS=false untouched). **Every bar held at the headline z 6.5 on both sides: evicted-refused 960/960** (§70's lone 5.0214 accept is refused at 6.5), retained **960/960 exact at 6.5** with 0 below the bar, relearn **960/960 at 0 bytes**, **digest == independent reference 30/30**, **verify_min_z 7.9486 ≥ 6.5** (accept side with margin; §70's evidence was 7.8615 — see disclosure), footprint **2,794,031 B constant at every checkpoint** (0 append bytes, 0 new files over 1,920 learned + 960 relearned), clear-H0 30/30, roundtrip-H0 30/30, final clay sha == baseline, spec 132/72 constant, t = 960 < 1,024, wrong 0, probes 0/30, scans 0, mutations exact (**eviction-skip residue still 4 at z 6.5** — its items decode ≥ write-z, threshold-independent). **Predictions 11/11 HIT — including P8 with the frozen 1-indexed correction: confidence arrived at wave 6 (t = 576) on every seed, exactly as §70's text wrote it**, confirming the §70 MISS was the numbering defect alone (§70's recorded MISS stands, never re-scored). Disclosure: this runner's resident codebook namespace is its own (`fx1rv:`) while all population draws/names/rows are imported from `fixed1` — the measured accept margin (7.9486) independently re-clears the evidence bar (7.8615 with §70's namespace); no bar, population, or prediction changed by this runner detail. **MEANING: with the bar at the landed noise discipline, the whole-system claim passes end-to-end: 2,880 admissions at 0 appended bytes, footprint never moving off 2,794,031 B, exact eviction and relearn, wrong 0 — and BOTH records stand: §70 FAIL at 5.0 (threshold in the leak band) and §71 PASS at 6.5 (headroom ≥ 1.45 on both sides), together measuring WHERE the claim's margin lives.** | first verdict for the recalibrated bars |
+
+---
+
+## 72. Pre-registration: LOOP-3 — the driver integrated: think → decide → act → debug → repeat → complete, LEARNING while driving
+
+**Status:** FROZEN 2026-10-20, before `experiments/loop3.py` existed.
+Board L4 (NOW), owner order 2026-10-20: "proceed with the next gate …
+the next loop gate (LOOP-1 driver integration)" — sequenced ahead of
+B1 by that ruling. LOOP-1 (§68) ran the driver end-to-end on a world
+it did NOT have to learn: the task facts were pre-taught, and the
+certificate state was pre-trained up front (68.7 disclosed it as
+ceremonial at that scope). LOOP-2 (§69) closed learning end-to-end but
+had no composed goals, no backtracks, no session lifecycle, no world
+navigation. **The unmeasured composition — and the whole position —
+is the loop LEARNING while driving: refusing what it does not know,
+discovering, validating, learning at 0 appended bytes, and using that
+fresh knowledge to complete composed multi-step goals at wrong 0.**
+
+### 72.1 Question
+
+Can one runtime run think → decide → act → debug → repeat → complete
+on composed goals whose ANSWERS it must acquire mid-loop (refuse →
+discover → validate → learn, LOOP-2's closure) — every goal completed
+exact at wrong 0, every drive-phase refusal resolved by learning (never
+a dead end), the session erased to H0 at every goal end, the §8.4
+posture enforced through the whole run, and zero bytes appended — the
+learning itself appends nothing, only the composed system has bytes?
+
+### 72.2 Mechanism (imported, identity-asserted; nothing re-implemented)
+
+- **Driver:** `experiments/loop1.py`'s runtime shape — two-route chain
+  DAG world (18 goals/seed, depths {1,2,4}, one frozen dead edge per
+  depth, 4 never-written holes), backtrack by exact erase to the last
+  checkpoint then the alternate route (S2 law), session lifecycle
+  (bindings under `loop3:sess:`, erase to H0, leak probes), posture
+  via `decide_stage.Decider` (`CERTIFIED` class-level; act FAIL-CLOSED,
+  think FAIL-OPEN — the §8.4 ruling), frozen resolver for escalation
+  (no live human in-gate, 68.7 disclosure carried).
+- **Learner:** `x28.WiRULE` + `x28.roundtrip` (frozen constants E_MIN
+  500, E_LIT 64, SEP_MIN 64, C_CAP 511, SPEC_BYTES 132, FIELD_TOTAL 72
+  asserted at runner start); population from `x20.make_stream` /
+  `make_heldout` / `hidden_rule` / `satisfied` (X20–X28-identical).
+- **Learning closure:** LOOP-2's exact discipline — refuse (never
+  guess) → 3-source cited snapshot (sha-keyed p = 0.1 flips, ~10%
+  mirrors that add no voice) → validate majority of DISTINCT payloads
+  → learn validated majority via one `arm.update`; unvalidated learns
+  0; self-harvest of the loop's own authorized confirmations while
+  t < HARVEST_CAP 1000 (69.9 write-path budget: t < 1024 at every
+  materialization).
+- **The integration delta (what makes this gate new):** the DAG's
+  navigation rows are taught (the frozen environment/map — written
+  before the baseline snapshot, NOT learned knowledge; disclosed),
+  but every node's VALUE is unknown to the system: the terminal
+  answer must be EMITTED by `Decider.act(node_x, raw, family="main")`
+  against the mid-loop-learned state and checked against
+  `x20.satisfied` ground truth (environment-side only). During the
+  drive phase an act-refusal at a node routes to discovery for that
+  item → validate → learn → retry the act (learning resolves driving;
+  law 11). The barrier law binds: 0 emissions before the first
+  validated stream learning (t ≥ E_MIN); the loop must STUDY before
+  it can assert.
+- **Decode bar disclosure:** navigation-row decode and leak probes use
+  LOOP-1's Z_EMIT 5.0 verbatim — the measured live-row margins were
+  ~12–19 at load ≤ 42 rows and LOOP-1's leak probes refused 0/seed at
+  5.0. §71's headline-6.5 recalibration governs RESIDENT-STORE refusal
+  probes after erase (FIXED1's leak band); it does not move this
+  gate's imported constants without this stated reason.
+
+### 72.3 Population (frozen, sha-keyed, 3 seeds, FULL — never sampled)
+
+Per seed: discovery stream 1,000 items (X20-identical, batches of 50);
+held-out 500 (250+250, disjoint from the stream); DAG 18 goals (6 per
+depth) over 42 nodes whose x-vectors are sha-keyed draws disjoint from
+stream and held-out (same distribution LOOP-2 measured at 1.0000);
+answer mapping frozen (+1 → word 42, −1 → word 43); posture 5 queries
+family=None + 5 family=or3b85 (breach: certificate PASSES yet must
+refuse — X32 enforced); never-written probes 10. Ground truth is
+environment-side only; the loop never reads it. Smoke: seed 1, same
+population, all three mutations.
+
+### 72.4 The loop, one seed
+
+**STUDY phase** — the stream through LOOP-2's closure, verbatim:
+think (materialize state via `x28.roundtrip`, decoded raw only) →
+decide/act per item (authorized emission checked against truth and
+self-harvested while t < HARVEST_CAP) → refusals discover → validate
+→ learn. **DRIVE phase** — the LOOP-1 runtime on the DAG: think (pick
+the next hop from the taught row) → decide (NTWD margin on the row
+decode) → act (write the session binding; at the terminal node the
+ANSWER emission additionally requires `Decider.act(node_x, raw,
+family="main")` authorized) → debug (hop refusal: backtrack +
+alternate route; act refusal: discover that node → learn → retry) →
+repeat until complete (final answer validated by a fresh re-decode of
+the terminal act) → session erased to H0, leak probes. **CLOSE phase**
+— held-out 500 answered from the harvested state (the §69 decisive
+bar carried into the composed runtime); posture suite; world digest
+back to baseline, sandbox byte-identical.
+
+### 72.5 Bars — LOOP-3 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **L3-1 goals, wrong 0** | all 18 goals/seed complete with the exact terminal label; every answer emission authorized by the fail-closed act path AND validated by a fresh re-authorization; wrong 0 across every emission in the run. |
+| **L3-2 study before assertion** | the barrier honors: 0 emissions before the first validated stream learning; unvalidated learns 0; mirrors detected and published; discovery routes 100% of study-phase refusals. |
+| **L3-3 learning resolves driving** | every drive-phase act-refusal routes to discovery→validate→learn→retry and RESOLVES; refusals-to-answer 100%; dead ends 0. |
+| **L3-4 generalization (decisive, §69 carried)** | held-out 500/500 exact per seed from the mid-loop-learned state, wrong 0. |
+| **L3-5 session lifecycle** | digest returns to the empty-clay H0 at EVERY goal end; post-goal leak probes of session addresses refuse (0 accepts). |
+| **L3-6 posture end-to-end (§8.4)** | all 10 out-of-scope act queries/seed refuse `out_of_scope` — family=None fail-closed AND or3b85 breach refused although its certificate passes; 0 act emissions outside CERTIFIED. |
+| **L3-7 zero bytes + fixed-size carried** | sandbox byte-identical at rest across the whole run; append-bytes per learned item AND per goal 0; WiRULE spec 132 B / fields 72 constant at every materialization; t < 1024 at every materialization. |
+| **L3-8 backtracks** | every backtrack restores the session digest bit-identical to its checkpoint; the alternate route then answers exact; backtrack count published (3/seed predicted — the dead-edge family is frozen into the DAG). |
+| **L3-9 wrong 0 everywhere** | study + drive + close phases; latency published per phase and per goal (no bar). |
+
+### 72.6 Pre-data predictions (predictions ARE bars)
+
+P1 0 emissions before the first validated stream learning · P2 stream
+closure reproduces §69: validated learns ∈ [900, 990],
+sources_disagree ∈ [10, 100] per seed · P3 first drive-phase emission
+only after study (t ≥ 500 at first drive act) · P4 18/18 goals exact
+per seed at wrong 0 · P5 held-out 500/500 exact per seed · P6
+backtracks 3/seed, bit-identical restore, alternate answers exact ·
+P7 posture 10/10 refused per seed · P8 session digest H0 at every
+goal end, leak probes 0 accepts · P9 sandbox byte-identical, 0 append
+bytes, spec 132 constant, t < 1024 at every materialization · P10 all
+three mutations flip; latency published (median ms/goal + ms/act, no
+bar).
+
+### 72.7 Gate-running mutations (must flip before verdict)
+
+(a) **flipped learn** (poisoned validated labels during STUDY, LOOP-2
+(a) carried): the driver answers with the labels it learned — the
+drive phase must produce wrongs or refuse (L3-1/L3-4 flip). (b)
+**discovery-skip** (skip discovery in STUDY, LOOP-2 (b) carried):
+nothing is learned, the barrier never crosses, 0 drive-phase
+emissions, every goal refuses (L3-1/L3-2 flip). (c) **posture bypass**
+(LOOP-1 (a) carried): authorize out-of-scope emissions directly —
+must produce emissions on refuse-families (L3-6 flips). Smoke runs
+all three; all three gate the verdict.
+
+### 72.8 Will-not-measure
+
+The certificate's discrimination (X31/X32 measured it; this gate uses
+it); latency (published, never barred); dictionary-scale breadth (G1);
+open-world comprehension; restart persistence; corpus admission;
+benchmark comparisons (B1's honesty rules govern); the taught DAG map
+as knowledge (it is frozen environment, disclosed in 72.2).
+
+### 72.9 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars L3-1..L3-9, predictions P1..P10, mutations (a)(b)(c); runner `experiments/loop3.py` named and absent (verified by `ls` at freeze); ledger key LOOP3. | owner order: "proceed with the next gate … the next loop gate (LOOP-1 driver integration)" — the unmeasured composition is learning WHILE driving; sequenced ahead of B1 by the same ruling |
