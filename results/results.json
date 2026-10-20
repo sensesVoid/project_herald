@@ -201687,6 +201687,66 @@
         "L2_8_resolution": true
       },
       "PASS": true
+    },
+    "FIXED1": {
+      "gate": "FIXED1",
+      "namespace": "goal_gates",
+      "question": "does the whole system learn continuously -- admit, use, evict A5-exact, relearn -- at never-increasing disk footprint, 0 append bytes, wrong 0?",
+      "bar": "FS-1 file set + sizes byte-identical at every checkpoint, append-bytes 0, new files 0; FS-2 footprint <= 2,794,031 B and non-increasing, max == budget, beside shape figures; FS-3 clay 131,072 B every save, registry sha fixed, 0 address-string bytes, signatures recompute identical; FS-4 retained 100% exact after every wave, held-out wrong 0 every wave; FS-5 evicted 100% refuse 0 residue, digest == independent reference; FS-6 relearn 100% exact at 0 bytes; FS-7 rest: digest H0 everywhere, clay sha == baseline, spec 132 constant, t < 1024; FS-8 wrong 0 everywhere; FS-9 all three mutations flip (the detector can fail)",
+      "seeds": 3,
+      "waves": 10,
+      "learned_total": 1920,
+      "relearned_total": 960,
+      "budget_bytes": 2794031,
+      "footprint_max": 2794031,
+      "append_bytes_per_learned_item": 0,
+      "shapes_at_rest": 0,
+      "resident_peak_shapes": 64,
+      "retained_total": 960,
+      "evicted_total": 959,
+      "digest_ref_waves": 30,
+      "wrongs_total": 0,
+      "mutations": {
+        "a_store_path": {
+          "growth_bytes": 1200,
+          "expected": 1200,
+          "detected": true
+        },
+        "b_eviction_skip": {
+          "residue": 4,
+          "digest_miss": true
+        },
+        "c_expanded_store": {
+          "new_files": 10,
+          "growth_bytes": 20971520,
+          "detected": true
+        }
+      },
+      "prediction_scoring": {
+        "P1_zero_append": "HIT",
+        "P2_budget_constant": "HIT",
+        "P3_components_static": "HIT",
+        "P4_retained_all": "HIT",
+        "P5_evicted_refused_reference": "MISS",
+        "P6_relearn_all": "HIT",
+        "P7_rest_and_t_budget": "HIT",
+        "P8_heldout_confident_wave_6_8": "MISS",
+        "P9_mutations_exact": "HIT",
+        "P10_peak_within_cap": "HIT",
+        "P11_latency_published": "HIT"
+      },
+      "bars": {
+        "FS_1_no_append": true,
+        "FS_2_budget": true,
+        "FS_3_components": true,
+        "FS_4_retained": true,
+        "FS_5_evicted_refuse": false,
+        "FS_6_relearn": true,
+        "FS_7_rest": true,
+        "FS_8_wrong0": true,
+        "FS_9_counter_fails": true
+      },
+      "PASS": false
     }
   },
   "headline_z_bar": 6.5,

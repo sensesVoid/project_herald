@@ -65,7 +65,11 @@ are the live surface.
     Per-component evidence measured (D4-2 addressing 8.125 B/entry flat;
     X17-2 0 clay bytes at rest; X19 bounded 63/64 window); the
     composition — continuous learning at never-increasing total disk —
-    was UNGATED until board card **L3 / FIXED-SIZE-1** (2026-10-19).
+    was UNGATED until board card **L3 / FIXED-SIZE-1** (2026-10-19),
+    which then **MEASURED it 2026-10-20: accounting HELD (footprint
+    constant, 0 append bytes over 2,880 admissions, wrong 0) but the
+    gate's overall verdict is FAIL-as-measured on FS-5's refusal
+    threshold — see §4 and derivation §70; owner ruling R1 pending.**
     Precedent chain: goal.md §1 (fixed-size founding goal), D4
     adoption 2026-10-11 (id-table growth = the LLM bottleneck we refuse),
     D4-2 ruling 2026-10-14 (growth was the unfalsified part), X17-5
@@ -245,10 +249,40 @@ landing).
   confident emissions RETIRE discovery halfway through the stream (the
   loop stops needing the world once the rule is learned); the
   disagreement sub-clause HIT (7–14/seed ∈ [10, 100]). Latency
-  published 0.072 ms/act (no bar). **MEANING: the loop learns from
-  what it does not know without ever asserting what it has not
-  validated, and answers what it was never told — the thesis needed no
-  wrong on the way.**
+  published 0.072 ms/act (no bar).**MEANING: the loop learns from what it does not know without ever asserting what it has not validated, and answers what it was never told — the thesis needed no wrong on the way.**
+- **FIXED1 ✗ FAIL AS MEASURED (2026-10-20) — the byte problem
+  composed: the ACCOUNTING claim held, the refusal bar did not**
+  (derivation §70 frozen pre-runner; `experiments/fixed1.py`,
+  `results/fixed1.json`, exit 1, 323.5 s; ledger `goal_gates.FIXED1`
+  PASS=false; 3 seeds). **8/9 bars pass.** THE MEASUREMENT: total disk
+  footprint **2,794,031 B constant at ALL 42 checkpoints (min == max ==
+  budget), 0 append bytes, 0 new files across 1,920 learned + 960
+  relearned admissions** — clay 131,072 + D4 registry 2,662,959,
+  vocabulary/signatures 0 B (regenerated/derived, needle scans 0 hits
+  incl. the eliminated `x17:` store bytes); retained **960/960 exact**,
+  relearn **960/960 exact at 0 bytes**, digest == independent retained
+  reference **30/30 bit-identical (the integer erase NEVER had
+  residue)**, substrate 0 shapes at rest (clear-H0 30/30, final clay
+  sha == baseline), spec 132/72 constant, t = 960 < 1,024, wrong 0,
+  never-written probes 0/30, all three mutations flipped **exactly as
+  predicted** (store-path 1,200 B = 12×100 detected; skip residue 4 +
+  digest miss; expanded-store 10 files). **FS-5 FAILED: evicted-refused
+  959/960** — one seed-3 probe decoded after its exact erase. Diagnostic
+  (`experiments/diag_fixed1_residue.py`, `.artifacts/diag_fixed1_residue.json`,
+  labelled, no bar): the accept scored **z = 5.0214**; over all 960
+  probes **0 ≥ 5.5, 0 ≥ 6.5**, p99 = 4.5979; retained floor **11.8901**;
+  never-written cross-talk at load-64 max 4.8902. **READING: the
+  frozen refusal threshold 5.0 (the vocabulary bar, §70.2) — not the
+  mechanism — failed, in the documented leak band (5.5 leaks 4/120,
+  6.5 doesn't); the landed exact-erase gates refused at 5.5+/headline.**
+  Prediction scoring as recorded: P5 MISS (same event); **P8 MISS by a
+  disclosed runner numbering defect** (0-indexed comparison vs the
+  1-indexed frozen text — confidence arrived at the sixth wave, t = 576,
+  all 3 seeds; the text as written holds; the MISS stands, never
+  re-scored); P1–P4/P6/P7/P9–P11 HIT. **Dual record: FAIL published,
+  never retuned; a recalibrated refusal bar is a NEW pre-registration
+  by owner ruling (G-R2 vehicle) — board card R1.** The fixed-size
+  claim remains falsified-as-measured UNTIL that ruling.
 - **X29/X30 FAIL on safety only, boundary mapped:** confidence gates are
   ARITY/EVIDENCE detectors, not SHAPE detectors. Unsafe iff a
   non-conjunctive concept presents exactly ~3 strong literals + a noise

@@ -21,6 +21,7 @@ an owner ruling blocks in NOW with the question stated on the card.
 
 | # | card | state | done when |
 |---|---|---|---|
+| **R1** | **FIXED-SIZE-1 refusal-bar ruling (owner)** — L3 landed ✗ FAIL-as-measured on FS-5 (959/960 evicted probes refused at frozen z 5.0; the 1 accept scored z = 5.0214; digest-reference exact 30/30 — the ERASURE never had residue; 0/960 probes ≥ 5.5, retained floor 11.89, `diag_fixed1_residue.py`). Question: **accept the FAIL as the fixed-size claim's falsification, or order a §71 pre-registration with a recalibrated refusal bar (G-R2 vehicle: new bars frozen BEFORE a new runner, distribution above as evidence; P8's 0/1-index numbering defect rides the same vehicle)?** | **blocked — owner ruling (handoff §5: bars move only by owner)** | ruling logged in §70.9/§71, then either close L3 as falsified or run the recalibrated gate |
 | **N0** | **ZERO-BYTE-1 — prove the 0-byte wiring before NTWD** (owner order 2026-10-19): WiRULE-clay wiring learns at 0 appended bytes — sandbox byte-snapshots, store-path mutation counterfactual. Pre-registered `AGI_DERIVATION.md` §66 | **DONE 2026-10-19 ✓ PASS** — all 7 bars, 3 seeds, 16.8 s: sandbox byte-identical at rest after every cycle (1→1 files, 0 append bytes across 3,000 learned items), acc@1000 1.0000 wrong 0, mutation arm grew exactly 132×9 B (counter detects growth). `experiments/zb1_zero_byte.py`, `results/zb1_zero_byte.json`, ledger `goal_gates.ZB1` (7/7 predictions HIT) | closed |
 | **N1** | **NTWD-1 pre-registration** (AGI_DERIVATION §67): Next-Token Weighted Decision | **DONE 2026-10-19** — §67 frozen pre-runner, bars + predictions + mutations; N-5 H0 wording clarified pre-run | closed via N2 |
 | **N2** | **NTWD-1 runner** (`experiments/ntwd.py`) + smoke + 3-seed run + landing order | **DONE 2026-10-19 ✓ PASS** — all 7 bars, 3 seeds, 10.5 s: F1 150/150 exact at margin ≥ 5.0, F2/F3 120/120 refused whole, escalation 1.000 (0 first-stage misses), **0 append bytes per decision** (450 probes all erased, digest + sandbox intact), wrong 0, both mutations flip (20 forced wrongs / digest moved), median 24.43 ms/position. Ledger `goal_gates.NTWD1`, 7/7 predictions HIT | closed |
@@ -29,8 +30,8 @@ an owner ruling blocks in NOW with the question stated on the card.
 
 | # | card | state | done when |
 |---|---|---|---|
-| **L3** | **FIXED-SIZE-1 pre-registration + runner — the byte problem, composed** (mechanism ruling, owner 2026-10-19: *WiRULE learns to IDENTIFY the right shape — fixed-size counter state; the clay REMEMBERS HOW TO BECOME the shape — seeded regeneration; learning appends 0 bytes at EVERY layer; only the whole system has a byte size*). The claim no single gate has ever measured: **the WHOLE system learns continuously and total disk footprint NEVER increases — byte-neutral BY CONSTRUCTION, not by eviction budget.** The bar is structural: **no append path may exist for a learned item** (names/signatures derived from generators per D4 — 0 stored address strings; WiRULE state fixed per rule; clay recipes regenerated, never stored expanded). The X17-5 12 B/item registry figure is a **design target to ELIMINATE, not a budget to accommodate**; eviction (A5-exact) exists for capacity churn, never to pay for growth. Frozen disk budget (clay + registry + vocabulary + signatures); learn→evict→relearn stream; bars: append-bytes per learned item **0**; max footprint over the whole run ≤ frozen budget AND non-increasing; retained recall exact after every eviction wave; evicted items 0-residue refuse; substrate shapes at rest 0; wrong 0. Per-component evidence exists (D4-2 flat 8.125 B/entry, X17-2 zero clay bytes, X19 63/64 window) — this gate measures the composition, which is the actual AGI claim | **unblocked 2026-10-19 (N2 done; mechanism landed)** | ledger `goal_gates.FIXED1`; result published whatever it says — a FAIL means the fixed-size claim is falsified, not retuned |
-| **B1** | **AGI_BENCHMARK v1 runs** (spec `AGI_BENCHMARK.md`): the model calibrates ITSELF — five suites, frozen streams, published wrong-0/refusal-economics/**shape-count learning-cost**/unlearning/adversarial axes | blocked by L3 only (L2 landed 2026-10-20) | calibration report in results/, no benchmark-score claims (§ honesty) |
+| **L3** | **FIXED-SIZE-1 pre-registration + runner — the byte problem, composed** (mechanism ruling, owner 2026-10-19: *WiRULE learns to IDENTIFY the right shape — fixed-size counter state; the clay REMEMBERS HOW TO BECOME the shape — seeded regeneration; learning appends 0 bytes at EVERY layer; only the whole system has a byte size*). The claim no single gate has ever measured: **the WHOLE system learns continuously and total disk footprint NEVER increases — byte-neutral BY CONSTRUCTION, not by eviction budget.** The bar is structural: **no append path may exist for a learned item** (names/signatures derived from generators per D4 — 0 stored address strings; WiRULE state fixed per rule; clay recipes regenerated, never stored expanded). The X17-5 12 B/item registry figure is a **design target to ELIMINATE, not a budget to accommodate**; eviction (A5-exact) exists for capacity churn, never to pay for growth. Frozen disk budget (clay + registry + vocabulary + signatures); learn→evict→relearn stream; bars: append-bytes per learned item **0**; max footprint over the whole run ≤ frozen budget AND non-increasing; retained recall exact after every eviction wave; evicted items 0-residue refuse; substrate shapes at rest 0; wrong 0. Per-component evidence exists (D4-2 flat 8.125 B/entry, X17-2 zero clay bytes, X19 63/64 window) — this gate measures the composition, which is the actual AGI claim | **DONE 2026-10-20 ✗ FAIL AS MEASURED** (§70; ledger `goal_gates.FIXED1` PASS=false): **FS-1..FS-4, FS-6..FS-9 pass — the byte-neutral composition is MEASURED** (2,794,031 B constant at all 42 checkpoints, 0 append bytes over 1,920 learned + 960 relearned, retained/relearn 960/960, digest-reference 30/30, 0 shapes at rest, wrong 0, mutations exact); **FS-5 fails at 959/960 — one evicted probe decoded at z 5.0214 (frozen bar 5.0, documented leak band; 0/960 ≥ 5.5, retained floor 11.89, diagnostic `diag_fixed1_residue.py`)**. FAIL published per the card's terms — *falsified, not retuned*; any recalibrated refusal bar is a NEW pre-registration by owner ruling → **card R1 (NOW)** | closed with published FAIL; owner ruling R1 pending |
+| **B1** | **AGI_BENCHMARK v1 runs** (spec `AGI_BENCHMARK.md`): the model calibrates ITSELF — five suites, frozen streams, published wrong-0/refusal-economics/**shape-count learning-cost**/unlearning/adversarial axes | unblocked by L3's verdict (published 2026-10-20); may be preceded by owner ruling R1 if a §71 recalibration is ordered | calibration report in results/, no benchmark-score claims (§ honesty) |
 
 ## ▸ LATER — general agency
 
@@ -95,3 +96,22 @@ an owner ruling blocks in NOW with the question stated on the card.
   mid-stream; dual record, never re-graded). Latency 0.072 ms/act
   (published). `experiments/loop2.py`, `results/loop2.json`, ledger
   `goal_gates.LOOP2`.
+  **FIXED-SIZE-1 ✗ FAIL AS MEASURED 2026-10-20** (§70) — the byte
+  problem composed: **8/9 bars pass; FS-5 fails at 959/960.** The
+  accounting claim is now MEASURED: footprint **2,794,031 B constant
+  at all 42 checkpoints, 0 append bytes, 0 new files across 1,920
+  learned + 960 relearned admissions**; retained 960/960, relearn
+  960/960 at 0 bytes, digest-reference **30/30 bit-identical (the
+  erasure never had residue)**, substrate 0 shapes at rest, scans 0,
+  wrong 0, all three mutations exact (1,200 B / residue 4 / 10 files).
+  **The one failure: a seed-3 evicted probe decoded at z = 5.0214
+  after its exact erase — the frozen refusal bar 5.0 sits in the
+  documented leak band (5.5 leaks, 6.5 doesn't); 0/960 ≥ 5.5,
+  retained floor 11.89** (`experiments/diag_fixed1_residue.py`,
+  labelled diagnostic, no bar). P5 MISS (same event); **P8 MISS by a
+  disclosed runner numbering defect** (0-indexed comparison vs the
+  1-indexed frozen text — confidence arrived at the SIXTH wave as
+  written; recorded MISS stands, never re-scored). Dual record: FAIL
+  published, never retuned; **bar ruling parked with the owner as
+  card R1** (G-R2 vehicle). `experiments/fixed1.py`,
+  `results/fixed1.json`, ledger `goal_gates.FIXED1` PASS=false.
