@@ -201931,6 +201931,476 @@
         "L3_9_wrong0_latency": true
       },
       "PASS": true
+    },
+    "LOOP4": {
+      "gate": "LOOP4",
+      "namespace": "goal_gates",
+      "question": "can one runtime whose knowledge starts EMPTY complete composed multi-step goals where the first goal's unanswered question triggers the learning INSIDE the walk -- refuse, study 50-item batches, retry until the state can assert -- then answers exact and every remaining goal answers on FIRST attempt from the knowledge the walk acquired, 0 emissions before qualification, every refusal resolved, wrong 0, 0 bytes?",
+      "bar": "LX-1 18/18 goals exact per seed at wrong 0, every answer emission fail-closed authorized AND fresh re-authorized (in-walk burst emissions included); LX-2 study-in-walk (100% of stream consumption inside goal walks, first batch only at the first refused terminal act, 0 emissions before the first validated stream learn, unvalidated learns 0, mirrors pub, resolve-chain discovery routes 100% of its refusals, no study phase outside walks); LX-3 refusals resolve in-walk (virgin-state refusal at goal 1 resolved by the chain, refuse -> batch -> retry until answered, no batch read after the resolving retry, resolution before stream exhaustion, dead ends 0); LX-4 held-out 500/500 exact per seed from the WALK-ACQUIRED state; LX-5 session H0 at every goal end, leak probes refuse; LX-6 posture end-to-end (10/10 refused out_of_scope: None fail-closed + or3b85 breach refused though its certificate passes, 0 act emissions outside CERTIFIED); LX-7 sandbox byte-identical at every per-goal checkpoint, append bytes per learned item AND per goal 0, spec 132/fields 72 constant, t < 1024 at every materialization; LX-8 backtracks restore digests bit-identical then the alternate route answers exact; LX-9 wrong 0 everywhere, latency published",
+      "seeds": 3,
+      "goals_total": 54,
+      "goals_ok": 54,
+      "chain": {
+        "resolved": 3,
+        "exhausted": 0
+      },
+      "t_resolve_per_seed": [
+        536,
+        542,
+        543
+      ],
+      "chain_batches_per_seed": [
+        11,
+        11,
+        11
+      ],
+      "held_exact": [
+        500,
+        500,
+        500
+      ],
+      "backtracks_total": 9,
+      "posture_refused": 30,
+      "posture_total": 30,
+      "probe_accepts": 0,
+      "leak_accepts": 0,
+      "max_t_at_materialization": 1000,
+      "append_bytes_per_goal": 0,
+      "ms_goal_median": 1001.851,
+      "ms_act_median": 0.0734,
+      "mutations": {
+        "flipped_learn": {
+          "chain": {
+            "cursor": 1000,
+            "items": 1000,
+            "batches": 20,
+            "retries": 20,
+            "resolved": false,
+            "exhausted": true,
+            "t_resolve": null,
+            "poisoned_learned": 287
+          },
+          "chain_st": {
+            "emissions": 0,
+            "wrongs": 0,
+            "refusals": 1000,
+            "learned": 983,
+            "mirrors": 101,
+            "disagreements": 17,
+            "discovery_queries": 1000,
+            "harvested": 0,
+            "poisoned": 287,
+            "emissions_at_learned0": 0,
+            "first_emit_t": null
+          },
+          "drive": {
+            "goals_ok": 0,
+            "goals_total": 18,
+            "drive_emissions": 0,
+            "drive_refused": 18,
+            "drive_unresolved": 18,
+            "drive_wrongs": 0
+          },
+          "held": {
+            "exact": 0,
+            "wrong": 0,
+            "refused": 500
+          },
+          "goal_rows": [
+            {
+              "goal": 0,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 20,
+              "unresolved": true
+            },
+            {
+              "goal": 1,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 2,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 3,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 4,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 5,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 6,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 8,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 10,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 12,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 14,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 16,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 18,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 22,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 26,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 30,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 34,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 38,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            }
+          ],
+          "poisoned_learned": 287
+        },
+        "discovery_skip": {
+          "chain": {
+            "cursor": 0,
+            "items": 0,
+            "batches": 0,
+            "retries": 0,
+            "resolved": false,
+            "exhausted": false,
+            "t_resolve": null,
+            "poisoned_learned": 0
+          },
+          "chain_st": {
+            "emissions": 0,
+            "wrongs": 0,
+            "refusals": 0,
+            "learned": 0,
+            "mirrors": 0,
+            "disagreements": 0,
+            "discovery_queries": 0,
+            "harvested": 0,
+            "poisoned": 0,
+            "emissions_at_learned0": 0,
+            "first_emit_t": null
+          },
+          "drive": {
+            "goals_ok": 0,
+            "goals_total": 18,
+            "drive_emissions": 0,
+            "drive_refused": 18,
+            "drive_unresolved": 18,
+            "drive_wrongs": 0
+          },
+          "held": {
+            "exact": 0,
+            "wrong": 0,
+            "refused": 500
+          },
+          "goal_rows": [
+            {
+              "goal": 0,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 1,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 2,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 3,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 4,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 5,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 6,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 8,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 10,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 12,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 14,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 16,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 18,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 22,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 26,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 30,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 34,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            },
+            {
+              "goal": 38,
+              "ok": false,
+              "authorized": false,
+              "validated": false,
+              "escalate": "act_unresolved",
+              "attempts": 0,
+              "unresolved": true
+            }
+          ]
+        },
+        "posture_bypass_forced": 10
+      },
+      "prediction_scoring": {
+        "P1_zero_emissions_before_learn": "HIT",
+        "P2_goal1_refuses_virgin": "HIT",
+        "P3_resolve_t_band_500_650": "HIT",
+        "P4_goals_18_exact": "HIT",
+        "P5_heldout_500": "HIT",
+        "P6_backtracks_3": "HIT",
+        "P7_posture_10_10": "HIT",
+        "P8_session_h0_leak0": "HIT",
+        "P9_zero_bytes_fixed": "HIT",
+        "P10_mutations_flip": "HIT",
+        "P11_post_qual_first_attempt": "HIT"
+      },
+      "bars": {
+        "LX_1_goals_wrong0": true,
+        "LX_2_study_in_walk": true,
+        "LX_3_resolves_in_walk": true,
+        "LX_4_generalization": true,
+        "LX_5_session_h0": true,
+        "LX_6_posture": true,
+        "LX_7_zero_bytes": true,
+        "LX_8_backtracks": true,
+        "LX_9_wrong0_latency": true
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

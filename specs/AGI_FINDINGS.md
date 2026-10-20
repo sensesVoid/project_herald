@@ -367,12 +367,13 @@ landing).
 end-to-end~~ (LOOP-1, closed 2026-10-19); 2. ~~learning closure
 unmeasured~~ (**LOOP-2 closed it 2026-10-20**: encounter→discover→
 validate→learn→re-encounter→generalize at wrong 0); ~~2b. the
-composed loop LEARNING while driving~~ (**LOOP-3 closed it
-2026-10-20**: one runtime runs think→decide→act→debug→repeat→complete
-on composed goals whose answers it must acquire mid-loop — study
-closure flows into the same certified state the drive spends; 54/54
-goals exact at wrong 0, held-out 1,500/1,500, 0 append bytes, t < 1024
-at every materialization); 3. open-world
+composed loop LEARNING while driving~~ (**LOOP-3 closed the
+composition 2026-10-20; LOOP-4 closed the clean in-flight moment the
+same day**: starting on a VIRGIN arm the walk refuses mid-goal,
+studies the world's cited-snapshot stream THROUGH the walk
+(resolution at the measured qualification point t=536/542/543, read
+only 550 of 1,000 items — "study as needed" is measured behavior),
+then answers all goals exact from the walk-acquired state); 3. open-world
 language beyond the taught lexicon (PROPOSED_THINKER Gap 3 —
 refuse-driven discovery is the growth mechanism, never free
 generation); 4. generalization beyond certified scope at wrong 0
@@ -384,6 +385,14 @@ contains it).
   clean-run drive act-refusals were 0/54; the discovery-resolves-driving
   mechanism is exercised when state breaks (mutation (a): 18/18 drive
   discoveries, poisoned labels → refusals, never wrongs).
+- **Measured finding (LOOP-4):** the qualification point of the act
+  certificate is the SAME point whether knowledge was bought in a study
+  phase (§69/§72: first emissions/oracle state at t = 536/542/543) or
+  in-flight through the walk (§73's resolve: t_resolve = 536/542/543)
+  — one qualification law, confirmed from both sides; the walk reads
+  the world ONLY until it can assert (550/1,000 items), and a poisoned
+  validator holds the refusal open indefinitely (mut: chain consumed
+  the full 1,000-item stream at 20 batches, never resolving).
 
 ## 6. Environment + sqac
 

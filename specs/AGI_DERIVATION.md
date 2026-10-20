@@ -964,3 +964,233 @@ flows into the same certified state the drive phase spends mid-loop;
 goals answered exact from knowledge the loop did not start with. The
 whole loop + learning + byte-neutrality composition is now measured.
 Next board item: **B1 (AGI_BENCHMARK v1)**.
+
+## 73. Pre-registration: LOOP-4 — the walk CONTAINS the study: knowledge acquired IN-FLIGHT
+
+**Status:** FROZEN 2026-10-20, before `experiments/loop4.py` existed.
+Board card L5 (NOW). Owner order 2026-10-20 ("Let's test that before
+benchmark so nothing is left unaddressed"), responding to the §72.10
+disclosure: **LOOP-3's clean run drove at 0 act-refusals** — the act
+certificate is STATE-level (§72.10 measured finding), so after the
+§72 study the state never refuses again and the refuse → discover →
+learn → retry chain never ran mid-drive; the clean learn-while-driving
+moment stayed unexercised (only mutation arm (a) exercised it). LOOP-4
+measures that moment in the clean run by REMOVING the study phase:
+the drive walk starts on a VIRGIN arm and its own refusals trigger
+in-walk learning.
+
+### 73.1 Question
+
+Can one runtime whose knowledge starts EMPTY (t = 0) complete composed
+multi-step goals END TO END where the first goal's unanswered question
+triggers the learning INSIDE the walk — refuse → study (the world's
+cited-snapshot stream, 50-item batches, LOOP-2's per-item discipline) →
+retry, batch by batch, until the state can assert — then answers exact,
+and every remaining goal is answered on its FIRST act attempt from the
+knowledge the walk itself acquired — 0 emissions before the certificate
+qualifies, every refusal resolved, wrong 0 everywhere, and 0 bytes
+appended (no study phase exists as a phase)?
+
+### 73.2 Mechanism (imported, identity-asserted; only the orchestration is new)
+
+- **World + walk:** §72.2 verbatim — `loop1.build_world` DAG (18
+  goals/seed, depths {1,2,4}, one frozen dead edge per depth, 4
+  never-written holes), rows taught with values blanked (the answer
+  lives only in the emission), backtrack by exact erase (S2), session
+  bindings under `loop4:sess:`, session erased to H0 at every goal end,
+  leak probes, posture via `decide_stage.Decider` (act FAIL-CLOSED,
+  think FAIL-OPEN — §8.4), frozen resolver for escalation (68.7
+  carried).
+- **Closure:** LOOP-2's per-item discipline verbatim (imported:
+  `loop2.snapshot`, `loop2.validate`, `x28.WiRULE.update`, self-harvest
+  while t < HARVEST_CAP 1000): each studied item is think → decide/act
+  (checked against truth, emit → harvest) → refuse → 3-source cited
+  snapshot (sha-keyed p = 0.1 flips, mirrors add no voice) → validate
+  majority of DISTINCT payloads → learn validated majority; unvalidated
+  learns 0.
+- **THE delta (no study phase exists):** the drive walk begins on a
+  virgin arm (t = 0). At a refused terminal act the walk enters its
+  RESOLVE CHAIN: read the next 50-item batch of the discovery stream
+  through the closure, then Retry the terminal act; repeat batch by
+  batch. The chain closes when the retry ANSWERS (no further batch is
+  read) and only escalates if the stream is exhausted before the state
+  qualifies. Post-qualification goals (2..18) answer on their first act
+  attempt; every answer still carries the fresh re-authorization.
+- **Barrier law:** 0 emissions before the first validated stream
+  learning (t ≥ E_MIN); the loop must STUDY before it can assert —
+  measured INSIDE the walk at the resolve chain, not in a separate
+  phase. The certificate is state-level (§72.10 finding): once
+  qualified mid-walk it stays qualified; that is why the resolution is
+  exactly once per run and later goals never refuse — this gate
+  measures both.
+- **Decode bars:** §72.2's disclosure carried verbatim (Z_EMIT 5.0 rows
+  + leak probes, LOOP-1 constants; fixed1r's resident-store 6.5 type of
+  probe does not arise at these loads — every refusal-side z published).
+
+### 73.3 Population (frozen, sha-keyed, 3 seeds, FULL — never sampled)
+
+§72.3 verbatim — the SAME world (`loop3.build_population`): per seed
+discovery stream 1,000 items (batches of 50); held-out 500; DAG 18
+goals over 42 nodes with sha-keyed x-vectors disjoint from stream and
+held-out; answer mapping (+1 → word 42, −1 → word 43); posture 5+5;
+never-written probes 10. Smoke: seed 1, all three mutations. Reusing
+the §72 world exactly makes LOOP-3 and LOOP-4 comparable point by
+point.
+
+### 73.4 The loop, one seed
+
+**DRIVE (the only phase; study lives inside it)** — for each goal in
+order: walk the taught rows (hop decode → NTWD margin → session
+binding; hop refusal → backtrack + alternate route), at the terminal
+node the ANSWER emission requires `Decider.act(node_x, raw,
+family="main")` authorized → on refusal enter the resolve chain (batch
+study → retry; the chain's t trajectory published) → answer + fresh
+re-authorization → session erased to H0 → leak probes. After the last
+goal: **CLOSE** — held-out 500 answered from the WALK-ACQUIRED state
+(the §69 decisive bar carried; the knowledge was bought mid-walk, never
+in a study phase); posture suite; never-written probes; world digest
+back to baseline, sandbox byte-identical at every per-goal checkpoint.
+
+### 73.5 Bars — LOOP-4 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **LX-1 goals, wrong 0** | all 18 goals/seed complete with the exact terminal word; every answer emission authorized by the fail-closed act path AND validated by a fresh re-authorization; wrong 0 across every emission in the run (in-walk burst emissions included). |
+| **LX-2 study-in-walk (THE composition)** | 100% of stream consumption happens inside goal walks, initiated by drive-time act-refusals; the first batch is read only at the first refused terminal act; 0 emissions before the first validated stream learning; unvalidated learns 0; mirrors detected and published; the resolve chain's discovery routes 100% of its study-phase refusals. No study phase exists outside walks. |
+| **LX-3 refusals resolve in-walk** | the virgin-state refusal at goal 1's terminal is resolved by the in-walk chain (refuse → batch → retry repeated until answered); refusals-to-answer 100%; the chain reads no batch after its resolving retry; no stream exhaustion (resolution before item 1,000); dead ends 0. |
+| **LX-4 generalization (decisive, §69 carried)** | held-out 500/500 exact per seed from the WALK-ACQUIRED state, wrong 0. |
+| **LX-5 session lifecycle** | digest returns to the empty-clay H0 at EVERY goal end; post-goal leak probes of session addresses refuse (0 accepts). |
+| **LX-6 posture end-to-end (§8.4)** | all 10 out-of-scope act queries/seed refuse `out_of_scope` — family=None fail-closed AND or3b85 breach refused although its certificate passes; 0 act emissions outside CERTIFIED. |
+| **LX-7 zero bytes** | sandbox byte-identical at rest at every per-goal checkpoint and seed end; append bytes per learned item AND per goal 0; WiRULE spec 132 B / fields 72 constant at every materialization; t < 1024 at every materialization. |
+| **LX-8 backtracks** | every backtrack restores the session digest bit-identical to its checkpoint; the alternate route then answers exact; backtrack count 3/seed (the dead-edge family is frozen into the DAG). |
+| **LX-9 wrong 0 everywhere** | drive walk + in-walk burst + close phases; latency published per phase and per goal (no bar). |
+
+### 73.6 Pre-data predictions (predictions ARE bars)
+
+P1 0 emissions before the first validated stream learning · P2 the first
+goal's terminal act refuses at its first attempt in every seed (virgin
+state cause recorded: barrier) · P3 the resolution arrives mid-walk: t at
+the resolving emission ∈ [500, 650] per seed (anchor: barrier 500, the
+§69/§72 measured first-emission t 536–543, ≤ 100 jitter; scored as
+written, MISS recorded as measured) · P4 18/18 goals exact per seed · P5
+held-out 500/500 exact per seed · P6 backtracks 3/seed, bit-identical
+restore, alternate answers exact · P7 posture 10/10 refused per seed ·
+P8 session digest H0 at every goal end, leak probes 0 accepts · P9
+sandbox byte-identical, 0 append bytes, spec 132 constant, t < 1024 at
+every materialization (max published) · P10 all three mutations flip ·
+P11 goals 2–18 emit on their FIRST act attempt (0 post-qualification
+drive refusals per seed — the drive stops refusing once the walk's
+knowledge is enough); latency published (median ms/goal + ms/act, no
+bar).
+
+### 73.7 Gate-running mutations (must flip before verdict)
+
+(a) **flipped learn** (poisoned validator at POISON_P 0.30 everywhere the
+runtime learns in-walk, §69.9 amended shape carried): the resolve chain
+poisons what it validates — the state either never qualifies (all
+retries refuse; the chain reaches stream exhaustion → every goal
+escalates) or qualifies into wrongs; the drive must produce refusals or
+wrongs and held-out must collapse (LX-1/LX-4 flip). Close runs
+harvest=0 in this arm (poisoned state pinned). (b) **discovery-skip**
+(the resolve chain reads nothing): no stream item is ever consumed,
+nothing is learned, qualification never happens — every goal's terminal
+act refuses, 0 emissions anywhere (LX-1/LX-2/LX-3 flip). (c) **posture
+bypass** (§72 (c) carried): authorize out-of-scope emissions directly —
+must produce emissions on refuse-families (LX-6 flips). Smoke runs all
+three; all three gate the verdict.
+
+### 73.8 Will-not-measure
+
+Goal round-robin / deferral scheduling (the chain is sequential;
+multi-deferral is a later card if the owner wants it); foreign-domain
+transfer (X29–X32's scope); latency bars; dictionary-scale breadth (G1);
+open-world comprehension; restart persistence; benchmark comparisons
+(B1's honesty rules govern; B1 is next).
+
+### 73.9 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars LX-1..LX-9, predictions P1..P11, mutations (a)(b)(c); runner `experiments/loop4.py` named and ABSENT (verified by `ls` at freeze); ledger key LOOP4; the §72 world reused verbatim for comparability. | owner order: "Let's test that before benchmark so nothing is left unaddressed" — the §72.10 disclosure's unexercised clean learn-while-driving moment |
+| 2026-10-20 | owner signed off on the frozen section ("Sign off — build and run"); `experiments/loop4.py` build authorized against bars LX-1..LX-9 / P1..P11 verbatim. | owner sign-off, same day; zero data seen — all bars pre-data |
+
+### 73.10 Outcome (2026-10-20)
+
+**LOOP-4 ✓ PASS — the walk CONTAINS the study: knowledge acquired
+IN-FLIGHT, all 9 bars, 11/11 predictions, 3 seeds, 133.9 s
+(`experiments/loop4.py`, `results/loop4.json`, ledger
+`goal_gates.LOOP4`).**
+
+- **LX-1 goals, wrong 0:** 54/54 (3×18) complete with the exact terminal
+  word; every answer emitted by the fail-closed `Decider.act(node_x,
+  raw, family="main")` AND validated by a fresh re-authorization; wrong
+  0 across every emission in the run (54 goal answers ×2 + 0 wrong
+  in-burst emissions).
+- **LX-2 study-in-walk (THE composition): measured clean.** 100% of
+  stream consumption happened inside goal walks, initiated by the
+  drive-time act-refusal — no study phase exists anywhere in the run.
+  0 emissions before the first validated stream learn (P1 barrier =
+  emissions_at_learned0 = 0); unvalidated learns 0; mirrors
+  55/53/46 = 154 published; discovery routed 100% of chain refusals
+  (the chain's 536/542/543+14+8+7 items all went through snapshot →
+  validate → learn or were published as sources-disagree).
+- **LX-3 refusals resolve in-walk: measured clean.** The virgin-state
+  refusal at goal 1's terminal arrived with cause **barrier** on every
+  seed (P2 HIT); the resolve chain (refuse → 50-item batch → retry)
+  consumed exactly **550 items / 11 batches / 11 retries** per seed and
+  closed at the resolving retry — **t_resolve = 536/542/543, inside the
+  frozen [500, 650] band** (P3 HIT — and specifically the same
+  qualification points LOOP-2's studied states landed at: 536/542/543;
+  one measured law confirmed from both sides). No batch was read after
+  the resolving retry; no stream exhaustion (550 < 1,000); dead ends 0.
+- **LX-4 generalization (decisive, §69 carried):** held-out
+  **1,500/1,500 exact** from the WALK-ACQUIRED state — the knowledge was
+  bought mid-walk, never in a study phase.
+- **LX-5 session lifecycle:** digest H0 at every goal end (54/54);
+  leak probes 0 accepts (max leak z 0.0).
+- **LX-6 posture end-to-end:** 30/30 refused `out_of_scope` (15 breach
+  acts with cert_ok TRUE refused — X32's limitation through the loop);
+  0 act emissions outside CERTIFIED.
+- **LX-7 zero bytes:** sandbox byte-identical at every per-goal
+  checkpoint and seed end (0 append bytes, 0 new files); spec 132 B /
+  fields 72 constant; **t < 1024 at every materialization — max 1000**
+  (the close's held self-harvest drove the budget to its cap as in
+  §69).
+- **LX-8 backtracks:** 9/9 (3/seed) restored session digests
+  bit-identical; the alternate route answered exact.
+- **LX-9 wrong 0 everywhere + latency:** 0 wrongs; ms/goal median
+  1001.85, ms/act median 0.0734; per-phase totals published (close
+  125.2, drive 84,501.5 ms — the chain's materializations dominate
+  goal 1).
+
+**Predictions 11/11 HIT** — including P11: goals 2–18 emitted on their
+FIRST act attempt (0 post-qualification refusals per seed; the drive
+stops refusing once the walk's knowledge is enough — measured, not
+assumed).
+
+**Mutations all flip:** (a) **flipped learn** — 287 validated labels
+poisoned → the certificate never recovers → the chain consumed the
+ENTIRE stream (1,000 items / 20 batches / 20 retries) still refusing,
+every goal escalated (exhaustion endpoint, act_unresolved) and held-out
+refused 500/500 with 0 wrongs even poisoned (LX-1/LX-4 flip — with EXACT
+goal rows all recording 20 attempts then resolution exhausted: the
+refusal chain is load-bearing, not decorative); (b) **discovery-skip** —
+the chain read NOTHING (cursor 0), nothing learned, 0 emissions, all 18
+goals refuse (LX-1/LX-2/LX-3 flip); (c) **posture bypass** — 10/10
+refuse-family acts would emit (LX-6 flips).
+
+Disclosures: the burst observed **0 stream-item emissions** — the walk
+reads the world ONLY until it can assert (550 of 1,000 items consumed;
+"study as needed" is now a measured behavior, not a design intent);
+never-written probes 30/30 refused at the 5.0 import bar (max z 4.3527;
+the fixed1r resident-store 6.5 class does not arise — §72.2 disclosure
+carried); escalation endpoint = frozen resolver (68.7 carried); the
+world is §72's verbatim population, so LOOP-3 and LOOP-4 read as the
+same loop with and without a separate study phase.
+
+**MEANING: learning-while-driving is no longer only the state-level
+composition (§72) — the clean run now shows the walk itself acquiring
+what it needs to finish: the virgin arm refuses, studies in-flight,
+crosses the measured qualification point mid-goal, answers, and every
+remaining goal rides the acquired knowledge on the first assertion.**
+Next board item: **B1 (AGI_BENCHMARK v1)**.

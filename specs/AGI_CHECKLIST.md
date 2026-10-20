@@ -21,6 +21,7 @@ an owner ruling blocks in NOW with the question stated on the card.
 
 | # | card | state | done when |
 |---|---|---|---|
+| **L5** | **LOOP-4 pre-registration** (AGI_DERIV §73) — **the walk CONTAINS the study: knowledge acquired IN-FLIGHT**. Responds to LOOP-3's measured disclosure (the clean run drove at 0 act-refusals; the state-level certificate never refuses post-study, so the refuse→discover→learn→retry chain never ran mid-drive). Owner order 2026-10-20: *let's test that before benchmark so nothing is left unaddressed*. The delta: drive starts on a VIRGIN arm (t=0); goal 1's terminal act refuses; the walk's own resolve chain studies 50-item batches of the world's cited-snapshot stream through LOOP-2's per-item discipline, retrying until the state can assert — then answers exact and all remaining goals answer on FIRST attempt from knowledge the walk itself bought. No study phase exists; held-out 500/500 measured from the walk-acquired state; §72 world reused verbatim for comparability. Bars frozen pre-runner (GAP-10): LX-1..LX-9. | **DONE 2026-10-20 ✓ PASS** (owner signed off the frozen §73 same day) — **all 9 bars, 11/11 predictions, 3 seeds, 133.9 s**: the virgin-state refusal at goal 1 arrived with cause barrier on every seed; the in-walk resolve chain consumed exactly **550 items / 11 batches / 11 retries** per seed and closed at the resolving retry — **t_resolve = 536/542/543, inside the frozen [500,650] band and the SAME qualification points §69's studied states landed at** (one measured law confirmed from both sides); **54/54 goals answered exact at wrong 0** (every emission fail-closed authorized AND fresh re-authorized); **no batch read after the resolving retry** — the walk reads only until it can assert (550 of 1,000 items consumed; 0 stream-item emissions during the chain, "study as needed" now a measured behavior); **held-out 1,500/1,500 exact from the WALK-ACQUIRED state** (knowledge bought mid-walk, never in a study phase); session H0 54/54, leak probes 0; posture 30/30 refused (15 breach acts with cert_ok TRUE); **sandbox byte-identical at every per-goal checkpoint, 0 append bytes, t < 1024 at every materialization (max 1000)**; backtracks 9/9 bit-identical → alternate exact; latency 1001.85 ms/goal · 0.0734 ms/act (published). Mutations flip: (a) poisoned 287 validated labels → chain consumed the ENTIRE stream (1,000 items, 20 batches) still refusing → all 18 goals escalated, held 0/500 refused (0 wrongs even poisoned); (b) chain reads nothing (cursor 0) → 0 emissions, all goals refuse; (c) bypass would emit 10/10. `experiments/loop4.py`, `results/loop4.json`, ledger `goal_gates.LOOP4` | closed |
 | **R1** | **FIXED-SIZE-1 refusal-bar ruling (owner)** — L3 landed ✗ FAIL-as-measured on FS-5 (959/960 at frozen z 5.0; the 1 accept scored z = 5.0214; digest-reference exact 30/30 — the ERASURE never had residue; diagnostics: `diag_fixed1_residue.py`, `diag_fixed1_verifyz.py`) | **CLOSED 2026-10-20** — ruled "Order §71 recalibration", §71 frozen + owner-signed-off same day, **FIXED-SIZE-1-R ✓ PASS landed** (9/9 bars, 11/11 predictions, 3 seeds): both records stand — §70 FAIL at 5.0, §71 PASS at 6.5 | closed |
 | **N0** | **ZERO-BYTE-1 — prove the 0-byte wiring before NTWD** (owner order 2026-10-19): WiRULE-clay wiring learns at 0 appended bytes — sandbox byte-snapshots, store-path mutation counterfactual. Pre-registered `AGI_DERIVATION.md` §66 | **DONE 2026-10-19 ✓ PASS** — all 7 bars, 3 seeds, 16.8 s: sandbox byte-identical at rest after every cycle (1→1 files, 0 append bytes across 3,000 learned items), acc@1000 1.0000 wrong 0, mutation arm grew exactly 132×9 B (counter detects growth). `experiments/zb1_zero_byte.py`, `results/zb1_zero_byte.json`, ledger `goal_gates.ZB1` (7/7 predictions HIT) | closed |
 | **N1** | **NTWD-1 pre-registration** (AGI_DERIVATION §67): Next-Token Weighted Decision | **DONE 2026-10-19** — §67 frozen pre-runner, bars + predictions + mutations; N-5 H0 wording clarified pre-run | closed via N2 |
@@ -148,3 +149,27 @@ an owner ruling blocks in NOW with the question stated on the card.
   mutation (a): poisoned 8 labels → drive emissions 0/18, held 0/500
   refused; all three mutations flip. `experiments/loop3.py`,
   `results/loop3.json`, ledger `goal_gates.LOOP3`.
+  **LOOP-4 ✓ PASS 2026-10-20** (§73, owner signed off the frozen section
+  same day) — **the walk CONTAINS the study: knowledge acquired
+  IN-FLIGHT; all 9 bars, 11/11 predictions, 3 seeds, 133.9 s.** The
+  clean learn-while-driving moment §72's composition could not show:
+  drive starts on a VIRGIN arm, goal 1's terminal act refuses with cause
+  barrier, and the walk's own resolve chain studies the world's
+  cited-snapshot stream in 50-item batches — **550 items / 11 batches /
+  11 retries per seed, resolving at t = 536/542/543, exactly the
+  qualification points §69's studied states landed at (one measured law
+  confirmed from both sides)**; the chain then reads nothing further
+  (550 of 1,000 items consumed; 0 in-burst emissions — "study as
+  needed" measured); **54/54 goals exact at wrong 0** with every
+  emission fail-closed authorized AND fresh re-authorized; **held-out
+  1,500/1,500 exact from the WALK-ACQUIRED state**; session H0 54/54
+  with leak probes 0; posture 30/30 (15 breach acts with cert_ok TRUE
+  refused); sandbox byte-identical at every per-goal checkpoint, 0
+  append bytes, t < 1024 at every materialization (max 1000); backtracks
+  9/9 bit-identical → alternate exact; latency 1001.85 ms/goal ·
+  0.0734 ms/act (published). Mutations flip: poisoned 287 labels → the
+  chain consumed the ENTIRE stream still refusing (all 18 goals
+  escalated, held 0/500 refused); discovery-skip (cursor 0) → 0
+  emissions, all goals refuse; posture bypass would emit 10/10.
+  `experiments/loop4.py`, `results/loop4.json`, ledger
+  `goal_gates.LOOP4`.
