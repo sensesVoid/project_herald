@@ -366,12 +366,24 @@ landing).
 | learning | WiRULE counters — gradient-free, per-sample update, 132 B, mutation-proof | X28/X31 |**The named AGI gaps (updated 2026-10-20):** 1. ~~no loop driver
 end-to-end~~ (LOOP-1, closed 2026-10-19); 2. ~~learning closure
 unmeasured~~ (**LOOP-2 closed it 2026-10-20**: encounter→discover→
-validate→learn→re-encounter→generalize at wrong 0); 3. open-world
+validate→learn→re-encounter→generalize at wrong 0); ~~2b. the
+composed loop LEARNING while driving~~ (**LOOP-3 closed it
+2026-10-20**: one runtime runs think→decide→act→debug→repeat→complete
+on composed goals whose answers it must acquire mid-loop — study
+closure flows into the same certified state the drive spends; 54/54
+goals exact at wrong 0, held-out 1,500/1,500, 0 append bytes, t < 1024
+at every materialization); 3. open-world
 language beyond the taught lexicon (PROPOSED_THINKER Gap 3 —
 refuse-driven discovery is the growth mechanism, never free
 generation); 4. generalization beyond certified scope at wrong 0
 (X29–X32 bracketed the certificate boundary; fail-safe refusal
 contains it).
+- **Measured finding (LOOP-3):** the act certificate is STATE-level —
+  barrier/E_LIT/SEP/coverage all read `raw`, x enters only at the rule
+  match — so post-study the drive phase stays on one certified state:
+  clean-run drive act-refusals were 0/54; the discovery-resolves-driving
+  mechanism is exercised when state breaks (mutation (a): 18/18 drive
+  discoveries, poisoned labels → refusals, never wrongs).
 
 ## 6. Environment + sqac
 

@@ -201810,6 +201810,127 @@
         "FS_9_counter_fails": true
       },
       "PASS": true
+    },
+    "LOOP3": {
+      "gate": "LOOP3",
+      "namespace": "goal_gates",
+      "question": "can one runtime run the loop on composed goals whose ANSWERS it must acquire mid-loop -- refuse, discover, validate, learn at 0 appended bytes, then use the fresh knowledge to complete multi-step goals at wrong 0 -- with the session erased to H0 at every goal end, posture enforced end-to-end, and zero bytes appended?",
+      "bar": "L3-1 18/18 goals exact per seed at wrong 0, every answer emission fail-closed authorized AND fresh re-authorized; L3-2 study-before-assertion (0 emissions before the first validated stream learn, unvalidated learns 0, mirrors pub, discovery routes 100% of study refusals); L3-3 learning resolves driving (every drive act-refusal discovers -> validates -> learns -> retries and RESOLVES, dead ends 0); L3-4 held-out 500/500 exact per seed from the mid-loop-learned state (decisive, 69 carried); L3-5 session digest H0 at every goal end, leak probes refuse; L3-6 posture end-to-end (10/10 refused out_of_scope: family=None fail-closed AND or3b85 breach refused though its certificate passes, 0 act emissions outside CERTIFIED); L3-7 sandbox byte-identical, append bytes per learned item AND per goal 0, spec 132/fields 72 constant, t < 1024 at every materialization; L3-8 backtracks restore the session digest bit-identical then the alternate route answers exact; L3-9 wrong 0 everywhere, latency published",
+      "seeds": 3,
+      "goals_total": 54,
+      "goals_ok": 54,
+      "learned_mean": 540.3,
+      "sources_disagree_total": 29,
+      "held_per_seed": 500,
+      "held_exact": [
+        500,
+        500,
+        500
+      ],
+      "backtracks_total": 9,
+      "drive_resolution": {
+        "refused": 0,
+        "resolved": 0,
+        "unresolved": 0
+      },
+      "posture_refused": 30,
+      "posture_total": 30,
+      "probe_accepts": 0,
+      "leak_accepts": 0,
+      "max_t_at_materialization": 1000,
+      "append_bytes_per_goal": 0,
+      "ms_goal_median": 961.93,
+      "ms_act_median": 0.0714,
+      "mutations": {
+        "flipped_learn": {
+          "study": {
+            "emissions": 0,
+            "wrongs": 0,
+            "refusals": 1000,
+            "learned": 983,
+            "mirrors": 101,
+            "emissions_at_learned0": 0,
+            "first_emit_k": null,
+            "causes": {
+              "sources_disagree": 17
+            },
+            "unvalidated_learned": 0,
+            "discovery_queries": 1000,
+            "harvested": 0,
+            "poisoned": 287
+          },
+          "drive": {
+            "goals_answerable": 0,
+            "goals_total": 18,
+            "drive_emissions": 0,
+            "drive_refused": 18,
+            "drive_discovered": 18,
+            "drive_unresolved": 18,
+            "drive_wrongs": 0,
+            "discovery_queries": 18,
+            "mirrors": 5,
+            "drive_learned": 16,
+            "poisoned": 8,
+            "disagreements": 2
+          },
+          "held": {
+            "exact": 0,
+            "wrong": 0,
+            "refused": 500
+          },
+          "wrongs_total": 0,
+          "poisoned_learned": 8
+        },
+        "discovery_skip": {
+          "study": {},
+          "drive": {
+            "goals_answerable": 0,
+            "goals_total": 18,
+            "drive_emissions": 0,
+            "drive_refused": 18,
+            "drive_discovered": 0,
+            "drive_unresolved": 18,
+            "drive_wrongs": 0,
+            "discovery_queries": 0,
+            "mirrors": 0,
+            "drive_learned": 0,
+            "poisoned": 0,
+            "disagreements": 0
+          },
+          "held": {
+            "exact": 0,
+            "wrong": 0,
+            "refused": 500
+          },
+          "wrongs_total": 0,
+          "study_driven": 0
+        },
+        "posture_bypass_forced": 10
+      },
+      "prediction_scoring": {
+        "P1_zero_emissions_before_learn": "HIT",
+        "P2_closure_reproduces_69": "MISS",
+        "P3_first_drive_t_ge_500": "HIT",
+        "P4_goals_18_exact": "HIT",
+        "P5_heldout_500": "HIT",
+        "P6_backtracks_3": "HIT",
+        "P7_posture_10_10": "HIT",
+        "P8_session_h0_leak0": "HIT",
+        "P9_zero_bytes_fixed": "HIT",
+        "P10_mutations_flip_latency": "HIT"
+      },
+      "bars": {
+        "L3_1_goals_wrong0": true,
+        "L3_2_study_barrier": true,
+        "L3_3_learning_resolves": true,
+        "L3_4_generalization": true,
+        "L3_5_session_h0": true,
+        "L3_6_posture": true,
+        "L3_7_zero_bytes": true,
+        "L3_8_backtracks": true,
+        "L3_9_wrong0_latency": true
+      },
+      "PASS": true
     }
   },
   "headline_z_bar": 6.5,

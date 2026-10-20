@@ -889,3 +889,78 @@ as knowledge (it is frozen environment, disclosed in 72.2).
 | date | change | why |
 |---|---|---|
 | 2026-10-20 | section frozen; bars L3-1..L3-9, predictions P1..P10, mutations (a)(b)(c); runner `experiments/loop3.py` named and absent (verified by `ls` at freeze); ledger key LOOP3. | owner order: "proceed with the next gate … the next loop gate (LOOP-1 driver integration)" — the unmeasured composition is learning WHILE driving; sequenced ahead of B1 by the same ruling |
+| 2026-10-20 | owner signed off on the frozen section (chooser confirmed: "Sign off — build and run"); `experiments/loop3.py` build authorized against bars L3-1..L3-9 / P1..P10 verbatim. Runner design notes (no bar text changed): drive-phase terminal acts call `Decider.act(node_x, raw, family="main")` per 72.2; drive discovery snapshots use a disjoint sha index space (base 1,048,576) so drive discoveries never collide with the study stream's indices; terminal answer checked against `ANSWER_WORD` (+1 → word 42, −1 → word 43) per 72.3's frozen mapping. | owner sign-off, same day as freeze; zero data seen — all bars pre-data |
+
+### 72.10 Outcome (2026-10-20)
+
+**LOOP-3 ✓ PASS — the driver integrated: the loop LEARNS while driving,
+all 9 bars, 9/10 predictions, 3 seeds, 123.5 s
+(`experiments/loop3.py`, `results/loop3.json`, ledger
+`goal_gates.LOOP3`).**
+
+- **L3-1 goals, wrong 0:** 54/54 (3×18) complete with the exact terminal
+  word; every answer emitted by the fail-closed `Decider.act(node_x, raw,
+  family="main")` at the terminal node AND validated by a fresh
+  re-authorization (fresh re-materialization + re-act); wrong 0 across
+  every emission in the run (study + drive + close: 3,300 emissions).
+- **L3-2 study before assertion:** barrier honors — emissions at t=0: 0;
+  first stream emission at t = 536/542/543 exactly; unvalidated learns 0;
+  mirrors 55/53/46 = 154 published (no voice); discovery routed 100% of
+  study refusals (550/550 per seed).
+- **L3-3 learning resolves driving:** measured **0 drive act-refusals →
+  0 unresolved, dead ends 0** — the clean run's drive stayed on one
+  certified state (the certificate is state-level: barrier/E_LIT/SEP/
+  coverage all read (`raw`), x enters only at the rule match; 72.2's
+  conditional bar is satisfied at 0 refusals). The discovery-resolves
+  mechanism is exercised in mutation arm (a): 18/18 drive discoveries
+  there (see below).
+- **L3-4 generalization (decisive, §69 carried):** held-out
+  **1,500/1,500 exact** from the mid-loop-learned state, wrong 0.
+- **L3-5 session lifecycle:** digest H0 at every goal end (54/54);
+  per-goal leak probes 0 accepts (max leak z 0.0).
+- **L3-6 posture end-to-end:** 30/30 refused `out_of_scope` (15 breach
+  acts with cert_ok TRUE — certificate passes yet scope refuses; X32's
+  limitation enforced through the whole loop); 0 act emissions outside
+  CERTIFIED.
+- **L3-7 zero bytes + fixed-size carried:** sandbox byte-identical at
+  every per-goal checkpoint and seed end (0 append bytes per learned
+  item AND per goal, 0 new files); WiRULE spec 132 B / fields 72
+  constant; **t < 1024 at every materialization — max observed 1000**.
+- **L3-8 backtracks:** 9/9 (3/seed, the frozen dead-edge family) restored
+  the session digest bit-identical to their checkpoints; the alternate
+  route then answered exact (54/54 includes all 9 alternate completions).
+- **L3-9 wrong 0 everywhere + latency:** 0 wrongs; ms/goal median
+  961.93, ms/act median 0.0714; per-phase totals published (study 125.1,
+  close 121.4, drive 52,651.3 ms — dominated by per-goal materializations).
+
+**Predictions 9/10 HIT; P2 MISS recorded as measured** — validated
+learns 536/542/543 vs the frozen [900, 990] band (the same band §69's P3
+missed pre-outcome; confident emissions retire discovery mid-stream at
+first_emit_k = the learned count itself). Dual record: the frozen
+prediction stands MISS; no re-grade. sources-disagree per seed
+14/8/7 ∈ [10, 100] on the band's other half.
+
+**Mutations all flip:** (a) **flipped learn** — poisoned 8 validated
+labels → the certificate breaks at state level → drive emissions 0/18
+(18 drive discoveries ran; 16 learned, 8 poisoned, 2 sources-disagree)
+and held-out refuses 500/500 (0 wrongs even poisoned — L3-1/L3-4 flip);
+(b) **discovery-skip** — study learned 0, barrier never crosses, drive
+emissions 0/18, every goal refuses (L3-1/L3-2 flip); (c) **posture
+bypass** — 10/10 refuse-family acts would emit if authorized directly
+(L3-6 flips).
+
+Disclosures: drive navigation rows are taught environment (values
+blanked — the answer lives only in the emission); drive discovery
+snapshots use a disjoint sha index space (base 1,048,576); never-written
+probes at rest 30/30 refused, max z 4.5339 (< the 5.0 import bar; the
+fixed1r resident-store 6.5 class does not arise at these loads —
+§72.2's decode-bar disclosure carried verbatim); escalation endpoint =
+frozen resolver, no live human in-gate (68.7 carried).
+
+**MEANING: think → decide → act → debug → repeat → complete is a
+runtime that ACQUIRES the knowledge it drives on** — the study phase's
+closure (refuse → discover → validate → learn at 0 appended bytes)
+flows into the same certified state the drive phase spends mid-loop;
+goals answered exact from knowledge the loop did not start with. The
+whole loop + learning + byte-neutrality composition is now measured.
+Next board item: **B1 (AGI_BENCHMARK v1)**.

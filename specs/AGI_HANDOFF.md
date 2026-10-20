@@ -1,4 +1,4 @@
-# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-20)
+# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-20, post-LOOP-3)
 
 Project: **an AGI that doesn't consume bytes to learn — shapes represent
 knowledge, and the decision-solution loop runs end to end.**
@@ -12,8 +12,9 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
 ## 1. Retrieval procedure (in order)
 
 1. Read `specs/AGI_CHECKLIST.md` — the source of truth. Pick up the
-   top card of NOW (currently **L4: LOOP-3 pre-registration**, §72 —
-   awaiting owner sign-off; `experiments/loop3.py` named and ABSENT).
+   top card of NEXT (currently **B1: AGI_BENCHMARK v1** — now top after
+   LOOP-3 landed; owner's sequencing ruling 2026-10-20 put LOOP-3 first,
+   and LOOP-3 ✓ PASSED same day).
 2. Read `specs/AGI_FINDINGS.md` — every load-bearing law, number and
    ruling. If a fact is not there and not in sqac, it is unestablished.
 3. Read this file top to bottom.
@@ -43,30 +44,27 @@ results/          results.json (ledger) + per-gate artifacts
 
 ## 3. The next task delegations (in order)
 
-1. **L4 — LOOP-3, owner sign-off then build.** §72 is FROZEN (2026-10-20,
-   before `experiments/loop3.py` existed). The gate: LOOP-1's driver
-   runtime composed with LOOP-2's learning closure — the loop LEARNS
-   while driving (refuse → discover → validate → learn at 0 appended
-   bytes, then uses the fresh knowledge to complete composed multi-step
-   goals). Bars L3-1..L3-9, predictions P1..P10, mutations (a) flipped
-   learn (b) discovery-skip (c) posture bypass — all frozen in §72.
-   **Deliverable: owner sign-off, then `experiments/loop3.py` built
-   against the frozen bars, smoke (3 mutations flip), 3-seed run,
-   landing order ledger `goal_gates.LOOP3` → tick → sqac teach →
-   footer-free commit.** Owner ruled this gate runs before B1.
-2. **B1 — AGI_BENCHMARK v1** (spec `AGI_BENCHMARK.md`) — five suites,
-   frozen streams, calibration-only (no benchmark-score claims).
-   Sequenced AFTER LOOP-3 by the 2026-10-20 owner ruling.
-3. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1–G5 —
+1. **B1 — AGI_BENCHMARK v1** (spec `AGI_BENCHMARK.md`) — five suites,
+   frozen streams, calibration-only (no benchmark-score claims). Owner
+   ruled LOOP-3 before B1; **LOOP-3 ✓ landed 2026-10-20**, so B1 is
+   unblocked. Bars freeze before the runner exists (GAP-10); keep the B1
+   honesty rules on benchmark-score claims when writing its
+   pre-registration.
+2. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1–G5 —
    open-world comprehension, domain test beds, raw-corpus learning,
    Rust runtime, old-benchmark reconciliation. Not in scope until the
-   loop + benchmark land.
+   benchmark lands.
 
 Landed since the first handoff (context, not tasks): ZB1 · NTWD-1 ·
 LOOP-1 · LOOP-2 · FIXED-SIZE-1 (§70) FAILED AS MEASURED on FS-5
 (refusal bar 5.0 in the leak band) · FIXED-SIZE-1-R (§71) PASSED at
-the recalibrated headline 6.5 — both records stand (dual record, law 5).
-The byte-neutral fixed-size claim is now MEASURED end-to-end.
+the recalibrated headline 6.5 — both records stand (dual record, law 5)
+· **LOOP-3 (§72) ✓ PASSED the same day — the loop LEARNS WHILE DRIVING
+(54/54 goals exact at wrong 0 from the mid-loop-learned state,
+held-out 1,500/1,500, 0 append bytes, t < 1024 at every
+materialization; predictions 9/10 with P2 MISS recorded as measured).
+The byte-neutral fixed-size claim and the learned-while-driving loop
+are both MEASURED end-to-end.**
 
 ## 4. Rules of engagement (restated; full set in FINDINGS §1)
 
