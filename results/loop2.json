@@ -1,0 +1,746 @@
+{
+ "gate": "LOOP2",
+ "namespace": "goal_gates",
+ "question": "can the loop close learning -- refuse, discover, validate, learn at 0 bytes, re-encounter exact including sources-disagree items, and generalize held-out at wrong 0?",
+ "bar": "L2-1 encounter wrong 0, 0 emissions before first validated learn; L2-2 discovery discipline (validated majorities only, unvalidated learns 0, mirrors published); L2-3 re-encounter 1000/1000 exact incl. every sources-disagree item; L2-4 held-out 500/500 exact (THE decisive bar); L2-5 posture 20/20 refused out_of_scope; L2-6 sandbox byte-identical, 0 append bytes, spec 132 constant, digest H0; L2-7 wrong 0 everywhere; L2-8 every refusal resolves, dead ends 0",
+ "spec": "specs/AGI_DERIVATION.md section 69 (frozen 2026-10-20 before this runner existed)",
+ "date": "2026-10-20",
+ "design": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "stream": 1000,
+  "batch": 50,
+  "batches": 20,
+  "held": 500,
+  "posture": 60,
+  "source_flip_p": "1/10 sha-keyed",
+  "mirror_rate": "1/10",
+  "harvest_cap": 1000,
+  "mutations": {
+   "flipped_learn": {
+    "poisoned_learned": 287,
+    "held_exact": 0,
+    "held_wrong": 0,
+    "held_refused": 500
+   },
+   "discovery_skip": {
+    "reenc_refused": 1000
+   },
+   "posture_bypass_forced": 60
+  }
+ },
+ "bars": {
+  "L2_1_encounter_wrong0": true,
+  "L2_2_discovery": true,
+  "L2_3_reencounter": true,
+  "L2_4_generalization": true,
+  "L2_5_posture": true,
+  "L2_6_zero_bytes": true,
+  "L2_7_wrong0": true,
+  "L2_8_resolution": true
+ },
+ "prediction_scoring": {
+  "P1_zero_emissions_before_learn": "HIT",
+  "P2_first_emit_k_in_500_1000": "HIT",
+  "P3_learned_900_990_disagree_10_100": "MISS",
+  "P4_reencounter_1000": "HIT",
+  "P5_heldout_500": "HIT",
+  "P6_zero_bytes_spec_digest": "HIT",
+  "P7_mutations_flip": "HIT",
+  "P8_wrong0": "HIT",
+  "P9_latency_published": "HIT"
+ },
+ "seeds_rows": [
+  {
+   "seed": 1,
+   "stream": 1000,
+   "held": 500,
+   "refused_items": 14,
+   "refused_resolved": 14,
+   "reenc_exact": 1000,
+   "held_exact": 500
+  },
+  {
+   "seed": 2,
+   "stream": 1000,
+   "held": 500,
+   "refused_items": 8,
+   "refused_resolved": 8,
+   "reenc_exact": 1000,
+   "held_exact": 500
+  },
+  {
+   "seed": 3,
+   "stream": 1000,
+   "held": 500,
+   "refused_items": 7,
+   "refused_resolved": 7,
+   "reenc_exact": 1000,
+   "held_exact": 500
+  }
+ ],
+ "encounter": [
+  {
+   "emissions": 450,
+   "wrongs": 0,
+   "refusals": 550,
+   "learned": 536,
+   "mirrors": 55,
+   "emissions_at_learned0": 0,
+   "first_emit_k": 536,
+   "causes": {
+    "sources_disagree": 14
+   },
+   "unvalidated_learned": 0,
+   "discovery_queries": 550,
+   "harvested": 450,
+   "poisoned": 0
+  },
+  {
+   "emissions": 450,
+   "wrongs": 0,
+   "refusals": 550,
+   "learned": 542,
+   "mirrors": 53,
+   "emissions_at_learned0": 0,
+   "first_emit_k": 542,
+   "causes": {
+    "sources_disagree": 8
+   },
+   "unvalidated_learned": 0,
+   "discovery_queries": 550,
+   "harvested": 450,
+   "poisoned": 0
+  },
+  {
+   "emissions": 450,
+   "wrongs": 0,
+   "refusals": 550,
+   "learned": 543,
+   "mirrors": 46,
+   "emissions_at_learned0": 0,
+   "first_emit_k": 543,
+   "causes": {
+    "sources_disagree": 7
+   },
+   "unvalidated_learned": 0,
+   "discovery_queries": 550,
+   "harvested": 450,
+   "poisoned": 0
+  }
+ ],
+ "reencounter": [
+  {
+   "exact": 1000,
+   "wrong": 0,
+   "refused": 0,
+   "causes": {},
+   "rt_exact": true,
+   "harvested": 14
+  },
+  {
+   "exact": 1000,
+   "wrong": 0,
+   "refused": 0,
+   "causes": {},
+   "rt_exact": true,
+   "harvested": 8
+  },
+  {
+   "exact": 1000,
+   "wrong": 0,
+   "refused": 0,
+   "causes": {},
+   "rt_exact": true,
+   "harvested": 7
+  }
+ ],
+ "heldout": [
+  {
+   "exact": 500,
+   "wrong": 0,
+   "refused": 0,
+   "causes": {},
+   "rt_exact": true,
+   "harvested": 0
+  },
+  {
+   "exact": 500,
+   "wrong": 0,
+   "refused": 0,
+   "causes": {},
+   "rt_exact": true,
+   "harvested": 0
+  },
+  {
+   "exact": 500,
+   "wrong": 0,
+   "refused": 0,
+   "causes": {},
+   "rt_exact": true,
+   "harvested": 0
+  }
+ ],
+ "refused_items": [
+  {
+   "seed": 1,
+   "i": 109,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 136,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 151,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 152,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 189,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 283,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 289,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 298,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 302,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 311,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 348,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 487,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 526,
+   "resolved": true
+  },
+  {
+   "seed": 1,
+   "i": 542,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 44,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 103,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 136,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 150,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 170,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 238,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 315,
+   "resolved": true
+  },
+  {
+   "seed": 2,
+   "i": 540,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 40,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 73,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 140,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 168,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 284,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 300,
+   "resolved": true
+  },
+  {
+   "seed": 3,
+   "i": 508,
+   "resolved": true
+  }
+ ],
+ "posture": [
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 1,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 2,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": null,
+   "refused": true,
+   "cause": "out_of_scope"
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  },
+  {
+   "seed": 3,
+   "family": "or3b85",
+   "refused": true,
+   "cause": "out_of_scope",
+   "cert_ok": true
+  }
+ ],
+ "learned_total": 1621,
+ "disagree_total": 29,
+ "wrongs_total": 0,
+ "mirrors_total": 154,
+ "unvalidated_learned": 0,
+ "harvested_total": 1379,
+ "harvest_cap_disclosure": "self-harvest budgeted at t < 1000 (write-path value range, 69.9 amendment)",
+ "resolved": 29,
+ "append_bytes_per_learned_item": 0,
+ "ms_per_act_median": 0.0721,
+ "ms_phases": {
+  "encounter": 138.9,
+  "reencounter": 245.7,
+  "heldout": 129.9
+ },
+ "PASS": true,
+ "elapsed_s": 55.7,
+ "env": {
+  "python": "3.11.9"
+ }
+}

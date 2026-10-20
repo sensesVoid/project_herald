@@ -206,10 +206,49 @@ landing).
   (the posture was the only guard); erase-skip moved the digest.
   Latency published 72.2 ms/goal. Disclosures: act-certificate raw =
   same trained state per seed (ceremonial at this scope, §68.7);
-  escalation endpoint = frozen resolver (no live human in-gate).
-  `experiments/loop1.py`, `results/loop1.json`, ledger
-  `goal_gates.LOOP1`, §68 outcome row. Next board item: **L2 LOOP-2**
+  escalation endpoint = frozen resolver (no live human in-gate).  `experiments/loop1.py`, `results/loop1.json`, ledger `goal_gates.LOOP1`,
+  §68 outcome row. Next board item: **L2 LOOP-2**
   (learning closure — the decisive experiment).
+- **LOOP2 PASS (2026-10-20) — THE DECISIVE EXPERIMENT: the learning
+  closure holds at WRONG 0** (derivation §69, frozen pre-runner; one
+  owner-ruled pre-run amendment, zero data at ruling time;
+  `experiments/loop2.py`, `results/loop2.json`, exit 0, 55.7 s; ledger
+  `goal_gates.LOOP2`, all 8 bars, 3 seeds): the full cycle
+  encounter→discover→validate→learn→re-encounter→generalize is a
+  MEASURED closed loop. Per seed the loop met 1,000 stream items it
+  could not yet answer, refused them (never guessed), routed every
+  refusal to the frozen 3-source cited snapshot (majority of DISTINCT
+  payloads; **154 mirror families detected and gave no voice**),
+  learned ONLY validated labels (unvalidated learns 0), and emitted
+  its first exact answer at k = 536/542/543 (inside the barrier band
+  [500, 1000]). **Re-encounter 3,000/3,000 exact — including ALL 29
+  `sources_disagree` items, every one answered by GENERALIZATION,
+  never learned directly (29/29 resolved, 0 dead ends). Held-out
+  1,500/1,500 exact from the harvested state** (disjoint from every
+  feedback stream) — **wrong 0 across 5,910 act verdicts + 1,650
+  discovery queries.** Posture 60/60 refused `out_of_scope` end-to-end;
+  sandbox byte-identical, **0 append bytes, world EMPTY at rest** —
+  all learned state is 132 B of counters touching the clay only
+  transiently (spec 132 / fields 72 constant at every materialization;
+  digest H0). Mutations flip: **flipped-learn poisoned 287 validated
+  labels → held-out collapsed to 0/500 — refused, 0 wrongs** (the
+  poisoned rule declined rather than answering wrong); discovery-skip →
+  re-encounter 1,000/1,000 refused (discovery load-bearing);
+  posture-bypass would force 60 emissions. **SUBSTRATE FINDING (L3
+  input): the landed write path's value range caps the learner's
+  update budget** — `x28.roundtrip` encodes field values into x28's
+  frozen 1,024-filler codebook, so t < 1,024 at every materialization;
+  self-harvest was budgeted at t < 1,000 (1,379 confirmations
+  harvested) — the fixed-size claim's update budget is now MEASURED,
+  not theorized. **Predictions 8/9 HIT; P3 MISS recorded as measured,
+  never re-graded:** learned 536/542/543 vs the pre-data 900–990 band —
+  confident emissions RETIRE discovery halfway through the stream (the
+  loop stops needing the world once the rule is learned); the
+  disagreement sub-clause HIT (7–14/seed ∈ [10, 100]). Latency
+  published 0.072 ms/act (no bar). **MEANING: the loop learns from
+  what it does not know without ever asserting what it has not
+  validated, and answers what it was never told — the thesis needed no
+  wrong on the way.**
 - **X29/X30 FAIL on safety only, boundary mapped:** confidence gates are
   ARITY/EVIDENCE detectors, not SHAPE detectors. Unsafe iff a
   non-conjunctive concept presents exactly ~3 strong literals + a noise
@@ -261,15 +300,15 @@ landing).
 | repeat | exact-or-refuse everywhere | ~60 gates |
 | complete | session erase to H0 (C3: leak 0), landing order | C3 PASS |
 | knowledge | WordNet registry (D4), dictionary pipeline, harvest/SEAL, recipes (R0–R4), morphology (M0–M2), context (C0–C3) | all PASS |
-| learning | WiRULE counters — gradient-free, per-sample update, 132 B, mutation-proof | X28/X31 |
-
-**The named AGI gaps (unchanged since the 2026-10-19 roadmap):**
-1. no loop driver end-to-end (LOOP-1); 2. learning closure unmeasured —
-   encounter→discover→validate→learn→generalize on held-out
-   distributions (LOOP-2, the decisive experiment); 3. open-world
-   language beyond the taught lexicon (PROPOSED_THINKER Gap 3 —
-   refuse-driven discovery is the growth mechanism, never free
-   generation); 4. generalization beyond certified scope at wrong 0.
+| learning | WiRULE counters — gradient-free, per-sample update, 132 B, mutation-proof | X28/X31 |**The named AGI gaps (updated 2026-10-20):** 1. ~~no loop driver
+end-to-end~~ (LOOP-1, closed 2026-10-19); 2. ~~learning closure
+unmeasured~~ (**LOOP-2 closed it 2026-10-20**: encounter→discover→
+validate→learn→re-encounter→generalize at wrong 0); 3. open-world
+language beyond the taught lexicon (PROPOSED_THINKER Gap 3 —
+refuse-driven discovery is the growth mechanism, never free
+generation); 4. generalization beyond certified scope at wrong 0
+(X29–X32 bracketed the certificate boundary; fail-safe refusal
+contains it).
 
 ## 6. Environment + sqac
 

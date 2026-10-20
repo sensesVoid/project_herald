@@ -29,9 +29,8 @@ an owner ruling blocks in NOW with the question stated on the card.
 
 | # | card | state | done when |
 |---|---|---|---|
-| **L2** | **LOOP-2 pre-registration + runner — THE decisive experiment**: learning closure. Full cycle encounter→discover (X18 retrieve-and-cite / discovery-on-refusal)→validate→learn (WiRULE update + harvest, 0 bytes at rest)→re-encounter→**generalize on held-out distributions** at wrong 0. Falsifies the thesis if generalization requires wrongs on the way | **unblocked 2026-10-19 (L1 done) — next task** | gate landed; result published whatever it says |
 | **L3** | **FIXED-SIZE-1 pre-registration + runner — the byte problem, composed** (mechanism ruling, owner 2026-10-19: *WiRULE learns to IDENTIFY the right shape — fixed-size counter state; the clay REMEMBERS HOW TO BECOME the shape — seeded regeneration; learning appends 0 bytes at EVERY layer; only the whole system has a byte size*). The claim no single gate has ever measured: **the WHOLE system learns continuously and total disk footprint NEVER increases — byte-neutral BY CONSTRUCTION, not by eviction budget.** The bar is structural: **no append path may exist for a learned item** (names/signatures derived from generators per D4 — 0 stored address strings; WiRULE state fixed per rule; clay recipes regenerated, never stored expanded). The X17-5 12 B/item registry figure is a **design target to ELIMINATE, not a budget to accommodate**; eviction (A5-exact) exists for capacity churn, never to pay for growth. Frozen disk budget (clay + registry + vocabulary + signatures); learn→evict→relearn stream; bars: append-bytes per learned item **0**; max footprint over the whole run ≤ frozen budget AND non-increasing; retained recall exact after every eviction wave; evicted items 0-residue refuse; substrate shapes at rest 0; wrong 0. Per-component evidence exists (D4-2 flat 8.125 B/entry, X17-2 zero clay bytes, X19 63/64 window) — this gate measures the composition, which is the actual AGI claim | **unblocked 2026-10-19 (N2 done; mechanism landed)** | ledger `goal_gates.FIXED1`; result published whatever it says — a FAIL means the fixed-size claim is falsified, not retuned |
-| **B1** | **AGI_BENCHMARK v1 runs** (spec `AGI_BENCHMARK.md`): the model calibrates ITSELF — five suites, frozen streams, published wrong-0/refusal-economics/**shape-count learning-cost**/unlearning/adversarial axes | blocked by L2 and L3 | calibration report in results/, no benchmark-score claims (§ honesty) |
+| **B1** | **AGI_BENCHMARK v1 runs** (spec `AGI_BENCHMARK.md`): the model calibrates ITSELF — five suites, frozen streams, published wrong-0/refusal-economics/**shape-count learning-cost**/unlearning/adversarial axes | blocked by L3 only (L2 landed 2026-10-20) | calibration report in results/, no benchmark-score claims (§ honesty) |
 
 ## ▸ LATER — general agency
 
@@ -80,3 +79,19 @@ an owner ruling blocks in NOW with the question stated on the card.
   ends), session H0 + leak probes refuse, 30/30 out-of-scope refused
   (posture end-to-end), 0 ns violations, **0 append bytes per goal**,
   both mutations flip; ledger `goal_gates.LOOP1`, 8/8 predictions HIT.
+  **LOOP-2 ✓ PASS 2026-10-20** (§69, owner-ruled pre-run amendment on
+  the write-path update budget) — **THE decisive experiment: learning
+  closure at wrong 0.** encounter→discover (3-source cited snapshot;
+  154 mirror families gave no voice)→validate→learn (WiRULE +
+  self-harvest, **0 append bytes, world empty at rest**)→re-encounter
+  **3,000/3,000 exact including all 29 sources-disagree items answered
+  by generalization**→held-out **1,500/1,500 exact** from the harvested
+  state; wrong 0 across 5,910 act verdicts + 1,650 discovery queries;
+  posture 60/60 refused; flipped-learn poisoned 287 labels → held-out
+  refused 500/500 (poison refused, never wrong); discovery-skip →
+  re-encounter collapsed to refusals (load-bearing); predictions 8/9
+  HIT with **P3 MISS recorded as measured** (learned 536/542/543 vs
+  the 900–990 pre-data band — confident emissions RETIRE discovery
+  mid-stream; dual record, never re-graded). Latency 0.072 ms/act
+  (published). `experiments/loop2.py`, `results/loop2.json`, ledger
+  `goal_gates.LOOP2`.
