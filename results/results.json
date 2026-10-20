@@ -202786,5 +202786,61 @@
       "box3_claim_confirmed": false,
       "PASS": false
     }
+  },
+  "agi_bench": {
+    "S-A": {
+      "suite": "S-A",
+      "axis": "A1",
+      "bar": "SA-1 no append path: file set + sizes byte-identical at every checkpoint, append 0, new files 0; SA-2 footprint <= 2,794,031 B, non-increasing, == budget, 0 shapes at rest; SA-3 clay 131,072 B, registry sha fixed, 0 address-string bytes, signatures identical; SA-4 retained 960/960 exact, held-out wrong 0 every wave, final wave 500/500; SA-5 evicted 960/960 refuse 0-residue at 6.5 both sides, digest == reference, z published; SA-6 relearn 960/960 at 0 bytes; SA-7 digests H0, spec 132 constant, t = 960 < 1024; SA-8 wrong 0 everywhere, refusal rate before/after published; SA-9 all three mutations flip",
+      "seeds": 3,
+      "retained_total": 960,
+      "evicted_refused_total": 960,
+      "relearned_total": 960,
+      "digest_ref_total": 30,
+      "wrongs_total": 0,
+      "footprint_max": 2794031,
+      "budget": 2794031,
+      "ms_medians": {
+        "learn": 11.8809,
+        "evict": 11.1104,
+        "rt": 506.4798
+      },
+      "mutations": {
+        "store_path": {
+          "growth_bytes": 1200,
+          "expected": 1200,
+          "detected": true
+        },
+        "eviction_skip": {
+          "residue": 4,
+          "digest_miss": true
+        },
+        "expanded_store": {
+          "new_files": 10,
+          "growth_bytes": 20971520,
+          "detected": true
+        }
+      },
+      "prediction_scoring": {
+        "P1_t_final_960_under_1024": "HIT",
+        "P2_footprint_budget_constant": "HIT",
+        "P3_final_wave_held_500": "HIT",
+        "P4_retain_evict_relearn_totals": "HIT",
+        "P5_mutations_flip": "HIT",
+        "P6_latency_published": "HIT"
+      },
+      "bars": {
+        "SA_1_no_append": true,
+        "SA_2_footprint": true,
+        "SA_3_integrity": true,
+        "SA_4_retention_held": true,
+        "SA_5_eviction_digest_ref": true,
+        "SA_6_relearn": true,
+        "SA_7_rest": true,
+        "SA_8_wrong0": true,
+        "SA_9_mutations": true
+      },
+      "PASS": true
+    }
   }
 }

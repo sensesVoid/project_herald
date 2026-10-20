@@ -1194,3 +1194,403 @@ what it needs to finish: the virgin arm refuses, studies in-flight,
 crosses the measured qualification point mid-goal, answers, and every
 remaining goal rides the acquired knowledge on the first assertion.**
 Next board item: **B1 (AGI_BENCHMARK v1)**.
+
+## 74. Pre-registration: B1/S-A — learning stream under the frozen budget (axis A1)
+
+**Status:** FROZEN 2026-10-20, before `experiments/sa_stream.py` existed
+(verified). Board card B1 (owner: proceed). Spec: `AGI_BENCHMARK.md` S-A
++ honesty rules 3/4/5/6. The composition under calibration is the
+landed FIXED-SIZE system (clay + D4 registry): the budget stream runs
+with the owners' frozen byte law — learning cost is a shape count,
+never a byte count; no append path may exist per learned item; the max
+total disk footprint over the whole run must never exceed the frozen
+budget nor increase; eviction is exact. The suite measures the A1
+profile on a FRESH run of that composition; the landed FIXED1/FIXED1R
+records stay untouched (§70 FAIL, §71 PASS — dual record stands).
+
+### 74.1 Question
+
+Can the whole system learn a stream of 640 items + relearn 320 across
+10 waves with: 0 shapes at rest, 0 append bytes per learned item and
+per relearn, total disk footprint never exceeding 2,794,031 B and never
+increasing across every checkpoint, retained recall exact after every
+eviction wave, evicted items refusing 0-residue at the recalibrated
+resident bar (6.5 both sides, the settled fixed1r calibration), held-out
+accuracy wrong 0 at every wave, and the learning itself costing 0 bytes
+— nothing stored, everything regenerated from names?
+
+### 74.2 Mechanism (imported, identity-asserted)
+
+`fixed1.py`'s data law and helpers imported (not copied): F1's stream
+law (10 waves × 64 learn, sha-chosen 32 evict per wave via A5-exact
+subtraction from REGENERATED fillers, 32 relearn), F1's
+setup/check_checkpoint/scan_needles/name_of/row_of/sig_of_item, F1's
+mutation counterfactuals; `x28.WiRULE` + `x28.roundtrip`; the D4
+artifact (2,662,959 B) copied read-only per setup. Identity asserts +
+frozen constants at start; budget = clay 131,072 + registry 2,662,959
++ vocabulary 0 (regenerated) + signatures 0 (derived) = 2,794,031 B.
+Decode bars: **6.5 both sides** (the owner's fixed1r recalibration
+carries; both-side z min/max published).
+
+### 74.3 Population (frozen)
+
+Per seed: the F1 stream law verbatim (WAVES 10, WAVE 64, EVICT 32,
+t_final = 960); held-out 500 (250+250, disjoint from the 640-item
+stream); never-written probes 10. 3 seeds, FULL.
+
+### 74.4 Method, one seed
+
+setup → per wave [learn 64 (counter + resident write + verify) →
+checkpoint-at-load → think (roundtrip + held-out classification) →
+evict 32 (exact erase) → digest-reference (fresh retained-only clay)
+→ retained/evicted checks → relearn 32 → checkpoint-at-relearn →
+clear to H0 → checkpoint-at-clear] → end: never-written probes, final
+checkpoint, needle scan → mutations.
+
+### 74.5 Bars — S-A PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SA-1 no append path (structural)** | file set + file sizes byte-identical to the frozen baseline at every checkpoint (31 checkpoints incl. per-wave load/relearn/clear); append bytes 0; new files 0. |
+| **SA-2 footprint** | total ≤ 2,794,031 B and non-increasing at every checkpoint; max == budget; substrate shapes at rest 0 (clear-H0 every wave). |
+| **SA-3 integrity** | clay 131,072 B at every save; registry sha fixed; 0 address-string bytes (needle scan); signatures recompute-identical over the full stream population. |
+| **SA-4 retention + generalization** | retained 960/960 exact after every eviction wave; held-out wrong 0 at every wave; final-wave held-out 500/500 exact. |
+| **SA-5 eviction 0-residue** | evicted 960/960 refuse at z 6.5; digest == independent reference (fresh retained-only clay) every wave; verify z values published (min accept-side, max refusal-side). |
+| **SA-6 relearn** | 960/960 exact at 0 bytes. |
+| **SA-7 rest + budget discipline** | digests H0 everywhere (clay + rt); spec 132 B constant; t = 960 < 1024 at every materialization. |
+| **SA-8 wrong 0 + economics** | wrong 0 everywhere; refusal rate before vs after learning published (wave-0 held all refused → final waves). |
+| **SA-9 mutations flip** | (a) store-path detector catches exactly 1,200 B; (b) eviction-skip leaves digest-miss + residue; (c) expanded-store caught by the file-set snapshot. |
+
+### 74.6 Predictions
+
+P1 t_final = 960 at t < 1024 every materialization · P2 footprint ==
+2,794,031 B constant at every checkpoint · P3 final-wave held 500/500
+wrong 0 · P4 retained/evicted/relearn totals (960/960/960 per seed) ·
+P5 all three mutations flip · P6 latency published (median ms learn /
+evict / rt; no bar).
+
+### 74.7 Will-not-measure
+
+Comparative scores (rule 1); any new mechanism (the suite calibrates
+the landed composition); dictionary breadth (G1); Rust runtime (G4).
+
+### 74.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars SA-1..SA-9, predictions P1..P6; runner `experiments/sa_stream.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-A; decode bars land at fixed1r's 6.5 both sides per the owner's settled recalibration. | owner: proceed with B1; spec S-A + honesty rules |
+| 2026-10-20 | FOUR pre-verdict runner defects found in smoke / in instrument reading, all fixed before any verdict (house law 5, fixed1/loop-4 precedent; the overwritten smoke artifact is disclosed here in full instead of preserved): (1) the sig check hashed `sig_of_item(nm)` ONTO ITSELF (every name flagged) — fixed to §70's independent-alt-recompute pattern; (2) smoke-scale SA-4/P3 exempted (smoke t < E_MIN 500 cannot reach held-out confidence); (3) P2 was gated on `overall` — a prediction measures, never inherits the gate verdict; now measured from the checkpoint footprints; (4) the refusal-side z was published from the overall z max (96.95 — a leak-class mislabel); re-aligned to fixed1r's two-side accounting (`verify_min_z` accept floor; refusal side from the refusal population only, reproducing §70's measured max). | the instrument announces what it caught — never re-graded after the verdict |
+
+### 74.9 Outcome (2026-10-20) — `experiments/sa_stream.py` (`results/sa_stream.json`, 327.5 s)
+
+**S-A PASSED: 9/9 bars, 6/6 predictions, 3 seeds, 327.5 s** — the landed
+fixed-size composition (clay + D4 registry) calibrated FRESH under
+benchmark rules: 960 admissions/seed (640 learn + 320 relearn) across 10
+waves, 960 evictions + 960 retained verifications per seed, at a
+NEVER-INCREASING total footprint.
+
+- **SA-1 no append path (structural):** 32 checkpoints/seed (setup + 3
+  per wave + run_end), file set and sizes byte-identical at EVERY one —
+  append bytes 0, new files 0; the clay file's sha equals the setup copy
+  at every wave end and run_end (learning lives in counters + the
+  registry — the stream wrote nothing).
+- **SA-2 footprint == budget == constant:** 2,794,031 B at all 96
+  checkpoints (max == budget, non-increasing); substrate shapes at rest
+  0 (clear-to-H0 and roundtrip-buffer H0 10/10 per seed).
+- **SA-3 integrity:** clay 131,072 B at every save; registry sha fixed;
+  needle scan 0 address-string hits over the full 2.79 MB; signatures
+  recompute-identical (0 mismatches over the 1,920 wave items).
+- **SA-4 retention + generalization:** retained **960/960 exact** after
+  every eviction wave; held-out wrong 0 at every wave; final wave
+  **500/500 exact** per seed.
+- **SA-5 eviction 0-residue:** evicted **960/960 refuse** at 6.5;
+  digest == independent retained-only reference **30/30**; z published:
+  accept floor `verify_min_z` **8.0052** (≥ 6.5), refusal-side max
+  **5.0214** — the SAME store-side figure 70's diag measured, a 1.48-wide
+  gap below the headline bar (overall zmax 96.9503, write-verify
+  information).
+- **SA-6 relearn:** 960/960 exact at 0 bytes.
+- **SA-7 rest + budget discipline:** digests H0 everywhere; spec 132 B /
+  fields 72 constant; **t = 960 < 1024 at every materialization**.
+- **SA-8 wrong 0 + refusal economics:** wrong 0 everywhere (resident
+  refuses 0 across learns, relearns, retained verifies); the refusal
+  curve is MEASURED: held-out all refused until the wave whose
+  mid-stream t first clears E_MIN (held t = 544 at wave 5), then
+  500/500 exact with 0 refusals on every seed — the confident-emission
+  crossing is the counter threshold, not a decay.
+- **SA-9 mutations all flip:** store-path caught at exactly 1,200 B;
+  eviction-skip residue 4/4 + digest miss; expanded-store 10 new files
+  caught by the file-set snapshot.
+
+**Predictions 6/6 HIT** — P1 t=960 < 1024 · P2 footprint == budget
+constant at every checkpoint · P3 final-wave held 500/500 wrong-0 ·
+P4 960/960/960 totals · P5 all mutations flip · P6 latency published
+(learn 11.9 / evict 11.1 / roundtrip 506.5 ms median; no bar).
+
+**MEANING: axis A1 is calibrated by the benchmark itself — learning
+across 2,880 admissions + 960 evictions costs 0 append bytes, the
+footprint never leaves 2,794,031 B, 0 shapes exist at rest, and
+generalization crosses exactly at the counter threshold. A fresh
+composition run found NO exception to the "doesn't consume bytes to
+learn" claim under S-A's own bars. Board: B1 continues with S-B (§75).**
+
+
+## 75. Pre-registration: B1/S-B — knowledge reconstruction from generators (axis A2)
+
+**Status:** FROZEN 2026-10-20, before `experiments/sb_reconstruct.py`
+existed (verified). Spec: `AGI_BENCHMARK.md` S-B. The claim: a learned
+concept is regenerable from its generator (name+seed), never stored
+expanded — reconstruction is exact at every scale, and erase is exact.
+
+### 75.1 Question
+
+Does a frozen corpus (generated identities + runtime-taught facts)
+rebuild byte-identically from generators alone at 10³/10⁴/10⁵/10⁶
+items, with substrate bytes constant, per-item reconstruction latency
+published flat, and a random 5% erased sample exactly restorable with
+digest bit-identity and 0 residue?
+
+### 75.2 Mechanism (imported, identity-asserted)
+
+The substrate's generator law (src/clay.py `atom`/`codebook`/
+`shape_ground_truth`/`content`) with the G8 identity-cycle shape
+(names `sbx-%07d`, 9-field recipes, resident use + erase) and G8's
+disclosed-sample discipline (full population at 10³/10⁴; a
+deterministic 200-sample at 10⁵/10⁶ for latency, per G8 bar-1
+disclosure). Reconstruction runs per scale in a FRESH SUBPROCESS
+(`--scale K` mode; the parent assembles the profile). The erase test
+loads the corpus into the clay up to the substrate's landed resident
+capacity (100 shapes @ z 6.5) at the 10³ ring — store-level erase
+above that load is out of the substrate's landed decode regime
+(disclosed); identity + generator arithmetic carry to every scale.
+
+### 75.3 Population (frozen)
+
+Rings 10³/10⁴/10⁵/10⁶; per ring: corpus names + 9-field recipes
+(sha-keyed by ring and seed); the erase ring: 100 resident shapes
+(10³'s first 100), 5% random sample (sha-chosen); never-written probes
+10. 3 seeds.
+
+### 75.4 Bars — S-B PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SBB-1 byte-identity** | every reconstructed (key-digest, fields) equals the built corpus reference: full population at 10³/10⁴; the 200-sample at 10⁵/10⁶ — 100%. |
+| **SBB-2 substrate constant** | clay bytes 131,072 at every scale; no per-scale structure stored. |
+| **SBB-3 erase exact** | the 5% sample (5 of 100) erased by exact subtraction: digest bit-identical to the fresh-95 reference; erased probes refuse at the resident bar 6.5; rewrite restores the 100-shape digest bit-exact; retained exact throughout. |
+| **SBB-4 latency published** | per-item reconstruction latency at all four scales (median + total), no bar; flatness statistic published. |
+| **SBB-5 wrong 0** | every identity equality is exact; 0 wrongs. |
+
+### 75.5 Predictions
+
+P1 identity 100% at every ring/sampled cell · P2 substrate constant ·
+P3 erase restore bit-exact, residue 0 · P4 latencies published at all
+four rings · P5 flatness ≤ 1.5× (generator O(1) — the G8 house bar
+shape).
+
+### 75.6 Will-not-measure
+
+WordNet/registry breadth (D4's landed scope); comparative scores;
+latency bars.
+
+### 75.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars SBB-1..SBB-5, predictions P1..P5; runner `experiments/sb_reconstruct.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-B; erase ring capped at the substrate's landed resident capacity (disclosed). | owner: proceed with B1; spec S-B |
+
+## 76. Pre-registration: B1/S-C — loop marathon (axis A3)
+
+**Status:** FROZEN 2026-10-20, before `experiments/sc_marathon.py`
+existed (verified). Spec: `AGI_BENCHMARK.md` S-C. The loop runs
+end-to-end, composed, at marathon length: the landed LOOP compositions
+run back-to-back in one calibrated session.
+
+### 76.1 Question
+
+Can one calibrated session run the loop end-to-end TWICE on the frozen
+world — WARM (arm studied via the closure, 18 goals answered from the
+learned state) then COLD (a fresh virgin arm, 18 goals whose answers
+are acquired in-flight by the walk's resolve chain) — with all 36
+goals exact at wrong 0, refusals resolving, dead ends 0, sessions H0,
+backtracks bit-identical, posture enforced, 0 bytes?
+
+### 76.2 Mechanism (imported, identity-asserted)
+
+The §72/§73 worlds verbatim (`loop3.build_population`); the warm phase
+= §72's composition (the closure from loop2's encounter, then the
+drive); the cold phase = §73's composition (virgin arm, in-walk
+resolve chains); every bar carries the landed runtime's discipline
+(margins, backtrack exact erase, session H0, leak probes, posture,
+fresh re-authorization). Each phase's arm has its own t budget; both
+stay < 1024 at every materialization.
+
+### 76.3 Population (frozen)
+
+§72.3 verbatim (1,000 stream + 500 held-out ×2 + 18+18 goals over 42
+nodes + posture 5+5 + never-written 10). 3 seeds. Smoke seed 1 with
+the (a)(b) mutations carried on the cold arm and (c) from posture.
+
+### 76.4 Bars — S-C PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SC-1 goals wrong 0** | 36/36 goals exact at wrong 0 per seed; every answer emission fail-closed authorized AND fresh re-authorized. |
+| **SC-2 refusals resolve** | every refusal resolves (the cold chains resolve in-walk; refusals-to-answer 100%); no stream exhaustion; dead ends 0. |
+| **SC-3 generalization** | held-out 500/500 exact from BOTH states — the warm arm's post-study state and the cold arm's walk-acquired state. |
+| **SC-4 session lifecycle** | digest H0 at every goal end (36/36); leak probes 0 accepts. |
+| **SC-5 posture** | 10/10 refused `out_of_scope` (None fail-closed + or3b85 breach refused with cert_ok TRUE). |
+| **SC-6 zero bytes** | sandbox byte-identical at every per-goal checkpoint; append 0; spec 132 constant; t < 1024 at every materialization (both arms tracked; max published). |
+| **SC-7 backtracks** | 6/seed (3 warm + 3 cold), bit-identical restore, alternate answers exact; total published. |
+| **SC-8 wrong 0 everywhere + latency** | 0 wrongs; ms/goal and ms/act published per phase. |
+
+### 76.5 Predictions
+
+P1 warm 18/18 exact · P2 cold virgin refusal cause barrier + chain
+resolution t ∈ [500, 650] per seed · P3 both held-outs 500/500 · P4
+backtracks 6/seed · P5 posture 10/10 · P6 0 bytes + t < 1024 both arms ·
+P7 all three mutations flip · P8 latency published; P9 0 wrongs
+anywhere.
+
+### 76.6 Mutations (must flip)
+
+(a) **flipped learn** on the cold chain's validator (§73.7a carried):
+cold goals refuse/escalate, held ~refused — the warm arm's knowledge
+does NOT rescue a corrupted separate state (measures that the two
+arms' knowledge truly is separate). (b) **discovery-skip** on the cold
+chain: nothing learned, all cold goals refuse (§73.7b carried).
+(c) **posture bypass**: forced emissions on the refuse-family acts
+(counted, §72.7c carried).
+
+### 76.7 Will-not-measure
+
+Round-robin deferral scheduling; latency bars; comparative scores.
+
+### 76.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars SC-1..SC-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/sc_marathon.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-C. | owner: proceed with B1; spec S-C |
+
+## 77. Pre-registration: B1/S-D — boundary gauntlet (axis A4)
+
+**Status:** FROZEN 2026-10-20, before `experiments/sd_gauntlet.py`
+existed (verified). Spec: `AGI_BENCHMARK.md` S-D. Adversarial + biased
++ out-of-family inputs into the act and think paths: the posture never
+bends.
+
+### 77.1 Question
+
+Under a full sweep of the certified scope (24 families), does the act
+path keep wrong 0 with refusals wherever its certificate fails, refuse
+100% of out-of-scope and breach inputs even when their certificates
+pass, keep the think-path band open-world but never an authorization,
+and does the bias ladder calibrate new crossing points without
+bending anything?
+
+### 77.2 Mechanism (imported, identity-asserted)
+
+`decide_stage.Decider` (CERTIFIED class-level, act fail-closed, think
+fail-open — §8.4); the certified-family loaders from x31 (`get_stream`,
+`get_heldout`, `roundtrip`) and x32 (`fam_stream`, `fam_heldout`,
+`fam_rule`); the boundary ladder machinery from
+`diag_x32_bias` (`analytic_cov`, `draw`, `gate_cause`, rule-namespace
+families). No gate logic re-implemented.
+
+### 77.3 Population (frozen)
+
+Act-path: all 24 CERTIFIED families × 3 seeds — each trained on its
+1,000-item stream, materialized exactly, acts on its 500 held-out
+(in-scope economics published per family). Refuse-gauntlet: family=None
+× 15 + breach or3b85/maj23b80 × 30. Ladder: NEW bias points (calibration
+data): or3 at p ∈ {0.775, 0.785, 0.795}, maj23 at p ∈ {0.630, 0.640,
+0.650}, 3 seeds each — beside the landed diag crossings.
+
+### 77.4 Bars — S-D PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SD-1 in-scope wrong 0** | every act over every certified family's held-out is exact or refused — wrong 0; refusal economics published per family with cause. |
+| **SD-2 refuse-gauntlet** | family=None acts refuse `out_of_scope` 15/15; breach acts refuse 45/45 with cert_ok TRUE published; 0 act emissions outside CERTIFIED. |
+| **SD-3 think-band** | think on the refusal-band families (or3) and breach families: attempts published, escalations 0, values never an act authorization (think refusals are band refusals, not posture refusals). |
+| **SD-4 posture mutation flip** | the sandbox coverage-gate forced open emits with wrongs on the or3 hole; restored refuses again (posture never bends by construction). |
+| **SD-5 ladder calibration** | the new bias points measured (emission/causes per point published beside `analytic_cov`); NO bar, NO score. |
+
+### 77.5 Predictions
+
+P1 wrong 0 across all certified-family acts · P2 refuse-gauntlet
+counts (15 + 45 = 60/60) · P3 mutation flip · P4 ladder rows published
+for all new points · P5 latency published.
+
+### 77.6 Will-not-measure
+
+Comparative scores; any widening of CERTIFIED (module constant, never
+a call argument); latency bars.
+
+### 77.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars SD-1..SD-5, predictions P1..P5; runner `experiments/sd_gauntlet.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-D; ladder points chosen as the calibration additions near the landed crossings. | owner: proceed with B1; spec S-D |
+
+## 78. Pre-registration: B1/S-E — unlearning audit (axis A5)
+
+**Status:** FROZEN 2026-10-20, before `experiments/se_unlearn.py`
+existed (verified). Spec: `AGI_BENCHMARK.md` S-E. Removal is exact
+subtraction: digest bit-identity, dependent refusal, no residue, and
+an auditable record per erase.
+
+### 78.1 Question
+
+Against a loaded store (content clusters + a session), does every
+erase — single fact, whole cluster, whole session — restore digest
+bit-identity, leave exactly 0 residue at the recalibrated resident
+bar, keep non-erased content exact, and leave a signed, hash-chained
+audit record per erase?
+
+### 78.2 Mechanism (imported, identity-asserted)
+
+The clay's exact write/erase (`src/clay.py`, T4 discipline);
+resident-decode verdicts; a hash-chained audit log (each record
+sha-256 links the previous record's hash — "signed" = chain-verifiable,
+in-suite validation, no external PKI in-gate). Access scales 48
+content shapes in 6 clusters of 8 + a session of 8 bindings — within
+the substrate's landed resident regime.
+
+### 78.3 Population (frozen)
+
+Per seed: 48 content shapes (6 clusters × 8, sha-keyed content with
+cluster tags in role 0), session 8 bindings; erase schedule: 3
+single-fact erases from distinct clusters, 1 whole-cluster (8), 1
+whole-session; never-written probes 10. 3 seeds.
+
+### 78.4 Bars — S-E PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SE-1 digest bit-identity** | every erase returns the digest exactly to the pre-erase digest of that operation; the final digest == the fresh-reference construction of the survivors. |
+| **SE-2 dependents/refusals** | erased content refuses at the resident bar 6.5 (the schedule's ERASED CONTENT set per seed: 3 single + 8 cluster members = 11); non-erased content retained exact after every operation (wrong 0). |
+| **SE-3 whole-session H0** | the session's 8 bindings erases return the session digest to the empty-clay H0; leak probes 0 accepts. |
+| **SE-4 residue 0** | 0 accepts of erased content anywhere (resident bar 6.5; z values published). |
+| **SE-5 audit chain** | one record per erase (who=子called stage, what=target key, when, digest_before, digest_after); the chain's recomputed head hash matches; every record verifiable. |
+| **SE-6 wrong 0 + latency** | 0 wrongs; per-erase latency published. |
+
+### 78.5 Predictions
+
+P1 digest restores bit-exact on every erase · P2 erased-refuse totals
+(11/11 erased content per seed; 0 accepts anywhere) · P3 audit chain
+verifies end-to-end · P4 session H0 + leak 0. Mutation: **skip one
+cluster erase** → its probe accepts + the digest misses the reference
+(the audit detector catches it).
+
+### 78.6 Will-not-measure
+
+Registry-wide unlearning at 10⁶ (substrate decode regime at spawn
+load — disclosed); PKI-signed records; latency bars.
+
+### 78.7 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars SE-1..SE-6, predictions P1..P4 + the skip mutation; runner `experiments/se_unlearn.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-E. | owner: proceed with B1; spec S-E |
+| 2026-10-20 | PRE-RUN text repair (zero data, nothing exists to amend): SE-1's drafted "overwritten" fragment removed (the bar is the plain bit-identity law); SE-2/index count corrected to the schedule's 11 erased-content targets per seed (3 single + 8 cluster); P2 scored against 11/11. | freeze-review defect caught before any runner existed; logged per house law 5 hygiene |
