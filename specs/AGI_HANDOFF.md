@@ -103,6 +103,16 @@ are both MEASURED end-to-end.**
 
 ## 5. Open questions parked for the owner (do not decide unilaterally)
 
+- **THE B1 EXIT RULING (top card, parked 2026-10-20 "hard to decide"):
+  ASK, never decide in their stead.** All five suites landed and the
+  profile is written (results/agi_benchmark.json); two candidates were
+  surfaced: (A) accept the profile as the Python-era calibration record
+  and unlock G2 now (trading replay first); (B) the owner's lean —
+  defer further calibration to the Rust production substrate: G4
+  becomes top of NEXT, G2/G3 re-scoped "on the Rust runtime", and the
+  five frozen suites (§74–78) run as the port's acceptance battery
+  before any G2 run. Both keep S-B 75.8 standing as disclosed; the
+  unlock happens only via the owner's ruled choice.
 - setuptools 78.1.0 → 84.0.0 upgrade (audit clean otherwise).
 - Any bar change, scope widening, or benchmark-score claim.
 - Whether the trading replay test bed (G2) precedes or follows the
