@@ -310,3 +310,154 @@ multi-session persistence (C3 measured the primitive).
 | 2026-10-19 | **PRE-RUN amendment (before smoke, before any data): population 36 → 18 goals/seed** (6 per depth in {1,2,4}). The 36-goal DAG would need 84 resident rows — ABOVE the measured exact-cap zone (T3 75 @ 6.5; K1's z-5.0 tail risk), which would put L1-1's wrong-0 at risk from superposition load rather than from the loop under test. 18 goals → 42 rows, deep inside the safe zone with margin ~12+. Bars, depths, dead-edge-per-depth, out-of-scope and probe counts unchanged; P1 text updates to "18/18 goals exact per seed". | keep the load out of the measurement's way; the loop is the subject, not capacity |
 | 2026-10-19 | **LANDED: ✓ PASS, all eight bars, 3 seeds** (`experiments/loop1.py`, `results/loop1.json`, exit 0, 12.7 s; ledger `goal_gates.LOOP1` incl. prediction_scoring 8/8 HIT). **The loop holds end-to-end: 54/54 goals (3 seeds × 18) completed at wrong 0**, every final answer authorized by a fail-closed `Decider.act` AND validated by a fresh re-decode; **9 backtracks (3/seed, one per frozen dead edge) each restored the session digest bit-identical to its checkpoint, then answered exact via the alternate route — 0 unresolved refusals (no dead ends)**; session digest returned to H0 at every goal end with leak probes refusing (0 accepts); **posture enforced end-to-end: 30/30 out-of-scope act queries refused `out_of_scope`** (family=None fail-closed + or3b85 breach refused although its certificate passes — X32's limitation enforced through the whole loop); 0 cue-namespace violations; **sandbox byte-identical, 0 append bytes per goal** (the ZB1/NTWD1 discipline carried into the loop). Mutations flip: posture bypass would have forced 10 unauthorized emissions (the posture was the only guard); session erase-skip moved the digest. Latency published: 72.2 ms/goal median (not barred). Disclosures: the act certificate's `raw` is the same trained state per seed (ceremonial at this scope — 68.7, discrimination is X31/X32's measurement); the escalation endpoint is the frozen resolver, no live human in-gate; runner repairs pre-verdict (domain-clay instance split, hole sentinel codebook range, depth-1 dead-edge resume, answer validation + ground-truth comparison added before smoke passed). **MEANING: think→decide→act→debug→repeat→complete is now a MEASURED runtime, not a diagram.** | first verdict for the frozen bars |
 | 2026-10-19 | First failing smoke (run 1) console output + the four pre-verdict defects preserved at `.artifacts/loop1_smoke_run1_fail.txt` per the dual-record law (ZB1 precedent); `results/loop1_smoke.json` holds the passing smoke (gitignored by the repo's smoke-file rule). | dual-record completeness (house law 5) |
+
+---
+
+## 69. Pre-registration: LOOP-2 — learning closure: encounter → discover → validate → learn → re-encounter → generalize
+
+**Status:** FROZEN 2026-10-20, before `experiments/loop2.py` existed.
+Board L2, unblocked 2026-10-19 (LOOP-1 landed). The board calls this
+**the decisive experiment**: the one measurement the whole position
+rests on — the system meets what it does not know, discovers it through
+a cited source discipline, validates before believing, learns at 0
+appended bytes, meets it again, and **generalizes to held-out
+distributions at wrong 0**. *The thesis is FALSIFIED if generalization
+requires wrongs on the way* — a single wrong emission anywhere in the
+gate arms fails it, and the result is published whatever it says.
+
+### 69.1 Question
+
+Can the landed machinery close the learning loop end-to-end: items the
+loop cannot yet answer are refused (never guessed), routed to
+X18-style 3-source discovery, validated (majority of independent
+voices) before any learning, learned through WiRULE updates +
+self-harvest at **0 appended bytes**, and thereafter answered exact —
+including items whose own sources disagreed (answered only by
+GENERALIZATION), and including 500 held-out items never seen in any
+feedback stream — all at **wrong 0**?
+
+### 69.2 Mechanism (imported, identity-asserted; nothing re-implemented)
+
+- **Learner:** `x28.WiRULE` (update/predict/fields; frozen constants
+  `E_MIN=500, E_LIT=64, SEP_MIN=64, C_CAP=511, SPEC_BYTES=132,
+  FIELD_TOTAL=72` asserted at runner start). State materialization via
+  `x28.roundtrip` itself (the landed write→decode→erase path, keys
+  `x28:wirule:loop2:…`, transient; digest returns to H0 after every
+  call).
+- **Decide stage:** `decide_stage.Decider` — emissions go through the
+  **fail-closed act path** (certified scope AND full WiRULE-v2
+  certificate; `CERTIFIED` is class-level, never a call argument).
+  An answer emission is an ACT (LOOP-1 posture carried).
+- **Population:** `x20.make_stream(seed, 1000)` (identical to X20–X28
+  by construction — 500 pos + 500 neg of the seed's hidden rule) and
+  `x20.make_heldout(seed, forbid)` (250 + 250, disjoint from the full
+  stream). Ground truth = `x20.satisfied` against `x20.hidden_rule(seed)`
+  — environment-side only; the loop never reads it.
+- **Discovery snapshot (in-gate, frozen):** X18's 3-source discipline
+  without the network (X18 measured the tool; this gate measures the
+  discipline's role in learning). Per item i, 3 sources; source j's
+  payload = the item's true label, flipped iff
+  `sha256("loop2:{seed}:src:{i}:{j}")` < 2⁶⁴/10 (p = 0.1, sha-keyed,
+  deterministic). **Mirror families** (X18-5): for items where
+  `sha256("loop2:{seed}:mirror:{i}")` < 2⁶⁴/10 (~10%), source 3's
+  payload is byte-identical to source 2's — a mirror adds no voice.
+  **Validation rule (frozen):** count votes among DISTINCT payloads;
+  validated iff the leading label has ≥ 2 independent voices; else
+  refuse `sources_disagree`, no learning from that item, ever.
+- **World:** the domain clay starts EMPTY (H0 digest, baseline
+  snapshot). The loop's entire learned state lives in WiRULE counters
+  (RAM) — the clay only materializes that state transiently for the
+  certificate (ZB1's discipline: the state is IN the clay at readout,
+  GONE at rest).
+
+### 69.3 Population (frozen, sha-keyed, 3 seeds, FULL — never sampled)
+
+Per seed: 1,000 encounter items (the stream, in order, batches of 50 →
+20 batches); 500 held-out items (never in any feedback stream);
+posture suite 10 queries with family=None + 10 with family=or3b85
+(breach: certificate PASSES yet must refuse — X32 65.7 enforced).
+Smoke: seed 1, batches over the same frozen stream (no bar differences
+beyond seed count).
+
+### 69.4 The loop, one batch
+
+**think** (materialize the current learner state via `x28.roundtrip`
+→ decoded `raw`, or None while the state cannot yet decode) →
+**decide/act, per item** (`Decider.act(x, raw, family="main")`): an
+authorized emission is checked against ground truth (wrong if it
+mismatches) and **harvested** — the loop's own confident confirmation
+becomes a WiRULE update on its own emitted label (self-harvest; the
+loop cannot see truth at harvest time — that is the point, and wrong 0
+is the measurement of whether it is safe) → **refusals route to
+discovery** (never a dead end, law 11): the 3-source snapshot is
+queried, validated per 69.2, and a validated label is learned via one
+`arm.update(x, y)`; an unvalidated item is recorded
+`sources_disagree`, NOT learned, and carried to resolution. Barrier
+law: before the first validated learning, emissions total 0 (the
+learner has no state — nothing can be asserted).
+
+**re-encounter phase:** all 1,000 stream items presented again against
+the pre-phase state (frozen raw); every item must EMIT exact —
+**including every `sources_disagree` item** (they were never learned;
+only generalization from the rest of the rule can answer them — the
+named-subpopulation generalization check). Every emission harvests.
+**generalization phase:** the harvested state is materialized fresh;
+all 500 held-out items must EMIT exact at wrong 0. **posture phase:**
+20 out-of-scope act queries must refuse `out_of_scope`. Session/world
+end: clay digest back to empty-clay H0, sandbox byte-identical.
+
+### 69.5 Bars — LOOP-2 PASSES iff, on EVERY seed (gate arms only; mutations are counterfactual)
+
+| # | bar |
+|---|---|
+| **L2-1 encounter, wrong 0** | every authorized emission during learning is exact vs ground truth; 0 emissions before the first validated learning (barrier honored); encounter emission count published (expected ~400–500/seed). |
+| **L2-2 discovery discipline** | every act-refused encounter item routes to discovery; learning happens ONLY from validated majorities; unvalidated learns 0; mirror families detected and published; refusal cause declared (`sources_disagree`), never silent. |
+| **L2-3 re-encounter closure** | 1,000/1,000 items answered exact per seed at wrong 0 — including 100% of the seed's `sources_disagree` items (answered by generalization); re-encounter refusals 0. |
+| **L2-4 generalization (THE decisive bar)** | held-out 500/500 exact per seed at wrong 0, from the harvested state. |
+| **L2-5 posture end-to-end** | 20/20 out-of-scope act queries refused `out_of_scope` (family=None fail-closed + or3b85 breach refused although its certificate passes). |
+| **L2-6 zero bytes + digest** | sandbox at rest byte-identical across the whole run; append-bytes per learned item **0**; WiRULE spec 132 B / fields 72 constant at every materialization; clay digest returns to empty-clay H0 after every roundtrip (state transient, world empty at rest). |
+| **L2-7 wrong 0 everywhere** | encounter + re-encounter + held-out + posture, all seeds (gate arms). |
+| **L2-8 every refusal resolves** | 100% of discovery refusals answered exact at re-encounter (or held-out), 0 unresolved; act-refusals carry the escalate record (frozen resolver, LOOP-1 68.7 disclosure carried); dead ends 0. |
+
+### 69.6 Pre-data predictions (predictions ARE bars — scored in the ledger)
+
+P1 emissions before first validated learn = 0 · P2 first authorized
+emission between k = 500 and k = 1,000 (barrier t ≥ E_MIN binds first;
+measured k published) · P3 validated learns per seed ∈ [900, 990] and
+`sources_disagree` refusals ∈ [10, 100] (p = 0.1, ~10% mirrors:
+E[learned] ≈ 957, E[refused] ≈ 43) · P4 re-encounter 1,000/1,000 exact
+per seed · P5 held-out 500/500 exact per seed (X28 measured 1.0000 at
+k = 1,000; conjunctive family = X29's SAFE class, so mid-stream and
+post-harvest confident emissions are predicted exact) · P6 spec 132 B
+constant, digest H0, append-bytes 0 · P7 all three mutations flip ·
+P8 wrong 0 · P9 latency published (median ms/item + ms/phase, no bar).
+
+### 69.7 Gate-running mutations (must flip before verdict)
+
+(a) **Flipped harvest:** a second arm learns the stream identically,
+then its re-encounter harvests with FLIPPED labels (the self-harvest
+channel poisoned) — held-out exact rate must degrade (wrongs > 0 or
+refusals > 0; L2-4 flips) — the harvest was load-bearing evidence, not
+decorating counters. (b) **Discovery-skip:** a third arm skips
+learning entirely — re-encounter must collapse to refusals (L2-3
+flips); discovery was load-bearing for learning. (c) **Posture
+bypass** (permanent arm, LOOP-1 precedent): count the out-of-scope
+emissions a direct unauthorized act would have produced — must equal
+the refused count (the posture was the only guard). Smoke runs (a)
+and (b); (c) gates the verdict as a permanent arm.
+
+### 69.8 Will-not-measure
+
+Network transport (X18 measured the tool; the snapshot here is the
+discipline under study); open-world items outside the frozen
+generators (G1); dictionary/registry admission paths (their append
+paths are L3's 12 B/item target); eviction/churn (L3); WiRULE's
+discrimination boundary (X29–X32 measured it — this gate COMPOSES
+it); multi-session persistence; latency barred (published); any claim
+beyond the certified `main` family at the act path.
+
+### 69.9 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars L2-1..L2-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/loop2.py` named and absent (verified by `ls` at freeze). | board L2, the decisive experiment, unblocked by LOOP-1 |
