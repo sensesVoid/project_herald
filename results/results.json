@@ -202985,6 +202985,62 @@
         "SBB_5_wrong0": true
       },
       "PASS": true
+    },
+    "S-C": {
+      "suite": "S-C",
+      "axis": "A3",
+      "bar": "SC-1 36/36 goals exact per seed at wrong 0 (warm 18 + cold 18), every emission fail-closed authorized AND fresh re-authorized; SC-2 every refusal resolves (cold chains resolve in-walk, resolution inside [500,650], no stream exhaustion; warm 0 unresolved; dead ends 0); SC-3 held-out 500/500 exact from BOTH states (warm post-study + cold walk-acquired); SC-4 one session digest H0 at every goal end (36/36) + leak probes 0 accepts; SC-5 posture 10/10 refused per family over both phases (out_of_scope None fail-closed + or3b85 breach refused with cert_ok TRUE); SC-6 sandbox byte-identical at every per-goal checkpoint, append 0, spec 132/fields 72 constant, t < 1024 at every materialization (both arms, max published); SC-7 backtracks 6/seed (3 warm + 3 cold) restore bit-identical then the alternate route answers exact; SC-8 wrong 0 everywhere + latency published per phase",
+      "seeds": 3,
+      "goals_exact_total": 108,
+      "held_warm_exact": 1500,
+      "held_cold_exact": 1500,
+      "backtracks_total": 18,
+      "t_max_any_arm": 1000,
+      "ms_medians": {
+        "warm": 1013.82,
+        "cold": 1000.9
+      },
+      "mutations": {
+        "a": {
+          "goals_ok": 0,
+          "goals_total": 18,
+          "drive_emissions": 0,
+          "drive_refused": 18,
+          "drive_unresolved": 18,
+          "drive_wrongs": 0
+        },
+        "b": {
+          "goals_ok": 0,
+          "goals_total": 18,
+          "drive_emissions": 0,
+          "drive_refused": 18,
+          "drive_unresolved": 18,
+          "drive_wrongs": 0
+        },
+        "c_forced_count": 20
+      },
+      "prediction_scoring": {
+        "P1_warm_18_exact": "HIT",
+        "P2_cold_chain_band": "HIT",
+        "P3_held_500_both": "HIT",
+        "P4_backtracks_6_seed": "HIT",
+        "P5_posture": "HIT",
+        "P6_zero_bytes_t_budget": "HIT",
+        "P7_mutations_flip": "HIT",
+        "P8_latency_published": "HIT",
+        "P9_wrongs_0": "HIT"
+      },
+      "bars": {
+        "SC_1_goals_wrong0": true,
+        "SC_2_refusals_resolve": true,
+        "SC_3_generalization": true,
+        "SC_4_session_lifecycle": true,
+        "SC_5_posture": true,
+        "SC_6_zero_bytes": true,
+        "SC_7_backtracks": true,
+        "SC_8_wrong0_latency": true
+      },
+      "PASS": true
     }
   }
 }

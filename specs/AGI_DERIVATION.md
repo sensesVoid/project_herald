@@ -1515,6 +1515,69 @@ Round-robin deferral scheduling; latency bars; comparative scores.
 | date | change | why |
 |---|---|---|
 | 2026-10-20 | section frozen; bars SC-1..SC-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/sc_marathon.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-C. | owner: proceed with B1; spec S-C |
+| 2026-10-20 | TWO pre-verdict runner defects, fixed before any verdict (house law 5; smoke artifacts overwritten pre-verdict): (1) `loop2.encounter` returns a tuple — unpacked per the landed call; (2) P2's first scorer checked only the t-band — the frozen text is BOTH halves (virgin refusal CAUSE barrier AND the band), so the cold virgin refusal is recorded per seed and P2 scores both; re-measured, 536/542/543 with cause barrier at goal 0 every seed. | the instrument announces what it caught |
+
+### 76.9 Outcome (2026-10-20) — `experiments/sc_marathon.py` (`results/sc_marathon.json`, 225.6 s)
+
+**S-C PASSED: 8/8 bars, 9/9 predictions, 3 seeds, 225.6 s** — ONE
+calibrated session per seed ran the loop end-to-end TWICE on the frozen
+section-72 world: WARM (loop-3's composition: encounter closure, drive,
+close, posture) then COLD (loop-4's composition: a fresh VIRGIN arm whose
+answers are bought in-flight by the walk's resolve chains).
+
+- **SC-1 goals wrong 0:** **108/108 goals exact** (36/36 per seed, warm
+  18 + cold 18); every answer emission fail-closed authorized AND fresh
+  re-validated; wrongs 0 across every emission.
+- **SC-2 refusals resolve:** the cold chains resolved IN-WALK — virgin
+  refusal at goal 0 with cause **barrier** per seed, chain t_resolve
+  **536/542/543**, inside the frozen [500, 650] band and EXACTLY the
+  qualification points §69's studied states and §73's walk states landed
+  at — **the one law confirmed from three independent sides**; no stream
+  exhaustion (11 batches of 50 = 550 items consumed); warm phase 0
+  unresolved; **dead ends 0/108**.
+- **SC-3 generalization:** held-out **500/500 exact from BOTH states**
+  per seed — the WARM post-study state AND the COLD walk-acquired state;
+  3,000/3,000 total at wrong 0.
+- **SC-4 session lifecycle:** ONE session per seed, digest **H0 at every
+  goal end (36/36 per seed)** AND at both phase boundaries; leak probes
+  0 accepts; never-written probes **60/60 refused** (10 per phase dom).
+- **SC-5 posture:** **20/20 per seed refused out_of_scope** (10
+  certified-family oos None fail-closed + 10 or3b85 breach acts refused
+  with cert_ok TRUE — 5+5 per phase over both phases of the one
+  session).
+- **SC-6 zero bytes:** sandbox byte-identical at every per-goal
+  checkpoint (both phases' clay files, every wave the study re-verified);
+  append 0; namespace audit 0 violations; spec 132 B / fields 72
+  asserted at every phase end; **t < 1024 at every materialization — max
+  1000 (both arms at cap by close, the held self-harvest reaching it per
+  the 69 law)**.
+- **SC-7 backtracks:** **18/18** restored session digests bit-identical
+  (3 warm + 3 cold per seed) and the alternate route answered exact.
+- **SC-8 wrong 0 + latency:** 0 wrongs anywhere; ms/goal medians
+  published per phase (warm/cold, both ~0.9-1.0 s/goal — the drive is
+  the goal walk, the study is counted in its own st act_ms).
+
+**Predictions 9/9 HIT** — P1 warm 18/18 per seed · P2 cold virgin
+refusal cause **barrier** AND chain t ∈ [500, 650] per seed ·
+P3 both held-outs 500/500 · P4 backtracks 6/seed · P5 posture ·
+P6 0 bytes + t < 1024 both arms · P7 all three mutations flip ·
+P8 latency published · P9 wrongs 0 anywhere.
+
+**Mutations all flip (§76.6, seed-1 pop):** (a) **flipped learn** on the
+cold chain's validator — 287 validated labels poisoned → cold drive
+emissions **0/18**, goals 0/18, cold held-out **0/500 refused**
+(0 wrongs even poisoned) — while THE WARM ARM OF THE SAME SESSION held
+500/500 EXACT: the corrupted separate state is NOT rescued by the warm
+arm's knowledge; the two arms' knowledge is truly separate, now MEASURED
+inside one session. (b) **discovery-skip** — cursor 0, no batches, 0
+cold emissions, all cold goals refuse. (c) **posture bypass** — 20/20
+refuse-family acts would emit.
+
+**MEANING: axis A3 is calibrated — the loop runs end to end TWICE in one
+session: warm from study, cold from in-flight acquisition, both at wrong
+0 with the same qualification law, zero bytes across both phases.**
+Board: B1 continues with S-D (§77).
+
 
 ## 77. Pre-registration: B1/S-D — boundary gauntlet (axis A4)
 
