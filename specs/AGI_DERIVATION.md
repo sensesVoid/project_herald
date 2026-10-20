@@ -627,3 +627,113 @@ posture in this gate — it measures accounting, not decision).
 | 2026-10-20 | section frozen; bars FS-1..FS-9, predictions P1..P11, mutations (a)(b)(c); runner `experiments/fixed1.py` named and absent (verified by `ls` at freeze). | board L3: the byte problem composed — the actual AGI claim under one measurement |
 | 2026-10-20 | **Smoke run-1 defect (pre-verdict), preserved:** mutation (c) wrote `fx1:mut:exp0.shape` — `:` is illegal in Windows filenames (`OSError [Errno 22]`), console at `.artifacts/fixed1_smoke_run1_fail.txt`. Fix was filename sanitization ONLY (`:`→`-` in the FILE NAME; the measurement — that new files appear — unchanged). Smoke re-run PASSED with all three mutations flipping (store-path 1,200 B exact, skip residue 4 + digest miss, expand 10 files). | runner aligned to the frozen bars before any gate data |
 | 2026-10-20 | **LANDED: ✗ FAIL AS MEASURED on FS-5 — 8 of 9 bars pass, one evicted probe refused late** (`experiments/fixed1.py`, `results/fixed1.json`, exit 1, 323.5 s; ledger `goal_gates.FIXED1` PASS=false; 3 seeds; run log `.artifacts/fixed1_full_run.log`). **THE ACCOUNTING CLAIM IS MEASURED AND HELD:** footprint **2,794,031 B at ALL 42 checkpoints (min == max == budget, 0 append bytes, 0 new files)** across **1,920 learned + 960 relearned admissions** (FS-1 ✓ FS-2 ✓); registry sha unmoved, needle scans 0 hits (D4 `EN-` needles + `fx1:` + `x17:`), signatures recompute identical, clay 131,072 B at every save (FS-3 ✓); retained **960/960 exact** and held-out wrong 0 at every wave (FS-4 ✓); relearn **960/960 exact at 0 bytes** (FS-6 ✓); rest discipline perfect — clear-H0 30/30, roundtrip-H0 30/30, final clay.bin sha == baseline (substrate 0 shapes), spec 132/72 constant, t = 960 < 1,024 (FS-7 ✓); wrong 0 everywhere, never-written probes 0/10×3 (FS-8 ✓); all three mutations flipped **exactly as predicted** (1200 B = 12×100, skip residue 4 + digest miss, 10 new files) (FS-9 ✓). **FS-5 FAILED as measured: evicted-refused 959/960** — one seed-3 probe still decoded after its exact, digest-verified erase (digest == independent reference **30/30 bit-identical everywhere — the erasure itself never had residue**). Prediction scoring as recorded: **P5 MISS** (same event), **P8 MISS by a runner numbering defect** — the frozen text's "wave ∈ [6, 8]" is 1-indexed ("barrier at update 500 ≈ wave 6") but the runner compared the 0-indexed list index (measured: confidence arrives at index 5 = the SIXTH wave, t = 576, on all 3 seeds — the frozen text as WRITTEN is satisfied); **the recorded MISS stands, never re-scored post-verdict, defect disclosed here for the owner's §71 ruling**; P1-P4/P6/P7/P9-P11 HIT. **DIAGNOSTIC (labelled, no bar, no ledger): `experiments/diag_fixed1_residue.py`, `.artifacts/diag_fixed1_residue.json`** — replaying the gate's exact population: the single accept scored **max z = 5.0214**; the refusal distribution over all 960 probes: **0 ≥ 5.5, 0 ≥ 6.5**, p99 = 4.5979; retained floor **11.8901** (headline 6.5 cleared with margin everywhere); never-written cross-talk at load-64 max 4.8902 (0/150). **READING: the frozen refusal threshold z 5.0 — not the mechanism — is what failed.** The accept sits in the DOCUMENTED noise-ceiling leak band (FINDINGS §2: "5.5 leaks 4/120, 6.5 does not", ceiling 6.402) at 1/960 = 0.10%, below the documented 5.5-band rate; the landed exact-erase gates (T4/G5) refused at 5.5+/headline, while §70.2 froze the looser vocabulary bar 5.0 for refusal duty. **Dual record: the FAIL stands as measured (law 5), never re-graded; the fixed-size claim is falsified per the card's own terms UNTIL the owner rules** — the bar-change vehicle is §5's: a recalibrated refusal bar arrives as its own pre-registration (G-R2 precedent), using THIS distribution as evidence. Disclosed alongside: P8's numbering defect would be corrected by the same vehicle. | first verdict for the frozen bars — FAIL published, not retuned |
+| 2026-10-20 | **OWNER RULING (card R1): §71 recalibration ORDERED** — the FAIL row above stands permanently as the as-pre-registered outcome (law 5; `goal_gates.FIXED1` PASS=false never re-graded); the recalibrated gate is its OWN pre-registration with its own runner, per the G-R2/G4 dual-record precedent, and the §70 runner's P8 numbering defect rides the same vehicle. Evidence carried in: `.artifacts/diag_fixed1_residue.json` (refusal side) + `.artifacts/diag_fixed1_verifyz.json` (accept side, 2,880 full-population verify decodes). See §71. | ruling: "Order §71 recalibration" |
+
+---
+
+## 71. Pre-registration: FIXED-SIZE-1-R — the recalibrated bar, one headline z on both sides
+
+**Status:** FROZEN 2026-10-20, before `experiments/fixed1r.py` existed.
+Owner ruling R1 (2026-10-20): *"Order §71 recalibration."* §70's
+FAIL-as-measured (FS-5, 959/960 at the frozen z 5.0;
+`results/fixed1.json`, ledger `goal_gates.FIXED1` PASS=false) is
+**preserved untouched and never re-graded**; this section is the new
+pre-registration law 5 and the G-R2/G4 precedent prescribe — bars
+frozen BEFORE the runner exists, using §70's run distribution as the
+evidence for the recalibration.
+
+### 71.1 Question
+
+Does the whole-system claim (§70.1 verbatim: continuous learn → use →
+A5-exact evict → relearn at never-increasing footprint, wrong 0) hold
+when every resident decode — accept AND refuse — is judged at the
+**headline z 6.5**, the landed no-leak bar, instead of §70's looser
+5.0 vocabulary bar that failed once in 960 refusal probes?
+
+### 71.2 The evidence (frozen from §70's run + both labelled diagnostics)
+
+| side | population | statistic vs bar 6.5 |
+|---|---|---|
+| write-verify (accept) | 2,880 = full population, loads 1–64 | min **7.8615**, p01 9.0146, p50 12.8559 — **0 below 6.5**, 0 wrong-idx |
+| retained @ load-32 | 960 | min **11.8901** — 0 below 6.5 |
+| evicted post-erase (refuse) | 960 | max **5.0214** — 1 ≥ 5.0, **0 ≥ 6.5** |
+| never-written @ load-64 | 150 | max **5.0827** — **0 ≥ 6.5** |
+
+**Separation: refusal side ≤ 5.0827 < 6.5 < 7.8615 ≤ accept side — a
+clean 2.78-wide gap with zero overlap.** 6.5 is the bar FINDINGS §2
+measured as non-leaking ("5.5 leaks 4/120, 6.5 does not; ceiling
+6.402") and the bar T4/G5's exact-erase refusals were taken at. §70's
+failure is now attributable with numbers: the frozen 5.0 sat inside
+the documented leak band (the single accept scored 5.0214). Sources:
+`.artifacts/diag_fixed1_residue.json` (refusal side, replay of the
+gate's exact population) and `.artifacts/diag_fixed1_verifyz.json`
+(accept side). The determinism law (name-keyed draws, integer-exact
+state) makes the §71 population bit-identical to §70's — the evidence
+IS §70's run.
+
+### 71.3 Mechanism (identical imports; ONE constant changes)
+
+- Data-law helpers IMPORTED from `fixed1` (never copied): `draw64`,
+  `name_of`, `row_of`, `sig_of_item`, `key_atom`, `snapshot`, `sha_of`,
+  `scan_needles`, `setup`, `check_checkpoint`, and the Z-free mutations
+  (a) store-path and (c) expanded-store. Substrate imports unchanged:
+  `x28.WiRULE` + `roundtrip`, `x20` population, `src/clay.py`, the D4
+  artifact. Frozen constants asserted at runner start (`F1.Z_RES ==
+  5.0` asserted, NOT mutated — the §70 constant is imported as-run).
+- **The single change: `Z_RES_R = 6.5`** — every resident decode in
+  this gate (learn-verify, retained, evicted-refusal, relearn-verify,
+  never-written probes) is judged at the headline bar. Mutation (b)
+  eviction-skip is gate-local to this runner (its residue items decode
+  at their write-z ≥ 7.86 → still flips at 6.5).
+- **P8 numbering fix (the disclosed §70 defect): first-confidence wave
+  compared as 1-INDEXED (`index + 1`), matching the unchanged frozen
+  text "wave ∈ [6, 8]". Logged here pre-run; §70's recorded P8 MISS
+  stands untouched.**
+
+### 71.4 Population, budget, cycle — VERBATIM §70.3/§70.4
+
+3 seeds; 10 waves × 64 learned (1,920 learned + 960 relearned); evict
+sha-32/wave, relearn exactly those 32; held-out 500/seed per wave; 10
+never-written probes/seed; budget 2,794,031 B (clay 131,072 + registry
+2,662,959 + vocabulary 0 + signatures 0); t = 960 < 1,024; smoke =
+seed 1, 2 waves, all mutations. The cycle (learn → checkpoint at load →
+roundtrip/held-out → A5-evict → reference digest + retained/evicted
+checks → relearn → checkpoint → clear to H0) is §70's, re-expressed in
+this runner.
+
+### 71.5 Bars — FIXED-SIZE-1-R PASSES iff, ON EVERY SEED
+
+FS-1, FS-2, FS-3, FS-4, FS-6, FS-7, FS-8, FS-9: **verbatim §70.5
+text** (all eight passed in §70; this run re-measures them).
+
+| # | bar (recalibrated) |
+|---|---|
+| **FS-5R** | **evicted refuse at the headline bar:** 100% of evicted resident probes (960/960 total) refuse at z 6.5 with declared cause; clay digest bit-identical to the independent retained-only reference after every eviction wave (30/30); retained and relearned decodes exact **at 6.5** (960/960 each). |
+
+### 71.6 Pre-data predictions (predictions ARE bars — scored in the ledger)
+
+P1–P11 of §70.6 with three frozen corrections: **P5R** — 0/960
+refusal-side accepts at 6.5 (evidence: max 5.0214) · **P8 (numbered
+as written, 1-indexed)** — first confident wave ∈ [6, 8], final wave
+500/500 exact · **P4/P6 reinterpreted at 6.5** — accept-side verify
+min-z ≥ 6.5 with margin (evidence: 7.8615). P1–P3/P7/P9–P11 unchanged
+(evidence: §70 measured them HIT).
+
+### 71.7 Gate-running mutations (must flip before verdict)
+
+(a) store-path `12 B × 100` detected — IMPORTED from `fixed1`
+unchanged; (b) eviction-skip residue > 0 + digest miss, probes judged
+at 6.5 (gate-local); (c) expanded-store new files detected — IMPORTED
+unchanged. All three flipped in §70 at 5.0; (a)/(c) are
+threshold-independent; (b)'s residue items decode ≥ 7.86.
+
+### 71.8 Will-not-measure
+
+§70.8 verbatim (restart persistence, corpus admission, dictionary file
+writes, eviction under load, latency, benchmark claims, act posture).
+
+### 71.9 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars FS-1..FS-4 + FS-6..FS-9 verbatim §70, FS-5R recalibrated to headline z 6.5 on both sides; predictions P1..P11 with the three frozen corrections (P5R, P8 1-indexed, P4/P6 at 6.5); mutations (a)(b)(c); runner `experiments/fixed1r.py` named and absent (verified by `ls` at freeze); ledger key FIXED1R (goal_gates.FIXED1's FAIL never overwritten). Evidence: §70 outcome row + both `diag_fixed1_*` runs. | owner ruling R1: "Order §71 recalibration" — FAIL preserved, bar recalibrated from measured evidence before any new runner |
