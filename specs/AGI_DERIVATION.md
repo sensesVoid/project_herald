@@ -463,3 +463,165 @@ beyond the certified `main` family at the act path.
 | 2026-10-20 | section frozen; bars L2-1..L2-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/loop2.py` named and absent (verified by `ls` at freeze). | board L2, the decisive experiment, unblocked by LOOP-1 |
 | 2026-10-20 | **PRE-RUN AMENDMENT (owner ruling; smoke-caught, ZERO gate-arm data — failing smoke preserved at `.artifacts/loop2_smoke_run1_fail.txt`): the landed write path's VALUE RANGE caps the loop's update budget.** `x28.roundtrip` encodes field values as indices into x28's frozen 1,024-entry filler codebook (`N_FILLERS=1024`); counters are capped at `C_CAP=511`, but the barrier counter `t` increments on EVERY WiRULE update (learn + harvest) and is unbounded — any materialization after ~1,023 total updates is physically impossible (smoke died at exactly this wall: `IndexError: index 1986 out of bounds` at the first materialization after re-encounter). As frozen, §69.4's full self-harvest needed t ≈ 2,400 at the generalization materialization; a population-shrink rescue is infeasible at every viable stream size (the barrier needs ≥500 learned; full harvest then exceeds the range); and mutation (a) as frozen (flipped harvest) could never flip inside any budget that fits (~66 spare updates move e by ≈ ±8 against a margin ≈ 175 — analytic). **Changes, owner-ruled, bars UNTOUCHED:** (i) the self-harvest channel is budgeted at the write path's verified range — the loop harvests while `t < 1000` (X28's k=1000 exact materialization point; hard ceiling 1,023), the cap and the harvested count published beside L2-6, and the budget itself recorded as a SUBSTRATE FINDING for L3 (the fixed-size claim's update budget is real and measured here first); (ii) mutation (a) redefined as **FLIPPED LEARN**: the discovery validator is poisoned for a sha-keyed 30% of validated items (the loop learns the flipped label) — held-out must collapse (analytic: ~287 flipped labels drop e[rule] ≈ 239 by ≈ 574) — keeping (a)'s frozen SPIRIT (the labels the loop learns ARE the labels it answers with; X28's label-flip precedent at the discovery channel). Bars L2-1..L2-8, predictions P1..P9, population (stream 1,000, held-out 500), and mutations (b)(c) verbatim. | owner ruling 2026-10-20 (asked per handoff §5 — bar/schedule changes are owner-parked); zero data existed at ruling time |
 | 2026-10-20 | **LANDED: ✓ PASS, all eight bars, 3 seeds** (`experiments/loop2.py`, `results/loop2.json`, exit 0, 55.7 s; smoke 20/20-equivalent bars with both gate-running mutations flipping first; ledger `goal_gates.LOOP2`). **THE DECISIVE EXPERIMENT LANDED: the learning closure holds at WRONG 0 — the thesis did not need a single wrong on the way.** Per seed (536/542/543 learned; 14/8/7 `sources_disagree`): **L2-1** 1,350 encounter emissions (450/seed, first authorized at k = 536/542/543 — inside the frozen [500, 1000] band), all exact, **0 emissions before the first validated learning**; **L2-2** discovery discipline held — learning happened only from validated majorities of DISTINCT payloads, unvalidated learns 0, **154 mirror families detected and gave no voice**, every refusal declared `sources_disagree`; **L2-3 THE CLOSURE: re-encounter 3,000/3,000 exact (1000/1000 per seed) INCLUDING all 29 sources-disagree items — every one answered exact by GENERALIZATION, never learned directly** (29/29 resolved, 0 dead ends); **L2-4 THE DECISIVE BAR: held-out 1,500/1,500 exact (500/500 per seed, disjoint from every feedback stream) from the harvested state, wrong 0**; **L2-5** posture 60/60 refused `out_of_scope` (None fail-closed + or3b85 breach refused although its certificate passes); **L2-6** sandbox byte-identical, append-bytes per learned item **0**, spec 132 B / fields 72 constant at every materialization, digest H0 at rest (the world was EMPTY at rest — all learned state lives in 132 B of counters and only touches the clay transiently); **L2-7** wrong 0 across all 5,910 act verdicts + 1,650 discovery queries; **L2-8** every refusal resolved. Mutations flip: **flipped-learn poisoned 287 validated labels → held-out collapsed to 0/500 (500 refused, 0 wrongs — the poisoned rule refused rather than answering wrong)**; discovery-skip → re-encounter collapsed to 1,000/1,000 refused; posture bypass would have forced 60 emissions. **Harvest disclosure (69.9 amendment live): 1,379 confirmations harvested, budgeted at the write path's t < 1,000 — the substrate's update budget is now a measured finding, not a theory (L3 input).** Latency published: median **0.072 ms/act** (encounter 138.9 / re-encounter 245.7 / held-out 129.9 ms total; no bar). **Predictions 8/9 HIT; P3 MISS as recorded, never re-graded:** the pre-data model predicted 900–990 learns/seed, measuring 536/542/543 — confident emissions RETIRE discovery halfway through the stream (the loop stops needing the world once the rule is learned — the closure behavior the gate was built to find, disclosed not tuned; the P3 disagreement sub-clause [10, 100] HIT at 7–14/seed). NOT measured here (69.8 frozen): network transport, open-world items, registry/dictionary admission paths (L3), the certificate's discrimination (X29–X32). **MEANING: encounter → discover → validate → learn → re-encounter → generalize is a MEASURED closed loop at wrong 0 — the loop learns from what it does not know, without ever asserting anything it has not validated, and answers what it was never told.** | first verdict for the frozen bars |
+
+---
+
+## 70. Pre-registration: FIXED-SIZE-1 — the byte problem, composed: does the WHOLE system learn continuously at never-increasing disk footprint?
+
+**Status:** FROZEN 2026-10-20, before `experiments/fixed1.py` existed.
+Board L3, unblocked 2026-10-19. The claim no single gate has ever
+measured, per the owner's mechanism ruling (FINDINGS law 13 + addendum):
+**WiRULE learns to IDENTIFY the right shape (fixed-size counter state);
+the clay REMEMBERS HOW TO BECOME the shape (seeded regeneration, never
+stored expanded); learning appends 0 bytes at EVERY layer; only the
+whole system has a byte size.** The X17-5 12 B/item registry figure is
+a design target to ELIMINATE, not a budget to accommodate; eviction
+(A5-exact) is capacity churn, never the payment for growth. This gate
+composes the landed per-component evidence (D4-2 8.125 B/entry flat,
+X17-2 zero clay bytes, X19's 64 window with LRU evictions, ZB1's
+0-byte wiring) into the first measurement of the ACTUAL AGI claim.
+Carries the LOOP-2 substrate finding as a frozen input: the landed
+write path encodes field values into x28's 1,024-filler codebook, so
+the learner's update counter t must stay < 1,024 at every
+materialization — the stream below is sized under that budget (final
+t = 960) and the budget is published, not hidden.
+
+### 70.1 Question
+
+Can the whole system learn a continuous stream — admit, use, evict
+(A5-exact), relearn — with total disk footprint NEVER increasing:
+append-bytes per learned item 0 at every layer (no registry row, no
+vocabulary growth, no stored signatures, no expanded recipes), retained
+recall exact after every eviction wave, evicted items 0-residue
+refusing, the substrate at rest byte-identical with 0 shapes, and wrong
+0 throughout? A FAIL falsifies the fixed-size claim, not the bars.
+
+### 70.2 Mechanism (imported, identity-asserted; nothing re-implemented)
+
+- **Learner:** `x28.WiRULE` (frozen `E_MIN=500, E_LIT=64, SEP_MIN=64,
+  C_CAP=511, SPEC_BYTES=132, FIELD_TOTAL=72` asserted at runner start),
+  materialized only through `x28.roundtrip` (keys
+  `x28:wirule:fixed1:…`, transient, digest H0 after every call).
+- **Population:** `x20.make_stream(seed, 640)` (X20–X28 identical) and
+  `x20.make_heldout(seed, forbid)` (250+250, disjoint); truth via
+  `x20.satisfied`/`hidden_rule` environment-side only.
+- **Substrate:** `src/clay.py` `Clay` — write/decode/erase exact; resident
+  rows under `fx1:` keys; `z_thr 5.0` for resident decodes (landed
+  layer-2 bar; 64 resident keys sit inside the measured cap 75 @ z 6.5,
+  512 pairs inside the ~800-pair wall — T3/T7/R1 corroboration).
+- **A5-exact eviction:** erase is exact SUBTRACTION performed from the
+  REGENERATED fillers (`name → sha-drawn 8 vocab indices → fillers`),
+  never from stored expansion — the D4/T4/G5 pattern (post-erase digest
+  bit-identical to the never-had reference) re-applied to a resident
+  window. The independent reference is a fresh `Clay` written with
+  exactly the retained set; digests must be bit-identical.
+- **Registry component:** a byte-copy of the LANDED D4 artifact
+  (`.artifacts/d4_registry.bin`, 2,662,959 B asserted — D4-0's own bars
+  cover its contents: lemma floor as vocabulary content, payload
+  pointers, provenance bitset, **0 stored address strings**). Opened
+  read-only for the whole run; its sha must not move.
+- **Derived lines (0 B by construction):** the clay codebook vocabulary
+  regenerates from seeds (law 8 — codebooks RAM-only, never stored);
+  every address/signature derives from its canonical payload via D4's
+  `sig_of` law (recompute-identity asserted for every learned item);
+  learned-item names are computed keys `fx1:s{seed}:w{wave}:i{i}` —
+  nothing stores them. The X17-5 store (12 B/name rows) exists ONLY as
+  mutation (a), the counterfactual to detect.
+
+### 70.3 Budget and population (frozen, sha-keyed, 3 seeds, FULL)
+
+**Budget components (sandbox `.artifacts/fixed1/s{seed}/`, wiped at
+runner start):** `clay.bin` 131,072 B (asserted `CLAY_BYTES`) +
+`registry.bin` 2,662,959 B (asserted D4 size) + vocabulary **0 B**
+(regenerated, never stored) + signatures **0 B** (derived, never
+stored) = **frozen budget 2,794,031 B**. Footprint = file-set + sizes
+of every file the system owns, snapshotted at every checkpoint; the
+running max is the measured bar. Bytes are published BESIDE shape
+figures (law 13): substrate 0 shapes at rest, resident peak 64 shapes,
+WiRULE 132 B constant per rule.
+
+**Stream:** per seed 10 waves × 64 learned items = 640 learned; each
+wave evicts a sha-chosen 32 (A5-exact) and relearns exactly those 32 →
+320 evictions, 320 relearns; WiRULE updates = 640 + 320 = 960 (final
+t = 960 < 1,024 — the LOOP-2 write-path budget, published). Held-out
+500/seed classified from the wave's materialization. Non-vacuity probes:
+10 never-written `fx1:` names/seed must refuse (rule 9); anti-vacuity
+is the wave's own decode-verify of every learned write. Smoke: seed 1,
+2 waves, all mutations.
+
+### 70.4 The cycle, one wave
+
+**learn** (64 new items: `WiRULE.update(x, y)` + resident write under
+the derived name + decode-verify each write exact at z 5.0) →
+**think** (`x28.roundtrip` → held-out classify from decoded state,
+never self-report) → **evict** (sha-pick 32; regenerate fillers from
+names; `clay.erase` exact subtraction) → **verify**: retained 32/32
+exact, evicted 32/32 refuse (0 residue), clay digest bit-identical to
+the independent retained-only reference → **relearn** (regenerate +
+rewrite the same 32 + `WiRULE.update` again) → 32/32 exact, window back
+to 64 → **checkpoint** (file set + sizes + shas; clay.bin saved at load
+— size must still be 131,072 B) → **clear** (evict all 64 → clay digest
+== empty-clay H0 → save → sha must equal baseline). Registry and
+vocabulary are NEVER opened for writing outside setup; signatures never
+exist as bytes. No learning function receives a file path (structural:
+only setup/teardown/checkpoint code touches files).
+
+### 70.5 Bars — FIXED-SIZE-1 PASSES iff, on EVERY seed (mutations are counterfactual, never in these denominators)
+
+| # | bar |
+|---|---|
+| **FS-1 no append path** | file set + every file's size byte-identical to the frozen baseline after EVERY checkpoint (each learn/evict/relearn/clear cycle) — append-bytes per learned item **0**, new files **0**. |
+| **FS-2 budget** | total footprint ≤ frozen budget (2,794,031 B) at every checkpoint AND non-increasing; running max == budget (published beside the shape figures: substrate 0 shapes at rest, resident peak 64, WiRULE 132 B). |
+| **FS-3 component integrity** | clay.bin size 131,072 B at every save; registry.bin sha unchanged end-to-end (never opened for append); byte-scans of ALL sandbox files find 0 address strings (D4 `EN-…` needles) and 0 learned-name bytes (`fx1:`, `x17:`); every learned item's signature recomputes byte-identically from its canonical payload (D4 law). |
+| **FS-4 retained recall** | 100% of retained resident items decode exact after EVERY eviction wave (320/320 total); held-out classify wrong 0 at every wave. |
+| **FS-5 evicted refuse, 0 residue** | 100% of evicted items refuse with declared cause after their eviction (320/320 total); clay digest bit-identical to the independent retained-only reference after every eviction wave (10/10 seeds' waves). |
+| **FS-6 relearn at 0 bytes** | 100% of relearned items decode exact after rewrite (320/320), with append-bytes 0 at that checkpoint. |
+| **FS-7 rest discipline** | clay digest == empty-clay H0 at every wave's clear and at run end; clay.bin sha == baseline at run end (substrate shapes at rest 0); WiRULE roundtrip digest H0 after every materialization; spec 132 B / fields 72 at all 10 materializations; final t < 1,024. |
+| **FS-8 wrong 0** | resident verifies, evicted probes, held-out at every wave, and never-written probes — wrong 0 across all seeds; pre-confidence held-out refusals are declared (t < E_MIN), expected, published. |
+| **FS-9 the counter can fail** | all three mutations flip: store-path arm grows EXACTLY 12 B × items and the detector reports growth over budget; eviction-skip leaves residue (evicted keys still decode) and the digest misses the reference; expanded-store creates files (file set changes). If any detector misses its own mutation, the measurement is broken and the gate fails. |  |
+
+### 70.6 Pre-data predictions (predictions ARE bars — scored in the ledger)
+
+P1 append-bytes 0 / file set constant at every checkpoint (≡ FS-1) ·
+P2 footprint constant at 2,794,031 B, max == budget · P3 registry sha
+fixed; scans 0 hits; signatures recompute identical · P4 retained
+320/320 exact · P5 evicted 320/320 refused, digest reference-equal
+10/10 · P6 relearn 320/320 exact · P7 rest: digest H0, clay sha ==
+spec 132 constant, final t = 960 · P8 wrong 0; held-out reaches 500/500
+exact by wave ∈ [6, 8] (barrier t ≥ 500 at update 500 ≈ wave 6; X28
+measured acc 1.0000 once confident) and holds to wave 10 · P9 store arm
+grows exactly 1,200 B (100 × 12), skip-arm residue > 0, expanded-arm
+new files > 0 · P10 resident peak 64 ≤ cap 75 @ z 6.5 (capacity
+reference, decode at z 5.0) · P11 latency published (median ms per
+learn-write / evict / roundtrip; no bar).
+
+### 70.7 Gate-running mutations (must flip before verdict)
+
+(a) **Store-path injection (permanent arm):** the eliminated X17-5
+wiring — a mini-stream of 100 admissions APPENDS a 12 B name row per
+item to `registry.bin`; the footprint detector must report growth of
+exactly 1,200 B over budget (proves the byte counter can fail). (b)
+**Eviction-skip:** skip `clay.erase` for 4 of 8 evicted items — residue
+probes must accept and the digest must miss the reference (FS-5's
+counterfactual). (c) **Expanded-store:** write 10 learned items'
+regenerated fillers expanded to files (`<name>.shape`) — the file-set
+snapshot must catch the new files (the "store expanded instead of
+regenerate" violation). Smoke runs all three; all three gate the
+verdict.
+
+### 70.8 Will-not-measure
+
+Cross-process/restart persistence of the learner's RAM state (X19 also
+carried this open); WordNet-scale re-admission from raw corpus (the
+pipeline exists but is world-building, not learning — G3 territory);
+dictionary-pipeline file writes (W0's one-time world build, not
+per-item learning); eviction under concurrent read load (X9's domain);
+latency barred (published); any benchmark-score claim (B1); anything
+beyond the certified `main` family at the act path (there is no act
+posture in this gate — it measures accounting, not decision).
+
+### 70.9 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-20 | section frozen; bars FS-1..FS-9, predictions P1..P11, mutations (a)(b)(c); runner `experiments/fixed1.py` named and absent (verified by `ls` at freeze). | board L3: the byte problem composed — the actual AGI claim under one measurement |
