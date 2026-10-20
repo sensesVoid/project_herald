@@ -60,10 +60,17 @@ results/          results.json (ledger) + per-gate artifacts
    — 5/5 bars, 5/5 predictions, 3 seeds, 736.6 s: sweep wrong 0 over 72
    cells / 36,000 held-out acts; battery 135/135 out_of_scope refused
    with cert_ok TRUE; think-band 900 cells escalations 0; SD-4 mutation
-   flips all seeds; ladder 18 cells calibration-only).
-   **Next: S-E (§78), runner `experiments/se_unlearn.py` absent.**
-   Bars freeze before runners (GAP-10); keep the B1 honesty rules on
-   benchmark-score claims when writing pre-registrations.
+   flips all seeds; ladder 18 cells calibration-only). **S-E (§78)
+   ✓ LANDED 2026-10-20** (ledger `agi_bench.S-E` — 6/6 bars, 4/4
+   predictions, 3 seeds, 40.9 s: 57/57 erases exact subtraction to the
+   fresh-reference world without the content, 0 residue at 6.5, session
+   H0, 19 hash-chained audit records per seed, mutation caught).
+   **ALL FIVE SUITES LANDED — B1's run phase is COMPLETE: calibration
+   profile at `results/agi_benchmark.json` (ledger `agi_bench.profile`).
+   NEXT: the OWNER RULING on the profile (AGI_BENCHMARK §4 exit) — do
+   NOT decide it unilaterally; after the ruling the board unlocks G2
+   (domain test beds).** Keep the B1 honesty rules on benchmark-score
+   claims when writing anything about the profile.
 2. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1–G5 —
    open-world comprehension, domain test beds, raw-corpus learning,
    Rust runtime, old-benchmark reconciliation. Not in scope until the

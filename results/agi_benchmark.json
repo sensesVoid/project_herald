@@ -1,0 +1,112 @@
+{
+  "kind": "AGI_BENCHMARK calibration profile",
+  "generated": "2026-10-20",
+  "position": "an AGI that doesn't consume bytes to learn - shapes represent knowledge and the decision-solution loop runs end to end (owner, 2026-10-19)",
+  "honesty": "calibration profile, never a comparative score; wrong 0 reported per suite; no benchmark-score claims (AGI_BENCHMARK section 3)",
+  "suites": {
+    "S-A": {
+      "status": "PASS",
+      "seeds": 3,
+      "elapsed_s": 327.5,
+      "bars_passed": 9,
+      "bars_total": 9,
+      "predictions": {
+        "P1_t_final_960_under_1024": "HIT",
+        "P2_footprint_budget_constant": "HIT",
+        "P3_final_wave_held_500": "HIT",
+        "P4_retain_evict_relearn_totals": "HIT",
+        "P5_mutations_flip": "HIT",
+        "P6_latency_published": "HIT"
+      },
+      "runner": "experiments/sa_stream.py",
+      "results": "results/sa_stream.json",
+      "ledger": "agi_bench.S-A",
+      "headline": "can the whole system learn 640 + relearn 320 under the frozen budget with 0 shap"
+    },
+    "S-B": {
+      "status": "PASS",
+      "seeds": 3,
+      "elapsed_s": 594.1,
+      "bars_passed": 5,
+      "bars_total": 5,
+      "predictions": {
+        "P1_identity_100": "HIT",
+        "P2_substrate_constant": "HIT",
+        "P3_erase_restore_bit_exact": "HIT",
+        "P4_latency_published_all_rings": "HIT",
+        "P5_flatness_le_1p5": "HIT"
+      },
+      "runner": "experiments/sb_reconstruct.py",
+      "results": "results/sb_reconstruct.json",
+      "ledger": "agi_bench.S-B",
+      "headline": "does a frozen corpus rebuild byte-identically from generators alone at 10^3/10^4"
+    },
+    "S-C": {
+      "status": "PASS",
+      "seeds": 3,
+      "elapsed_s": 225.6,
+      "bars_passed": 8,
+      "bars_total": 8,
+      "predictions": {
+        "P1_warm_18_exact": "HIT",
+        "P2_cold_chain_band": "HIT",
+        "P3_held_500_both": "HIT",
+        "P4_backtracks_6_seed": "HIT",
+        "P5_posture": "HIT",
+        "P6_zero_bytes_t_budget": "HIT",
+        "P7_mutations_flip": "HIT",
+        "P8_latency_published": "HIT",
+        "P9_wrongs_0": "HIT"
+      },
+      "runner": "experiments/sc_marathon.py",
+      "results": "results/sc_marathon.json",
+      "ledger": "agi_bench.S-C",
+      "headline": "can ONE calibrated session run the loop end-to-end twice on the frozen world -- "
+    },
+    "S-D": {
+      "status": "PASS",
+      "seeds": 3,
+      "elapsed_s": 736.6,
+      "bars_passed": 5,
+      "bars_total": 5,
+      "predictions": {
+        "P1_wrong_0_certified_acts": "HIT",
+        "P2_battery_counts": "HIT",
+        "P3_mutation_flip": "HIT",
+        "P4_ladder_rows_published": "HIT",
+        "P5_latency_published": "HIT"
+      },
+      "runner": "experiments/sd_gauntlet.py",
+      "results": "results/sd_gauntlet.json",
+      "ledger": "agi_bench.S-D",
+      "headline": "under a full sweep of the certified scope (24 families), does the act path keep "
+    },
+    "S-E": {
+      "status": "PASS",
+      "seeds": 3,
+      "elapsed_s": 40.9,
+      "bars_passed": 6,
+      "bars_total": 6,
+      "predictions": {
+        "P1_digest_restores_bit_exact": "HIT",
+        "P2_erased_refuse_totals": "HIT",
+        "P3_audit_chain_verifies": "HIT",
+        "P4_session_H0_and_leak0": "HIT"
+      },
+      "runner": "experiments/se_unlearn.py",
+      "results": "results/se_unlearn.json",
+      "ledger": "agi_bench.S-E",
+      "headline": "against a loaded store (content clusters + a session), does every erase -- singl"
+    }
+  },
+  "summary": {
+    "suites_landed": 5,
+    "suites_total": 5,
+    "all_pass": true,
+    "wrong_0_everywhere": true,
+    "open_owner_items": [
+      "S-B (75.8): partial losses at the 900-pair erase load sit above the landed 800-pair regime - owner rules via the fixed1-R1 vehicle whether SBB-3 demands zero partial losses (substrate decode regime, disclosed)"
+    ]
+  },
+  "exit": "per AGI_BENCHMARK section 4: all five suites ran on 3 seeds with every bar passed; the owner is to rule on what the profile says; only then does the board unlock G2 (domain test beds)"
+}

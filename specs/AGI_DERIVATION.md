@@ -1749,3 +1749,60 @@ load — disclosed); PKI-signed records; latency bars.
 |---|---|---|
 | 2026-10-20 | section frozen; bars SE-1..SE-6, predictions P1..P4 + the skip mutation; runner `experiments/se_unlearn.py` named and ABSENT (verified by `ls`); ledger key agi_bench.S-E. | owner: proceed with B1; spec S-E |
 | 2026-10-20 | PRE-RUN text repair (zero data, nothing exists to amend): SE-1's drafted "overwritten" fragment removed (the bar is the plain bit-identity law); SE-2/index count corrected to the schedule's 11 erased-content targets per seed (3 single + 8 cluster); P2 scored against 11/11. | freeze-review defect caught before any runner existed; logged per house law 5 hygiene |
+
+### 78.8 Outcome (2026-10-20) — `experiments/se_unlearn.py` (`results/se_unlearn.json`, 40.9 s)
+
+**S-E PASSED: 6/6 bars, 4/4 predictions, 3 seeds, 40.9 s** — against a
+loaded store (48 content shapes in 6 clusters of 8, cluster tag in role
+0 + a session of 8 bindings), every scheduled erase — single fact,
+whole cluster, whole session — measured as exact subtraction, with the
+resident bar 6.5 everywhere and a hash-chained audit record per erase.
+
+- **SE-1 digest bit-identity:** **57/57 erase ops (19 per seed: 3
+  singles + 8 cluster members + 8 session bindings) restored the clay
+  EXACTLY to the fresh-reference construction of the world WITHOUT the
+  erased scope** — the landed T4/S-B subtraction law; 0 disclosed
+  repairs; the final store digest == the fresh-reference construction of
+  the 37 survivors per seed.
+- **SE-2 dependents/refusals:** all scheduled erased content refuses at
+  6.5 — 11 content targets + 8 session bindings, 0 accepts; non-erased
+  content retained EXACT after every operation
+  (**47→46→…→37/37 live exact, wrong 0, verified after all 11 content
+  ops per seed**); never-written probes 20/20 refused per seed.
+- **SE-3 whole-session H0:** the 8 session erases returned the session
+  digest to the **empty-clay H0** per seed; leak probes 0 accepts.
+- **SE-4 residue 0:** 0 accepts of erased content anywhere at 6.5 — z
+  published: content probes z ≤ 3.031, session-binding probes z = 0.0
+  (full subtraction), never-written z ≤ 3.122 — all far below the bar.
+- **SE-5 audit chain:** one hash-chained record per erase (19 per seed):
+  who=called stage, what=target key (the sha address), when (seq +
+  ISO), digest_before, digest_after; the recomputed head hash matches;
+  every record verifiable with measured world-continuity and per-record
+  reference match.
+- **SE-6 wrong 0 + latency:** 0 wrongs anywhere; per-erase latency
+  medians 41.9/43.4/44.8 ms published (records carry per-op ms).
+
+**Predictions 4/4 HIT** — P1 digest restores bit-exact on every erase ·
+P2 erased-refuse totals 11/11 (+session) with 0 accepts anywhere ·
+P3 audit chain verifies end-to-end · P4 session H0 + leak 0.
+
+**Mutation caught (§78.5, seed 1):** skip one cluster erase → the
+skipped cluster's probes ACCEPT (64 accepted fields on 8 shapes), the
+digest MISSES the full-schedule reference, and the audit's record count
+falls short (3 of the schedule's 19) — all three detectors trip; no
+silent skip exists.
+
+**MEANING: axis A5 is calibrated — removal is exact subtraction at the
+resident bar: every erasure returns the clay to the world without that
+content, dependents stay exact, 0 residue remains, the session erases
+to H0, and every erasure leaves a verifiable record in a hash chain.
+ONE pre-verdict runner defect disclosed (house law 5): the first smoke
+scored SE-1 against the still-present pre-op digest — fixed to the
+landed subtraction-reference law BEFORE any full run; the failed smoke
+was never a graded verdict, nothing re-graded.**
+
+**Board: ALL FIVE AGI_BENCHMARK SUITES HAVE LANDED (S-A §74, S-B §75,
+S-C §76, S-D §77, S-E §78) — the calibration profile is written to
+`results/agi_benchmark.json`; per section 4 the exit awaits the OWNER'S
+RULING on what the profile says.**
+

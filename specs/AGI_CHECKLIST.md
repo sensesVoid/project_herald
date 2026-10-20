@@ -46,7 +46,28 @@ open → 50 emissions with 17/15/14 wrongs; restored 50/50 refused,
 rule exact), ladder 18 new-p cells published per seed beside analytic_cov
 (or3 first-pass 0.785 s2 / 0.795 s3; maj23 0.65 s3 — calibration, NO bar);
 `experiments/sd_gauntlet.py`, `results/sd_gauntlet.json`, ledger
-`agi_bench.S-D`. Next suite: **S-E (§78)** | calibration report in results/, no benchmark-score claims (§ honesty) |
+`agi_bench.S-D`. Next suite: **S-E (§78) ✓ PASSED 2026-10-20**: 6/6
+bars, 4/4 predictions, 3 seeds, 40.9 s — the unlearning audit: against
+the loaded store (48 content shapes in 6 clusters of 8, cluster tag in
+role 0 + a session of 8 bindings) every scheduled erase — 3 single + 1
+whole-cluster + 1 whole-session — returned the clay EXACTLY to the
+fresh-reference world without that content (57/57 ops bit-identical, 0
+repairs, final store digest == fresh-reference of the 37 survivors),
+erased content refuses at the resident bar 6.5 with 0 accepts (11
+content + 8 session + 20 leak probes, z ≤ 3.1 published), non-erased
+retained exact after every op (47→…→37/37, wrong 0), session digest ==
+empty-clay H0, audit: 19 hash-chained records per seed (who/what/when/
+digest-before/digest-after, recomputed head matches), 0 wrongs, latency
+41.9–44.8 ms published; mutation caught (skipped cluster-erase: its
+probes accept, digest misses the reference, record count 3/19); one
+pre-verdict runner defect disclosed (SE-1 first mis-scored against the
+still-present digest — fixed to the landed subtraction law before any
+full run, nothing re-graded); `experiments/se_unlearn.py`,
+`results/se_unlearn.json`, ledger `agi_bench.S-E`.
+**ALL FIVE SUITES LANDED — B1's run phase complete; calibration profile
+written to `results/agi_benchmark.json` (ledger `agi_bench.profile`);
+EXIT per AGI_BENCHMARK §4: the OWNER RULING on what the profile says**
+| calibration report in results/, no benchmark-score claims (§ honesty) | | calibration report in results/, no benchmark-score claims (§ honesty) |
 
 ## ▸ LATER — general agency
 

@@ -203079,6 +203079,42 @@
         "SD_5_ladder_rows": true
       },
       "PASS": true
+    },
+    "S-E": {
+      "suite": "S-E",
+      "axis": "A5",
+      "bar": "SE-1 digest bit-identity: every erase returns the digest exactly to the pre-erase digest of that operation; the final digest == the fresh-reference construction of the survivors; SE-2 dependents/refusals: erased content refuses at the resident bar 6.5 (the schedule's ERASED CONTENT set per seed: 3 single + 8 cluster members = 11); non-erased content retained exact after every operation (wrong 0); SE-3 whole-session H0: the session's 8 bindings erases return the session digest to the empty-clay H0; leak probes 0 accepts; SE-4 residue 0: 0 accepts of erased content anywhere (resident bar 6.5; z values published); SE-5 audit chain: one record per erase (who=called stage, what=target key, when, digest_before, digest_after); the chain's recomputed head hash matches; every record verifiable; SE-6 wrong 0 + latency: 0 wrongs; per-erase latency published",
+      "seeds": 3,
+      "ops_bit_identity": 57,
+      "ops_total": 57,
+      "residue_accepts": 0,
+      "leak_accepts": 0,
+      "audit_ok": true,
+      "mutation_caught": true,
+      "prediction_scoring": {
+        "P1_digest_restores_bit_exact": "HIT",
+        "P2_erased_refuse_totals": "HIT",
+        "P3_audit_chain_verifies": "HIT",
+        "P4_session_H0_and_leak0": "HIT"
+      },
+      "bars": {
+        "SE_1_digest_bit_identity": true,
+        "SE_2_dependents": true,
+        "SE_3_session_H0": true,
+        "SE_4_residue_0": true,
+        "SE_5_audit_chain": true,
+        "SE_6_wrong0_latency": true
+      },
+      "PASS": true
+    },
+    "profile": {
+      "kind": "AGI_BENCHMARK calibration profile",
+      "generated": "2026-10-20",
+      "suites_landed": 5,
+      "suites_total": 5,
+      "all_pass": true,
+      "path": "results/agi_benchmark.json",
+      "exit": "owner ruling pending"
     }
   }
 }
