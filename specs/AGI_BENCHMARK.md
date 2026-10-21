@@ -6,11 +6,15 @@ to end.* This benchmark exists to calibrate THAT claim, not to produce a
 score to compare against LLMs. It is the successor to the archived
 `BENCHMARK.md` (HD_MOE/KGM-ported suites — superseded by owner, card G5).
 
-**Status:** SPEC FROZEN-DRAFT 2026-10-19 — suites and axes below are the
-design; **no runner exists**; each suite gets its own pre-registration
-section in `derivation.md` (GAP-10) before its runner is written, and
-runs only when the board (AGI_CHECKLIST) reaches B1. Bar text here is
-provisional until each suite's section freezes it.
+**Status:** v1 RUN + EXIT COMPLETE (2026-10-21). All five suites ran on
+3 seeds with every bar passed and the calibration profile is written to
+`results/agi_benchmark.json` (ledger `agi_bench.profile`); the **exit
+was ruled by the owner 2026-10-21 — candidate (A): the profile is the
+Python-era calibration record and the board unlocks G2 (domain test
+beds), trading replay first** (derivation §79, ledger
+`agi_bench.exit_ruling`). The suite design below is the frozen design
+as it was written 2026-10-19; each suite's authoritative bar text lives
+in its own `derivation.md` section (§74–§78), per GAP-10.
 
 ---
 
@@ -107,3 +111,14 @@ published as FAIL-as-measured, the profile written to
 `results/agi_benchmark.json` + ledger, and the owner has ruled on what
 the profile says. Only then does the board unlock G2 (domain test beds
 — trading replay, documents, web) as the next calibration layer.
+
+**EXIT RULED 2026-10-21 (owner).** All five suites ran on 3 seeds with
+every bar passed; the profile is written to `results/agi_benchmark.json`
++ ledger `agi_bench.profile`; the owner ruled **candidate (A)** —
+*"implement the calibrations as the main profile"* — so the profile
+stands as the Python-era calibration record, the S-B 75.8 item is
+**closed** (stand as disclosed), and the board unlocks **G2 with the
+trading-replay bed first** (documents and web streams follow).
+Candidate (B) — deferring further calibration to the Rust production
+substrate — was **not** taken. Record: derivation §79, ledger
+`agi_bench.exit_ruling`.

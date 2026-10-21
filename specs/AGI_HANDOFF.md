@@ -1,4 +1,4 @@
-# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-20, post-LOOP-3)
+# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-21, post-B1-exit)
 
 Project: **an AGI that doesn't consume bytes to learn — shapes represent
 knowledge, and the decision-solution loop runs end to end.**
@@ -12,9 +12,9 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
 ## 1. Retrieval procedure (in order)
 
 1. Read `specs/AGI_CHECKLIST.md` — the source of truth. Pick up the
-   top card of NEXT (currently **B1: AGI_BENCHMARK v1** — now top after
-   LOOP-3 landed; owner's sequencing ruling 2026-10-20 put LOOP-3 first,
-   and LOOP-3 ✓ PASSED same day).
+   top card of NEXT (currently **G2-TR: the trading-replay test bed** —
+   opened by the owner's B1 exit ruling 2026-10-21; B1 is CLOSED, the
+   calibration profile is the main profile).
 2. Read `specs/AGI_FINDINGS.md` — every load-bearing law, number and
    ruling. If a fact is not there and not in sqac, it is unestablished.
 3. Read this file top to bottom.
@@ -36,7 +36,7 @@ src/              clay.py (substrate), paths.py, recall_fresh.py
 experiments/      gate runners + diagnostics; decide_stage.py (wired)
 results/          results.json (ledger) + per-gate artifacts
 .artifacts/       regenerable working files (gitignored)
-.sqac/project.sqac  project memory, 214 entries
+.sqac/project.sqac  project memory, 228 entries
 ```
 
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
@@ -44,37 +44,38 @@ results/          results.json (ledger) + per-gate artifacts
 
 ## 3. The next task delegations (in order)
 
-1. **B1 — AGI_BENCHMARK v1** (spec `AGI_BENCHMARK.md`) — five suites,
-   frozen streams, calibration-only (no benchmark-score claims).
-   **S-A (§74) ✓ LANDED 2026-10-20** (commit 64af693, ledger
-   `agi_bench.S-A` — 9/9 bars, 6/6 predictions, footprint constant,
-   wrong 0). **S-B (§75) ✓ LANDED 2026-10-20** (commit f19047e, ledger
-   `agi_bench.S-B` — 5/5 bars, 5/5 predictions, 34,200 rows sha-exact
-   cross-process, erase restore bit-exact; the 900-pair partial-loss
-   disclosure in 75.8 is an OPEN OWNER ITEM). **S-C (§76) ✓ LANDED
-   2026-10-20** (commit TBD, ledger `agi_bench.S-C` — 8/8 bars, 9/9
-   predictions, one session ran the loop twice per seed, 108/108 goals,
-   the qualification law confirmed a third side at 536/542/543; warm vs
-   poisoned-cold held 500 vs 0 in one session — arms' knowledge measured
-   separate). **S-D (§77) ✓ LANDED 2026-10-20** (ledger `agi_bench.S-D`
-   — 5/5 bars, 5/5 predictions, 3 seeds, 736.6 s: sweep wrong 0 over 72
-   cells / 36,000 held-out acts; battery 135/135 out_of_scope refused
-   with cert_ok TRUE; think-band 900 cells escalations 0; SD-4 mutation
-   flips all seeds; ladder 18 cells calibration-only). **S-E (§78)
-   ✓ LANDED 2026-10-20** (ledger `agi_bench.S-E` — 6/6 bars, 4/4
-   predictions, 3 seeds, 40.9 s: 57/57 erases exact subtraction to the
-   fresh-reference world without the content, 0 residue at 6.5, session
-   H0, 19 hash-chained audit records per seed, mutation caught).
-   **ALL FIVE SUITES LANDED — B1's run phase is COMPLETE: calibration
-   profile at `results/agi_benchmark.json` (ledger `agi_bench.profile`).
-   NEXT: the OWNER RULING on the profile (AGI_BENCHMARK §4 exit) — do
-   NOT decide it unilaterally; after the ruling the board unlocks G2
-   (domain test beds).** Keep the B1 honesty rules on benchmark-score
-   claims when writing anything about the profile.
-2. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1–G5 —
-   open-world comprehension, domain test beds, raw-corpus learning,
-   Rust runtime, old-benchmark reconciliation. Not in scope until the
-   benchmark lands.
+1. **G2-TR — the trading-replay test bed** (board card G2-TR, opened
+   2026-10-21 by the owner's B1 exit ruling: *implement the calibrations
+   as the main profile*). G2's FIRST bed and the HARDEST environment —
+   adversarial + streaming. **GAP-10 applies as to every gate: write
+   §80 (population + bars + predictions + mutations) BEFORE any runner
+   exists; the runner is named and ABSENT at that freeze.** The bed
+   must exercise the landed loop (think→decide→act→debug→repeat→
+   complete) against a frozen replay population at wrong 0, with the
+   certificate and the §8.4 posture never bending (X32's limitation
+   enforced) and refusals escalating and RESOLVING, never dead-ending.
+   Benchmark-labelled, never a comparative score (§3 honesty rules).
+   Then: owner sign-off on the frozen §80 → build the runner → smoke →
+   3-seed run → land in house order (ledger → tick → sqac teach →
+   footer-free commit). Documents and web streams follow the trading
+   bed, each its own pre-registration.
+2. **B1 — AGI_BENCHMARK v1 — CLOSED 2026-10-21** (spec
+   `AGI_BENCHMARK.md`). All five suites landed and PASSED on 3 seeds
+   (S-A §74 9/9 · S-B §75 5/5 · S-C §76 8/8 · S-D §77 5/5 · S-E §78
+   6/6 bars; wrong 0 everywhere), the calibration profile is at
+   `results/agi_benchmark.json` (ledger `agi_bench.profile`), and the
+   **exit was RULED (candidate A)** — the profile stands as the
+   Python-era calibration record; the S-B 75.8 item is **CLOSED** (stand
+   as disclosed); the board unlocks G2, **trading replay first**
+   (derivation §79, ledger `agi_bench.exit_ruling`). Keep the B1
+   honesty rules on benchmark-score claims when writing anything about
+   the profile.
+3. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1, G3, G4,
+   G5 — open-world comprehension, raw-corpus learning, Rust runtime,
+   old-benchmark reconciliation. **G4 (Rust) is unchanged by the exit
+   ruling** — candidate B was not taken, so the port does not become
+   top of NEXT and the five suites are not re-scoped as an acceptance
+   battery.
 
 Landed since the first handoff (context, not tasks): ZB1 · NTWD-1 ·
 LOOP-1 · LOOP-2 · FIXED-SIZE-1 (§70) FAILED AS MEASURED on FS-5
@@ -85,7 +86,13 @@ the recalibrated headline 6.5 — both records stand (dual record, law 5)
 held-out 1,500/1,500, 0 append bytes, t < 1024 at every
 materialization; predictions 9/10 with P2 MISS recorded as measured).
 The byte-neutral fixed-size claim and the learned-while-driving loop
-are both MEASURED end-to-end.**
+are both MEASURED end-to-end.** · **LOOP-4 (§73) ✓ PASSED — the walk
+CONTAINS the study** (the virgin-arm refusal resolved in-walk at
+t=536/542/543, the SAME qualification points from both sides; 54/54
+goals exact, held-out 1,500/1,500, 11/11 predictions) · **AGI_BENCHMARK
+v1 — all five suites landed and PASSED (§74–§78, wrong 0 everywhere) and
+the exit was RULED 2026-10-21: the calibration profile is the MAIN
+PROFILE.**
 
 ## 4. Rules of engagement (restated; full set in FINDINGS §1)
 
@@ -103,17 +110,17 @@ are both MEASURED end-to-end.**
 
 ## 5. Open questions parked for the owner (do not decide unilaterally)
 
-- **THE B1 EXIT RULING (top card, parked 2026-10-20 "hard to decide"):
-  ASK, never decide in their stead.** All five suites landed and the
-  profile is written (results/agi_benchmark.json); two candidates were
-  surfaced: (A) accept the profile as the Python-era calibration record
-  and unlock G2 now (trading replay first); (B) the owner's lean —
-  defer further calibration to the Rust production substrate: G4
-  becomes top of NEXT, G2/G3 re-scoped "on the Rust runtime", and the
-  five frozen suites (§74–78) run as the port's acceptance battery
-  before any G2 run. Both keep S-B 75.8 standing as disclosed; the
-  unlock happens only via the owner's ruled choice.
+- **THE B1 EXIT RULING — RULED 2026-10-21, no longer parked.**
+  Candidate (A) taken: *implement the calibrations as the main
+  profile*. The profile stands as the Python-era calibration record; the
+  S-B 75.8 item is closed as disclosed; G2 unlocked, trading replay
+  first (derivation §79, ledger `agi_bench.exit_ruling`). **Candidate
+  (B) was NOT taken** — G4 (Rust) stays in LATER, the five suites are
+  not re-scoped as an acceptance battery, and no G2/G3 re-scoping
+  happened.
+- **The G2-TR pre-registration (§80) is the next gate's design** — the
+  population (what replay data, how frozen, how sha-keyed), the bars,
+  the predictions and the mutations are all still to be written, and
+  the owner signs off the frozen section before the runner exists.
 - setuptools 78.1.0 → 84.0.0 upgrade (audit clean otherwise).
 - Any bar change, scope widening, or benchmark-score claim.
-- Whether the trading replay test bed (G2) precedes or follows the
-  documents/web suites.

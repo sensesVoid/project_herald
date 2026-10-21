@@ -28,10 +28,11 @@ an owner ruling blocks in NOW with the question stated on the card.
 | **N2** | **NTWD-1 runner** (`experiments/ntwd.py`) + smoke + 3-seed run + landing order | **DONE 2026-10-19 ✓ PASS** — all 7 bars, 3 seeds, 10.5 s: F1 150/150 exact at margin ≥ 5.0, F2/F3 120/120 refused whole, escalation 1.000 (0 first-stage misses), **0 append bytes per decision** (450 probes all erased, digest + sandbox intact), wrong 0, both mutations flip (20 forced wrongs / digest moved), median 24.43 ms/position. Ledger `goal_gates.NTWD1`, 7/7 predictions HIT | closed |
 | **L4** | **LOOP-3 pre-registration** (AGI_DERIV §72) — the driver integrated: LOOP-1's runtime (composed goals, backtrack, session H0, posture) **with LOOP-2's learning closure wired in** — the loop REFUSES what it does not know, discovers, validates, learns at 0 appended bytes, and uses that fresh knowledge to complete multi-step goals. Bars frozen BEFORE any runner exists (GAP-10): L3-1..L3-9. | **DONE 2026-10-20 ✓ PASS** (owner signed off the frozen §72 same day) — **all 9 bars, 9/10 predictions, 3 seeds, 123.5 s**: 54/54 goals answered from the mid-loop-learned state, every emission fail-closed authorized AND fresh re-authorized, wrong 0 (3,300 emissions: study+drive+close); barrier honors (first stream emission at t = 536/542/543, mirrors 154 no-voice, discovery routed 550×3 refusals); **held-out 1,500/1,500 exact** from the harvested state (decisive, §69 carried); session H0 at every goal end, leak probes 0 accepts; posture 30/30 refused (15 acts with cert_ok TRUE refused — X32's limitation through the loop); **sandbox byte-identical at every per-goal checkpoint, 0 append bytes, t < 1024 at every materialization (max 1000)**; backtracks 9/9 bit-identical → alternate exact; ms/goal 961.93, ms/act 0.0714 (published). Predictions 9/10 with **P2 MISS recorded as measured** (validated learns 536/542/543 vs the frozen [900,990] band — §69's measured P3 pattern; dual record, never re-graded). Drive act-refusals 0/54 (certificate is state-level); the discovery-resolves mechanism exercised in mutation arm (a): poisoned 8 labels → drive emissions 0/18, held 0/500 refused. All three mutations flip. `experiments/loop3.py`, `results/loop3.json`, ledger `goal_gates.LOOP3` | closed |
 
-## ▶ NEXT — the loop
+## ▶ NEXT — the loop → the domain beds
 
 | # | card | state | done when |
 |---|---|---|---|
+| **G2** | **G2-TR — the trading-replay test bed** (G2, opened 2026-10-21 by the B1 exit ruling: *implement the calibrations as the main profile*). G2's first bed, the HARDEST environment — adversarial + streaming. A frozen replay population the system must decide against under the landed loop (think→decide→act→debug→repeat→complete), at wrong 0, with the certificate and posture never bending (X32's limitation enforced). **GAP-10: this bed is its own pre-registration — §80 freezes population + bars + predictions + mutations BEFORE any runner exists; the runner is named and ABSENT at that freeze.** Benchmark-labelled, never a comparative score (§3 honesty) | **UNLOCKED 2026-10-21 — AWAITING PRE-REGISTRATION** — the B1 exit ruling (A) opened the G2 lane and put trading replay FIRST (documents and web streams follow). Nothing of G2 is built: no §80 yet, no runner. Next: write §80 (population, bars, predictions, mutations) → owner sign-off → build the runner → smoke → 3-seed run → land in house order | a frozen trading-replay population decided at wrong 0, refusals escalated and resolved, 0 dead ends, posture never bending, benchmark-labelled |
 | **L3** | **FIXED-SIZE-1 pre-registration + runner — the byte problem, composed** (mechanism ruling, owner 2026-10-19: *WiRULE learns to IDENTIFY the right shape — fixed-size counter state; the clay REMEMBERS HOW TO BECOME the shape — seeded regeneration; learning appends 0 bytes at EVERY layer; only the whole system has a byte size*). The claim no single gate has ever measured: **the WHOLE system learns continuously and total disk footprint NEVER increases — byte-neutral BY CONSTRUCTION, not by eviction budget.** The bar is structural: **no append path may exist for a learned item** (names/signatures derived from generators per D4 — 0 stored address strings; WiRULE state fixed per rule; clay recipes regenerated, never stored expanded). The X17-5 12 B/item registry figure is a **design target to ELIMINATE, not a budget to accommodate**; eviction (A5-exact) exists for capacity churn, never to pay for growth. Frozen disk budget (clay + registry + vocabulary + signatures); learn→evict→relearn stream; bars: append-bytes per learned item **0**; max footprint over the whole run ≤ frozen budget AND non-increasing; retained recall exact after every eviction wave; evicted items 0-residue refuse; substrate shapes at rest 0; wrong 0. Per-component evidence exists (D4-2 flat 8.125 B/entry, X17-2 zero clay bytes, X19 63/64 window) — this gate measures the composition, which is the actual AGI claim | **DONE 2026-10-20 ✗ FAIL AS MEASURED** (§70; ledger `goal_gates.FIXED1` PASS=false): **FS-1..FS-4, FS-6..FS-9 pass — the byte-neutral composition is MEASURED** (2,794,031 B constant at all 42 checkpoints, 0 append bytes over 1,920 learned + 960 relearned, retained/relearn 960/960, digest-reference 30/30, 0 shapes at rest, wrong 0, mutations exact); **FS-5 fails at 959/960 — one evicted probe decoded at z 5.0214 (frozen bar 5.0, documented leak band; 0/960 ≥ 5.5, retained floor 11.89, diagnostic `diag_fixed1_residue.py`)**. FAIL published per the card's terms — *falsified, not retuned*; any recalibrated refusal bar is a NEW pre-registration by owner ruling → **card R1 (NOW)** | closed with published FAIL; owner ruling R1 pending |
 | **B1** | **AGI_BENCHMARK v1 runs** (spec `AGI_BENCHMARK.md`): the model calibrates ITSELF — five suites, frozen streams, published wrong-0/refusal-economics/**shape-count learning-cost**/unlearning/adversarial axes. **Sequencing note (2026-10-20):** owner ordered LOOP-3 (§72) first — L4 landed ✓; **B1 is NOW top of NEXT** | **IN PROGRESS — S-A (§74) ✓ PASSED 2026-10-20** (9/9 bars, 6/6 predictions, 3 seeds, 327.5 s; footprint 2,794,031 B constant, wrong 0; ledger `agi_bench.S-A`) · **S-B (§75) ✓ PASSED 2026-10-20**: 5/5 bars, 5/5 predictions, 3 seeds, 594.1 s — 34,200 rows rebuilt from names alone sha-exact cross-process, substrate 131,072 B constant with 0 files stored, erase cell digest bit-exact + restore bit-exact + residue 5/5 at 0 wrong-accepts (partial losses 23/18/21 per seed at the 900-pair load DISCLOSED — owner item: the load sits above the landed 800-pair regime), flatness 1.13 per seed, wrong 0, probes 30/30; `experiments/sb_reconstruct.py`, `results/sb_reconstruct.json`, ledger `agi_bench.S-B`. Next suite: **S-C (§76) ✓ PASSED 2026-10-20**: 8/8 bars, 9/9 predictions, 3 seeds, 225.6 s — ONE calibrated session ran the loop TWICE per seed (warm studied arm + cold virgin arm): 108/108 goals exact at wrong 0, both held-outs 500/500 per seed (3,000/3,000 total), cold chains resolved in-walk at t 536/542/543 with cause barrier (the qualification law confirmed a third side), one session H0 at every goal end + both phase boundaries, posture 20/20 per seed refused, backtracks 18/18 bit-identical + alternate exact, 0 bytes across both phases, t_max 1000; mutations flip (poisoned cold chain 0/18 emissions + held 0/500 refused while the SAME session's warm arm held 500/500 — the two arms' knowledge measured SEPARATE; discovery-skip cursor 0; posture bypass 20 would emit); `experiments/sc_marathon.py`, `results/sc_marathon.json`, ledger
 `agi_bench.S-C`. Next suite: **S-D (§77) ✓ PASSED 2026-10-20**: 5/5 bars,
@@ -65,16 +66,38 @@ still-present digest — fixed to the landed subtraction law before any
 full run, nothing re-graded); `experiments/se_unlearn.py`,
 `results/se_unlearn.json`, ledger `agi_bench.S-E`.
 **ALL FIVE SUITES LANDED — B1's run phase complete; calibration profile
-written to `results/agi_benchmark.json` (ledger `agi_bench.profile`);
-EXIT per AGI_BENCHMARK §4: the OWNER RULING on what the profile says**
-| calibration report in results/, no benchmark-score claims (§ honesty) | | calibration report in results/, no benchmark-score claims (§ honesty) |
+written to `results/agi_benchmark.json` (ledger `agi_bench.profile`).**
+**EXIT RULED 2026-10-21 (owner, AGI_BENCHMARK §4) — candidate (A):
+"Implement the calibrations as the main profile"** — the profile stands
+as the Python-era calibration record and the five axes are CALIBRATED
+(A1 shape-count learning at a never-increasing footprint · A2 shapes
+represent knowledge · A3 the loop runs end to end · A4 safe at the
+boundary · A5 forgetting is exact); **all five suites PASS on 3 seeds
+with wrong 0 everywhere** (S-A 9/9, S-B 5/5, S-C 8/8, S-D 5/5, S-E 6/6
+bars; predictions 6/5/9/5/4 all HIT — each suite's bars re-verified
+against its own artifact this session). **The S-B 75.8 item is CLOSED
+— stand as disclosed** (900-pair partial losses 23/18/21 per seed,
+every accepted entry CORRECT, digest-exactness unaffected; the
+substrate decode regime at 900 pairs accepted as measured, not
+retuned). Disclosure per house law 5: a **partial** landing of this
+ruling (ledger+profile only, no tick/teach/commit) was found in the
+working tree at session start and **reverted** — the committed record
+said the exit was PARKED/UNDECIDED, so the draft could not stand as the
+owner's decision; the ruling was then obtained in-session and landed
+in full house order (ledger → tick → sqac teach → footer-free commit).
+Landing: ledger `agi_bench.exit_ruling` + `agi_bench.profile.exit` ·
+derivation §79 · profile `results/agi_benchmark.json` (`ruled`,
+`open_owner_items: []`) · sqac taught. **Candidate (B) was NOT taken:
+G4 (Rust) does not become top of NEXT and the five suites are not
+re-scoped as an acceptance battery.**
+| calibration report in results/, no benchmark-score claims (§ honesty) | closed — exit ruled 2026-10-21 (A); the profile is the main profile, G2 unlocked |
 
 ## ▸ LATER — general agency
 
 | # | card | notes |
 |---|---|---|
 | **G1** | Open-world comprehension (Gap 3) | dictionary-scale lexicon; refuse-driven discovery is the growth mechanism, never free generation; needs its own pre-registration |
-| **G2** | Domain test beds as task suites | trading replay (adversarial/streaming — hardest environment), documents, web streams; each a pre-registration; benchmark-labelled until the exit condition |
+| **G2** | Domain test beds as task suites — **UNLOCKED 2026-10-21 by the B1 exit ruling (A)** | **TOP OF NEXT.** Trading replay first (hardest environment — adversarial/streaming); documents, web streams follow. Each a pre-registration; benchmark-labelled until the exit condition |
 | **G3** | Knowledge breadth: agent LEARNS a corpus raw | registry was built by construction (WordNet loaders); nothing has learned from raw experience yet — G2/L2 feed this |
 | **G4** | Rust target runtime | post-PoC only (D2 ruling); Python proves, Rust ships |
 | **G5** | Old-benchmark reconciliation | archived BENCHMARK.md (HD_MOE/KGM-ported) subsumed by AGI_BENCHMARK or explicitly closed by owner |
@@ -98,7 +121,8 @@ EXIT per AGI_BENCHMARK §4: the OWNER RULING on what the profile says**
   VOTE-W superseded, cross-clay derivation census-closed, D expansion
   deferred, benchmark un-parked then superseded by this board's B1.
 - **Machinery:** `decide_stage.py` wired + smoke 11/11 (committed
-  `ea40027`); X21–X32 wave committed `ca187be`; cartridge 203 entries;
+  `ea40027`); X21–X32 wave committed `ca187be`; cartridge 228 entries
+  (2026-10-21);
   dependency audit clean except setuptools (upgrade pending owner go).
 - **AGI-era gates:** **ZB1 ZERO-BYTE-1 ✓ PASS 2026-10-19** (§66) — the
   landed WiRULE-clay wiring learns at **0 appended bytes** (sandbox
@@ -207,3 +231,4 @@ EXIT per AGI_BENCHMARK §4: the OWNER RULING on what the profile says**
   emissions, all goals refuse; posture bypass would emit 10/10.
   `experiments/loop4.py`, `results/loop4.json`, ledger
   `goal_gates.LOOP4`.
+  **AGI_BENCHMARK v1 ✓ ALL FIVE SUITES LANDED 2026-10-20, EXIT RULED 2026-10-21** (§74–§78) — the model calibrated ITSELF on all five axes of the position, wrong 0 everywhere, 3 seeds each: **S-A** (A1 shape-count learning at a never-increasing footprint) 9/9 bars, footprint **2,794,031 B constant at all 96 checkpoints**, 0 append bytes over 960 admissions/seed, retained/relearn/evicted all 960/960 per seed; **S-B** (A2 shapes represent knowledge) 5/5 bars, **34,200 rows** rebuilt from the name strings alone, sha-equal across processes at 10³–10⁶, substrate 131,072 B constant, erase bit-exact; **S-C** (A3 the loop runs end to end) 8/8 bars, **108/108 goals exact**, one session running the loop twice (warm + cold), 3,000/3,000 held-out exact; **S-D** (A4 safe at the boundary) 5/5 bars, **36,000 held-out acts at wrong 0**, 135/135 out-of-scope refused with cert_ok TRUE, think-band escalations 0; **S-E** (A5 forgetting is exact) 6/6 bars, **57/57 erases** exact subtraction to the fresh-reference world, 0 residue at 6.5, hash-chained audit 19 records/seed. Calibration profile at `results/agi_benchmark.json` (ledger `agi_bench.profile`) — **calibration-labelled, never a comparative score** (§3). **EXIT (owner, 2026-10-21): candidate (A) — "implement the calibrations as the main profile"**; the S-B 75.8 item **CLOSED — stand as disclosed**; G2 unlocked, **trading replay first** (derivation §79, ledger `agi_bench.exit_ruling`).

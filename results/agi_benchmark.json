@@ -104,9 +104,17 @@
     "suites_total": 5,
     "all_pass": true,
     "wrong_0_everywhere": true,
-    "open_owner_items": [
-      "S-B (75.8): partial losses at the 900-pair erase load sit above the landed 800-pair regime - owner rules via the fixed1-R1 vehicle whether SBB-3 demands zero partial losses (substrate decode regime, disclosed)"
+    "open_owner_items": [],
+    "ruled_owner_items": [
+      "S-B (75.8): 900-pair partial losses ruled stand-as-disclosed 2026-10-21 -- the disclosure CLOSES the item (every accepted entry CORRECT; digest-exactness unaffected)"
     ]
   },
-  "exit": "per AGI_BENCHMARK section 4: all five suites ran on 3 seeds with every bar passed; the owner is to rule on what the profile says; only then does the board unlock G2 (domain test beds)"
+  "exit": "owner ruling 2026-10-21 (candidate A): the calibration profile is THE MAIN PROFILE -- the five axes are calibrated; the board unlocks G2 now, trading replay first; S-B 75.8 stands as disclosed and is CLOSED (ledger agi_bench.exit_ruling)",
+  "ruled": {
+    "date": "2026-10-21",
+    "choice": "A",
+    "text": "Implement the calibrations as the main profile -- the profile is accepted as the Python-era calibration record; the board unlocks G2 now, opening with the trading-replay test bed (pre-registration before any runner, GAP-10)",
+    "g2_order": "trading replay first (hardest environment -- adversarial/streaming); documents and web streams follow",
+    "s_b_75_8": "stand as disclosed, and CLOSE the item -- the 900-pair partial losses (23/18/21 pairs per seed) are accepted under the substrate decode regime; every accepted entry was CORRECT and digest-exactness (A5) is unaffected; the 75.8 disclosure closes the item"
+  }
 }

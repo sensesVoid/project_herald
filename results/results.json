@@ -203114,7 +203114,26 @@
       "suites_total": 5,
       "all_pass": true,
       "path": "results/agi_benchmark.json",
-      "exit": "owner ruling pending"
+      "exit": "owner ruling 2026-10-21: candidate (A) accepted -- the profile stands as the Python-era calibration record and the board unlocks G2 now, trading replay first (see agi_bench.exit_ruling)"
+    },
+    "exit_ruling": {
+      "kind": "AGI_BENCHMARK exit ruling (owner)",
+      "ruled": "2026-10-21",
+      "candidates": [
+        "A: accept the profile as the Python-era calibration record and unlock G2 now (trading replay first)",
+        "B: defer further calibration to the Rust production substrate (G4 top of NEXT; G2/G3 re-scoped on the Rust runtime; the five frozen suites as the port's acceptance battery)"
+      ],
+      "ruled_choice": "A",
+      "owner_text": "Implement the calibrations as the main profile",
+      "effect": "B1 closed with the profile standing as the Python-era calibration record -- the five axes (A1 shape-count learning at a never-increasing footprint, A2 shapes represent knowledge, A3 the loop runs end to end, A4 safe at the boundary, A5 forgetting is exact) are CALIBRATED; the board unlocks G2 (domain test beds) now, opening with the trading-replay test bed as its own pre-registration (GAP-10: bars frozen before any runner exists)",
+      "g2_order": "trading replay first (hardest environment -- adversarial/streaming); documents and web streams follow",
+      "s_b_75_8": {
+        "item": "S-B (75.8) partial losses at the 900-pair erase load (23/18/21 pairs per seed) sit above the landed 800-pair regime",
+        "ruling": "stand as disclosed, and CLOSE the item",
+        "effect": "the 75.8 disclosure closes the item; SBB-3 and the 75 evidence regime unchanged -- every accepted entry was CORRECT and digest-exactness (A5) was unaffected; the substrate decode regime at 900 pairs is accepted as measured, not retuned"
+      },
+      "honesty": "calibration profile, never a comparative score; AGI_BENCHMARK section 3 rules carry over",
+      "provenance": "ruled by the owner in-session 2026-10-21 and landed with the house order (ledger -> tick -> sqac teach -> footer-free commit)"
     }
   }
 }

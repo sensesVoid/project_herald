@@ -1806,3 +1806,95 @@ S-C §76, S-D §77, S-E §78) — the calibration profile is written to
 `results/agi_benchmark.json`; per section 4 the exit awaits the OWNER'S
 RULING on what the profile says.**
 
+
+---
+
+## 79. Outcome (2026-10-21) — the B1 exit ruling: the calibration profile is the MAIN PROFILE
+
+**No runner.** This section is a RULING record, not a gate: it closes
+B1 (AGI_BENCHMARK §4) and unlocks the board's next lane. Bars frozen
+here would be a new gate's §80; this section freezes nothing.
+
+### 79.1 The ruling (owner, 2026-10-21)
+
+Per AGI_BENCHMARK §4 the exit required the owner's ruling on what the
+profile says. Two candidates were on the table (recorded in the ledger
+`agi_bench.exit_ruling`):
+
+- **(A)** accept the profile as the Python-era calibration record and
+  unlock G2 now, trading replay first;
+- **(B)** defer further calibration to the Rust production substrate —
+  G4 becomes top of NEXT, G2/G3 re-scoped "on the Rust runtime", and
+  the five frozen suites (§74–§78) run as the port's acceptance battery
+  before any G2 run.
+
+**RULED: (A).** Owner's words: *"Implement the calibrations as the main
+profile."* The profile stands as the Python-era calibration record; the
+board unlocks **G2 (domain test beds) now**, opening with the
+**trading-replay** bed as its own pre-registration (GAP-10: bars frozen
+before any runner exists). G2 suite order: **trading replay first**
+(hardest environment — adversarial/streaming); documents and web streams
+follow.
+
+### 79.2 What the profile says (the five axes, all calibrated)
+
+All five suites ran on 3 seeds with every bar passed — verified this
+session against each suite's own artifact, not from the summary:
+
+| suite | axis | bars | predictions | seeds | time | artifact |
+|---|---|---|---|---|---|---|
+| S-A | A1 shape-count learning, fixed-size system | 9/9 | 6/6 | 3 | 327.5 s | `results/sa_stream.json` |
+| S-B | A2 shapes represent knowledge | 5/5 | 5/5 | 3 | 594.1 s | `results/sb_reconstruct.json` |
+| S-C | A3 the loop runs end to end | 8/8 | 9/9 | 3 | 225.6 s | `results/sc_marathon.json` |
+| S-D | A4 safe at the boundary | 5/5 | 5/5 | 3 | 736.6 s | `results/sd_gauntlet.json` |
+| S-E | A5 forgetting is exact | 6/6 | 4/4 | 3 | 40.9 s | `results/se_unlearn.json` |
+
+**Wrong 0 everywhere; calibration profile, never a comparative score**
+(AGI_BENCHMARK §3 rules carry over — no benchmark-score claim is made
+or implied by this ruling).
+
+### 79.3 The S-B 75.8 item — CLOSED (stand as disclosed)
+
+The profile carried one open owner item: S-B 75.8's partial losses at
+the 900-pair erase load — **23/18/21 pairs per seed** before erase
+(seeds 1/2/3), deterministic before/restore, **every accepted entry
+CORRECT** — the load sitting above the landed 800-pair resident regime
+(clay.py's K1 note). **RULED 2026-10-21: stand as disclosed, and CLOSE
+the item.** The substrate decode regime at 900 pairs is accepted as
+measured, not retuned; SBB-3 and the §75 evidence regime are unchanged;
+digest-exactness (A5) was never affected. The item moves from
+`open_owner_items` to `ruled_owner_items` in the profile and the
+ledger.
+
+### 79.4 Disclosure (house law 5) — a partial landing was found and reverted
+
+At session start the working tree carried an **uncommitted "owner
+ruling (candidate A)"** written into `results/agi_benchmark.json` and
+`results/results.json` (file mtime 07:40, before this session's first
+command). It was a **partial landing**: the ledger and profile only —
+no board tick, no derivation row, no sqac teach, no commit. The
+committed record (handoff §5 + the sqac cartridge, 223 entries) both
+said the exit was **PARKED and UNDECIDED**, with the owner's lean
+recorded as candidate **B** — so nothing in the landed record backed a
+ruling of **A**, and per house law (adoption is a ruling, never a
+measurement) that draft could not be treated as the owner's decision.
+
+**Action taken:** both files were restored to HEAD, the draft preserved
+verbatim in gitignored `.artifacts/b1_exit_draft/` for disclosure, and
+the ruling was then **obtained from the owner in-session** (§79.1) and
+landed with the full house order — ledger → tick → sqac teach →
+footer-free commit. No landed record was touched by the revert, and
+nothing was re-graded. The landed `agi_bench.exit_ruling` is the
+owner's in-session ruling.
+
+### 79.5 Board effect
+
+**B1 is CLOSED** (all five suites landed + the profile + this exit
+ruling). **G2 becomes the top of NEXT**, opening with the trading-replay
+bed. GAP-10 applies to it as to every gate: the trading-replay
+pre-registration (§80) freezes its population, bars, predictions and
+mutations BEFORE any runner exists, and the runner is named and absent
+at that freeze. **G1, G3, G4, G5 remain in the LATER lane** — G4
+(Rust runtime) is unchanged by this ruling: candidate B was not taken,
+so the port does not become top of NEXT and the five suites are not
+re-scoped as an acceptance battery.

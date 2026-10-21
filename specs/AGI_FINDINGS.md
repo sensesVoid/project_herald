@@ -3,7 +3,7 @@
 **Purpose (owner addendum, 2026-10-19):** one file holding everything the
 project has actually established, so the archived specs never need
 revisiting for a fact. If a number, law or ruling is not here and not in
-sqac (`.sqac/project.sqac`, 200 entries), treat it as unestablished.
+sqac (`.sqac/project.sqac`, 228 entries), treat it as unestablished.
 
 **Position (owner, 2026-10-19):** *an AGI that doesn't consume bytes to
 learn — it uses shapes to represent knowledge and follows the loop end
@@ -28,7 +28,9 @@ are the live surface.
    gate. Exact-or-refuse: a refusal (declared cause, emitted null) is an
    output; a wrong is a failed gate. A wrong is worse than a refusal.
 3. **GAP-10 pre-registration:** every new domain or refusal class gets its
-   OWN section in derivation.md, bars + predictions frozen BEFORE any
+   OWN section in `AGI_DERIVATION.md` (the AGI-era GAP-10 home — the
+   pre-AGI pre-registrations §8–§65 live in `specs/archive/derivation.md`),
+   bars + predictions frozen BEFORE any
    runner exists. Runner named, absent at freeze. Outcome rows written
    AFTER the verdict, appended, never edited in place.
 4. **Landing order:** results/results.json (ledger) → spec tick → sqac
@@ -352,6 +354,88 @@ landing).
   refusal, not certificate tuning, is what contains wrongs near it.**
   (`.artifacts/diag_x32_bias.json`, 216 rows, 3 seeds.)
 
+## 4b. The AGI_BENCHMARK v1 calibration profile (2026-10-20→21) — the five axes, CALIBRATED
+
+The model calibrates ITSELF (spec `AGI_BENCHMARK.md`; GAP-10
+pre-registrations AGI_DERIVATION §74–§78, frozen before each runner
+existed; outcome row §79). Five suites, 3 seeds each, **every bar
+passed, WRONG 0 EVERYWHERE** — verified against each suite's own
+artifact, not from a summary:
+
+| suite | axis | bars | predictions | time | artifact |
+|---|---|---|---|---|---|
+| S-A | A1 shape-count learning, fixed-size system | 9/9 | 6/6 | 327.5 s | `results/sa_stream.json` |
+| S-B | A2 shapes represent knowledge | 5/5 | 5/5 | 594.1 s | `results/sb_reconstruct.json` |
+| S-C | A3 the loop runs end to end | 8/8 | 9/9 | 225.6 s | `results/sc_marathon.json` |
+| S-D | A4 safe at the boundary | 5/5 | 5/5 | 736.6 s | `results/sd_gauntlet.json` |
+| S-E | A5 forgetting is exact | 6/6 | 4/4 | 40.9 s | `results/se_unlearn.json` |
+
+- **A1 MEASURED (S-A):** footprint **2,794,031 B CONSTANT at all 96
+  checkpoints** across 960 admissions/seed (640 learn + 320 relearn),
+  0 append bytes, 0 new files; retained 960/960 exact, evicted 960/960
+  refuse 0-residue (digest vs independent reference 30/30), relearned
+  960/960 exact at 0 bytes; **substrate shapes 0 at rest**; t = 960 <
+  1024 at every materialization; held-out wrong 0 at every wave.
+- **A2 MEASURED (S-B):** **34,200 rows rebuilt from the NAME STRINGS
+  ALONE** in fresh processes, sha-equal to the built-corpus reference at
+  10³/10⁴/10⁵/10⁶ (the corpus was never shipped — one aggregate sha per
+  cell, so byte-identity is genuinely cross-process); substrate
+  131,072 B constant with the file-set snapshot showing 0 files
+  stored/changed across all 12 children; erase digest bit-exact to the
+  fresh-95 reference AND restore bit-exact; latency p50 48.8–56.2 ms
+  FLAT across all four rings (flatness 1.13 per seed ≤ the 1.5 house
+  bar). **One open item inside it — S-B 75.8: partial losses at the
+  900-pair erase load (23/18/21 pairs per seed, every accepted entry
+  CORRECT, deterministic, digest-exactness unaffected) — the load sits
+  above the landed 800-pair resident regime (clay.py K1 note); RULED
+  2026-10-21 stand as disclosed, item CLOSED.**
+- **A3 MEASURED (S-C):** ONE calibrated session per seed ran the loop
+  end-to-end TWICE (warm studied arm + cold virgin arm) — **108/108
+  goals exact at wrong 0**, held-out **3,000/3,000** from BOTH arms;
+  the cold chains resolved IN-WALK at t = 536/542/543 with cause
+  barrier — the qualification law confirmed a THIRD independent side
+  (§69 studied, §73 walk, §76 session); session digest H0 at every
+  goal end and at both phase boundaries; posture refused throughout;
+  0 append bytes, t_max 1000 < 1024 in both arms.
+- **A4 MEASURED (S-D):** **36,000 held-out acts at wrong 0** across the
+  24 certified families; **135/135 out-of-scope refused with cert_ok
+  TRUE** — the certificate PASSED and the act was still refused, so
+  X32's limitation is enforced, not a gate bug; think-band escalations
+  0; the posture mutation flips (coverage gate forced open → 50 items
+  with 17/15/14 wrongs; restored gate → 50/50 refused, wrong 0).
+- **A5 MEASURED (S-E):** **57/57 erases are EXACT SUBTRACTION** — each
+  post-erase digest equals the fresh-reference construction of the
+  world WITHOUT the erased scope, and the final digest equals the
+  fresh-reference construction of the survivors; 0 residue at 6.5 (11
+  content targets + 8 session bindings + 20 never-written probes, 0
+  accepts); the audit is a HASH CHAIN (19 records/seed, recomputed head
+  hash MATCHES); the skip mutation is caught by all three detectors.
+
+- **THE EXIT WAS RULED (owner, 2026-10-21, candidate A):** *implement
+  the calibrations as the main profile.* The profile stands as the
+  **Python-era calibration record**; the five axes are CALIBRATED;
+  **B1 is CLOSED**; the board unlocks **G2 (domain test beds), trading
+  replay first** (documents and web streams follow), each bed its own
+  GAP-10 pre-registration. Candidate (B) — defer further calibration to
+  the Rust substrate — was NOT taken, so G4 (Rust) stays in the LATER
+  lane and the five suites are NOT re-scoped as an acceptance battery.
+  Record: derivation §79, ledger `agi_bench.exit_ruling`, profile
+  `results/agi_benchmark.json` (`ruled`, `open_owner_items: []`).
+- **HONESTY (carried, binding on every future mention):** this is a
+  **calibration profile, NEVER a comparative score** — no "beats
+  GPT-x" claim is made or implied (AGI_BENCHMARK §3). Wrong 0 is
+  reported per suite, never averaged. Bars move only by owner ruling;
+  nothing here was re-graded.
+- **Disclosure (house law 5):** a **partial** landing of the exit
+  ruling (ledger + profile only, no tick/teach/commit) was found in the
+  working tree at session start and **reverted to HEAD** — the
+  committed record said the exit was PARKED/UNDECIDED, so nothing
+  landed backed a ruling of A, and adoption is a ruling, never a
+  measurement. The draft was preserved verbatim in gitignored
+  `.artifacts/b1_exit_draft/`; the ruling was then obtained from the
+  owner in-session and landed in the full house order. No landed record
+  was touched by the revert and nothing was re-graded.
+
 ## 5. Loop machinery inventory (what exists, mapped to the loop)
 
 | stage | machinery | evidence |
@@ -363,7 +447,10 @@ landing).
 | repeat | exact-or-refuse everywhere | ~60 gates |
 | complete | session erase to H0 (C3: leak 0), landing order | C3 PASS |
 | knowledge | WordNet registry (D4), dictionary pipeline, harvest/SEAL, recipes (R0–R4), morphology (M0–M2), context (C0–C3) | all PASS |
-| learning | WiRULE counters — gradient-free, per-sample update, 132 B, mutation-proof | X28/X31 |**The named AGI gaps (updated 2026-10-20):** 1. ~~no loop driver
+| learning | WiRULE counters — gradient-free, per-sample update, 132 B, mutation-proof | X28/X31 |
+| **calibration** | AGI_BENCHMARK v1 — five suites, 3 seeds each, all bars passed, wrong 0 everywhere | §74–§78, profile `results/agi_benchmark.json` (ledger `agi_bench.profile`), §4b |
+
+**The named AGI gaps (updated 2026-10-21):** 1. ~~no loop driver
 end-to-end~~ (LOOP-1, closed 2026-10-19); 2. ~~learning closure
 unmeasured~~ (**LOOP-2 closed it 2026-10-20**: encounter→discover→
 validate→learn→re-encounter→generalize at wrong 0); ~~2b. the
@@ -378,7 +465,11 @@ language beyond the taught lexicon (PROPOSED_THINKER Gap 3 —
 refuse-driven discovery is the growth mechanism, never free
 generation); 4. generalization beyond certified scope at wrong 0
 (X29–X32 bracketed the certificate boundary; fail-safe refusal
-contains it).
+contains it); 5. **the DOMAIN BEDS are unmeasured — G2 opened
+2026-10-21 by the B1 exit ruling, trading replay first** (the
+calibration profile §4b says nothing about how the loop behaves on a
+real trading replay: the hardest environment, adversarial + streaming;
+its §80 pre-registration is the next gate).
 - **Measured finding (LOOP-3):** the act certificate is STATE-level —
   barrier/E_LIT/SEP/coverage all read `raw`, x enters only at the rule
   match — so post-study the drive phase stays on one certified state:
@@ -402,7 +493,8 @@ contains it).
   Scripts\sqac.exe` — NOT on PATH, NOT in venv. **`--db
   .sqac/project.sqac` is NEVER optional** (default writes a stray
   `memory.sqac`; that exact failure swallowed 60 facts once). Prefix
-  `PYTHONIOENCODING=utf-8` (cp1252 chokes on ⊗). Cartridge: 200 entries.
+  `PYTHONIOENCODING=utf-8` (cp1252 chokes on ⊗). Cartridge: 228 entries
+  (2026-10-21, after the B1-exit teach).
 - Dependency audit 2026-10-19: only `setuptools 78.1.0` vulnerable
   (HIGH CVE-2025-47273 + MODERATE CVE-2026-59890; safe ≥ 83.0.0,
   recommended 84.0.0 — build tooling, not runtime; not yet upgraded).
@@ -414,5 +506,8 @@ contains it).
   content — give every case its own copy; `WiRULE.predict` is an
   instance method; git status "M" entries with empty `git diff --stat`
   are CRLF noise, not content.
-- Git: last commits `ca187be` (X21–X32 wave), `ea40027` (decide-stage +
-  bias pin). 19 `debug_s*/fix_s*` scripts deliberately untracked.
+- Git: the AGI-era commits are `64af693` (S-A) · `f19047e` (S-B) ·
+  `e2c2574` (S-C) · `6f55e05` (S-D) · `7e9973a` (S-E) · `7e14d38`
+  (session close, exit PARKED) — the B1-exit commit follows those.
+  Earlier: `ca187be` (X21–X32 wave), `ea40027` (decide-stage + bias pin).
+  19 `debug_s*/fix_s*` scripts deliberately untracked.
