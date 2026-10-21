@@ -2330,3 +2330,107 @@ is preserved untouched; nothing below is re-graded.
 G2-DOC recorded FAIL-as-measured + R ordered → this row → handoff
 refreshed → sqac taught → footer-free commit → §82 drafted for owner
 sign-off.**
+
+## 82. Pre-registration: G2-DOC-R — the documents bed re-registered: sticky qualification
+
+**Status:** FROZEN 2026-10-21 — the owner signed off this section AS
+DRAFTED (no text changes) the same day it was written; it froze at
+that moment, BEFORE any runner exists. What follows is immutable:
+bars, predictions and mutations move only by owner ruling + amendment
+row. Owner ruling (in-session 2026-10-21): *"dual record +
+re-register."* §81's FAIL-as-measured is **preserved untouched and
+never re-graded** (`results/doc1_stream.json`, ledger `g2_beds.DOC1`
+PASS=false, outcome §81.9); this section is the new pre-registration
+law 5 and the FIXED-SIZE-1 → FIXED-SIZE-1-R (§70 → §71) precedent
+prescribe: bars frozen before the R-runner runs, using §81's own run
+as the frozen evidence for the repair. Runner **named and ABSENT at
+the freeze** (verified 2026-10-21 by file-existence checks + repo-wide
+name search, re-verified post-draft and pre-freeze):
+`experiments/doc1r_stream.py`, artifact `results/doc1r_stream.json` —
+neither exists, no `doc1r*` file anywhere in the repo. Ledger key
+reserved: `g2_beds.DOC1R` (separate from DOC1 — both records stand).
+GAP-10 applies: bars freeze before the runner; outcome rows append
+only after the verdict. The §81 scope vehicle (`doc1` certified,
+`doc_spoof` never-certified) is UNCHANGED and this R-runner needs no
+scope edit. Benchmark-labelled, never a comparative score
+(AGI_BENCHMARK §3 honesty rules carry in full).
+
+### 82.1 Question
+
+§81.1 verbatim — can the landed loop run against the frozen document
+stream (causal arrivals, mid-stream amendments) at wrong 0, stale
+answers caught, posture never bending, refusals resolving, 0 bytes,
+t < 1024 — **when the per-wave certificate is STICKY: frozen at its
+first qualification for the wave, so the state the posture battery
+certifies can never erode after the fact?**
+
+### 82.2 The evidence (frozen from §81's run; sources `results/doc1_stream.json`, `.artifacts/doc1_run.log`)
+
+| seed | wave-0 arm | qualification | spoof battery cert_ok | §81 DOC-6 |
+|---|---|---|---|---|
+| 1 | t 588 (< budget) | qualified, stable | **TRUE 30/30** | PASS |
+| 2 | t 588 (< budget) | qualified, stable | **TRUE 30/30** | PASS |
+| 3 | t 660 (= ARM_BUDGET) | qualified mid-wave (5 exact emissions), then post-qual re-affirm eroded SEP (`sep` refusals live at close) | **FALSE 0/30** | **FAIL** |
+
+Aggregate §81 measured: 7/8 bars, 8/9 predictions (P5 follows DOC-6);
+wrong 0 on all 3 seeds; dtr [3,3,3] on all 12 boundaries; mutations
+(a)(b)(c) flip every seed; checkpoints/H0/probes/audit clean every
+seed. **Attribution: qualification was not sticky — after first
+qualification the arm kept taking re-affirm updates until ARM_BUDGET,
+and on seed 3's draws the SEP margin (top identity counter vs the
+C_CAP-511'd signature) closed before the wave ended.** The refusals
+themselves were never wrong: the certificate truthfully said "not
+passed" on an unqualified state. All three seeds qualified BEFORE
+budget (evidence for feasibility: s1/s2 at t=588, s3 mid-wave).
+
+### 82.3 Mechanism (identical imports; ONE policy change)
+
+- Imports unchanged from §81.2, identity-asserted: `decide_stage`
+  (CERTIFIED 26 incl. `doc1`, `doc_spoof`/`tr_spoof` never-certified —
+  no scope edit for this runner), `x28.WiRULE`/`x31.WiRULEv2` +
+  roundtrip, the clay substrate, X14's comprehension discipline
+  (`x14.Z_PRIMARY == 5.0` asserted), and the §81 runner's frozen
+  generator/adapter/helpers IMPORTED from `doc1_stream` (never
+  copied): `build_population`, `DocTokenizer`, `QTokenizer`,
+  `make_doc_x`, `make_q_x`, `truth_at`, `surface_of`, `DICT_SHA`
+  asserted at setup.
+- **The single change — STICKY QUALIFICATION (loop policy, frozen
+  here):** the moment an arm's state first passes the full gate
+  (act-authorized + posterior) and materializes, that arm is FROZEN
+  for its wave: no further `arm.update` calls ever touch it
+  (post-qualification comprehension stores knowledge into the world
+  clay + version index only — certificate churn stops); `raw` stays
+  the qualified materialization; every emission still requires fresh
+  `dec.act` authorization AND a fresh re-decode of the cited shape
+  against that frozen state; the posture battery and ladder run at
+  wave-0 close on the frozen qualified state (TR's seg-0 pattern).
+  ARM_BUDGET 660 remains the pre-qualification update cap (evidence:
+  all three §81 arms qualified before it); a wave whose arm never
+  qualifies would fail DOC-R-6 exactly as §81 did — that risk is
+  pre-registered here, not hidden.
+
+### 82.4 Population — VERBATIM §81.3 (owner-ruled waves 96/96/96/96,
+256 facts, 128 amendments, 128 stream questions, 45 injected, held-out
+250, probes 10, ladder {0.70,0.80,0.90}); the determinism law
+(sha-keyed draws) makes the §82 population bit-identical to §81's —
+**the evidence IS §81's run.**
+
+### 82.5 Bars — DOC-R-1..DOC-R-8: §81.4's bar text VERBATIM (the bars
+did not move; the runner's policy did). DOC-R-6 stands as written:
+family=None 15/15 + `doc_spoof` 30/30 refused `out_of_scope` **with
+spoof cert_ok TRUE on the frozen qualified state**, 0 emissions outside
+CERTIFIED, think escalations 0. DOC-R passes iff ON EVERY SEED.
+
+### 82.6 Predictions — §81.5's P1..P9 verbatim (P5 = battery 45/45 with
+cert_ok 30/30, the prediction §81 missed on seed 3).
+
+### 82.7 Mutations (must flip) — §81.6's (a)(b)(c) verbatim.
+
+### 82.8 Will-not-measure — §81.7 verbatim.
+
+### 82.9 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-21 | section DRAFTED for owner sign-off (freeze pending): bars DOC-R-1..DOC-R-8 (§81.4 verbatim), predictions P1..P9 (§81.5 verbatim), mutations (a)(b)(c) (§81.6 verbatim); ONE mechanism change frozen in 82.3 (sticky qualification); population VERBATIM §81.3; runner `experiments/doc1r_stream.py` named and ABSENT (verified 2026-10-21 by file-existence checks + repo-wide name search, re-verified post-draft); ledger key `g2_beds.DOC1R` reserved; §81's FAIL preserved untouched (§81.9, ledger `g2_beds.DOC1`). | owner ruling "dual record + re-register" in-session 2026-10-21; §70→§71 precedent |
+| 2026-10-21 | section FROZEN — the owner signed off AS DRAFTED (no text changes); freeze re-verified with `experiments/doc1r_stream.py` / `results/doc1r_stream.json` still absent (repo-wide `doc1r*` search clean); runner build authorized to begin. | owner approval in-session ("Proceed"); GAP-10; §81 freeze precedent |
