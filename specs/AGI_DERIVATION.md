@@ -2434,3 +2434,35 @@ cert_ok 30/30, the prediction §81 missed on seed 3).
 |---|---|---|
 | 2026-10-21 | section DRAFTED for owner sign-off (freeze pending): bars DOC-R-1..DOC-R-8 (§81.4 verbatim), predictions P1..P9 (§81.5 verbatim), mutations (a)(b)(c) (§81.6 verbatim); ONE mechanism change frozen in 82.3 (sticky qualification); population VERBATIM §81.3; runner `experiments/doc1r_stream.py` named and ABSENT (verified 2026-10-21 by file-existence checks + repo-wide name search, re-verified post-draft); ledger key `g2_beds.DOC1R` reserved; §81's FAIL preserved untouched (§81.9, ledger `g2_beds.DOC1`). | owner ruling "dual record + re-register" in-session 2026-10-21; §70→§71 precedent |
 | 2026-10-21 | section FROZEN — the owner signed off AS DRAFTED (no text changes); freeze re-verified with `experiments/doc1r_stream.py` / `results/doc1r_stream.json` still absent (repo-wide `doc1r*` search clean); runner build authorized to begin. | owner approval in-session ("Proceed"); GAP-10; §81 freeze precedent |
+
+
+### 82.10 Outcome (2026-10-21) - `experiments/doc1r_stream.py` (`results/doc1r_stream.json`, 2505.3 s)
+
+**G2-DOC-R PASSED: 8/8 bars, 9/9 predictions, 3 seeds, ledger
+`g2_beds.DOC1R` PASS=true** - sticky qualification (82.3) confirmed the
+attribution from 81.9: the arm freezes at first qualification and the
+certificate never erodes. Seed 3 (the failing seed under 81) now
+publishes cert_ok 30/30 with max t 597, identical to seeds 1/2.
+
+- **Bars (all 3 seeds):** DOC-R-1..DOC-R-8 all ok on every seed;
+  predictions P1..P9 all HIT on every seed.
+- **What held (all 3 seeds):** wrong 0 across stream + held-out
+  (DOC-R-1); held-out floors (DOC-R-2); 0 causal-audit reads (DOC-R-3);
+  amendment re-qualification at decisions-to-re-qualify [3, 3, 3] on
+  every boundary of every seed (DOC-R-4); refusals resolve, 0 dead ends
+  (DOC-R-5); posture battery 15/15 None + 30/30 doc_spoof refused
+  out_of_scope with cert_ok TRUE on all 3 seeds (DOC-R-6) - the seed-3
+  defect is closed; 6 byte-identical checkpoints, H0 4/4, leak probes 0,
+  spec/fields constant, max t 597 < 1024, posterior audit clean
+  (DOC-R-7); mutations (a)(b)(c) flip on every seed (DOC-R-8).
+- **Sticky effect measured:** qualification t 504 (wave 0) on all 3
+  seeds; wave-0 arm no longer reaches ARM_BUDGET 660; post-qualification
+  comprehension stores knowledge into the world clay + version index only
+  (no arm churn); raw stays the qualified materialization.
+- **Dual record preserved:** 81.9 (ledger `g2_beds.DOC1` PASS=false,
+  7/8 bars, 8/9 predictions) stands untouched and is never re-graded;
+  82.10 (ledger `g2_beds.DOC1R` PASS=true) is the new record.
+
+**Landing: ledger `g2_beds.DOC1R` (written by the runner) + board
+G2-DOC recorded PASS + this row + handoff refreshed + sqac taught +
+footer-free commit.**

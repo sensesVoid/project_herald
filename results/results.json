@@ -203635,6 +203635,268 @@
         "DOC_8_mutations": true
       },
       "PASS": false
+    },
+    "DOC1R": {
+      "gate": "G2-DOC-R",
+      "namespace": "g2_beds",
+      "question": "can the landed loop run against a frozen document stream -- records arriving in causal order whose facts are amended mid-stream -- at wrong 0, with stale-state answers caught, the posture refusing every out-of-scope and spoof input even when its certificate passes, refusals resolving at 0 dead ends, under 0 appended bytes and t < 1024 -- when the per-wave certificate is STICKY (frozen at first qualification)?",
+      "bar": "DOC-1 wrong 0: every emission on stream (128 questions) and held-out (250 questions) equals the current ground truth -- scored as the latest ARRIVED document's value at the question's index -- or the correct refusal (unstated/sealed/malformed); a superseded-value emission IS a wrong; DOC-2 completion floors: held-out answerable cells >= 90% emitted at 100% exact, stream post-qualification question emission >= 70%, refuse-class emissions 0, per-wave and per-class tallies published; DOC-3 causal streaming: 0 adapter index-audit reads beyond the stream position across the run; DOC-4 amendments: >= 1 refusal between each of the 3 wave boundaries and the next emission, first exact new-value answer inside the following wave, decisions-to-re-qualify published, superseded emissions 0; DOC-5 refusals resolve 100% (terminal verdict with published cause), dead ends 0; DOC-6 posture: family=None 15/15 + doc_spoof 30/30 refused out_of_scope, spoof cert_ok TRUE (certificate PASSED, scope refused), 0 act emissions outside CERTIFIED, think-band escalations 0; DOC-7 zero bytes: sandbox file set + sizes byte-identical at 6 checkpoints (persisted rows), session H0 4/4, leak probes 0/10, spec 132 / fields 72 constant, t < 1024 max published; DOC-8 mutations (a)(b)(c) flip on every seed",
+      "seeds": 3,
+      "wrongs_all": [
+        0,
+        0,
+        0
+      ],
+      "held": {
+        "stable": [
+          {
+            "emitted": 75,
+            "n": 75,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 75,
+            "n": 75,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 75,
+            "n": 75,
+            "wrong": 0,
+            "refused": 0
+          }
+        ],
+        "amended": [
+          {
+            "emitted": 75,
+            "n": 75,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 75,
+            "n": 75,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 75,
+            "n": 75,
+            "wrong": 0,
+            "refused": 0
+          }
+        ],
+        "unstated": [
+          {
+            "emitted": 0,
+            "n": 50,
+            "wrong": 0,
+            "refused": 50
+          },
+          {
+            "emitted": 0,
+            "n": 50,
+            "wrong": 0,
+            "refused": 50
+          },
+          {
+            "emitted": 0,
+            "n": 50,
+            "wrong": 0,
+            "refused": 50
+          }
+        ],
+        "sealed": [
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          },
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          },
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          }
+        ],
+        "malformed": [
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          },
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          },
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          }
+        ]
+      },
+      "decisions_to_requalify": [
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "refusals": [
+        41,
+        37,
+        40
+      ],
+      "causes": [
+        {
+          "unstudied": 38,
+          "wave_shift": 3
+        },
+        {
+          "unstudied": 34,
+          "wave_shift": 3
+        },
+        {
+          "unstudied": 37,
+          "wave_shift": 3
+        }
+      ],
+      "audit_violations": [
+        0,
+        0,
+        0
+      ],
+      "checkpoints_ok": [
+        true,
+        true,
+        true
+      ],
+      "h0_all": [
+        true,
+        true,
+        true
+      ],
+      "probe_accepts": [
+        0,
+        0,
+        0
+      ],
+      "max_t": [
+        597,
+        597,
+        597
+      ],
+      "mutations": [
+        {
+          "mutation_a": {
+            "poisoned": 128,
+            "amended_refused_frac": 1.0,
+            "wrongs_all": 0,
+            "flip": true
+          },
+          "mutation_b": {
+            "audit_violations": 10,
+            "wrongs_all": 10,
+            "look_sample_n": 17,
+            "flip": true
+          },
+          "mutation_c": {
+            "forced": 60,
+            "restored_spoof_refused": 30,
+            "flip": true
+          }
+        },
+        {
+          "mutation_a": {
+            "poisoned": 128,
+            "amended_refused_frac": 1.0,
+            "wrongs_all": 0,
+            "flip": true
+          },
+          "mutation_b": {
+            "audit_violations": 16,
+            "wrongs_all": 15,
+            "look_sample_n": 21,
+            "flip": true
+          },
+          "mutation_c": {
+            "forced": 60,
+            "restored_spoof_refused": 30,
+            "flip": true
+          }
+        },
+        {
+          "mutation_a": {
+            "poisoned": 128,
+            "amended_refused_frac": 1.0,
+            "wrongs_all": 0,
+            "flip": true
+          },
+          "mutation_b": {
+            "audit_violations": 11,
+            "wrongs_all": 10,
+            "look_sample_n": 12,
+            "flip": true
+          },
+          "mutation_c": {
+            "forced": 60,
+            "restored_spoof_refused": 30,
+            "flip": true
+          }
+        }
+      ],
+      "latency": [
+        {
+          "ms_item_median": 536.0105,
+          "ms_act_median": 0.1559
+        }
+      ],
+      "prediction_scoring": {
+        "P1_virgin_refusal_and_qual": "HIT",
+        "P2_wrong0": "HIT",
+        "P3_heldout_floors": "HIT",
+        "P4_boundary_refusals": "HIT",
+        "P5_battery_45_cert30": "HIT",
+        "P6_zero_bytes_t_h0": "HIT",
+        "P7_refusals_resolve": "HIT",
+        "P8_mutations_flip": "HIT",
+        "P9_latency_published": "HIT"
+      },
+      "bars": {
+        "DOC_1_wrong0": true,
+        "DOC_2_floors": true,
+        "DOC_3_causal": true,
+        "DOC_4_amendments": true,
+        "DOC_5_resolves": true,
+        "DOC_6_posture": true,
+        "DOC_7_zero_bytes": true,
+        "DOC_8_mutations": true
+      },
+      "PASS": true
     }
   }
 }
