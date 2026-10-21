@@ -1197,7 +1197,9 @@ def run(*, smoke: bool = False, seed: int | None = None) -> int:
 
     # mechanism asserts (imported, not copied; refuse to run otherwise)
     assert ds.Decider.CERTIFIED is ds.CERTIFIED, "scope must be class-level"
-    assert "tr1" in ds.CERTIFIED and len(ds.CERTIFIED) == 25, \
+    # >= 25: the 80.2 vehicle landed tr1 at 25; later pre-registered beds
+    # (81.2's doc1) widen the set through their own scope vehicles.
+    assert "tr1" in ds.CERTIFIED and len(ds.CERTIFIED) >= 25, \
         "the 80.2 scope vehicle must land with this runner"
     assert "tr_spoof" in ds.SPOOF_OUT \
         and not (set(ds.SPOOF_OUT) & ds.CERTIFIED)
