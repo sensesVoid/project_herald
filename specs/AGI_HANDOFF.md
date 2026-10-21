@@ -12,9 +12,10 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
 ## 1. Retrieval procedure (in order)
 
 1. Read `specs/AGI_CHECKLIST.md` — the source of truth. Pick up the
-   top card of NEXT (currently **G2-DOC: draft the documents test bed's
-   pre-registration** — G2-TR LANDED 2026-10-21 ✓ PASS; B1 is CLOSED,
-   the calibration profile is the main profile).
+   top card of NEXT (currently **G2-DOC-R: get owner sign-off on the
+   §82 R-gate pre-registration** — G2-DOC §81 FAILED AS MEASURED
+   2026-10-21 (DOC-6 cert_ok on seed 3; wrong 0 held 3/3 seeds), dual
+   record preserved, owner ruled re-register).
 2. Read `specs/AGI_FINDINGS.md` — every load-bearing law, number and
    ruling. If a fact is not there and not in sqac, it is unestablished.
 3. Read this file top to bottom.
@@ -36,7 +37,7 @@ src/              clay.py (substrate), paths.py, recall_fresh.py
 experiments/      gate runners + diagnostics; decide_stage.py (wired)
 results/          results.json (ledger) + per-gate artifacts
 .artifacts/       regenerable working files (gitignored)
-.sqac/project.sqac  project memory, 230 entries
+.sqac/project.sqac  project memory, 231 entries
 ```
 
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
@@ -59,13 +60,22 @@ results/          results.json (ledger) + per-gate artifacts
    episode per label), the FLAG retune. Ledger `g2_beds.TR1`; the scope
    vehicle landed WITH the runner (decide_stage CERTIFIED 24→25
    `tr1` + `tr_spoof` never-certified, §58.7); artifacts
-   `experiments/tr1_replay.py` + `results/tr1_replay.json`.
-   **NEXT TASK: G2-DOC — draft the documents test bed's own
-   pre-registration (GAP-10 again: population + bars + predictions +
-   mutations BEFORE any runner exists; owner sign-off, then build →
-   smoke → 3-seed run → land in house order).** The web-streams bed
-   follows documents, each its own pre-registration. Benchmark-labelled
-   throughout, never a comparative score (§3 honesty rules).
+    `experiments/tr1_replay.py` + `results/tr1_replay.json`.
+    **NEXT TASK: G2-DOC-R — the documents bed re-registration (§82).
+    G2-DOC §81 FAILED AS MEASURED 2026-10-21 (`results/doc1_stream.json`,
+    ledger `g2_beds.DOC1` PASS=false): 7/8 bars + 8/9 predictions, wrong
+    0 held on all 3 seeds with DOC-2/3/4/5/7/8 passing everywhere, but
+    DOC-6 failed on seed 3 — every refusal correct yet all 30 spoof
+    battery rows published cert_ok FALSE because seed 3's wave-0 arm
+    closed uncertified (ARM_BUDGET 660 with `sep` live after
+    post-qualification re-affirm passes eroded SEP; seeds 1/2 passed
+    8/8). Owner ruling: dual record + re-register — §81's FAIL stands,
+    never re-graded; draft §82 (GAP-10 again: its own runner named +
+    absent, population/bars/predictions/mutations frozen) for owner
+    sign-off BEFORE any fix or re-run, then build → smoke → 3-seed run
+    → land in house order.** The web-streams bed follows documents,
+    each its own pre-registration. Benchmark-labelled throughout,
+    never a comparative score (§3 honesty rules).
 2. **B1 — AGI_BENCHMARK v1 — CLOSED 2026-10-21** (spec
    `AGI_BENCHMARK.md`). All five suites landed and PASSED on 3 seeds
    (S-A §74 9/9 · S-B §75 5/5 · S-C §76 8/8 · S-D §77 5/5 · S-E §78
@@ -137,9 +147,18 @@ every switch refusing first; four pre-verdict runner repairs disclosed
   runner repairs are disclosed in §80.8 (house law 5):** the
   rule-table re-pick from the measured diag chain
   (`(2,3,17)`/(21,22,4) FAIL the faithful all-seed sim), the TR-2
-  floor count-integrity fix, the study-episode protocol (full-window,
-  one episode per label), the FLAG retune (ra/rr over-fired on natural
+  floor count-integrity fix, the study-episode protocol (full-window, one
+  episode per label), the FLAG retune (ra/rr over-fired on natural
   cells → rv [0.85,1.09] + rg). Nothing re-graded; no bar text moved.
+- **G2-DOC (§81) — FROZEN, then FAILED AS MEASURED 2026-10-21,
+  PARKED as a dual record.** Outcome §81.9: 7/8 bars + 8/9 predictions
+  on 3 seeds (wrong 0 everywhere, DOC-6 cert_ok FAIL on seed 3 only —
+  battery refusals all correct, cert_ok FALSE on an uncertified
+  wave-0 close state); ledger `g2_beds.DOC1` PASS=false. **Owner
+  ruling 2026-10-21: dual record + re-register — the FAIL is never
+  re-graded; §82 G2-DOC-R is the NEXT parked decision (draft for
+  sign-off before any fix or re-run).** Seven pre-gate runner repairs
+  are disclosed in §81.8 (house law 5).
 - **B1 bar re-verification (2026-10-21): all 33 frozen bars hold, 0
   verdict changes** — field-by-field against the artifacts incl. runner
   gate source; report at `.artifacts/b1_bar_reverify_2026-10-21.md`.

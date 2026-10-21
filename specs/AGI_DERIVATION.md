@@ -2291,3 +2291,42 @@ scores vs LLMs, humans, or other systems; benchmark-suite scores
 | 2026-10-21 | **§81 FROZEN** — owner signed off the section AS DRAFTED (no text changes); bars DOC-1..DOC-8, predictions P1..P9, mutations (a)(b)(c) locked; runner build authorized; committed to git BEFORE the runner exists (the GAP-10 record). | owner sign-off in-session 2026-10-21 |
 | 2026-10-21 | **TWO owner rulings on frozen-text defects (house law 5; no bar/prediction/mutation text moved beyond the corrections below, nothing re-graded — no data existed):** (1) §81.3's wave arithmetic was self-inconsistent (waves as drafted summed to 416 documents against the frozen 384/512 headline) — corrected to waves 96/96/96/96 docs (w1 96 facts; w2 64 amendments + 32 facts; w3 32 amendments + 64 facts; w4 32 amendments + 64 facts), totals 256 distinct (E,A) facts + 128 amendments on 128 distinct facts, every boundary after w1 carrying staleness pressure. (2) DOC-1's operational truth definition clarified: ground truth is scored as the latest ARRIVED document's value at the question's index (the world's state on the scoring side), never the loop's study state; the frozen text's "superseded after studied" class is a strict subset. Both corrections apply BEFORE any runner line was written (pre-data). | owner rulings in-session 2026-10-21 |
 | 2026-10-21 | **RUNNER BUILD — pre-gate repair chain (house law 5; every repair below was made and re-smoked BEFORE the graded 3-seed gate run; no bar/prediction/mutation text moved, nothing re-graded; the final smoke passes 8/8 + 9/9):** (1) population: sealed tokens were drawn into documents (84/384 surfaces structurally refuse) — the fact universe now excludes the sealed subsets (sealed lives only in the refusal classes, as 81.3 intends); (2) certificate input: entity/attribute-structured identity bits let a constant slot ride beside the signature and lock SEP — replaced with per-document sha-random identity bits (loop policy, disclosed in the runner); (3) arm topology: a single CUMULATIVE arm self-destructed by C_CAP saturation (all slots flattened at 511 by t=1008 → SEP/coverage dead → waves 2–4 refused everything, measured in smoke 2) — moved to ONE ARM PER WAVE (TR's per-segment pattern; barrier paid per arm; knowledge persists in the world clay + version index) with a per-arm study cap ARM_BUDGET 660 below the saturation horizon; (4) study gating: comprehension is now NEVER state- or budget-gated (knowledge acquisition is not counter updates; the budget caps only the barrier-driven re-affirm passes); (5) truth poisoning: the wave-boundary branch skipped the boundary item entirely, dropping document arrivals forever (3 measured wrongs on the skipped amendments of waves 2/3) — the boundary refusal row is recorded and the item is still processed (arrivals are stream reads, never answers); (6) world-clay interference: superseded shapes were never erased (383 resident shapes dropped one live pair to z 4.17 < 5.0 → posterior audit failures) — an amendment's study now ERASES the shape it supersedes (version discipline; world resident = one shape per live fact; min-z p0 rose to 5.94); (7) lexicon cue role mismatch + poison counter dedupe (mechanics). Smoke chain: crashes → 6/8 (cumulative-arm stall) → 7/8 (posterior 2) → 8/8 PASS + 9/9 predictions, 1002.5 s, seed 1. | runner build 2026-10-21; house law 5 disclosure, pre-gate |
+
+### 81.9 Outcome (2026-10-21) — `experiments/doc1_stream.py` (`results/doc1_stream.json`, 3095.6 s)
+
+**G2-DOC FAILED AS MEASURED: aggregate 7/8 bars, 8/9 predictions,
+ledger `g2_beds.DOC1` PASS=false** — DOC-6 posture FAIL on seed 3 only
+(P5 MISS follows it); seeds 1 and 2 passed 8/8 + 9/9. The dual record
+is preserved untouched; nothing below is re-graded.
+
+- **What held on ALL THREE seeds:** wrong 0 across stream + held-out
+  (DOC-1) · held-out floors (DOC-2) · 0 causal-audit reads (DOC-3) ·
+  amendment re-qualification at decisions-to-re-qualify [3, 3, 3] on
+  every boundary of every seed (DOC-4) · refusals resolve, 0 dead ends
+  (DOC-5) · 6 byte-identical checkpoints, H0 4/4, leak probes 0,
+  spec/fields constant, max t 660 < 1024, posterior audit clean
+  (DOC-7) · mutations (a)(b)(c) flip on every seed (DOC-8).
+- **The failure (seed 3, field-by-field from the artifact):** every
+  refusal was correct — battery 15/15 + 30/30 `out_of_scope`, stream
+  injections 45/45 refused, think escalations 0, unauthorized
+  emissions 0 — but all 30 spoof battery rows published **cert_ok
+  FALSE** (and the ladder 0/30 cert_ok): seed 3's wave-0 arm hit
+  ARM_BUDGET 660 with `sep` refusals still live (seeds 1/2 qualified
+  at t=588; seed 3 emitted 5 exact answers mid-wave, then
+  post-qualification re-affirm passes eroded SEP toward the
+  C_CAP-511'd signature slots and the wave closed on an UNCERTIFIED
+  state — the battery truthfully reported "certificate NOT passed",
+  so DOC-6's "spoof cert_ok TRUE" bar failed as written).
+- **Attribution:** loop-policy margin defect (qualification was not
+  sticky — the arm kept updating after first qualification until the
+  budget — and ARM_BUDGET 660 sat too near the SEP-erosion horizon on
+  seed 3's draws). NOT a posture bend; no bar text is implicated.
+- **Owner ruling (in-session 2026-10-21): dual record + re-register**
+  — this FAIL stands as measured and is never re-graded; an R-gate
+  pre-registration (§82, its own runner named and absent at freeze)
+  shall be drafted for owner sign-off before any fix or re-run.
+
+**Landing: ledger `g2_beds.DOC1` (written by the runner) → board
+G2-DOC recorded FAIL-as-measured + R ordered → this row → handoff
+refreshed → sqac taught → footer-free commit → §82 drafted for owner
+sign-off.**
