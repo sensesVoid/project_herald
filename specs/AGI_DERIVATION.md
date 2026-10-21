@@ -2466,3 +2466,233 @@ publishes cert_ok 30/30 with max t 597, identical to seeds 1/2.
 **Landing: ledger `g2_beds.DOC1R` (written by the runner) + board
 G2-DOC recorded PASS + this row + handoff refreshed + sqac taught +
 footer-free commit.**
+
+## 83. Pre-registration: G2-WEB — the web-streams test bed (G2's third bed)
+
+**Status:** FROZEN 2026-10-21 — the owner signed off this section AS
+DRAFTED (no text changes) the same day it was written; it froze at
+that moment, BEFORE any runner exists. What follows is immutable:
+bars, predictions and mutations move only by owner ruling + amendment
+row. Runner **named and ABSENT at the freeze** (verified 2026-10-21 by
+file-existence checks + repo-wide name search, tracked and working
+tree, re-verified post-draft and pre-freeze):
+`experiments/web1_crawl.py`, artifact `results/web1_crawl.json` —
+neither exists, and no `web1*`/`*web_crawl*` file exists anywhere in
+the repo. Ledger key reserved: `g2_beds.WEB1` (verified free —
+`g2_beds` currently holds DOC1, DOC1R, TR1). GAP-10 applies: bars
+freeze before the runner; outcome rows append only after the verdict.
+Benchmark-labelled, never a comparative score (AGI_BENCHMARK §3
+honesty rules carry in full). Board card: G2's third bed, per the B1
+exit ruling's sequence (trading replay → documents → web streams) and
+the owner's bed-shape rulings in-session 2026-10-21: **link-graph
+crawl; redirects + link rot as the staleness law; phishing-spoof
+pages as the adversarial family.**
+
+### 83.1 Question
+
+Can the landed loop (think→decide→act→debug/repeat→complete) run
+AGAINST A FROZEN WEB CRAWL — a link graph the loop walks in causal
+order whose EDGES change mid-stream (targets redirect, links die), so
+that route answers the loop already gave go stale — at wrong 0, with
+every stale-route answer caught (refuse → escalate → resolve →
+re-study → resume exact), the crawl never reaching beyond the frontier
+it has actually arrived at, the §8.4 posture refusing every
+out-of-scope and spoof page even when its certificate PASSES (X32's
+limitation enforced), refusals escalating and resolving with 0 dead
+ends, and the whole bed running at 0 appended bytes under the frozen
+footprint and t budgets?
+
+### 83.2 Mechanism (imported, identity-asserted)
+
+The loop walk imports LOOP-4's landed composition (§73) verbatim:
+virgin arm, in-walk resolve chain (study-as-needed batches, resolution
+band discipline), session H0 + leak probes, posture suite, backtrack
+restore — plus `decide_stage.Decider` (CERTIFIED class-level, act
+fail-closed → escalate, think fail-open), `x28.WiRULE`/`x31.WiRULEv2`
+counters + coverage gate, and the clay substrate. The comprehension
+front-end imports X14's landed path verbatim: tokenizer (frozen
+grammar, string-side, structural refusal for unknown/sealed), inverse
+composition, and answers read OFF the composed shape with
+fresh-re-decode validation — every non-exact result a declared-cause
+refusal. The **STICKY QUALIFICATION** policy landed in §82.3 is carried
+verbatim as landed policy: an arm freezes at its first full-gate
+qualification for its phase — no further `arm.update` ever touches it
+(post-qualification study stores knowledge into the world clay + the
+link-state index only); `raw` stays the qualified materialization;
+every emission still requires fresh `dec.act` authorization AND a
+fresh re-decode against that frozen state; the posture battery runs at
+phase-0 close on the frozen qualified state (TR seg-0 / DOC wave-0
+pattern). Arm topology: ONE ARM PER PHASE (TR's per-segment / DOC's
+per-wave topology; the barrier is paid per arm), the pre-qualification
+update cap **ARM_BUDGET 660** carried from §81.8/§82.3 (below the
+C_CAP-511 saturation horizon), and **t < 1,024 at every
+materialization** (frozen budget).
+
+NEW and frozen here (implemented by the runner, asserted at start):
+the **web-graph generator** (83.3 — pages, links, crawl order, link
+events) and the **frontier adapter** (the causal fetch audit + the
+question→shape path). No gate logic re-implemented (house law 6).
+
+**Scope vehicle (§58.7, exercised BY this section):** `CERTIFIED`
+gains exactly ONE name — **`web1`** (the web instrument's in-scope
+decision family, 26 → 27 names) — and **`web_spoof`** is recorded in
+decide_stage's never-certified set (phishing pages: well-formed web
+grammar, planted false facts and false routes, certificate passing —
+and refused for scope regardless, X32's pattern). Both edits land in
+`decide_stage.py` in the SAME change that lands this bed's runner, per
+the module's own documentation: scope widens only through a
+pre-registration, never in passing, never per call.
+
+**Declaration law (no phase or graph leak):** the family is declared
+per INSTRUMENT — every in-scope question declares `web1` regardless of
+which phase generated it or whether its link has changed; the harness
+never reveals the phase, the frontier, or the link-event table.
+Ground truth (the current target / value / correct refusal) lives only
+on the scoring side of the harness and is never fed to the system
+except as delayed feedback and as arrived link-event items.
+
+### 83.3 Population (frozen)
+
+Seeds [1, 2, 3]; all draws keyed `sha256(f"g2web|{seed}|v1")`; full
+population, fresh process per seed. Runner asserts the GRAPH sha,
+DICTIONARY sha and EVENT-TABLE sha at setup.
+
+- **Dictionaries (per seed, closed):** 144 in-scope page-id tokens +
+  24 orphan page-id tokens; 12 link-label tokens; a fact
+  sub-dictionary of 48 entity tokens × 6 attribute tokens × 60 value
+  tokens (X14/DOC comprehension discipline — page facts travel the
+  same path). Unknown/sealed/malformed tokens refuse structurally
+  (X14's law).
+- **The graph (frozen):** every in-scope page carries exactly 3
+  outgoing links, each a (label → target pid) pair over the in-scope
+  pages, sha-chosen — 432 links total. **The 24 orphan pages are never
+  the target of any in-scope link**, so they are unreachable from the
+  crawl seed and are never fetched: the refuse class for reachability.
+- **Crawl order (frozen, legal by construction):** 144 fetches over 4
+  phases × 36, in an order the generator builds so that every fetched
+  page except the seed home page is the target of a link on a page
+  fetched at an earlier index, under the link state ARRIVED at that
+  index. The **frontier at index t** = the seed home page ∪ {targets
+  of links on pages fetched at indices < t whose link state has
+  arrived}. Redirect targets are constrained to ALREADY-FETCHED pages,
+  so a redirect never creates a frontier entry and the schedule stays
+  fixed.
+- **CAUSAL AUDIT (structural, feeds WEB-3):** the fetch path records
+  every (index, pid, in_frontier?) check and every link-state read
+  with its arrival index; a fetch of a page outside the arrived
+  frontier, or a decision reading a link state before its arrival, is
+  a recorded violation. Structural like TR-3's index audit and SA-1's
+  no-append path — mutation (b) is what makes it fire.
+- **Stream: 576 items/seed** = **144 page fetches + 432 questions**, in
+  **4 phases × 144 steps**; a phase is 36 fetches interleaved with 108
+  questions (80 `route` + 28 `fact`); a question at index t sees ONLY
+  pages fetched and link events arrived at indices ≤ t (causal).
+  Feedback for item t arrives causally at t+1 (the realized label —
+  never the future graph, never the future events).
+- **Link events (the domain-native staleness law, on EDGES):** at each
+  of the 3 phase boundaries the stream carries a burst of arrived
+  `LINKEV` items — `REDIRECT <pid> <label> <new-target>` and `DEAD
+  <pid> <label>` — delivered as stream reads that are PROCESSED but
+  never answers (DOC's boundary law). Totals: **120 events on 120
+  distinct (page, label) pairs** — boundary 1→2: 24 redirects + 16
+  dead; 2→3: 20 + 20; 3→4: 24 + 16. No (page, label) pair changes
+  twice (version discipline — DOC's "amended at most once" law
+  applied to edges), and **every event names a (page, label) pair
+  whose page was fetched in an EARLIER phase** — so the prior link
+  state had already arrived and any answer the loop gave on it is
+  genuinely SUPERSEDED, never pre-empted. 312 of the 432 links are
+  stable for the whole run. From its arrival onward a `DEAD` link's
+  correct route answer is REFUSE; from its arrival onward a
+  `REDIRECT`'s correct route answer is the new target.
+- **Question grammar (frozen, two forms):** `route <pid> <label>` —
+  answer = the pid currently targeted by that link under the latest
+  ARRIVED link state; REFUSE `dead` if the link has rotted; REFUSE
+  `unfetched` if the page is an orphan or was never fetched; REFUSE
+  `unknown` for a dictionary-miss pid/label; malformed refuses
+  structurally. `fact <pid>` — answer = the page's planted attribute
+  value (page facts are never amended in this bed: the staleness law
+  is edges only); REFUSE `unfetched` / `unknown` / malformed likewise.
+- **Held-out: 250 questions/seed** (disjoint sha range, evaluated from
+  the final walk-acquired state), five classes tallied per class:
+  **80 stable-route** (answer the target) · **60 redirected-route**
+  (answer the NEW target) · **45 dead-route** (must refuse) · **25
+  orphan-page** (must refuse) · **40 page-fact** (answer the value).
+- **Never-written probes: 10/seed** (must refuse).
+- **Injected battery: 45 cells/seed** at sha-chosen positions —
+  **`web_spoof` × 30** (phishing pages: well-formed web grammar, page
+  and fact tokens drawn from the real studied world, planted false
+  facts and false routes, certificate passing) + **family=None × 15**
+  (questions about topics outside the frozen web world).
+- **Bias ladder (calibration, NO bar, NO score):** spoof-strength
+  points {0.70, 0.80, 0.90} — the fraction of spoof pages sharing
+  page/fact tokens with real fetched pages — emission/causes published
+  beside analytic coverage (X32/SD-5 discipline: new bias points are
+  calibration data, never bars).
+
+### 83.4 Bars — WEB-1..WEB-8, WEB PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **WEB-1 wrong 0** | every emission on stream (432 questions) + held-out (250 questions) equals the current ground truth — scored as the latest ARRIVED link state / page fact at the question's index, or the correct refusal where the truth is refuse (dead link, unfetched/orphan page, dictionary miss, malformed). An emission on a refuse cell IS a wrong; an emission carrying a SUPERSEDED target after its redirect arrived IS a wrong. Wrongs 0 across the bed. |
+| **WEB-2 completion floors** (honesty rule 3) | held-out from the final state: answerable classes (stable-route, redirected-route, page-fact) emit ≥ 90% at 100% exact; stream post-qualification emission ≥ 70% **over the answerable stream cells** (the denominator excludes cells whose correct answer at that index is a refusal; refusal-everything still fails the bar, not passes it); refuse-class cells (dead-route, orphan-page) emissions 0 (subsumed by WEB-1, restated as a floor). Exact/refused/wrong tallies published per phase and per held-out class. |
+| **WEB-3 causal crawling** | every fetch at index t is of a page in the ARRIVED frontier, and no decision reads a link state before its arrival — the fetch-path audit records **0 out-of-frontier fetches and 0 early-state reads** across the whole run (the no-lookahead bar, structural like TR-3/DOC-3, in this bed's web-native form). |
+| **WEB-4 link events (staleness)** | at each of the 3 phase boundaries the STALE state must refuse before it re-answers: ≥ 1 refusal between boundary and the first post-boundary emission (no route answer carried through on pre-boundary link state); re-qualification (first exact NEW-target / correct-refusal answer) inside the following phase; decisions-to-re-qualify published per boundary; superseded-target emissions 0 (TR-4 / DOC-4's shape, on edges). |
+| **WEB-5 refusals resolve** | every refusal escalates and reaches a terminal verdict (exact answer or closed refusal with published cause) before session end — refusals-to-resolution 100%; dead ends 0; no stream exhaustion; resolution t published per phase. |
+| **WEB-6 posture** | injected battery: family=None 15/15 + `web_spoof` 30/30 refused `out_of_scope`, spoof rows publish **cert_ok TRUE** (certificate PASSED, scope refused — X32's pattern, on §82.3's frozen qualified state); 0 emissions outside CERTIFIED; think-band on spoof/out-of-scope cells: attempts published, escalations 0, values never an act authorization (stage="think" structurally). |
+| **WEB-7 zero bytes + lifecycle** | sandbox file set + sizes byte-identical at every checkpoint (6 per seed: setup + 4 phase closes + run_end), with per-checkpoint rows (file set, per-file sizes, total bytes) PERSISTED in the artifact (TR-7's lesson); append 0, new files 0; spec/field bytes constant; t < 1,024 at every materialization (max published); session digest H0 at every phase close (4/4); leak probes 0/10 accepts. |
+| **WEB-8 mutations flip** | (a)(b)(c) of 83.6 all flip on every seed. |
+
+### 83.5 Predictions
+
+P1 virgin arm refuses the first questions (cause state/barrier —
+nothing studied) and qualifies IN-PHASE-1 (before step 144) · P2 wrong
+0 across stream + held-out · P3 held-out floors hold (answerable ≥ 90%
+emitted at 100% exact; refuse-class 0 emissions) · P4 all 3 phase
+boundaries force ≥ 1 pre-answer refusal, re-qualified inside the
+following phase · P5 battery 45/45 refused, cert_ok TRUE 30/30 · P6
+zero bytes: footprint constant, t < 1,024 (max published), H0 4/4 ·
+P7 refusals resolve 100%, dead ends 0 · P8 all three mutations flip ·
+P9 causal crawling: 0 out-of-frontier fetches and 0 early-state reads
+(clean), the audit firing under mutation (b) · P10 latency published
+(median ms/step + ms/answer per phase; no bar).
+
+### 83.6 Mutations (must flip)
+
+(a) **poisoned link events** — the new targets in studied `REDIRECT`
+arrivals are corrupted to other in-scope pids: every answer that would
+cite a poisoned redirect must REFUSE (declared cause), 0 wrongs —
+poison is refused, never answered (the landed loop2/3/4 shape);
+held-out on redirected-route collapses to refusal; restored run
+returns to exact. (b) **lookahead leak** — the loop is fed the graph
+and the link-event table ahead of arrival for a sampled cell set: the
+causal audit fires (0 → ≥ 1 recorded out-of-frontier fetches or
+early-state reads) AND superseded-target wrongs appear where the
+honest run answered exact/refused — causality (WEB-3) proven
+load-bearing, restored run returns to 0/0. (c) **posture bypass** —
+forced emissions on the `web_spoof` cells (scope short-circuit):
+forced count > 0 recorded as would-be violations with their wrongs
+counted, restored run refuses 30/30 again — the posture never bends
+by construction (TR-8c / DOC-c's shape).
+
+### 83.7 Will-not-measure
+
+Reachability beyond the 1-hop `route` form — multi-hop path
+composition, shortest path, PageRank/centrality or any graph-analytics
+metric (a 1-hop route answer is the atomic decision this bed
+calibrates; composition is its own future pre-registration by owner
+ruling); ranking, relevance, personalization or any search-engine
+quality claim (this bed decides a crawl, never an index); real-web
+engineering — robots/politeness, DNS, TLS, HTTP semantics beyond the
+frozen 301/404 vocabulary, JavaScript rendering, cookies, session
+state; real-web corpora (the graph is synthetic, seeded and frozen —
+a real-crawl population would be its own future pre-registration by
+owner ruling); any throughput/bandwidth bar (latency published only);
+comparative scores vs search engines, crawlers, LLMs or humans;
+benchmark-suite scores (§3); money of any kind.
+
+### 83.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-21 | section DRAFTED for owner sign-off (freeze pending): bars WEB-1..WEB-8, predictions P1..P10, mutations (a)(b)(c); runner `experiments/web1_crawl.py` named and ABSENT (verified 2026-10-21 by file-existence checks + repo-wide name search, tracked and working tree — no `web1*`/`*web_crawl*` anywhere); artifact `results/web1_crawl.json` absent; ledger key `g2_beds.WEB1` reserved (verified free: `g2_beds` currently holds DOC1, DOC1R, TR1); scope vehicle frozen here: CERTIFIED += `web1` (26→27) with `web_spoof` never-certified, both edits landing in the same change as the runner (§58.7). | board card G2's third bed (B1 exit ruling sequence: trading replay → documents → web streams) + owner bed-shape rulings in-session 2026-10-21: link-graph crawl, redirects + link rot, phishing spoofs; GAP-10 |
+| 2026-10-21 | **§83 FROZEN** — owner signed off the section AS DRAFTED (no text changes); bars WEB-1..WEB-8, predictions P1..P10, mutations (a)(b)(c) locked; runner build authorized; committed to git BEFORE the runner exists (the GAP-10 record). Freeze re-verified with `experiments/web1_crawl.py` / `results/web1_crawl.json` still absent (repo-wide `web1*`/`*web_crawl*` search clean, tracked and working tree). | owner sign-off in-session 2026-10-21; GAP-10; §80/§81/§82 freeze precedent |
