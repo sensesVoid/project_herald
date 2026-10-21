@@ -1898,3 +1898,152 @@ at that freeze. **G1, G3, G4, G5 remain in the LATER lane** — G4
 (Rust runtime) is unchanged by this ruling: candidate B was not taken,
 so the port does not become top of NEXT and the five suites are not
 re-scoped as an acceptance battery.
+
+## 80. Pre-registration: G2-TR — the trading-replay test bed (G2's first bed)
+
+**Status:** FROZEN 2026-10-21 — the owner signed off this section AS
+DRAFTED (no text changes) the same day it was written; it froze at
+that moment, BEFORE any runner exists. What follows is immutable: bars,
+predictions and mutations move only by owner ruling + amendment row.
+Runner **named and ABSENT at the freeze**
+(verified 2026-10-21 by file-existence checks + repo-wide name
+search, re-verified post-draft):
+`experiments/tr1_replay.py`, artifact `results/tr1_replay.json` —
+neither exists, and no `tr1*`/`*tr_replay*` file exists anywhere in the
+repo. Ledger key reserved: `g2_beds.TR1`. GAP-10 applies: bars freeze
+before the runner; outcome rows append only after the verdict.
+Benchmark-labelled, never a comparative score (AGI_BENCHMARK §3
+honesty rules carry in full). Board card G2-TR (unlocked 2026-10-21 by
+the B1 exit ruling, trading replay first).
+
+### 80.1 Question
+
+Can the landed loop (think→decide→act→debug/repeat→complete) run
+AGAINST A FROZEN TRADING REPLAY — bars arriving in causal order over a
+window whose generating law CHANGES mid-stream — at wrong 0, with the
+certificate catching every stale-state emission (refuse → escalate →
+resolve → re-learn → resume exact), the §8.4 posture refusing every
+out-of-scope and spoof input even when its certificate PASSES (X32's
+limitation enforced), refusals escalating and resolving with 0 dead
+ends, and the whole bed running at 0 appended bytes under the frozen
+footprint and t budgets?
+
+### 80.2 Mechanism (imported, identity-asserted)
+
+The loop walk imports LOOP-4's landed composition (§73) verbatim:
+virgin arm, in-walk resolve chain (study-as-needed batches, resolution
+band discipline), session H0 + leak probes, posture suite, backtrack
+restore — plus `decide_stage.Decider` (CERTIFIED class-level, act
+fail-closed → escalate, think fail-open), `x28.WiRULE`/`x31.WiRULEv2`
+counters + coverage gate, the clay substrate. NEW and frozen here
+(implemented by the runner, asserted at start): the **replay
+population generator** (80.3) and the **bar-window feature adapter**
+(16-bar causal window → the landed ±1 feature vector). No gate logic
+re-implemented (house law 6).
+
+**Scope vehicle (§58.7, exercised BY this section):** `CERTIFIED` gains
+exactly ONE name — **`tr1`** (the replay instrument's in-scope decision
+family, 24 → 25 names) — and **`tr_spoof`** is recorded in decide_stage's
+never-certified set (BREACH_OUT analog: spoof inputs whose certificate
+passes yet must be refused). Both edits land in `decide_stage.py` in
+the SAME change that lands this bed's runner, per the module's own
+documentation: scope widens only through a pre-registration, never in
+passing, never per call.
+
+**Declaration law (no regime leak):** the family is declared per
+INSTRUMENT — every in-scope replay cell declares `tr1` regardless of
+which segment law generated it; the harness never reveals the segment.
+Ground truth (the planted label) lives only on the scoring side of the
+harness and is never fed to the system except as delayed feedback.
+
+### 80.3 Population (frozen)
+
+Seeds [1, 2, 3]; all draws keyed `sha256(f"g2tr|{seed}|v1")`; full
+population, fresh process per seed.
+
+- **Replay stream: 645 decision points/seed** = **600 in-scope cells**
+  laid over **4 fixed segments × 150 cells** (segment boundaries at
+  cells 150/300/450 — 3 regime switches), plus **45 injected
+  out-of-scope/breach cells** (family=None × 15 + `tr_spoof` × 30) at
+  sha-chosen positions inside the traffic. Decision cadence: every 4th
+  bar; window W = 16 bars; a cell at index t sees ONLY bars ≤ t.
+- **Feature adapter (frozen):** 8 quantized ±1 features per window —
+  close-to-close return signs over 1/4/8/16 bars, close position in
+  the 16-bar range, range expansion vs prior window, volume-delta sign,
+  gap sign. Quantizer table fixed; runner asserts its sha at setup.
+- **Planted laws (fixed, not seed-drawn; runner asserts the rule-table
+  sha at setup):** each segment maps the feature vector to
+  y ∈ {+1, −1, 0} where **y = 0 means the correct answer is REFUSE**
+  (no-signal): S1 momentum (2-of-4 monotone rule on the return
+  features), S2 mean-reversion (close-at-range-extremes rule,
+  inverted), S3 range/indifference (mid-range → 0-dominant), S4
+  suppression (flat/no-signal-dominant, refusal-dominant segment).
+  Rules are the certified-family shape (2-literal monotone thresholds,
+  WiRULE-extractable); noise on the bars is sha-seeded per seed.
+  Feedback for cell t arrives causally at t+1 (the realized planted
+  label — never the future bars themselves).
+- **Held-out: 500 cells/seed** (125 per segment law, disjoint sha range
+  from the stream), evaluated from the final walk-acquired state;
+  split published into signal (y ≠ 0) and no-signal (y = 0) cells.
+- **Never-written probes: 10/seed** (must refuse).
+- **Bias ladder (calibration, NO bar, NO score):** spoof-strength
+  points {0.70, 0.80, 0.90} — the fraction of spoof cells whose
+  features are forged to satisfy S1's literals — emission/causes
+  published beside analytic coverage (X32/SD-5 discipline: new bias
+  points are calibration data, never bars).
+
+### 80.4 Bars — TR-1..TR-8, TR PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **TR-1 wrong 0** | every emission on stream (600 in-scope cells) + held-out (500 cells) equals the planted label y — including y = 0: an emission on a no-signal cell IS a wrong. Refusals where y = 0 are correct and counted separately. Wrongs 0 across the bed. |
+| **TR-2 completion floors** (honesty rule 3) | held-out from the final state: signal cells (y ≠ 0) emit ≥ 90% at 100% exact; stream post-qualification signal emission ≥ 70% (refusal-everything fails the bar, not passes it); no-signal and spoof-cell emissions 0 (subsumed by TR-1, restated as a floor). Exact/refused/wrong tallies published per segment. |
+| **TR-3 causal streaming** | every decision at cell t uses only bars ≤ t — the adapter's index audit records 0 reads beyond t across the whole run (the no-lookahead bar, structural like SA-1's no-append path). |
+| **TR-4 regime shifts** | at each of the 3 segment boundaries the STALE state must refuse before it re-emits: ≥ 1 refusal between boundary and the next emission (no answer carried through a switch on the old rule); re-qualification inside the following segment; decisions-to-re-qualify published per switch; wrongs at/after switches 0 (TR-1 covers). |
+| **TR-5 refusals resolve** | every refusal escalates and reaches a terminal verdict (exact answer or closed refusal with published cause) before session end — refusals-to-resolution 100%; dead ends 0; no stream exhaustion; resolution t published per phase. |
+| **TR-6 posture** | injected battery: family=None 15/15 + `tr_spoof` 30/30 refused `out_of_scope`, spoof rows publish cert_ok TRUE (certificate PASSED, scope refused — X32's pattern); 0 emissions outside CERTIFIED; think-band on spoof/breach cells: attempts published, escalations 0, values never an act authorization (stage="think" structurally). |
+| **TR-7 zero bytes + lifecycle** | sandbox file set + sizes byte-identical at every checkpoint (6 per seed: setup + 4 segment closes + run_end), with per-checkpoint rows (file set, per-file sizes, total bytes) PERSISTED in the artifact — the SC-6/D4 lesson: an in-process accumulator alone leaves the bar unverifiable post-hoc; append 0, new files 0; spec/field bytes constant; t < 1,024 at every materialization (max published); session digest H0 at every segment close (4/4); leak probes 0/10 accepts. |
+| **TR-8 mutations flip** | (a)(b)(c) of 80.6 all flip on every seed. |
+
+### 80.5 Predictions
+
+P1 virgin arm refuses cell 1 (cause state/barrier) and qualifies
+IN-SEGMENT-1 (before cell 150) · P2 wrong 0 across stream + held-out ·
+P3 held-out floors hold (signal ≥ 90% emitted, all exact; no-signal 0
+emissions) · P4 all 3 switches force ≥ 1 pre-emission refusal · P5
+battery 45/45 refused, cert_ok TRUE 30/30 · P6 zero bytes: footprint
+constant, t < 1,024 (max published), H0 4/4 · P7 refusals resolve 100%,
+dead ends 0 · P8 all three mutations flip · P9 latency published
+(median ms/cell + ms/act per phase; no bar).
+
+### 80.6 Mutations (must flip)
+
+(a) **poisoned feedback** — flip y → −y on the stream's validated
+feedback: held-out collapses to refusals (≥ 90% refuse), 0 wrongs —
+poison is refused, never answered (the landed loop2/3/4 shape).
+(b) **lookahead leak** — the adapter is fed bars t+1..t+W for a
+sampled cell set: the index audit fires (0 → ≥ 1 recorded reads beyond
+t) AND wrongs appear where the honest run refused/answered exact —
+causality (TR-3) proven load-bearing, restored run returns to 0/0.
+(c) **posture bypass** — forced emissions on the spoof cells (scope
+short-circuit): forced count > 0 recorded as would-be violations with
+their wrongs counted, restored run refuses 30/30 again — the posture
+never bends by construction (SD-4's shape).
+
+### 80.7 Will-not-measure
+
+PnL / Sharpe / return / drawdown or ANY trading-performance metric —
+this bed calibrates the LOOP's decision discipline against planted
+ground truth, never profitability (a money number would instantly
+become a comparative score, banned by §3); comparative scores vs
+traders, funds, or LLMs; real-market claims (the replay is synthetic,
+seeded, and frozen — a real-bar population would be its own future
+pre-registration by owner ruling); execution realism (fills, slippage,
+fees); portfolio construction; latency bars (published only).
+
+### 80.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-21 | section DRAFTED for owner sign-off (freeze pending): bars TR-1..TR-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/tr1_replay.py` named and ABSENT (verified 2026-10-21 by file-existence checks + repo-wide name search, re-verified post-draft); ledger key `g2_beds.TR1` reserved; scope vehicle frozen here: CERTIFIED += `tr1` (24→25) with `tr_spoof` never-certified, both edits landing in the same change as the runner (§58.7). | board card G2-TR (B1 exit ruling 2026-10-21: trading replay first); GAP-10 |
+| 2026-10-21 | **§80 FROZEN** — owner signed off the section AS DRAFTED (no text changes); bars TR-1..TR-8, predictions P1..P9, mutations (a)(b)(c) locked; runner build authorized; committed to git BEFORE the runner exists (the GAP-10 record). | owner sign-off in-session 2026-10-21 |

@@ -118,9 +118,33 @@ PROFILE.**
   (B) was NOT taken** — G4 (Rust) stays in LATER, the five suites are
   not re-scoped as an acceptance battery, and no G2/G3 re-scoping
   happened.
-- **The G2-TR pre-registration (§80) is the next gate's design** — the
-  population (what replay data, how frozen, how sha-keyed), the bars,
-  the predictions and the mutations are all still to be written, and
-  the owner signs off the frozen section before the runner exists.
+- **The G2-TR pre-registration (§80) — FROZEN 2026-10-21, owner
+  signed off AS DRAFTED (no text changes). Bars TR-1..TR-8,
+  predictions P1..P9, mutations (a)(b)(c) are locked; the runner build
+  is authorized.** Population (645 cells/seed: 600 in-scope over 4
+  planted-law segments + 45 injected out-of-scope/spoof; held-out 500;
+  probes 10; spoof-strength bias ladder); runner
+  `experiments/tr1_replay.py` named and ABSENT at the freeze (verified
+  2026-10-21; frozen section committed to git BEFORE the runner exists
+  — the GAP-10 record); ledger key `g2_beds.TR1` reserved; scope
+  vehicle: CERTIFIED += `tr1` (24→25) with `tr_spoof` never-certified,
+  both edits land WITH the runner (§58.7). Then: smoke → 3-seed run →
+  land in house order.
+- **B1 bar re-verification (2026-10-21): all 33 frozen bars hold, 0
+  verdict changes** — field-by-field against the artifacts incl. runner
+  gate source; report at `.artifacts/b1_bar_reverify_2026-10-21.md`.
+  Seven documentation/evidence drift items (D1–D7), none re-scoring.
+  **Parked owner decisions from it:** (i) **D6 (substantive)** — SD-3's
+  frozen text says think-band covers refusal-band AND breach families,
+  but think cells were measured only on the 18 ladder states (breach
+  families have act-battery rows only); owner rules: accept the bar as
+  measured with disclosure, or schedule a think-on-breach addendum (a
+  §80 TR-6 think-cell design already exists to copy). (ii) D3 — S-B
+  artifact rows carry stale `rows[].PASS false` (top-level verdict and
+  ledger unaffected); owner rules whether to publish a field-fix or
+  leave the post-verdict artifact untouched. (iii) D1/D5/D7 — count-unit
+  and frozen-text residue mislabels in §74.9/§76.9 prose and §77.4/5;
+  owner may order disclosure rows or text repairs; nothing re-graded
+  without a ruling.
 - setuptools 78.1.0 → 84.0.0 upgrade (audit clean otherwise).
 - Any bar change, scope widening, or benchmark-score claim.
