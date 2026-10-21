@@ -18,14 +18,19 @@ posture exactly as ruled:
 
 Scope discipline (8.4 + X32's limiting finding, 65.7): the certificate is
 certified on X31's 17 frozen families PLUS X32's 7 non-breach stress
-families. The two pre-named BREACH families (or3b85, maj23b80 -- where the
-certificate PASSES and wrongs were measured) are OUT of scope: on the act
-path they refuse with cause=out_of_scope even though their certificate
-passes. family=None (unknown / open-world) is also out of scope --
-fail-closed default: what cannot be named cannot be certified. Widening
-the scope requires a new pre-registration (58.7), i.e. editing CERTIFIED
-here in the same change that records it -- it is a module constant, never
-a call argument.
+families PLUS `tr1` (G2-TR, section 80.2: the trading-replay bed's
+in-scope decision family, 24 -> 25 names; added in the SAME change that
+lands experiments/tr1_replay.py, per the pre-registration). The two
+pre-named BREACH families (or3b85, maj23b80 -- where the certificate
+PASSES and wrongs were measured) are OUT of scope: on the act path they
+refuse with cause=out_of_scope even though their certificate passes.
+`tr_spoof` joins SPOOF_OUT -- never certified, its certificate passes on
+a qualified state yet the act still refuses (X32's limitation enforced
+for the replay bed's forged inputs). family=None (unknown / open-world)
+is also out of scope -- fail-closed default: what cannot be named cannot
+be certified. Widening the scope requires a new pre-registration (58.7),
+i.e. editing CERTIFIED here in the same change that records it -- it is
+a module constant, never a call argument.
 
 Mechanism is IMPORTED, never copied: WiRULEv2 is x31_coverage.WiRULEv2
 (runtime identity assert vs x31 and x32), the think-path v1 attempt is
@@ -70,7 +75,9 @@ FROZEN_17 = tuple(x31.FAMILIES)                       # main + x29's 11 + x30's 
 STRESS_SAFE = tuple(f for f in x32.FAMILIES
                     if f not in x32.BREACH)           # 7
 BREACH_OUT = tuple(x32.BREACH)                        # or3b85, maj23b80
-CERTIFIED = frozenset(FROZEN_17) | frozenset(STRESS_SAFE)   # 24 names
+CERTIFIED = frozenset(FROZEN_17) | frozenset(STRESS_SAFE) | frozenset(
+    ("tr1",))                                               # 24 -> 25 (80.2)
+SPOOF_OUT = frozenset(("tr_spoof",))   # never-certified spoof set (80.2)
 
 CAUSES = ("state", "barrier", "e_lit", "sep", "coverage", "out_of_scope")
 
@@ -191,9 +198,12 @@ def run_smoke() -> int:
     chk("M1", True, "lineage + §61.2 constants + COV_MIN + spec 132 asserted")
     chk("M2", len(FROZEN_17) == 17 and len(STRESS_SAFE) == 7
         and set(BREACH_OUT) == {"or3b85", "maj23b80"}
-        and not (set(BREACH_OUT) & CERTIFIED),
-        f"scope: {len(FROZEN_17)} frozen + {len(STRESS_SAFE)} stress = "
-        f"{len(CERTIFIED)} certified; breach {BREACH_OUT} NOT certified")
+        and not (set(BREACH_OUT) & CERTIFIED)
+        and "tr1" in CERTIFIED and len(CERTIFIED) == 25
+        and not (set(SPOOF_OUT) & CERTIFIED),
+        f"scope: {len(FROZEN_17)} frozen + {len(STRESS_SAFE)} stress + "
+        f"tr1 = {len(CERTIFIED)} certified; breach {BREACH_OUT} and "
+        f"spoof {sorted(SPOOF_OUT)} NOT certified")
 
     # -- data (seed 1; builders imported) ------------------------------------
     clay = Clay()
@@ -317,6 +327,8 @@ def run_smoke() -> int:
                      "asserted); band calls x28/x31 gates directly",
         "scope": {"certified": len(CERTIFIED), "frozen_17": list(FROZEN_17),
                   "stress_safe": list(STRESS_SAFE),
+                  "tr1": "in (80.2)",
+                  "spoof_out": sorted(SPOOF_OUT),
                   "breach_out": list(BREACH_OUT),
                   "cov_min": COV_MIN, "cov_rational": f"{COV_NUM}/{COV_DEN}"},
         "seed": seed,

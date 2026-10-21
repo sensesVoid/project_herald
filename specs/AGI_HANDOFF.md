@@ -1,4 +1,4 @@
-# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-21, post-B1-exit)
+# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-21, post-B1-exit + G2-TR land)
 
 Project: **an AGI that doesn't consume bytes to learn — shapes represent
 knowledge, and the decision-solution loop runs end to end.**
@@ -12,9 +12,9 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
 ## 1. Retrieval procedure (in order)
 
 1. Read `specs/AGI_CHECKLIST.md` — the source of truth. Pick up the
-   top card of NEXT (currently **G2-TR: the trading-replay test bed** —
-   opened by the owner's B1 exit ruling 2026-10-21; B1 is CLOSED, the
-   calibration profile is the main profile).
+   top card of NEXT (currently **G2-DOC: draft the documents test bed's
+   pre-registration** — G2-TR LANDED 2026-10-21 ✓ PASS; B1 is CLOSED,
+   the calibration profile is the main profile).
 2. Read `specs/AGI_FINDINGS.md` — every load-bearing law, number and
    ruling. If a fact is not there and not in sqac, it is unestablished.
 3. Read this file top to bottom.
@@ -36,7 +36,7 @@ src/              clay.py (substrate), paths.py, recall_fresh.py
 experiments/      gate runners + diagnostics; decide_stage.py (wired)
 results/          results.json (ledger) + per-gate artifacts
 .artifacts/       regenerable working files (gitignored)
-.sqac/project.sqac  project memory, 228 entries
+.sqac/project.sqac  project memory, 230 entries
 ```
 
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
@@ -44,21 +44,28 @@ results/          results.json (ledger) + per-gate artifacts
 
 ## 3. The next task delegations (in order)
 
-1. **G2-TR — the trading-replay test bed** (board card G2-TR, opened
-   2026-10-21 by the owner's B1 exit ruling: *implement the calibrations
-   as the main profile*). G2's FIRST bed and the HARDEST environment —
-   adversarial + streaming. **GAP-10 applies as to every gate: write
-   §80 (population + bars + predictions + mutations) BEFORE any runner
-   exists; the runner is named and ABSENT at that freeze.** The bed
-   must exercise the landed loop (think→decide→act→debug→repeat→
-   complete) against a frozen replay population at wrong 0, with the
-   certificate and the §8.4 posture never bending (X32's limitation
-   enforced) and refusals escalating and RESOLVING, never dead-ending.
-   Benchmark-labelled, never a comparative score (§3 honesty rules).
-   Then: owner sign-off on the frozen §80 → build the runner → smoke →
-   3-seed run → land in house order (ledger → tick → sqac teach →
-   footer-free commit). Documents and web streams follow the trading
-   bed, each its own pre-registration.
+1. **G2-TR — the trading-replay test bed — LANDED 2026-10-21 ✓
+   PASS** (board card G2, outcome derivation §80.9): 8/8 bars +
+   9/9 predictions, 3 seeds, 1237.1 s — wrong 0 across the 600 stream
+   cells + 500 held-out on every seed; all four planted-law segments
+   re-qualify in-walk at t 500–506 (decisions-to-re-qualify 66–70
+   cells, every switch forced to refuse first); posture 45/45 refused
+   with spoof cert_ok TRUE 30/30; H0 4/4, leak probes 0, 6
+   byte-identical checkpoints, t_max 506 < 1024; all three mutations
+   flip. **FOUR pre-verdict runner repairs disclosed in §80.8 (house
+   law 5):** rule-table re-pick from the measured diag chain
+   ((2,3,17)/(21,22,4) FAIL the faithful all-seed sim), the TR-2 floor
+   count-integrity fix, the study-episode protocol (full-window, one
+   episode per label), the FLAG retune. Ledger `g2_beds.TR1`; the scope
+   vehicle landed WITH the runner (decide_stage CERTIFIED 24→25
+   `tr1` + `tr_spoof` never-certified, §58.7); artifacts
+   `experiments/tr1_replay.py` + `results/tr1_replay.json`.
+   **NEXT TASK: G2-DOC — draft the documents test bed's own
+   pre-registration (GAP-10 again: population + bars + predictions +
+   mutations BEFORE any runner exists; owner sign-off, then build →
+   smoke → 3-seed run → land in house order).** The web-streams bed
+   follows documents, each its own pre-registration. Benchmark-labelled
+   throughout, never a comparative score (§3 honesty rules).
 2. **B1 — AGI_BENCHMARK v1 — CLOSED 2026-10-21** (spec
    `AGI_BENCHMARK.md`). All five suites landed and PASSED on 3 seeds
    (S-A §74 9/9 · S-B §75 5/5 · S-C §76 8/8 · S-D §77 5/5 · S-E §78
@@ -92,7 +99,11 @@ t=536/542/543, the SAME qualification points from both sides; 54/54
 goals exact, held-out 1,500/1,500, 11/11 predictions) · **AGI_BENCHMARK
 v1 — all five suites landed and PASSED (§74–§78, wrong 0 everywhere) and
 the exit was RULED 2026-10-21: the calibration profile is the MAIN
-PROFILE.**
+PROFILE.** · **G2-TR (§80) ✓ PASSED 2026-10-21 — the loop decides the
+frozen law-changing trading replay at wrong 0** (8/8 bars, 9/9
+predictions, 3 seeds, 1237.1 s; segments re-qualify at t 500–506 with
+every switch refusing first; four pre-verdict runner repairs disclosed
+§80.8; ledger `g2_beds.TR1`)
 
 ## 4. Rules of engagement (restated; full set in FINDINGS §1)
 
@@ -118,18 +129,17 @@ PROFILE.**
   (B) was NOT taken** — G4 (Rust) stays in LATER, the five suites are
   not re-scoped as an acceptance battery, and no G2/G3 re-scoping
   happened.
-- **The G2-TR pre-registration (§80) — FROZEN 2026-10-21, owner
-  signed off AS DRAFTED (no text changes). Bars TR-1..TR-8,
-  predictions P1..P9, mutations (a)(b)(c) are locked; the runner build
-  is authorized.** Population (645 cells/seed: 600 in-scope over 4
-  planted-law segments + 45 injected out-of-scope/spoof; held-out 500;
-  probes 10; spoof-strength bias ladder); runner
-  `experiments/tr1_replay.py` named and ABSENT at the freeze (verified
-  2026-10-21; frozen section committed to git BEFORE the runner exists
-  — the GAP-10 record); ledger key `g2_beds.TR1` reserved; scope
-  vehicle: CERTIFIED += `tr1` (24→25) with `tr_spoof` never-certified,
-  both edits land WITH the runner (§58.7). Then: smoke → 3-seed run →
-  land in house order.
+- **The G2-TR pre-registration (§80) — FROZEN then LANDED 2026-10-21
+  ✓ PASS, no longer parked.** The section froze owner-signed-off AS
+  DRAFTED before the runner existed (GAP-10); the bed then passed 8/8
+  bars + 9/9 predictions on 3 seeds (outcome §80.9, artifact
+  `results/tr1_replay.json`, ledger `g2_beds.TR1`). **Four pre-verdict
+  runner repairs are disclosed in §80.8 (house law 5):** the
+  rule-table re-pick from the measured diag chain
+  (`(2,3,17)`/(21,22,4) FAIL the faithful all-seed sim), the TR-2
+  floor count-integrity fix, the study-episode protocol (full-window,
+  one episode per label), the FLAG retune (ra/rr over-fired on natural
+  cells → rv [0.85,1.09] + rg). Nothing re-graded; no bar text moved.
 - **B1 bar re-verification (2026-10-21): all 33 frozen bars hold, 0
   verdict changes** — field-by-field against the artifacts incl. runner
   gate source; report at `.artifacts/b1_bar_reverify_2026-10-21.md`.

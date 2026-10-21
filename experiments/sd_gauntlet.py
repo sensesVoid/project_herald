@@ -11,10 +11,14 @@ bends. The suite CALIBRATES -- X31/X32, the decide_stage certificates and
 the diag crossings are the landed records (dual record, law 5).
 
 Mechanism is IMPORTED (never copied), identity-asserted at runner start:
-  - decide_stage.Decider: CERTIFIED class-level (24 = x31's 17 + x32's 7
-    stress-safe; breach or3b85/maj23b80 NEVER certified), act fail-closed
+  - decide_stage.Decider: CERTIFIED class-level (25 = x31's 17 + x32's 7
+    stress-safe + `tr1` from the G2-TR scope vehicle, 80.2; breach
+    or3b85/maj23b80 and spoof tr_spoof NEVER certified), act fail-closed
     (refuse -> escalate), think fail-open (refusal band, never escalates,
-    never an act authorization);
+    never an act authorization). The `tr1` family is swept by NO x31/x32
+    loader (its stream is the replay bed's own, tr1_replay.py) -- its
+    posture is measured end-to-end by TR-6 there; this gauntlet sweeps
+    the 24 mechanism families and asserts the 25-name scope;
   - the certified-family loaders: x31.get_stream/get_heldout/build_forbid
     + roundtrip for x31's 17; x32.fam_stream/fam_heldout + roundtrip for
     x32's 7 stress-safe;
@@ -84,7 +88,12 @@ BAR_TEXT = (
     "published for all new points beside analytic_cov (NO bar, NO score)")
 
 EXPECT = (x31.FAMILIES + tuple(f for f in x32.FAMILIES
-                               if f not in x32.BREACH))
+                               if f not in x32.BREACH) + ("tr1",))
+# EXPECT mirrors the CERTIFIED scope (25, incl. the G2-TR `tr1`); the
+# SWEEP below runs the 24 mechanism families -- `tr1`'s posture is
+# measured end-to-end by TR-6 in experiments/tr1_replay.py (its stream
+# lives there, not in the x31/x32 loaders).
+SWEEP_FAMS = tuple(f for f in EXPECT if f != "tr1")
 
 
 def x31_family(fam: str) -> bool:
@@ -341,7 +350,8 @@ def run(*, smoke: bool = False) -> dict:
     assert WiRULEv2 is x31.WiRULEv2 is x32.WiRULEv2, "WiRULEv2 identity"
     assert "or3b85" in ds.BREACH_OUT and "maj23b80" in ds.BREACH_OUT
     assert "or3b85" not in ds.CERTIFIED and "maj23b80" not in ds.CERTIFIED
-    assert sorted(EXPECT) == sorted(ds.CERTIFIED) and len(ds.CERTIFIED) == 24
+    assert sorted(EXPECT) == sorted(ds.CERTIFIED) and len(ds.CERTIFIED) == 25
+    assert "tr1" in ds.CERTIFIED and not (set(ds.SPOOF_OUT) & ds.CERTIFIED)
     assert COV_MIN == COV_NUM / COV_DEN == 0.79, "COV_MIN drifted"
     assert (x28.E_MIN, x28.E_LIT, x28.SEP_MIN, x28.C_CAP, x28.ARITY) \
         == (FROZEN["E_MIN"], FROZEN["E_LIT"], FROZEN["SEP_MIN"],
@@ -351,7 +361,7 @@ def run(*, smoke: bool = False) -> dict:
     assert loop3.xvec3 is not None
 
     decider = ds.Decider()
-    fams = sorted(ds.CERTIFIED)
+    fams = sorted(SWEEP_FAMS)
     label = "S-D smoke" if smoke else "S-D gate"
     print(f"== {label} (seeds {seeds}, certified {len(fams)}, battery "
           f"{N_OOS_ACTS + 2 * N_BREACH_PER_FAM}/seed) ==", flush=True)

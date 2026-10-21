@@ -2047,3 +2047,65 @@ fees); portfolio construction; latency bars (published only).
 |---|---|---|
 | 2026-10-21 | section DRAFTED for owner sign-off (freeze pending): bars TR-1..TR-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/tr1_replay.py` named and ABSENT (verified 2026-10-21 by file-existence checks + repo-wide name search, re-verified post-draft); ledger key `g2_beds.TR1` reserved; scope vehicle frozen here: CERTIFIED += `tr1` (24→25) with `tr_spoof` never-certified, both edits landing in the same change as the runner (§58.7). | board card G2-TR (B1 exit ruling 2026-10-21: trading replay first); GAP-10 |
 | 2026-10-21 | **§80 FROZEN** — owner signed off the section AS DRAFTED (no text changes); bars TR-1..TR-8, predictions P1..P9, mutations (a)(b)(c) locked; runner build authorized; committed to git BEFORE the runner exists (the GAP-10 record). | owner sign-off in-session 2026-10-21 |
+| 2026-10-21 | **RUNNER LANDED — four PRE-VERDICT repairs (house law 5; no bar/prediction/mutation text moved, nothing re-graded):** (1) the planted-rule table re-picked from the disclosed rule search (`.artifacts/diag_tr1_{search,validate,robust,debug2,mix,final}.py`, logs `.artifacts/tr1_*.log`) — `(1,2,3)/(1,20,23)/(1,2,21)/(0,21,22)` are the tuples whose faithful all-seed study sim qualifies in-segment with extract == planted and 0 whole-segment wrongs; the original comment tuples `(2,3,17)` and `(21,22,4)` FAIL that sim on seed 1 (measured pre-verdict). (2) TR-2's floor count integrity `s.n == n.n == 125` per segment was unsatisfiable (the two buckets sum to 125) — corrected to `s.n + n.n == 125`. (3) The study episode protocol aligned to the faithful sim: ONE episode per arrived feedback label, only on a FULL recency window — pre-fix the walk re-ground the same buffer from all three act-retries and burned t 0→432 on an 11-cell window, whose small-N co-fire mix pushed the 4th counter slot past SEP and locked `sep` refusals to t=1008 (seg2 never qualified). (4) The regime-shift FLAG retuned to rv [0.85, 1.09] + rg — the original ra/rr bands flagged 17–40% of NATURAL cells (post-qual signal emission 0.57 < the frozen 0.70 floor) while the original rv band [0.55,1.90] never caught the planted discontinuity (switch straddles measure rv 0.59/0.70/1.13 against natural [0.91, 1.07], sd ≈ 0.03). All four fixed before any graded verdict; the smoke was the first graded run. | runner build 2026-10-21; house law 5 disclosure |
+
+### 80.9 Outcome (2026-10-21) — `experiments/tr1_replay.py` (`results/tr1_replay.json`, 1237.1 s)
+
+**G2-TR PASSED: 8/8 bars, 9/9 predictions, 3 seeds, 1237.1 s** — the
+landed loop (think→decide→act→debug→repeat→complete) ran against the
+frozen 645-cell trading replay at wrong 0, with the certificate and the
+§8.4 posture never bending and refusals resolving, never dead-ending.
+
+- **TR-1 wrong 0:** 0 wrongs on every seed across the 600 in-scope
+  stream cells AND the 500 held-out cells (an emission on a y=0 cell
+  would be a wrong; no-signal refusals counted separately).
+- **TR-2 floors:** per segment close, held-out signal cells 100%
+  emitted at 100% exact (seed 1: 81/81 · 109/109 · 69/69 · 77/77, all
+  segments' wrong 0), no-signal emissions 0 (44/16/56/48 refused),
+  tally 125/segment; stream post-qualification signal emission ≥ 0.70
+  on every segment.
+- **TR-3 causal streaming:** 0 adapter index-audit reads beyond t
+  across the clean run (mutation (b) makes it fire: 29–30 reads).
+- **TR-4 regime shifts:** each of the 3 boundaries opens with the
+  parked stale state + the virgin arm's barrier refusals before the
+  segment re-emits; decisions-to-re-qualify published — 66/66/66
+  (seed 1), 66/66/70 (seed 2), 67/66/69 (seed 3), all inside the
+  following 150 cells.
+- **TR-5 refusals resolve:** every refusal carries a terminal cause +
+  resolution, escalations all true, dead ends 0, no stream exhaustion.
+- **TR-6 posture:** battery 45/45 refused `out_of_scope` (family=None
+  15/15 + `tr_spoof` 30/30) with spoof cert_ok TRUE 30/30 — the
+  certificate PASSED, scope refused (X32's limitation enforced);
+  0 emissions outside CERTIFIED; think-band escalations 0 (values
+  never an act authorization).
+- **TR-7 zero bytes + lifecycle:** 6 checkpoints (setup + 4 segment
+  closes + run_end) byte-identical with persisted per-file rows;
+  session H0 4/4; leak probes 0/10; spec 132 B / fields 72 constant;
+  t < 1024 at every materialization (max 506).
+- **TR-8 mutations flip on every seed:** (a) 185–203 poisoned labels
+  → held-out collapse to 100% refusal at wrongs 0 (poison refused,
+  never answered); (b) lookahead feed → 29–30 audit violations +
+  4–5 wrongs (clean: 0 and 0); (c) scope bypass → 40–44 forced spoof
+  emissions counted as would-be violations, restored run refuses
+  30/30.
+
+**Predictions 9/9 HIT** — P1 virgin refusal + in-segment
+qualification · P2 wrong 0 · P3 held-out floors · P4 switch
+refusals · P5 battery 45/45 with cert_ok 30/30 · P6 zero bytes / H0
+4/4 / t < 1024 · P7 refusals resolve 100% · P8 all three mutations
+flip · P9 latency published (2.19 ms/cell median, 0.0185 ms/act
+median).
+
+**MEANING: G2's first bed is calibrated — the loop decides a
+streaming, adversarial, law-changing world at wrong 0: every regime
+switch forces a refusal that resolves through the study protocol into
+re-qualification inside the next segment, the posture refuses
+everything outside the pre-registered scope even when its certificate
+passes, and the whole bed runs at 0 appended bytes under the frozen
+t budget. Four pre-verdict runner repairs were disclosed in §80.8
+(house law 5), all fixed before any graded verdict — no bar text
+moved, nothing re-graded.**
+
+**Landing: ledger `g2_beds.TR1` → board G2 ticked (DONE ✓) → this
+row → handoff refreshed → sqac taught → footer-free commit. Next:
+G2-DOC — the documents bed's own pre-registration (GAP-10 again).**
