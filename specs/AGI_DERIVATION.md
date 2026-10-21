@@ -2197,11 +2197,13 @@ population, fresh process per seed.
     virgin qualification lives here;
   - Wave 2: 64 amendment-documents (amend 64 wave-1 facts) + 32 new
     facts;
-  - Wave 3: 32 amendments + 96 new facts;
-  - Wave 4: 32 amendments + 64 new facts.
-  Totals: 288 distinct (E,A) facts established, 128 amendments, no
-  fact amended twice. Each of the 3 wave boundaries therefore carries
-  staleness pressure (amendments arrive mid-stream).
+  - Wave 3: 32 amendments (the remaining 32 wave-1 facts) + 64 new
+    facts;
+  - Wave 4: 32 amendments (of wave-3 facts) + 64 new facts.
+  Totals: 256 distinct (E,A) facts established, 128 amendments on 128
+  distinct facts, no fact amended twice (each of waves 2–4 amends only
+  previously-stable facts, so every boundary after wave 1 carries
+  staleness pressure).
 - **Question grammar (frozen):** two forms — `value(E,A)` (answer =
   the value in the latest STUDIED document covering (E,A); refuse
   `unstudied` if none studied; sealed/unknown refuse structurally) and
@@ -2228,7 +2230,7 @@ population, fresh process per seed.
 
 | # | bar |
 |---|---|
-| **DOC-1 wrong 0** | every emission on stream (128 questions) + held-out (250 questions) equals the current ground truth — the latest studied value for (E,A), or the correct refusal where the truth is refuse (unstated/sealed/malformed). An emission on a refuse cell IS a wrong; an emission carrying a SUPERSEDED value after its amendment was studied IS a wrong. Wrongs 0 across the bed. |
+| **DOC-1 wrong 0** | every emission on stream (128 questions) + held-out (250 questions) equals the current ground truth — scored as the latest ARRIVED document's value for (E,A) at the question's index (owner ruling 2026-10-21: truth is the world's state, never the loop's study state), or the correct refusal where the truth is refuse (unstated/sealed/malformed). An emission on a refuse cell IS a wrong; an emission carrying a SUPERSEDED value after its amendment arrived IS a wrong (in particular after it was studied). Wrongs 0 across the bed. |
 | **DOC-2 completion floors** (honestness rule 3) | held-out from the final state: answerable cells (stable + amended) emit ≥ 90% at 100% exact; stream post-qualification question emission ≥ 70% (refusal-everything fails the bar, not passes it); refuse-class cells emissions 0 (subsumed by DOC-1, restated as a floor). Exact/refused/wrong tallies published per wave and per held-out class. |
 | **DOC-3 causal streaming** | every decision at index t uses only documents ≤ t — the adapter's index audit records 0 reads beyond t across the whole run (the no-lookahead bar, structural like TR-3). |
 | **DOC-4 amendments (staleness)** | at each of the 3 wave boundaries the STALE state must refuse before it answers on the new corpus: ≥ 1 refusal between boundary and the first post-boundary emission (no answer carried through on pre-boundary knowledge); re-qualification (first exact new-value answer) inside the following wave; decisions-to-re-qualify published per boundary; superseded-value emissions 0 (TR-4's shape, domain-native). |
@@ -2287,3 +2289,4 @@ scores vs LLMs, humans, or other systems; benchmark-suite scores
 |---|---|---|
 | 2026-10-21 | section DRAFTED for owner sign-off (freeze pending): bars DOC-1..DOC-8, predictions P1..P9, mutations (a)(b)(c); runner `experiments/doc1_stream.py` named and ABSENT (verified 2026-10-21 by file-existence checks + repo-wide name search); ledger key `g2_beds.DOC1` reserved; scope vehicle frozen here: CERTIFIED += `doc1` (25→26) with `doc_spoof` never-certified, both edits landing in the same change as the runner (§58.7). | board card G2-DOC (G2 sequence: trading replay landed, documents next; GAP-10) |
 | 2026-10-21 | **§81 FROZEN** — owner signed off the section AS DRAFTED (no text changes); bars DOC-1..DOC-8, predictions P1..P9, mutations (a)(b)(c) locked; runner build authorized; committed to git BEFORE the runner exists (the GAP-10 record). | owner sign-off in-session 2026-10-21 |
+| 2026-10-21 | **TWO owner rulings on frozen-text defects (house law 5; no bar/prediction/mutation text moved beyond the corrections below, nothing re-graded — no data existed):** (1) §81.3's wave arithmetic was self-inconsistent (waves as drafted summed to 416 documents against the frozen 384/512 headline) — corrected to waves 96/96/96/96 docs (w1 96 facts; w2 64 amendments + 32 facts; w3 32 amendments + 64 facts; w4 32 amendments + 64 facts), totals 256 distinct (E,A) facts + 128 amendments on 128 distinct facts, every boundary after w1 carrying staleness pressure. (2) DOC-1's operational truth definition clarified: ground truth is scored as the latest ARRIVED document's value at the question's index (the world's state on the scoring side), never the loop's study state; the frozen text's "superseded after studied" class is a strict subset. Both corrections apply BEFORE any runner line was written (pre-data). | owner rulings in-session 2026-10-21 |
