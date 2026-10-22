@@ -3020,3 +3020,176 @@ PASS) -> board G3 ticked -> this row -> handoff refreshed -> sqac
 taught -> footer-free commit.** Not measured (per 85.7 + 85.3): live
 web fetch, multi-hop joins beyond one collation, comparative scores,
 unlearning, Rust runtime (G4).
+
+## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
+§86–§88 reserved for proposal Tasks 2–4)
+
+**Status:** DRAFTED 2026-10-23, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/sl_scan.py` NAMED
+here with artifact `results/sl_scan.json`, ledger key `goal_gates.SL1` —
+all verified ABSENT at drafting (2026-10-23: `git ls-files` clean for
+sl_scan*; `ls` FALSE × 2; no `SL1`/`sl_scan` anywhere in
+`results/results.json`; no prior `## 89.` in this file). Population
+numbers are pinned by the §85-precedent probe run at drafting time
+(`.artifacts/diag_sl_probe.py`, landed helpers only, no runner existed):
+arrival op 9.67 µs → 103,459 arrivals/s (bar 10,000 ≈ 10× margin, even on
+scan 1 which carries all 60 first-sight stores = 479 ms one-time);
+C = 60 resident 8-field shapes query-decode in 653 ms, exact 60/60, min z
+11.33; interference sanity at the only query-time resident state (51 true
++ 9 tampered): 51/51 true keys exact, min z 11.39 (bar 5.0); correction
+(erase+rewrite) 17.5 ms × 9/run. Benchmark-labelled, never a comparative
+score (AGI_BENCHMARK §3 carry in full).
+
+### 89.1 Question (board card G4 + proposal Task 1)
+
+Can learning happen DURING scanning — one pass over the arrival stream,
+one cheap single-source check per arrival (never multi-source voting),
+knowledge stored TENTATIVELY at a confidence that only re-encounter can
+raise — with queries gated purely by confidence (≥ 0.7 emit; [0.3, 0.7)
+refuse `low_confidence`; < 0.3 refuse `unvalidated`), at a scan rate
+≥ 10,000 concepts/s, wrong 0, 0 bytes appended, and the sandbox
+byte-identical at every checkpoint?
+
+### 89.2 Mechanism (imported verbatim + declared new, everything new named)
+
+**Imported:** the clay substrate; M3/C3 shape machinery (codebook, roles,
+`fields_to_vectors`, batched `read` at one threshold, `grade` against
+planted truth — C3's law: truth is always derived from a tag, never read
+back from decode output); T4's erase law (corrections are exact
+erase+rewrite; run end must return the digest to the fresh-baseline
+reference bit-identically).
+
+**Declared new (this gate's entire delta):**
+1. **single-source check** — an arrival carries (key, fields); its ONE
+cited source value is re-derived deterministically from the seed+key tag
+   (C3's planted-truth pattern, never stored); check = arrival fields ==
+   derived source. Runs on EVERY arrival. No multi-source voting exists
+   anywhere in the scan path (proposal Task 1 law).
+2. **confidence table** — fixed, pre-allocated 60-slot in-process state
+   (confidence + per-scan transition flag + stored-fields hash); RAM only,
+   never persisted to disk (same class as every gate's counters); no
+   growth with input length.
+3. **confidence law** (owner-ruled values, AGI_PROPOSAL resolved
+   decisions 5–6): first sight → store at **0.4** if the check passes,
+   **0.1** if it fails (the arrived fields are stored either way —
+   "tentative, likely wrong"); matching re-encounter (check passes +
+   fields == stored) → **+0.2**, capped at 1.0; mismatch (check passes +
+   fields ≠ stored) → correct the shape (exact erase+rewrite) and **reset
+   to 0.3**; check-fail on an already-stored concept → no state change
+   (the concept was present, so no decay at that scan's close either);
+   absence from a scan → **−0.05** at that scan's close (floor 0).
+   **At most ONE confidence transition per concept per scan** (the first
+   qualifying arrival; later in-scan arrivals are consistency-audited
+   only) — declared so per-scan arithmetic is exact regardless of arrival
+   multiplicity (~417 arrivals/scan/concept).
+4. **query gate** — confidence consulted FIRST (a refused query costs
+   0 clay reads, X6's registry-first law): ≥ 0.7 → decode, emit only if
+   exact; [0.3, 0.7) → refuse `low_confidence`; < 0.3 or no slot →
+   refuse `unvalidated`.
+5. **quantization** — confidence quantized to 2 dp after every update
+   (band edges exact: 0.4→0.6→0.8→1.0, 0.3, 0.5, 0.25).
+6. **NO decide-stage coupling** — `dec.act`, certificates, posture and
+   the E_MIN barrier are NOT consulted (Task 4/G7 territory, §89.7); the
+   confidence gate IS the emission authorization; grading against
+   planted truth carries the wrong-0 law.
+
+**Scope vehicle:** no CERTIFIED name changes, no new family, no posture
+cells — this gate has no act-path scope to widen (§58.7 untouched).
+
+### 89.3 Population (frozen; probe-pinned, sha-keyed)
+
+Seeds [1,2,3]; every draw keyed sha256(f"slscan|{seed}|v1"); fresh
+process per seed.
+
+- **Concepts:** C = 60/seed, keys `key:sl:{i}`, 8-field shapes (M3
+  codebook). True fields = `c3ctx.truth(seed, 0, i, 0)`; tampered fields
+  = `c3ctx.truth(seed, 1, i, 0)` (distinct by tag).
+- **Classes (exact counts):** clean 24 | transient-corrupt 9 |
+  persistent-corrupt 9 | young 9 | stale 9 — assignment by sha rank of i.
+- **Scan schedules (4 scans; present sets):**
+  - **scan 1: all 60 present.** clean/young/stale arrive TRUE (check
+    pass → store @ 0.4); transient/persistent arrive TAMPERED (check
+    fail → store tampered @ 0.1).
+  - **scan 2: 51 present (stale absent).** transient arrives TRUE →
+    mismatch → correct + reset 0.3; clean and young match → 0.6;
+    persistent arrives tampered → check-fail, unchanged; close: stale
+    −0.05 → 0.35.
+  - **scan 3: 42 present (stale, young absent).** clean → 0.8;
+    transient → 0.5; persistent check-fail; close: young → 0.55,
+    stale → 0.30.
+  - **scan 4: 42 present.** clean → 1.0; transient → 0.7; persistent
+    check-fail; close: young → 0.50, stale → 0.25.
+- **Arrivals:** A = 25,000/scan × 4 scans = 100,000/seed; within a scan,
+  arrival keys drawn sha-uniformly over that scan's present set
+  (each present concept ≈ 417×/scan; multiplicity is the O(input)
+  workload; §89.2 rule 3 keeps transitions per-scan-exact).
+- **Query phase:** after scan 4, query all 60 in sha order + 10
+  never-written probes (`key:sl:p{j}`).
+- **Checkpoints:** setup + 4 scan closes + run end = 6.
+
+### 89.4 Bars — SL-1..SL-8, G4 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SL-1 scan rate** | EVERY scan's rate ≥ 10,000 arrivals/s (arrivals processed ÷ that scan's wall time); aggregate published; scan 1 must clear the bar WITH its 60 first-sight stores inside the timed region. |
+| **SL-2 initial confidence + audit** | after scan 1: 60/60 concepts hold their initial confidence, counts exact (42 @ 0.4, 18 @ 0.1); arrival audit: 100,000/100,000 arrivals classified (first-sight / transition / consistency / check-fail — 0 undefined outcomes), arrival count exact per scan (25,000). |
+| **SL-3 boosts** | ≥ 90% of matching transitions boost exactly +0.2 (predicted 99/99); cap respected (clean ends 1.0); final confidences exact per class: clean 1.0, transient 0.7, young 0.50, stale 0.25, persistent 0.1. |
+| **SL-4 correction** | 100% of mismatch transitions (predicted 9/9) correct the shape (post-fix decode == planted truth) and reset to 0.3; the tampered shape is never emitted anywhere. |
+| **SL-5 decay → band placement** | stale 9/9 end < 0.3 (0.25, `unvalidated`); young 9/9 end in [0.3, 0.7) (`low_confidence`); persistent 9/9 < 0.3; unvalidated class count exact (18). |
+| **SL-6 zero bytes** | 0 appended bytes, 0 new files, file set + sizes identical at all 6 checkpoints; confidence table never persisted (RAM-only, §89.2.2); footprint constant across the run. |
+| **SL-7 lifecycle** | run end: full erase returns the digest to the fresh-baseline reference bit-identically; leak probes — all 60 keys + 10 never-written — refuse, 0 accepted (raw z published); checkpoints 6/6 byte-identical (set + sizes). |
+| **SL-8 wrong 0 (house-law bar)** | every emission == planted truth (33/33 exact: 24 clean + 9 corrected transient); 0 emissions on the 27 refused concepts and the 10 probes; refused classes refuse with their exact declared cause (low_confidence 9, unvalidated 18). |
+
+### 89.5 Predictions
+
+P1 every scan ≥ 10,000/s (projected worst ≈ 34.7k — scan 1 with its
+stores — ≈ 62k aggregate).
+P2 initial 60/60 with counts 42/18; arrival audit 100,000/100,000
+classified, 0 undefined.
+P3 matching transitions 99/99 boost +0.2; final confidences per SL-3
+class values exact.
+P4 mismatch 9/9 corrected + reset 0.3; 0 tampered emissions.
+P5 decay lands stale at 0.25 and young at 0.50 exactly (2-dp
+quantized).
+P6 query: emit 33 exact / low_confidence refuse 9 / unvalidated refuse
+18 / probes 10 refuse; wrong 0; min z ≥ 5.0 on emitted decodes (probe
+pinned 11.39 at this resident state).
+P7 zero bytes + 6/6 checkpoints + run-end digest == baseline + leak
+probes 0 accepted.
+P8 latency published: ms/scan, µs/arrival per scan, ms/query (no bars
+beyond SL-1).
+
+### 89.6 Mutations (must flip)
+
+(a) **single-source check disabled** (proposal: flat confidence) — check
+bypassed everywhere, first-sight confidence fixed at 0.5 for all:
+persistent-corrupt then MATCHES its own tampered re-arrivals → +0.2/scan
+→ 0.7 (already emit-eligible after scan 2) → 1.0 capped → **9 tampered
+emissions (wrong ≥ 1 vs clean 0)**; side faces recorded (stale lands
+0.35 → SL-5 band misplacement). Restored run: wrong 0.
+(b) **re-encounter disabled** — match/mismatch transitions never fire
+(scan 1 only; decay unaffected): nobody ever reaches 0.7 → **emissions
+collapse 33 → 0 at wrong 0** (re-encounter is the validation path).
+(c) **staleness decay disabled** — stale concepts persist at 0.4 →
+refused `low_confidence` instead: **SL-5's stale-<0.3 count 9 → 0,
+low_confidence count 9 → 18** (decay is what demotes unvalidated belief).
+
+### 89.7 Will-not-measure
+
+Decide-stage certificate/posture coupling and the E_MIN barrier (G7 /
+proposal Task 4); multi-source voting anywhere (forbidden by design —
+this gate measures the ONE-source middle ground the proposal asks for);
+slot RECLAMATION by recycling a refuted slot into a NEW concept (decay's
+slice only — no re-slotting in this bed, so the proposal's "freeing the
+slot" outcome beyond band placement is not claimed); scale beyond C = 60
+(F1 / substrate-scale territory); real-world scan rates and deployment
+error rates; comparative scores vs LLMs or humans (§3); latency bars
+beyond SL-1 (published only); the Rust runtime port (the handoff's older
+"G4" label — a different, later item).
+
+### 89.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-23 | **§89 FROZEN** — owner signed off AS DRAFTED (the "Freeze as drafted" answer to the sign-off question): bars SL-1..SL-8 (incl. the declared SL-8 wrong-0 addition), predictions P1..P8, mutations (a)(b)(c), population §89.3 (60 concepts × 5 classes, 4 scans × 25,000 arrivals) locked; the three drafting choices (SL-8, one-transition-per-scan, 2-dp quantization) ride the freeze as written; runner build authorized. GAP-10: runner `experiments/sl_scan.py` + artifact `results/sl_scan.json` re-verified ABSENT at the freeze (`ls` FALSE × 2, repo-wide search clean); ledger `goal_gates.SL1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-23 ("Freeze as drafted"); GAP-10; §80–§85 freeze precedent |
+| 2026-10-23 | **§89 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/sl_scan.py`, artifact `results/sl_scan.json`, ledger `goal_gates.SL1` NAMED and verified ABSENT (`git ls-files` clean; `ls` FALSE × 2; no `SL1`/`sl_scan` in `results/results.json`; no prior `## 89.`). Numbers pinned by the pre-draft probe (§85 precedent, landed helpers only): 9.67 µs/arrival (103,459/s), 60-store 479 ms, query 653 ms exact 60/60 min z 11.33, interference sanity 51/51 min z 11.39, correction 17.5 ms. Three declared drafting choices: **SL-8 added** (house law: wrong 0 is barred on every gate; the proposal's rough SL-1..SL-7 list omitted it — bar text follows §84's G1-1 precedent); **§89.2 rule 3, one transition per concept per scan** (arrival multiplicity ≈ 417/scan/concept must not double-count boosts); **2-dp confidence quantization** (float band edges pinned exact). | board card G4 (LATER lane; owner approved 2026-10-23; AGI_PROPOSAL Task 1 = §89 per proposal next-steps numbering); GAP-10; §85 pinning-probe precedent |
