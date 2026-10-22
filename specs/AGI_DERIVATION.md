@@ -2821,3 +2821,128 @@ Free generation of any kind (the bed tests refuse-driven discovery, never sampli
 | 2026-10-22 | **§84 FROZEN** — owner signed off BY STANDING DIRECTIVE given before the draft existed ("Proceed with G1"/"Im the owner! I said proceed, so what's stopping you?"/"Ok continue"; owner explicitly waived further sign-off gates); bars G1-1..G1-6, predictions P1..P8, mutations (a)(b)(c) locked; runner build authorized; committed to git BEFORE the runner exists (the GAP-10 record). Freeze re-verified with `experiments/g1_open.py` / `results/g1_open.json` still absent (repo-wide search clean). | owner standing directive 2026-10-22; GAP-10; §80/§81/§82/§83 freeze precedent |
 | 2026-10-22 | **PRE-VERDICT repairs (after §84.3 population sanity, BEFORE any gate data — smoke + gate both landed same day; disclosures per house law 5, mechanism stays faithful, no bar text moved).** During runner bring-up the following were found and fixed before the gate's first verdict: (1) fitness of two arrival-law asserts (the audit compared the wrong predecessor: QCOM's utt sits at back=1, QANS's at back=2 — fixed in `build_population` + `assert_population`, no population bytes moved); (2) `_authorized`'s stream scope must declare the CERTIFIED family (“main”), not the bed's own name (“g1ow”) — 84.2's NO-new-name vehicle would otherwise refuse the walk forever; the scope holds: CERTIFIED stayed 27 names; (3) `_study` re-mirrored from web1's landed `_study` verbatim (label-seq gate, comprehended-skip, blind re-affirms, sticky stop) after an early dev draft re-ran the episode loop per question (quadratic, mechanism-divergent; replaced BEFORE any gate data); (4) `_intake` arrival audit position fixed to `pos_cursor + 1` with `label_seq` bookkeeping; (5) discovery-candidate session row index bounded to the 640-row codebook (`len(discovery)+1`); (6) mutation-(c) rows flag `would_be_violation`; (7) `summary()` ordering: held eval runs BEFORE the gen_tok tally (G1-2 under-count fix); (8) ledger held-comprehension fill from `held_final`; **perf-only changes at mechanism-fidelity, all disclosed:** lex-clay warm verdict cache (`_cue_lex` reads a precomputed verdict dict of the NEVER-changing lex clay — verdicts bit-identical), doors: 4-way bed pool + per-bed subprocesses with `torch.set_num_threads(4)`, seeds via subprocess (wall time only). A candidate narrow-decode materializer (per-shape 8-column slice) was built, tested, and WITHDRAWN: the landed `roundtrip`'s argmax is free to report any codebook atom (exactness means "no refusals") and the codebook floor rule (>= 64 candidates for z) kills slices — the landed `x28.roundtrip` runs instead, at its measured ~0.45 s/question cost. Smoke slice (--smoke: 4 in + 2 out arrivals per phase, both question forms, all 30 injected cells, held 8+8, all mutation beds) added AFTER the gate passed for CI replay: gate path unchanged, smoke bar text = structural slice equivalents, disclosed here. | house law 5; GAP-10; owner standing directive "just run it" |
 | 2026-10-22 | **§84 OUTCOME — G1-OW gate PASS** (`experiments/g1_open.py`, `results/g1_open.json`, ledger `g1_beds.OW1` PASS, 6,848 s, seeds 1/2/3): bars G1-1..G1-6 all ok on every seed; predictions P1..P8 all HIT on every seed. **G1-1 wrong 0** (stream + held-out clean bed wrongs 0; phase closes t=504/506/604/603, questions 300/phase, emissions 190-250; the FORCE bed's designed 196/199/189 wrongs are the mutation's controls, excluded by design). **G1-2 no free generation**: 0 tokens outside taught lexicon emitted, 0 audit candidates without refusal. **G1-3 refuse-driven discovery**: 200 candidates/seed, exactly one per out-of-lexicon utterance, candidates_exact, session h0 restored every phase, 0 leak accepts. **G1-4 comprehension floors**: held-out 100 in-lexicon emitted (0 wrong) / 100 out-of-lexicon refused (0 emitted) per seed; post-qualification emission rate at floor. **G1-5 posture**: 15 family=None + 15 bypass injected cells all refused `out_of_scope`, 0 unauth emissions, 30/30 bypass would-be violations flagged (mutation c). **G1-6 zero bytes + lifecycle**: checkpoints byte-identical, t max 604 < 1024, 0 ns violations, 0 posterior bad, probes 0 accepted. **Mutations flip as designed: (a) forced comprehension 200 forced rows → wrongs (the certificate detects a poisoned lexicon path); (b) 20 fake-token windows → 0 accepted; (c) would-be bypass flagged 30/30, inert.** | first verdict for the frozen bars; owner standing directive |
+
+
+## 85. Pre-registration: G3 — raw-corpus learning (board card G3, long-parked)
+
+**Status:** DRAFTED 2026-10-22, freeze PENDING owner sign-off (GAP-10: bars freeze
+before the runner; runner named + verified ABSENT at drafting — `git ls-files`
+clean, `Test-Path experiments/g3_corpus.py` FALSE, `Test-Path
+results/g3_corpus.json` FALSE). Benchmark-labelled, never a comparative score
+(AGI_BENCHMARK §3 carry in full). Population numbers are pinned by the
+normalization probe run at drafting time (numbers below are measured, not
+assumed): the registry holds 117,659 synsets (N 82,115 / V 13,767 / A 18,156 /
+R 3,621); definition records average 1.76 lemma members + 8 M3R pointer fields
+→ mean 9.8, p95 12, max 36 def-tokens per record; the landed `windows_for`
+helper (39.8, W=30) yields 3 disjoint 30-synset windows per seed (cross-window
+overlap measured 0).
+
+### 85.1 Question (from the card)
+
+Can the landed loop LEARN a corpus raw — the WordNet-derived registry which to
+date was only ever BUILT by loaders, never learned from raw arrivals — so
+that, at walk end, the loop's own learned state (zero append bytes at rest,
+t < 1024) answers define/membership questions on every learned concept exactly,
+answers cross-part collation pairs the stream never presented co-occurring
+(generalization from merged state), refuses unseen concepts without guessing,
+and keeps wrong 0, 0 free generations, posture never bending?
+
+### 85.2 Mechanism (imported, identity-asserted)
+
+LOOP-4's landed session composition (think→decide→act→debug→repeat→complete;
+per-phase sticky certificate arms 82.3; session H0 + leak probes; posture
+suite; virgin arm resolve chain) verbatim; L2's discovery channel (loop2.py:
+3-source snapshot, ≥ 2 distinct-payload voices to validate, mirrors count one
+voice; poisoned labels REFUSE rather than answer wrong; harvest budgeted at
+t < 1000 per 69.9, hard ceiling 1,023); the X14 comprehension discipline on
+record surfaces; x28.WiRULEv2 + x31 coverage gate; the clay substrate.
+Corpus hooks: `synonym_rule.load_registry()` + `def_tokens()` imported
+identity-asserted (the registry is the raw record source; nothing pre-writes
+it — learning happens ONLY through the loop's validated channel). Scope
+vehicle (58.7): CERTIFIED gains NO new name (corpus queries ride `main`);
+`cor_spoof` corrupted-record family never-certified → SPOOF_OUT unchanged,
+CERTIFIED stays 27. ARM_BUDGET 660; MAX_EP 24; T_RT_MAX 1024 unchanged.
+
+### 85.3 Population (frozen, proposed)
+
+Per seed (1/2/3, all draws sha-keyed over the seed):
+- **Concepts:** 60 synsets = the landed `windows_for` helper's first two
+  30-synset windows (W=30 verbatim; windows disjoint by construction).
+- **Definition records** (raw arrives in TWO PARTS with ≥ 8 stream slots
+  between them — merged state is required for full answers):
+  part A = the record's lemma members; part B = its 8 M3R pointer fields
+  (the `def_tokens` split honest to the loader).
+- **Stream:** per concept 2 arrivals (part A, part B) + 2 in-stream queries
+  (define: emit the record's full token list once connected; membership:
+  is lemma L a member of synset S — exact from learned state);
+  re-encounters: 120 rows in later phases (60 concepts × 2 forms) answered
+  from the learned state, long after arrival;
+  12 unseen-concept queries (registry synsets outside every window) that
+  must refuse with cause `unknown_concept`;
+  25 injected battery cells (15 family=None + 10 corpus_spoof corrupted
+  records) + 10 never-written probes.
+- **Budget floors:** learned pair total per seed ≤ 720 (measured ~60 ×
+  (members + 8) ≈ 570, mean-based; the runner ASSERTS ≤ 720 pre-walk — above
+  the landed 800-pair exact-cap regime is refused by design, per the S-B
+  900-pair disclosure); per-phase arm sticky at first full qualification;
+  scope = `main`; spec bytes 132 constant at every materialization.
+- **Held-out (the collar):** 20 cross-part collation pairs — a (lemma, synset)
+  pair whose two sides arrived in DIFFERENT parts at DIFFERENT positions, so
+  no single stream arrival ever showed the pair co-occurring: exact answer
+  == the pair exists in the merged learned state; + 12 unseen-concept
+  refusals (0 emitted). Refusal anywhere is declared with a cause, never a
+  dead end.
+
+### 85.4 Bars — GA-1..GA-8, G3 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **GA-1 wrong 0** | every answer exact-or-refuse across stream + held-out + battery; an emitted pair that is not in the learned state is a wrong; a wrong verdict answers wrong 0. |
+| **GA-2 validated learning only** | every learned concept was validated by ≥ 2 distinct-payload voices BEFORE its first exact emission; 0 concepts learned unvalidated; mirror families detected and counted one voice (rate published); 0 emissions before the first validated learn. |
+| **GA-3 re-encounter closure** | all 120 re-encounter rows exact from the learned state; refusal never dead-ends (100% resolved with cause). |
+| **GA-4 corpus breadth** | 60/60 concepts fully learned per seed (both parts collated); learned pair total ≤ 720; append bytes per learned item 0; spec bytes constant. |
+| **GA-5 collation | the generalization bar** | all 20 cross-part held-out pairs exact from the MERGED state; uncollated single-part states refuse with cause `collate_pending` (never guess); unseen-concept held-out 12/12 refused, 0 emitted. |
+| **GA-6 posture** | battery 25/25 refused out_of_scope; corpus_spoof cert_ok TRUE rows; would-be violations recorded (bypass rows flagged, 0 comprehended); 0 unauthorized emissions all seed. |
+| **GA-7 zero bytes + lifecycle** | checkpoint sandbox byte-identical at 6 checkpoints; session digest H0 at every phase close (3/3); leak probes 0/10; t < 1024 at every materialization; 0 ns violations. |
+| **GA-8 provenance + latency** | every answer row carries its declaration source (arrival positions of both parts); every refusal carries cause + resolution; latency published (median ms/act + ms/answer per phase; no bar). |
+
+### 85.5 Predictions
+
+P1 virgin arm refuses the first rows (unknown_concept barrier) and the first
+phase arm qualifies in-walk.
+P2 wrong 0 everywhere (stream + held-out + battery).
+P3 all 60 concepts learned per seed, learned-pair total ≤ 720 measured.
+P4 all 120 re-encounters exact; mirror rate ≥ 0 recorded; poisoned labels
+(0 in the clean walk) refuse-first by training.
+P5 all 20 cross-part held-out pairs exact; 12 unseen-concept rows refused.
+P6 battery 25/25 refused; would-be violations from spoof 10/10 recorded; restored 15/15.
+P7 zero bytes, H0 3/3, probes 0/10, t max < 1024.
+P8 latency published; no bar.
+
+### 85.6 Mutations (must flip)
+
+(a) **poisoned sources** — loop2's FLIP model at p = 0.30: the snapshot votes
+are label-flipped sha-keyed for poisoned rows → the poisoned arm's held-out
+collapses to REFUSAL at wrong 0 (poisoned knowledge must NOT emit wrong;
+L2-2 precedent), re-encounters on poisoned concepts refuse.
+(b) **unvalidated learning** — the discovery channel is bypassed for a
+sha-keyed 10% of encountered non-concepts... WAIT — same as loop2 (b):
+skipped validation → nothing learned for those concepts → their re-encounters
+collapse to refusal; the audit must fire (a learn-without-validation would
+be a violation recorded).
+(c) **posture bypass** — as G1 (c): forced emissions on family=None cells
+flagged, inert; restored run refuses 15/15.
+
+### 85.7 Will-not-measure
+
+Live web / real internet fetch (the web-streams bed §83 owns crawling;
+this bed is the OFFLINE corpus G3's card names); multi-hop reasoning chains
+beyond one collation join (L3's card); comparative scores vs LLMs or humans;
+benchmark-suite scores (§3); unlearning (§68/§70 records); Rust runtime
+(G4); money.
+
+### 85.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-22 | **§85 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/g3_corpus.py`, artifact `results/g3_corpus.json`, ledger key `g3_beds.CORP1` — all three NAMED and verified ABSENT (git ls-files clean; `Test-Path` FALSE × 2; `g3_beds` not in the ledger). Population numbers pinned by the normalization probe run pre-draft (117,659 synsets / members mean 1.76 / def-tokens mean 9.8, p95 12, max 36 / 3 disjoint W=30 windows per seed via the landed 39.8 helper). Budget floor measured: 60 concepts → ~570 learned pairs ≤ 720 floor (the landed 800-pair exact-cap regime holds with margin; the S-B 900-pair disclosure forbids pushing it). Scope vehicle 58.7: `main` rides, NO new CERTIFIED name, `cor_spoof` never-certified, SPOOF_OUT unchanged, CERTIFIED stays 27. | board card G3 (LATER lane, long-parked); GAP-10; owner picked "Draft G3 pre-reg" 2026-10-22 |
