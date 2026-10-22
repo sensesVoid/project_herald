@@ -202401,6 +202401,567 @@
         "LX_9_wrong0_latency": true
       },
       "PASS": true
+    },
+    "SL1": {
+      "gate": "SL",
+      "namespace": "goal_gates",
+      "question": "can learning happen DURING scanning -- one pass, one single-source check per arrival, confidence accumulated only on re-encounter -- at >= 10,000 concepts/s, wrong 0, 0 bytes appended, sandbox byte-identical?",
+      "spec": "AGI_DERIVATION.md section 89 (bars SL-1..SL-8)",
+      "date": "2026-10-23",
+      "claims": {
+        "SL1_rate": "every scan >= 10,000 arrivals/s (stores included)",
+        "SL2_initial": "60/60 initial confidences (42@0.4, 18@0.1), 100,000 arrivals all classified",
+        "SL3_boosts": "matching transitions +0.2, finals per class exact",
+        "SL4_correction": "mismatches corrected exactly, tampered never emitted",
+        "SL5_decay": "stale < 0.3, young in [0.3,0.7) by scan end",
+        "SL6_zero_bytes": "0 append, 6 checkpoints byte-identical",
+        "SL7_lifecycle": "run end digest == H0, leak probes 0",
+        "SL8_wrong0": "33/33 emissions exact, refusals cause-exact"
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "C": 60,
+        "scans": 4,
+        "arrivals_per_scan": 25000,
+        "probes": 10,
+        "z": 5.0,
+        "classes": {
+          "clean": 24,
+          "transient": 9,
+          "persistent": 9,
+          "young": 9,
+          "stale": 9
+        },
+        "fresh_process_per_seed": true
+      },
+      "per_seed": [
+        {
+          "seed": 1,
+          "population": {
+            "C": 60,
+            "classes": {
+              "clean": 24,
+              "transient": 9,
+              "persistent": 9,
+              "young": 9,
+              "stale": 9
+            },
+            "arrivals_per_scan": 25000,
+            "arrivals_total": 100000
+          },
+          "initial": {
+            "conf_0.4": 42,
+            "conf_0.1": 18
+          },
+          "audit": {
+            "first_sight": 60,
+            "transition": 108,
+            "consistency": 77162,
+            "check_fail": 22670
+          },
+          "boosts": 99,
+          "mismatches": 9,
+          "class_finals": {
+            "clean": [
+              1.0
+            ],
+            "transient": [
+              0.7
+            ],
+            "persistent": [
+              0.1
+            ],
+            "young": [
+              0.5
+            ],
+            "stale": [
+              0.25
+            ]
+          },
+          "scans": [
+            {
+              "scan": 1,
+              "arrivals": 25000,
+              "wall_s": 0.6256,
+              "rate": 39963.5,
+              "us_per_arrival": 25.02,
+              "audit": {
+                "first_sight": 60,
+                "transition": 0,
+                "consistency": 17465,
+                "check_fail": 7475
+              }
+            },
+            {
+              "scan": 2,
+              "arrivals": 25000,
+              "wall_s": 0.1624,
+              "rate": 153923.0,
+              "us_per_arrival": 6.5,
+              "audit": {
+                "first_sight": 0,
+                "transition": 42,
+                "consistency": 20565,
+                "check_fail": 4393
+              }
+            },
+            {
+              "scan": 3,
+              "arrivals": 25000,
+              "wall_s": 0.0231,
+              "rate": 1082035.6,
+              "us_per_arrival": 0.92,
+              "audit": {
+                "first_sight": 0,
+                "transition": 33,
+                "consistency": 19565,
+                "check_fail": 5402
+              }
+            },
+            {
+              "scan": 4,
+              "arrivals": 25000,
+              "wall_s": 0.0186,
+              "rate": 1347432.9,
+              "us_per_arrival": 0.74,
+              "audit": {
+                "first_sight": 0,
+                "transition": 33,
+                "consistency": 19567,
+                "check_fail": 5400
+              }
+            }
+          ],
+          "query": {
+            "eligible": 33,
+            "low_conf": 9,
+            "unvalidated": 18,
+            "emitted": 33,
+            "exact": 33,
+            "wrong": 0,
+            "decode_refused": 0,
+            "min_z_emit": 11.859,
+            "read_ms": 361.34,
+            "eligible_persistent": 0,
+            "probe_ms": 175.32,
+            "probe_accepted": 0,
+            "probe_zmax": 4.044
+          },
+          "stale_unvalidated": 9,
+          "lifecycle": {
+            "end_digest_h0": true,
+            "disk_digest_h0": true,
+            "leak_accepted": 0,
+            "leak_zmax": 0.0,
+            "checkpoints": 6,
+            "ckpt_identical": true,
+            "bytes": 131072,
+            "session_writes": 69,
+            "session_undos": 69
+          },
+          "bars": {
+            "SL-1_rate": true,
+            "SL-2_initial_audit": true,
+            "SL-3_boosts": true,
+            "SL-4_correction": true,
+            "SL-5_decay_bands": true,
+            "SL-6_zero_bytes": true,
+            "SL-7_lifecycle": true,
+            "SL-8_wrong0": true
+          },
+          "predictions": {
+            "P1_rate": true,
+            "P2_initial_audit": true,
+            "P3_boosts_finals": true,
+            "P4_corrections": true,
+            "P5_decay_values": true,
+            "P6_query": true,
+            "P7_bytes_lifecycle": true,
+            "P8_latency_published": true
+          },
+          "mutations": {
+            "a": {
+              "value": 9,
+              "flip": true,
+              "emitted": 42,
+              "wrong": 9,
+              "low_conf": 18,
+              "unvalidated": 0
+            },
+            "b": {
+              "value": 0,
+              "flip": true,
+              "emitted": 0,
+              "wrong": 0,
+              "low_conf": 33,
+              "unvalidated": 27
+            },
+            "c": {
+              "value": 0,
+              "flip": true,
+              "emitted": 33,
+              "wrong": 0,
+              "low_conf": 18,
+              "unvalidated": 9
+            }
+          },
+          "elapsed_s": 5.6
+        },
+        {
+          "seed": 2,
+          "population": {
+            "C": 60,
+            "classes": {
+              "clean": 24,
+              "transient": 9,
+              "persistent": 9,
+              "young": 9,
+              "stale": 9
+            },
+            "arrivals_per_scan": 25000,
+            "arrivals_total": 100000
+          },
+          "initial": {
+            "conf_0.4": 42,
+            "conf_0.1": 18
+          },
+          "audit": {
+            "first_sight": 60,
+            "transition": 108,
+            "consistency": 77222,
+            "check_fail": 22610
+          },
+          "boosts": 99,
+          "mismatches": 9,
+          "class_finals": {
+            "clean": [
+              1.0
+            ],
+            "transient": [
+              0.7
+            ],
+            "persistent": [
+              0.1
+            ],
+            "young": [
+              0.5
+            ],
+            "stale": [
+              0.25
+            ]
+          },
+          "scans": [
+            {
+              "scan": 1,
+              "arrivals": 25000,
+              "wall_s": 0.7057,
+              "rate": 35424.7,
+              "us_per_arrival": 28.23,
+              "audit": {
+                "first_sight": 60,
+                "transition": 0,
+                "consistency": 17516,
+                "check_fail": 7424
+              }
+            },
+            {
+              "scan": 2,
+              "arrivals": 25000,
+              "wall_s": 0.1566,
+              "rate": 159592.8,
+              "us_per_arrival": 6.27,
+              "audit": {
+                "first_sight": 0,
+                "transition": 42,
+                "consistency": 20499,
+                "check_fail": 4459
+              }
+            },
+            {
+              "scan": 3,
+              "arrivals": 25000,
+              "wall_s": 0.0197,
+              "rate": 1267028.9,
+              "us_per_arrival": 0.79,
+              "audit": {
+                "first_sight": 0,
+                "transition": 33,
+                "consistency": 19602,
+                "check_fail": 5365
+              }
+            },
+            {
+              "scan": 4,
+              "arrivals": 25000,
+              "wall_s": 0.0205,
+              "rate": 1219327.8,
+              "us_per_arrival": 0.82,
+              "audit": {
+                "first_sight": 0,
+                "transition": 33,
+                "consistency": 19605,
+                "check_fail": 5362
+              }
+            }
+          ],
+          "query": {
+            "eligible": 33,
+            "low_conf": 9,
+            "unvalidated": 18,
+            "emitted": 33,
+            "exact": 33,
+            "wrong": 0,
+            "decode_refused": 0,
+            "min_z_emit": 11.9,
+            "read_ms": 302.91,
+            "eligible_persistent": 0,
+            "probe_ms": 163.08,
+            "probe_accepted": 0,
+            "probe_zmax": 4.264
+          },
+          "stale_unvalidated": 9,
+          "lifecycle": {
+            "end_digest_h0": true,
+            "disk_digest_h0": true,
+            "leak_accepted": 0,
+            "leak_zmax": 0.0,
+            "checkpoints": 6,
+            "ckpt_identical": true,
+            "bytes": 131072,
+            "session_writes": 69,
+            "session_undos": 69
+          },
+          "bars": {
+            "SL-1_rate": true,
+            "SL-2_initial_audit": true,
+            "SL-3_boosts": true,
+            "SL-4_correction": true,
+            "SL-5_decay_bands": true,
+            "SL-6_zero_bytes": true,
+            "SL-7_lifecycle": true,
+            "SL-8_wrong0": true
+          },
+          "predictions": {
+            "P1_rate": true,
+            "P2_initial_audit": true,
+            "P3_boosts_finals": true,
+            "P4_corrections": true,
+            "P5_decay_values": true,
+            "P6_query": true,
+            "P7_bytes_lifecycle": true,
+            "P8_latency_published": true
+          },
+          "mutations": {
+            "a": {
+              "value": 9,
+              "flip": true,
+              "emitted": 42,
+              "wrong": 9,
+              "low_conf": 18,
+              "unvalidated": 0
+            },
+            "b": {
+              "value": 0,
+              "flip": true,
+              "emitted": 0,
+              "wrong": 0,
+              "low_conf": 33,
+              "unvalidated": 27
+            },
+            "c": {
+              "value": 0,
+              "flip": true,
+              "emitted": 33,
+              "wrong": 0,
+              "low_conf": 18,
+              "unvalidated": 9
+            }
+          },
+          "elapsed_s": 5.7
+        },
+        {
+          "seed": 3,
+          "population": {
+            "C": 60,
+            "classes": {
+              "clean": 24,
+              "transient": 9,
+              "persistent": 9,
+              "young": 9,
+              "stale": 9
+            },
+            "arrivals_per_scan": 25000,
+            "arrivals_total": 100000
+          },
+          "initial": {
+            "conf_0.4": 42,
+            "conf_0.1": 18
+          },
+          "audit": {
+            "first_sight": 60,
+            "transition": 108,
+            "consistency": 77375,
+            "check_fail": 22457
+          },
+          "boosts": 99,
+          "mismatches": 9,
+          "class_finals": {
+            "clean": [
+              1.0
+            ],
+            "transient": [
+              0.7
+            ],
+            "persistent": [
+              0.1
+            ],
+            "young": [
+              0.5
+            ],
+            "stale": [
+              0.25
+            ]
+          },
+          "scans": [
+            {
+              "scan": 1,
+              "arrivals": 25000,
+              "wall_s": 0.6279,
+              "rate": 39815.6,
+              "us_per_arrival": 25.12,
+              "audit": {
+                "first_sight": 60,
+                "transition": 0,
+                "consistency": 17512,
+                "check_fail": 7428
+              }
+            },
+            {
+              "scan": 2,
+              "arrivals": 25000,
+              "wall_s": 0.1451,
+              "rate": 172270.5,
+              "us_per_arrival": 5.8,
+              "audit": {
+                "first_sight": 0,
+                "transition": 42,
+                "consistency": 20527,
+                "check_fail": 4431
+              }
+            },
+            {
+              "scan": 3,
+              "arrivals": 25000,
+              "wall_s": 0.0159,
+              "rate": 1572099.6,
+              "us_per_arrival": 0.64,
+              "audit": {
+                "first_sight": 0,
+                "transition": 33,
+                "consistency": 19635,
+                "check_fail": 5332
+              }
+            },
+            {
+              "scan": 4,
+              "arrivals": 25000,
+              "wall_s": 0.0168,
+              "rate": 1488688.9,
+              "us_per_arrival": 0.67,
+              "audit": {
+                "first_sight": 0,
+                "transition": 33,
+                "consistency": 19701,
+                "check_fail": 5266
+              }
+            }
+          ],
+          "query": {
+            "eligible": 33,
+            "low_conf": 9,
+            "unvalidated": 18,
+            "emitted": 33,
+            "exact": 33,
+            "wrong": 0,
+            "decode_refused": 0,
+            "min_z_emit": 11.994,
+            "read_ms": 374.29,
+            "eligible_persistent": 0,
+            "probe_ms": 137.53,
+            "probe_accepted": 0,
+            "probe_zmax": 4.097
+          },
+          "stale_unvalidated": 9,
+          "lifecycle": {
+            "end_digest_h0": true,
+            "disk_digest_h0": true,
+            "leak_accepted": 0,
+            "leak_zmax": 0.0,
+            "checkpoints": 6,
+            "ckpt_identical": true,
+            "bytes": 131072,
+            "session_writes": 69,
+            "session_undos": 69
+          },
+          "bars": {
+            "SL-1_rate": true,
+            "SL-2_initial_audit": true,
+            "SL-3_boosts": true,
+            "SL-4_correction": true,
+            "SL-5_decay_bands": true,
+            "SL-6_zero_bytes": true,
+            "SL-7_lifecycle": true,
+            "SL-8_wrong0": true
+          },
+          "predictions": {
+            "P1_rate": true,
+            "P2_initial_audit": true,
+            "P3_boosts_finals": true,
+            "P4_corrections": true,
+            "P5_decay_values": true,
+            "P6_query": true,
+            "P7_bytes_lifecycle": true,
+            "P8_latency_published": true
+          },
+          "mutations": {
+            "a": {
+              "value": 9,
+              "flip": true,
+              "emitted": 42,
+              "wrong": 9,
+              "low_conf": 18,
+              "unvalidated": 0
+            },
+            "b": {
+              "value": 0,
+              "flip": true,
+              "emitted": 0,
+              "wrong": 0,
+              "low_conf": 33,
+              "unvalidated": 27
+            },
+            "c": {
+              "value": 0,
+              "flip": true,
+              "emitted": 33,
+              "wrong": 0,
+              "low_conf": 18,
+              "unvalidated": 9
+            }
+          },
+          "elapsed_s": 5.6
+        }
+      ],
+      "sl_pass": true,
+      "elapsed_s": 57.7,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
     }
   },
   "headline_z_bar": 6.5,
