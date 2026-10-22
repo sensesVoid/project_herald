@@ -1,0 +1,85 @@
+﻿# Shared agent context
+/mo
+This file is auto-read by every coding agent that opens this project
+(opencode, cline, freebuff, antigravity, kilo). It is the single shared entrypoint
+for the project - treat it as the always-on context.
+
+It is **generated and maintained by `~/.agents/tools/context-janitor.ps1`** -
+do not hand-edit the "Memory snapshot" section; edit files under
+`.agent_context/memory/` instead, then rerun the janitor to publish changes.
+
+## Project layout
+
+- `.agent_context/memory/` Ã¢â‚¬â€ durable facts, decisions, gotchas (one file per topic)
+- `.agent_context/docs/` Ã¢â‚¬â€ kanban, rules, PRD, histlog (agent instructions)
+- `.agent_context/research/` Ã¢â‚¬â€ research docs and implementation plans
+- (project-specific dirs below)
+
+## Project rules
+
+- Stay inside this project. Do not modify anything outside the working
+  directory without asking.
+- Durable knowledge lives in `.agent_context/memory/` - read it, and append new
+  facts there as `.agent_context/memory/<topic>.md` instead of trusting your own
+  session cache.
+- Never edit `.agent_context/memory/` files destructively; append. The janitor
+  rebuilds `AGENTS.md` from them.
+
+## Memory snapshot
+<!-- JANITOR-BEGIN memory -->
+## obsidian-vault
+
+# Obsidian vault access
+
+## Facts
+- The Obsidian MCP server is `obsidian-mcp@2` (global install at
+  `C:/Users/geral/AppData/Roaming/npm/node_modules/obsidian-mcp`).
+  It is wired into every CLI config: `~/.agents/mcp.json` (source of truth),
+  `~/.config/opencode/opencode.json`, `~/.config/kilo/kilo.jsonc`,
+  `~/.cline/data/settings/cline_mcp_settings.json`,
+  `~/.gemini/config/mcp_config.json`, and the antigravity mcp_config.
+- Two vault ids are configured: `personal` (= `C:/Users/geral/myvault/vault`)
+  and `herald` (= `C:/Users/geral/Project_Herald`, this repo).
+  The repo doubles as an Obsidian vault so its markdown is agent-readable.
+- The server is launched by absolute node path, not `npx`:
+  `C:/Users/geral/Node/node.exe` + `dist/main.js serve --vault id=path ...`.
+  `npx` fails on Windows here with a spawn EINVAL.
+- Tool names are prefixed: `obsidian_list_vaults`, `obsidian_read_note`,
+  `obsidian_search_vault`, `obsidian_create_note`, `obsidian_edit_note`,
+  `obsidian_move_note`, `obsidian_delete_note`, plus tag/batch helpers.
+- Every path argument is relative to the named vault, never absolute.
+  `obsidian_search_vault` takes a `vault` id and a `query`.
+
+## Decisions
+- Use `obsidian-mcp@2` rather than the older `mcp-obsidian` package.
+  Reason: `mcp-obsidian` v1.0.0 required the vault as a positional CLI
+  argument and ignored the `OBSIDIAN_VAULT_PATH` env var that was set in
+  every config, so it exited with "Usage: mcp-obsidian <vault-directory>"
+  and never served a single request. v2 also adds write support, etag-based
+  revision checks, and transactions.
+- Configure two vaults instead of one. Reason: a junction from the personal
+  vault into this repo is rejected with SYMLINK_NOT_ALLOWED, so a single
+  root cannot cover both trees. Separate `--vault` ids sidestep that.
+- Launch via absolute node path rather than `npx`/`npx.cmd`. Reason: on this
+  machine spawning `npx.cmd` from Node fails with EINVAL, and a bare `npx`
+  in a config is resolved through a shell. The global install makes the
+  direct node entry point both faster and deterministic.
+
+## Gotchas
+- The repo needs an `.obsidian/` directory to qualify as a vault. It is
+  gitignored, so a fresh clone fails with VAULT_NOT_INITIALIZED until
+  Obsidian opens the folder once.
+- Symlinks and junctions are refused inside tool paths
+  (SYMLINK_NOT_ALLOWED). Never suggest linking the two vaults together.
+- Dot-directories are skipped when walking for notes, so `.venv/` and other
+  dot-dirs are invisible to search. `.obsidian-mcp/` holds the transaction
+  and recovery journal and is reserved from tool access.
+- The server writes structured logs to stderr; stdout is MCP-only. Clients
+  that merge the streams will see JSON noise.
+- Legacy clients negotiate the 2025-era protocol and print a
+  LEGACY_MCP_PROTOCOL warning. Harmless for now; add
+  `--legacy reject` only after the clients upgrade to 2026-07-28.
+- `obsidian_read_note` returns an `etag`. Pass it as `if_match` when
+  editing so concurrent edits surface as REVISION_CONFLICT instead of
+  silently overwriting.
+<!-- JANITOR-END memory -->

@@ -33,7 +33,16 @@ pipe_stage_budget.json
 # (a smoke PASS is 12 sentences on seed 1 and scores no bar).
 results/*_smoke.json
 
+# Obsidian vault metadata + MCP server journal. The repo doubles as an
+# Obsidian vault so every CLI agent can read it; the per-user Obsidian
+# config and the MCP transaction/recovery journal are local tooling,
+# never evidence.
+.obsidian/
+.obsidian-mcp/
+
 # OS noise
 .DS_Store
 Thumbs.db
 desktop.ini
+# G1 runner runtime sandboxes (bed JSONs + logs; official artifacts live in results/)
+artifacts/

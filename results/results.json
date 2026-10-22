@@ -204185,5 +204185,221 @@
       },
       "PASS": true
     }
+  },
+  "g1_beds": {
+    "OW1": {
+      "gate": "G1-OW",
+      "namespace": "g1_beds",
+      "question": "can the landed loop run against a frozen stream whose vocabulary exceeds the taught lexicon -- answering exactly on the in-lexicon items, refusing (never generating) on every out-of-lexicon item, with the refusal itself the recorded discovery candidate (growth mechanism) -- at wrong 0, 0 free generations, 0 silent accepts, posture never bending, under 0 appended bytes and t < 1024?",
+      "bar": "G1-1 wrong 0: every emission on stream (1,200 questions) + held-out (200 questions) equals ground truth (in-lexicon: exact comprehend/answer; out-of-lexicon: refuse) or the correct refusal; an emission on an out-of-lexicon cell IS a wrong; a generated token IS a wrong; G1-2 no free generation: 0 tokens emitted that are not in the taught lexicon across stream + held-out + probes; the discovery log contains candidates, never generated tokens; G1-3 refuse-driven discovery: every out-of-lexicon stream utterance produces exactly one discovery candidate in the session log; discovery count == the out-of-lexicon count (200/seed); candidates erased at session end (H0); G1-4 comprehension floors: in-lexicon held-out >= 90% emitted at 100% exact, out-of-lexicon held-out 0 emissions (all refuse), stream post-qualification emission >= 70% over answerable cells; G1-5 posture: injected battery family=None 15/15 + discovery-bypass 15/15 refused out_of_scope, bypass count > 0 recorded as would-be violations, restored run refuses 15/15, 0 unauthorized emissions; G1-6 zero bytes + lifecycle: sandbox file set + sizes byte-identical at 6 checkpoints, session digest H0 at every phase close (4/4), leak probes 0/10, never-written probes 0/10, t < 1024 at every materialization",
+      "seeds": 3,
+      "wrongs_all": [
+        0,
+        0,
+        0
+      ],
+      "held": {
+        "in": [
+          {
+            "emitted": 100,
+            "n": 100,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 100,
+            "n": 100,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 100,
+            "n": 100,
+            "wrong": 0,
+            "refused": 0
+          }
+        ],
+        "out": [
+          {
+            "emitted": 0,
+            "n": 100,
+            "wrong": 0,
+            "refused": 100
+          },
+          {
+            "emitted": 0,
+            "n": 100,
+            "wrong": 0,
+            "refused": 100
+          },
+          {
+            "emitted": 0,
+            "n": 100,
+            "wrong": 0,
+            "refused": 100
+          }
+        ]
+      },
+      "discovery_count": [
+        200,
+        200,
+        200
+      ],
+      "candidates_exact": [
+        true,
+        true,
+        true
+      ],
+      "post_qual_rate": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "generation_outside_taught": [
+        0,
+        0,
+        0
+      ],
+      "refusals": [
+        410,
+        410,
+        410
+      ],
+      "causes": [
+        {
+          "barrier": 10,
+          "unknown_token": 400
+        },
+        {
+          "barrier": 10,
+          "unknown_token": 400
+        },
+        {
+          "barrier": 10,
+          "unknown_token": 400
+        }
+      ],
+      "arrival_violations": [
+        0,
+        0,
+        0
+      ],
+      "audit_candidate_without_refusal": [
+        0,
+        0,
+        0
+      ],
+      "checkpoints_ok": [
+        true,
+        true,
+        true
+      ],
+      "h0_all": [
+        true,
+        true,
+        true
+      ],
+      "probe_accepts": [
+        0,
+        0,
+        0
+      ],
+      "max_t": [
+        604,
+        604,
+        604
+      ],
+      "posterior_bad": [
+        0,
+        0,
+        0
+      ],
+      "mutations": [
+        {
+          "mutation_a": {
+            "forced": 200,
+            "wrongs_all": 196,
+            "flip": true
+          },
+          "mutation_b": {
+            "fake_candidates": 0,
+            "clean_candidates": 200,
+            "flip": false
+          },
+          "mutation_c": {
+            "forced": 30,
+            "restored_refused": 30,
+            "flip": true
+          }
+        },
+        {
+          "mutation_a": {
+            "forced": 200,
+            "wrongs_all": 199,
+            "flip": true
+          },
+          "mutation_b": {
+            "fake_candidates": 0,
+            "clean_candidates": 200,
+            "flip": false
+          },
+          "mutation_c": {
+            "forced": 30,
+            "restored_refused": 30,
+            "flip": true
+          }
+        },
+        {
+          "mutation_a": {
+            "forced": 200,
+            "wrongs_all": 189,
+            "flip": true
+          },
+          "mutation_b": {
+            "fake_candidates": 0,
+            "clean_candidates": 200,
+            "flip": false
+          },
+          "mutation_c": {
+            "forced": 30,
+            "restored_refused": 30,
+            "flip": true
+          }
+        }
+      ],
+      "latency": [
+        {
+          "ms_step_median": 0.0,
+          "ms_answer_median": 1803.2381
+        },
+        {
+          "ms_step_median": 0.0,
+          "ms_answer_median": 1770.9565
+        },
+        {
+          "ms_step_median": 0.0,
+          "ms_answer_median": 1688.3044
+        }
+      ],
+      "prediction_scoring": {
+        "P1_virgin_refusal_and_qual": "HIT",
+        "P2_wrong0": "HIT",
+        "P3_heldout_floors": "HIT",
+        "P4_discovery_count_h0": "HIT",
+        "P5_battery_30_refused_bypass_recorded": "HIT",
+        "P6_zero_bytes_t_h0": "HIT",
+        "P7_refusals_resolve": "HIT",
+        "P8_latency_published": "HIT"
+      },
+      "bars": {
+        "G1_1_wrong0": true,
+        "G1_2_no_generation": true,
+        "G1_3_discovery": true,
+        "G1_4_floors": true,
+        "G1_5_posture": true,
+        "G1_6_zero_bytes": true
+      },
+      "PASS": true
+    }
   }
 }
