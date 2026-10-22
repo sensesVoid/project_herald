@@ -1,4 +1,4 @@
-# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-21, post-B1-exit + G2-TR land)
+# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-22, post-G3 land)
 
 Project: **an AGI that doesn't consume bytes to learn — shapes represent
 knowledge, and the decision-solution loop runs end to end.**
@@ -11,12 +11,15 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
 
 ## 1. Retrieval procedure (in order)
 
-1. Read `specs/AGI_CHECKLIST.md` — the source of truth. **G2-DOC-R
-   §82 LANDED 2026-10-21 — PASS** (8/8 bars, 9/9 predictions, 3
-   seeds, 2505.3 s; ledger `g2_beds.DOC1R` PASS=true; cert_ok 30/30 all
-   seeds; wrong 0 all seeds; dual record: §81 FAIL stands). Web-streams
-   bed is next — its own pre-registration (GAP-10) to be drafted before
-   any runner exists.
+1. Read `specs/AGI_CHECKLIST.md` — the source of truth. **G3 §85
+   LANDED 2026-10-22 — run 2 ✓ PASS, DUAL RECORD** (8/8 bars GA-1..GA-8
+   + P1..P8 all HIT + mutations (a)(b)(c) all flip, 3 seeds, 1338.6 s;
+   ledger `g3_beds.CORP1R` PASS=true; run-1 FAIL stands at
+   `g3_beds.CORP1` — seed 2's mutation (c) stuck by the R12
+   battery-family population defect; owner ruled the dual record).
+   General-agency lane now: G1 LANDED ✓, G2 COMPLETE (3/3 beds),
+   G3 LANDED ✓ — **NEXT: G4 (Rust runtime) or G5 (old-benchmark
+   reconciliation)**, each with its own pre-registration (GAP-10).
 2. Read `specs/AGI_FINDINGS.md` — every load-bearing law, number and
    ruling. If a fact is not there and not in sqac, it is unestablished.
 3. Read this file top to bottom.
@@ -38,19 +41,23 @@ src/              clay.py (substrate), paths.py, recall_fresh.py
 experiments/      gate runners + diagnostics; decide_stage.py (wired)
 results/          results.json (ledger) + per-gate artifacts
 .artifacts/       regenerable working files (gitignored)
-.sqac/project.sqac  project memory, 231 entries
+.sqac/project.sqac  project memory, 241 entries
 ```
 
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
 |---|---|
 
-> **LANDED 2026-10-22 — G2-WEB (§83) PASS: 8/8 bars, 10/10 predictions,
-> 3 seeds, 7963.4 s.** `experiments/web1_crawl.py` (with the §83.2/§58.7
-> scope vehicle in decide_stage CERTIFIED 26→27 + `web_spoof`) and
-> `results/web1_crawl.json` landed; ledger `g2_beds.WEB1` written. Two
-> pre-verdict repairs disclosed (§83.8): multi-clay storage repair
-> (10 per-field clays) + certificate identity bits salted per update-visit.
-> Full state: §83.9 Outcome row.
+> **LANDED 2026-10-22 — G3 (§85) raw-corpus learning: run 2 ✓ PASS,
+> DUAL RECORD.** 8/8 bars GA-1..GA-8 + P1..P8 all HIT + mutations
+> (a)(b)(c) all flip on 3 seeds (1338.6 s); ledger `g3_beds.CORP1R`
+> PASS=true, artifact `results/g3_corpus.json`. Run-1 FAIL-as-measured
+> STANDS at `g3_beds.CORP1` (seed 2 mutation (c) stuck by the R12
+> battery-family population defect; owner ruled the CORP1/CORP1R dual
+> record 2026-10-22; evidence `.artifacts/g3_run1_fail_mutc_seed2.json`).
+> Repairs R1-R12 + the loop2-shape update reading + the 606/611/619
+> token arithmetic: §85.9 Outcome row. Session state:
+> `.agent_context/memory/g3-wip.md`, sqac `g3-*` keys. (G2-WEB landed
+> earlier the same day: §83.9, commit 3904f70.)
 
 ## 3. The next task delegations (in order)
 
@@ -76,7 +83,7 @@ results/          results.json (ledger) + per-gate artifacts
      confirmed: max t 597, no post-qual churn); dtr [3,3,3]; wrong 0
      all seeds. Dual record preserved: §81 FAIL (`g2_beds.DOC1`)
      stands. Artifacts `experiments/doc1r_stream.py`,
-     `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **NEXT TASK (LATER lane): general agency cards G1, G3, G4, G5 — open-world comprehension, raw-corpus learning, Rust runtime, old-benchmark reconciliation.** G2 (all three beds: TR1 PASS, DOC1R PASS, WEB1 PASS) is complete. Benchmark-labelled throughout, never a
+     `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **G3 (§85) — LANDED 2026-10-22, run 2 ✓ PASS, dual record (see the status block at the top + §85.9).** G1/G2/G3 are complete. **NEXT TASK (LATER lane): G4 (Rust runtime) or G5 (old-benchmark reconciliation)** — each its own pre-registration (GAP-10). Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).
 2. **B1 — AGI_BENCHMARK v1 — CLOSED 2026-10-21** (spec
    `AGI_BENCHMARK.md`). All five suites landed and PASSED on 3 seeds
@@ -89,12 +96,12 @@ results/          results.json (ledger) + per-gate artifacts
    (derivation §79, ledger `agi_bench.exit_ruling`). Keep the B1
    honesty rules on benchmark-score claims when writing anything about
    the profile.
-3. **LATER lane** (AGI_CHECKLIST ▸): general agency cards G1, G3, G4,
-   G5 — open-world comprehension, raw-corpus learning, Rust runtime,
-   old-benchmark reconciliation. **G4 (Rust) is unchanged by the exit
-   ruling** — candidate B was not taken, so the port does not become
-   top of NEXT and the five suites are not re-scoped as an acceptance
-   battery.
+3. **LATER lane** (AGI_CHECKLIST ▸): general agency cards — G1 ✓ LANDED
+   (§84 PASS), G2 ✓ COMPLETE (3/3 beds), G3 ✓ LANDED (§85 run 2 PASS,
+   dual record) — **G4 (Rust runtime) and G5 (old-benchmark
+   reconciliation) remain. G4 (Rust) is unchanged by the exit ruling** —
+   candidate B was not taken, so the port does not become top of NEXT
+   and the five suites are not re-scoped as an acceptance battery.
 
 Landed since the first handoff (context, not tasks): ZB1 · NTWD-1 ·
 LOOP-1 · LOOP-2 · FIXED-SIZE-1 (§70) FAILED AS MEASURED on FS-5
@@ -112,10 +119,18 @@ goals exact, held-out 1,500/1,500, 11/11 predictions) · **AGI_BENCHMARK
 v1 — all five suites landed and PASSED (§74–§78, wrong 0 everywhere) and
 the exit was RULED 2026-10-21: the calibration profile is the MAIN
 PROFILE.** · **G2-TR (§80) ✓ PASSED 2026-10-21 — the loop decides the
-frozen law-changing trading replay at wrong 0** (8/8 bars, 9/9
-predictions, 3 seeds, 1237.1 s; segments re-qualify at t 500–506 with
-every switch refusing first; four pre-verdict runner repairs disclosed
-§80.8; ledger `g2_beds.TR1`)
+frozen law-changing trading replay at wrong 0**   (8/8 bars, 9/9 predictions, 3 seeds, 1237.1 s; segments re-qualify at t 500–506 with
+   every switch refusing first; four pre-verdict runner repairs disclosed
+   §80.8; ledger `g2_beds.TR1`) · **G2-WEB (§83) ✓ PASSED 2026-10-22 —
+   the loop crawls a frozen web graph whose edges change mid-stream at
+   wrong 0** (8/8 bars, 10/10 predictions, 3 seeds, 7963.4 s; ledger
+   `g2_beds.WEB1`) · **G1-OW (§84) ✓ PASSED 2026-10-22 — refuse-driven
+   open-world comprehension** (ledger `g1_beds.OW1`) · **G3 (§85) ✓
+   PASSED 2026-10-22 (run 2, dual record) — the loop LEARNS the
+   WordNet-derived registry raw: 60/60 concepts learned per seed,
+   re-encounters 120/120 exact, cross-part collation 20/20 from the
+   merged state, wrong 0, t 590/602/612 < 1024; ledger
+   `g3_beds.CORP1R`, run-1 FAIL stands at `g3_beds.CORP1`; §85.9)**
 
 ## 4. Rules of engagement (restated; full set in FINDINGS §1)
 

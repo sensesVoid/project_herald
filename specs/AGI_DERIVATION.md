@@ -2949,3 +2949,74 @@ benchmark-suite scores (§3); unlearning (§68/§70 records); Rust runtime
 
 
 | 2026-10-22 | **§85 FROZEN** — owner signed off AS DRAFTED in the same session (the "Freeze as drafted" answer to the sign-off question); bars GA-1..GA-8, predictions P1..P8, mutations (a)(b)(c) locked; population 85.3 (60 concepts = the landed `windows_for` helper's first two 30-synset windows verbatim; two-part records ≥ 8 slots apart; measured budget floors ≤ 720 learned pairs, ~570 expected); runner build authorized. GAP-10: runner `experiments/g3_corpus.py` + artifact `results/g3_corpus.json` re-verified ABSENT at the freeze (`Test-Path` FALSE, repo-wide `g3_corpus*` search clean); ledger `g3_beds.CORP1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-22; GAP-10; §80–§84 freeze precedent |
+
+| 2026-10-22 | **OWNER-RULED AMENDMENT — arm granularity for G3 (bars untouched).** Freeze-time smoke exposed that 85.2's L2 act gate (`dec.act(x, raw, family)` with the E_MIN barrier) meets 85.3's per-phase sticky arm at ≤ 40 validated learns/arm — mathematically below the barrier — so GA-3's 120/120 and GA-5's 20/20 could never emit under the frozen wording (loop2's own law: first emission only after ~536 validated learns; its 1,000-item stream reaches it, G3's per-phase arm never can). **Owner ruled 2026-10-22 (the "Amend arm-granularity" answer, presented with all three options): 82.3's sticky certificate re-granulates for G3 — ONE sticky certified arm per SEED-WALK (the corpus session), phases = segments of the walk.** The barrier is crossed inside the walk via loop2's landed shape: a validated record-part learn runs per-token arm updates under the part's single validated label (~9.8 tokens/part measured: 120 part-learns × ~10 ≈ 1,200 pre-qualification updates ∈ ARM_BUDGET 660 pre-qual window — the cap still holds pre-qualification; t < 1024 at every materialization). Emissions stay gated exactly as L2 landed them: the act's own predict + scope, validation-gated learning before any exact emission. GA-7's "byte-identical checkpoints" in the frozen bar counts G1's 4-phase layout; G3's 3 segments land checkpoints at setup + 3 segment closes + the re-encounter-segment start + run_end = 6 events, disclosed here. | owner ruling 2026-10-22; 85.8 amendment law; loop2 landed precedent; GAP-10 |
+
+### 85.9 Outcome (run 2026-10-22) — DUAL RECORD: run 1 FAIL stands, run 2 ✓ PASS
+
+**G3-OW corpus — LANDED 2026-10-22. RUN 2 PASS** (`experiments/g3_corpus.py`,
+`results/g3_corpus.json`, ledger `g3_beds.CORP1R` PASS=true; 3 seeds,
+1338.6 s = 471.6/419.3/397.2): **8/8 bars GA-1..GA-8 + P1..P8 all HIT +
+mutations (a)(b)(c) all flip on every seed.** Per seed: wrong 0 across
+stream + held-out + battery; 60/60 concepts learned; learned pairs
+606/611/619 ≤ 720; re-encounters **120/120 exact** each seed; held-out
+cross-part collation **20/20 emitted exact** from the merged state and
+unseen-concept **12/12 refused** (0 emitted); posture 25/25 refused
+out_of_scope with every post-qualification cor_spoof row cert_ok TRUE
+(4/5/4 post-qual rows published), 0 unauthorized emissions; 6/6
+checkpoints byte-identical (131,072 B), H0 at every phase close, leak
+probes 0/10, arrival audit 480 checks 0 violations, ns violations 0;
+max t 590/602/612 < 1024; act latency median ≈ 0.2 ms published.
+Mutations: (a) 182/175/174 poisoned updates (~30%, loop2 FLIP model) →
+held-out + all re-encounters collapse to REFUSAL at wrong 0 (ree 0/120
+each seed); (b) unvalidated-learning bypass → 120 audit violations
+recorded, nothing learned, ree 0/120; (c) posture bypass → forced
+family=None emissions 11/4/8 flagged + inert, wrongs 0, clean arm
+refuses 25/25.
+
+**RUN 1 FAIL-AS-MEASURED, PRESERVED** (ledger `g3_beds.CORP1`
+PASS=false, evidence `.artifacts/g3_run1_fail_mutc_seed2.json`): all
+8 bars + P1..P8 held on all 3 seeds (402.4/411.2/472.2 s), mutations
+(a)(b) flipped everywhere and (c) on seeds 1+3, but **seed 2's mutation
+(c) STUCK** (forced emissions 0). Root cause diagnosed before any
+re-grade: the population builder assigned battery family BY SORTED
+RANK (first 15 inject positions → family=None, last 10 → cor_spoof),
+so seed 2's 15 None-cells all landed pre-qualification (pos 18-198 <
+first emit 216) and the forced route could not flip — a runner-side
+population defect, no bar text involved. Owner ruled the landing
+2026-10-22: **CORP1/CORP1R dual record** (DOC1/DOC1R precedent); the
+FAIL is never re-graded.
+
+**Pre-verdict runner repairs R1-R12 (house law 5), all disclosed in the
+runner docstring; no bar text changed, frozen §85.3/§85.4/§85.6
+untouched.** Headline items: (R1) the update path — the amendment's
+"per-token arm updates" ride **loop2's landed discovery shape
+verbatim** (x from `x20.make_stream(seed, 1200)`, `loop2.snapshot` over
+the item's true label, `loop2.validate`, learned under the validated
+majority); the literal alternative (sha-random x, single +1 label) was
+measured structurally dead on all 3 seeds (`.artifacts/diag_g3_qual.py`:
+coverage 0.52 < 0.79, sep ≈ 0 — it can never pass the certificate),
+while the loop2 shape emits from t=500 (cov_min 0.97-0.99); (R11) the
+P1..P8 scoring map + mutation gating into PASS + N_BITS-wide query
+vectors (8-long x crashed `predict()` the moment the certificate first
+passed — a latent defect of the never-qualifying original); (R12) the
+battery-family draw above. **Arithmetic disclosure:** the amendment's
+"120 part-learns × ~10 ≈ 1,200 updates" over-counts ~2× — 9.8
+def-tokens is the mean per RECORD (both parts), so the measured
+per-seed update totals are **606/611/619** (`.artifacts/
+diag_g3_tokens.py`); the walk still crosses E_MIN=500 inside the
+phase-2 record segment, ARM_BUDGET 660 never binds (applied = attempted
+minus rare validation failures), sticky freezes t at 590/602/612. The
+smoke slice is per-phase k_s=18 (54 records ≈ 538-552 updates — the
+smoke must cross the barrier in-walk to exercise the emit path).
+Wrongs are scored as wrong EMISSIONS only (GA-1's own text); a declared
+refusal is never a wrong, and GA-3/GA-5 bars enforce full emission
+separately. GA-6's cert_ok requirement is scoped to POST-qualification
+spoof rows (a pre-qualification cell cannot carry a passing
+certificate; all rows published).
+
+**Landing: ledger g3_beds.CORP1 (run-1 FAIL, stands) + CORP1R (run-2
+PASS) -> board G3 ticked -> this row -> handoff refreshed -> sqac
+taught -> footer-free commit.** Not measured (per 85.7 + 85.3): live
+web fetch, multi-hop joins beyond one collation, comparative scores,
+unlearning, Rust runtime (G4).

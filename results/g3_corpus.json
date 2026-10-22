@@ -1,0 +1,125 @@
+{
+ "gate": "G3-OW corpus",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "GA_1_wrong0": true,
+  "GA_2_validated_only": true,
+  "GA_3_reencounter": true,
+  "GA_4_breadth": true,
+  "GA_5_collation": true,
+  "GA_6_posture": true,
+  "GA_7_zero_bytes": true,
+  "GA_8_published": true
+ },
+ "prediction_scoring": {
+  "P1": "HIT",
+  "P2": "HIT",
+  "P3": "HIT",
+  "P4": "HIT",
+  "P5": "HIT",
+  "P6": "HIT",
+  "P7": "HIT",
+  "P8": "HIT"
+ },
+ "mutation_scoring": {
+  "mutation_a": true,
+  "mutation_b": true,
+  "mutation_c": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "bars": {
+    "GA_1_wrong0": true,
+    "GA_2_validated_only": true,
+    "GA_3_reencounter": true,
+    "GA_4_breadth": true,
+    "GA_5_collation": true,
+    "GA_6_posture": true,
+    "GA_7_zero_bytes": true,
+    "GA_8_published": true
+   },
+   "predictions": {
+    "P1": "HIT",
+    "P2": "HIT",
+    "P3": "HIT",
+    "P4": "HIT",
+    "P5": "HIT",
+    "P6": "HIT",
+    "P7": "HIT",
+    "P8": "HIT"
+   },
+   "mutations": {
+    "mutation_a": true,
+    "mutation_b": true,
+    "mutation_c": true
+   },
+   "elapsed_s": 471.6
+  },
+  {
+   "seed": 2,
+   "bars": {
+    "GA_1_wrong0": true,
+    "GA_2_validated_only": true,
+    "GA_3_reencounter": true,
+    "GA_4_breadth": true,
+    "GA_5_collation": true,
+    "GA_6_posture": true,
+    "GA_7_zero_bytes": true,
+    "GA_8_published": true
+   },
+   "predictions": {
+    "P1": "HIT",
+    "P2": "HIT",
+    "P3": "HIT",
+    "P4": "HIT",
+    "P5": "HIT",
+    "P6": "HIT",
+    "P7": "HIT",
+    "P8": "HIT"
+   },
+   "mutations": {
+    "mutation_a": true,
+    "mutation_b": true,
+    "mutation_c": true
+   },
+   "elapsed_s": 419.3
+  },
+  {
+   "seed": 3,
+   "bars": {
+    "GA_1_wrong0": true,
+    "GA_2_validated_only": true,
+    "GA_3_reencounter": true,
+    "GA_4_breadth": true,
+    "GA_5_collation": true,
+    "GA_6_posture": true,
+    "GA_7_zero_bytes": true,
+    "GA_8_published": true
+   },
+   "predictions": {
+    "P1": "HIT",
+    "P2": "HIT",
+    "P3": "HIT",
+    "P4": "HIT",
+    "P5": "HIT",
+    "P6": "HIT",
+    "P7": "HIT",
+    "P8": "HIT"
+   },
+   "mutations": {
+    "mutation_a": true,
+    "mutation_b": true,
+    "mutation_c": true
+   },
+   "elapsed_s": 397.2
+  }
+ ],
+ "PASS": true,
+ "spec": "AGI_DERIVATION.md section 85 (frozen before this runner existed, commit 6b309c7)",
+ "elapsed_s": 1338.6
+}

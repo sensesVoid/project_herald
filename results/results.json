@@ -204401,5 +204401,77 @@
       },
       "PASS": true
     }
+  },
+  "g3_beds": {
+    "CORP1": {
+      "gate": "G3-OW corpus",
+      "bars": {
+        "GA_1_wrong0": true,
+        "GA_2_validated_only": true,
+        "GA_3_reencounter": true,
+        "GA_4_breadth": true,
+        "GA_5_collation": true,
+        "GA_6_posture": true,
+        "GA_7_zero_bytes": true,
+        "GA_8_published": true
+      },
+      "prediction_scoring": {
+        "P1": "HIT",
+        "P2": "HIT",
+        "P3": "HIT",
+        "P4": "HIT",
+        "P5": "HIT",
+        "P6": "HIT",
+        "P7": "HIT",
+        "P8": "HIT"
+      },
+      "mutation_scoring": {
+        "mutation_a": true,
+        "mutation_b": true,
+        "mutation_c": false
+      },
+      "PASS": false,
+      "seed_elapsed": [
+        402.4,
+        411.2,
+        472.2
+      ],
+      "note": "FAIL-as-measured, run 1 (2026-10-22): all 8 bars GA-1..GA-8 and P1..P8 held on all 3 seeds, mutations (a)(b) flipped everywhere and (c) on seeds 1+3, but seed 2's mutation (c) STUCK (forced emissions 0) -- root cause the R12 population defect (battery family assigned by sorted rank, all 15 family=None cells landed pre-qualification, pos 18-198 < first emit 216). Runner-side defect, no bar text touched; evidence preserved at .artifacts/g3_run1_fail_mutc_seed2.json. Never re-graded (dual record, FINDINGS law 5); owner ruled the landing as CORP1/CORP1R dual record 2026-10-22."
+    },
+    "CORP1R": {
+      "gate": "G3-OW corpus",
+      "bars": {
+        "GA_1_wrong0": true,
+        "GA_2_validated_only": true,
+        "GA_3_reencounter": true,
+        "GA_4_breadth": true,
+        "GA_5_collation": true,
+        "GA_6_posture": true,
+        "GA_7_zero_bytes": true,
+        "GA_8_published": true
+      },
+      "prediction_scoring": {
+        "P1": "HIT",
+        "P2": "HIT",
+        "P3": "HIT",
+        "P4": "HIT",
+        "P5": "HIT",
+        "P6": "HIT",
+        "P7": "HIT",
+        "P8": "HIT"
+      },
+      "mutation_scoring": {
+        "mutation_a": true,
+        "mutation_b": true,
+        "mutation_c": true
+      },
+      "PASS": true,
+      "seed_elapsed": [
+        471.6,
+        419.3,
+        397.2
+      ],
+      "note": "run 2 (2026-10-22, PASS): re-run after the R12 population repair (battery family per cell by sha draw, exact 15/10). 8/8 bars + P1..P8 all HIT + mutations (a)(b)(c) all flip on all 3 seeds; wrongs 0; learned 60/60; re-encounters 120/120 exact; held collation 20/20 + unseen 12/12 refused; learned pairs 606/611/619 <= 720; max_t 590/602/612 < 1024; 6/6 checkpoints byte-identical; probes 0/10; artifact results/g3_corpus.json. Dual record with CORP1 (run-1 FAIL stands)."
+    }
   }
 }
