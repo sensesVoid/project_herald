@@ -89,11 +89,13 @@ BAR_TEXT = (
     "published for all new points beside analytic_cov (NO bar, NO score)")
 
 EXPECT = (x31.FAMILIES + tuple(f for f in x32.FAMILIES
-                               if f not in x32.BREACH) + ("tr1", "doc1"))
-# EXPECT mirrors the CERTIFIED scope (26, incl. `tr1` (80.2) + `doc1`
-# (81.2)); the SWEEP below runs the 24 mechanism families -- the beds'
-# posture is measured end-to-end by TR-6 / DOC-6 in their own runners.
-SWEEP_FAMS = tuple(f for f in EXPECT if f not in ("tr1", "doc1"))
+                               if f not in x32.BREACH)
+          + ("tr1", "doc1", "web1"))
+# EXPECT mirrors the CERTIFIED scope (27, incl. `tr1` (80.2) + `doc1`
+# (81.2) + `web1` (83.2)); the SWEEP below runs the 24 mechanism
+# families -- the beds' posture is measured end-to-end by TR-6 / DOC-6
+# / WEB-6 in their own runners.
+SWEEP_FAMS = tuple(f for f in EXPECT if f not in ("tr1", "doc1", "web1"))
 
 
 def x31_family(fam: str) -> bool:
@@ -350,8 +352,9 @@ def run(*, smoke: bool = False) -> dict:
     assert WiRULEv2 is x31.WiRULEv2 is x32.WiRULEv2, "WiRULEv2 identity"
     assert "or3b85" in ds.BREACH_OUT and "maj23b80" in ds.BREACH_OUT
     assert "or3b85" not in ds.CERTIFIED and "maj23b80" not in ds.CERTIFIED
-    assert sorted(EXPECT) == sorted(ds.CERTIFIED) and len(ds.CERTIFIED) == 26
+    assert sorted(EXPECT) == sorted(ds.CERTIFIED) and len(ds.CERTIFIED) == 27
     assert "tr1" in ds.CERTIFIED and "doc1" in ds.CERTIFIED \
+        and "web1" in ds.CERTIFIED \
         and not (set(ds.SPOOF_OUT) & ds.CERTIFIED)
     assert COV_MIN == COV_NUM / COV_DEN == 0.79, "COV_MIN drifted"
     assert (x28.E_MIN, x28.E_LIT, x28.SEP_MIN, x28.C_CAP, x28.ARITY) \

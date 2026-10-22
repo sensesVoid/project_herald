@@ -44,6 +44,14 @@ results/          results.json (ledger) + per-gate artifacts
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
 |---|---|
 
+> **LANDED 2026-10-22 — G2-WEB (§83) PASS: 8/8 bars, 10/10 predictions,
+> 3 seeds, 7963.4 s.** `experiments/web1_crawl.py` (with the §83.2/§58.7
+> scope vehicle in decide_stage CERTIFIED 26→27 + `web_spoof`) and
+> `results/web1_crawl.json` landed; ledger `g2_beds.WEB1` written. Two
+> pre-verdict repairs disclosed (§83.8): multi-clay storage repair
+> (10 per-field clays) + certificate identity bits salted per update-visit.
+> Full state: §83.9 Outcome row.
+
 ## 3. The next task delegations (in order)
 
 1. **G2-TR — the trading-replay test bed — LANDED 2026-10-21 ✓
@@ -68,7 +76,7 @@ results/          results.json (ledger) + per-gate artifacts
      confirmed: max t 597, no post-qual churn); dtr [3,3,3]; wrong 0
      all seeds. Dual record preserved: §81 FAIL (`g2_beds.DOC1`)
      stands. Artifacts `experiments/doc1r_stream.py`,
-     `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **NEXT TASK: BUILD THE RUNNER — the web-streams pre-registration is frozen, so the named runner may now be written, smoke-gated and run on 3 seeds.** Benchmark-labelled throughout, never a
+     `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **NEXT TASK (LATER lane): general agency cards G1, G3, G4, G5 — open-world comprehension, raw-corpus learning, Rust runtime, old-benchmark reconciliation.** G2 (all three beds: TR1 PASS, DOC1R PASS, WEB1 PASS) is complete. Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).
 2. **B1 — AGI_BENCHMARK v1 — CLOSED 2026-10-21** (spec
    `AGI_BENCHMARK.md`). All five suites landed and PASSED on 3 seeds

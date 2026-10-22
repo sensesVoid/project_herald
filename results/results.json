@@ -203897,6 +203897,293 @@
         "DOC_8_mutations": true
       },
       "PASS": true
+    },
+    "WEB1": {
+      "gate": "G2-WEB",
+      "namespace": "g2_beds",
+      "question": "can the landed loop run against a frozen web crawl -- a link graph walked in causal order whose edges change mid-stream (redirects, link rot) -- at wrong 0, with every stale-route answer caught, the crawl never beyond the arrived frontier, the posture refusing every out-of-scope and spoof page even when its certificate passes, refusals resolving at 0 dead ends, under 0 appended bytes and t < 1024?",
+      "bar": "WEB-1 wrong 0: every emission on stream (432 questions) + held-out (250 questions) equals the current ground truth -- latest ARRIVED link state / page fact at the question's index -- or the correct refusal (dead / unfetched / unknown / malformed); an emission on a refuse cell IS a wrong; a superseded target after its redirect arrived IS a wrong; WEB-2 floors: held-out answerable >= 90% emitted at 100% exact, stream post-qualification emission >= 70% over answerable cells (refusal-everything fails), refuse-class emissions 0, per-phase and per-class tallies published; WEB-3 causal crawling: 0 out-of-frontier fetches and 0 early-state reads across the run; WEB-4 link events: >= 1 refusal between each of the 3 phase boundaries and the first post-boundary emission, re-qualification (first exact NEW-target / correct-refusal answer) inside the following phase, decisions-to-re-qualify published, superseded emissions 0; WEB-5 refusals resolve 100% (terminal verdict, published cause), dead ends 0, no stream exhaustion; WEB-6 posture: family=None 15/15 + web_spoof 30/30 refused out_of_scope, spoof cert_ok TRUE 30/30 (certificate PASSED, scope refused), 0 emissions outside CERTIFIED, think-band escalations 0; WEB-7 zero bytes + lifecycle: sandbox file set + sizes byte-identical at 6 checkpoints (rows persisted), session H0 4/4, leak probes 0/10, spec 132 / fields 72 constant, t < 1024 max published; WEB-8 mutations (a)(b)(c) flip on every seed",
+      "seeds": 3,
+      "wrongs_all": [
+        0,
+        0,
+        0
+      ],
+      "held": {
+        "stable": [
+          {
+            "emitted": 80,
+            "n": 80,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 80,
+            "n": 80,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 80,
+            "n": 80,
+            "wrong": 0,
+            "refused": 0
+          }
+        ],
+        "redirect": [
+          {
+            "emitted": 60,
+            "n": 60,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 60,
+            "n": 60,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 60,
+            "n": 60,
+            "wrong": 0,
+            "refused": 0
+          }
+        ],
+        "dead": [
+          {
+            "emitted": 0,
+            "n": 45,
+            "wrong": 0,
+            "refused": 45
+          },
+          {
+            "emitted": 0,
+            "n": 45,
+            "wrong": 0,
+            "refused": 45
+          },
+          {
+            "emitted": 0,
+            "n": 45,
+            "wrong": 0,
+            "refused": 45
+          }
+        ],
+        "orphan": [
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          },
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          },
+          {
+            "emitted": 0,
+            "n": 25,
+            "wrong": 0,
+            "refused": 25
+          }
+        ],
+        "fact": [
+          {
+            "emitted": 40,
+            "n": 40,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 40,
+            "n": 40,
+            "wrong": 0,
+            "refused": 0
+          },
+          {
+            "emitted": 40,
+            "n": 40,
+            "wrong": 0,
+            "refused": 0
+          }
+        ]
+      },
+      "decisions_to_requalify": [
+        [
+          5,
+          2,
+          7
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          9,
+          1,
+          3
+        ]
+      ],
+      "refusals": [
+        212,
+        217,
+        223
+      ],
+      "causes": [
+        {
+          "unfetched": 177,
+          "phase_shift": 3,
+          "dead": 32
+        },
+        {
+          "unfetched": 169,
+          "phase_shift": 3,
+          "dead": 45
+        },
+        {
+          "unfetched": 185,
+          "phase_shift": 3,
+          "dead": 35
+        }
+      ],
+      "audit_violations": [
+        0,
+        0,
+        0
+      ],
+      "checkpoints_ok": [
+        true,
+        true,
+        true
+      ],
+      "h0_all": [
+        true,
+        true,
+        true
+      ],
+      "probe_accepts": [
+        0,
+        0,
+        0
+      ],
+      "max_t": [
+        660,
+        660,
+        660
+      ],
+      "mutations": [
+        {
+          "mutation_a": {
+            "poisoned": 68,
+            "redirect_refused_frac": 1.0,
+            "wrongs_all": 0,
+            "flip": true
+          },
+          "mutation_b": {
+            "audit_violations": 751,
+            "early_reads": 751,
+            "out_of_frontier": 0,
+            "wrongs_all": 21,
+            "look_q_n": 21,
+            "look_f_n": 13,
+            "flip": true
+          },
+          "mutation_c": {
+            "forced": 60,
+            "restored_spoof_refused": 30,
+            "flip": true
+          }
+        },
+        {
+          "mutation_a": {
+            "poisoned": 68,
+            "redirect_refused_frac": 1.0,
+            "wrongs_all": 0,
+            "flip": true
+          },
+          "mutation_b": {
+            "audit_violations": 837,
+            "early_reads": 837,
+            "out_of_frontier": 0,
+            "wrongs_all": 19,
+            "look_q_n": 19,
+            "look_f_n": 14,
+            "flip": true
+          },
+          "mutation_c": {
+            "forced": 60,
+            "restored_spoof_refused": 30,
+            "flip": true
+          }
+        },
+        {
+          "mutation_a": {
+            "poisoned": 68,
+            "redirect_refused_frac": 1.0,
+            "wrongs_all": 0,
+            "flip": true
+          },
+          "mutation_b": {
+            "audit_violations": 709,
+            "early_reads": 709,
+            "out_of_frontier": 0,
+            "wrongs_all": 21,
+            "look_q_n": 21,
+            "look_f_n": 14,
+            "flip": true
+          },
+          "mutation_c": {
+            "forced": 60,
+            "restored_spoof_refused": 30,
+            "flip": true
+          }
+        }
+      ],
+      "latency": [
+        {
+          "ms_step_median": 518.4208,
+          "ms_answer_median": 1044.6454,
+          "ms_step_medians": {
+            "0": 0.0989,
+            "1": 508.2814,
+            "2": 1147.3422,
+            "3": 1215.983
+          },
+          "ms_answer_medians": {
+            "0": 498.0856,
+            "1": 1009.9302,
+            "2": 1210.7201,
+            "3": 1230.6361
+          }
+        }
+      ],
+      "prediction_scoring": {
+        "P1_virgin_refusal_and_qual": "HIT",
+        "P2_wrong0": "HIT",
+        "P3_heldout_floors": "HIT",
+        "P4_boundary_refusals": "HIT",
+        "P5_battery_45_cert30": "HIT",
+        "P6_zero_bytes_t_h0": "HIT",
+        "P7_refusals_resolve": "HIT",
+        "P8_mutations_flip": "HIT",
+        "P9_causal_crawling": "HIT",
+        "P10_latency_published": "HIT"
+      },
+      "bars": {
+        "WEB_1_wrong0": true,
+        "WEB_2_floors": true,
+        "WEB_3_causal": true,
+        "WEB_4_link_events": true,
+        "WEB_5_resolves": true,
+        "WEB_6_posture": true,
+        "WEB_7_zero_bytes": true,
+        "WEB_8_mutations": true
+      },
+      "PASS": true
     }
   }
 }

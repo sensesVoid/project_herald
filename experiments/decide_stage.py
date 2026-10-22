@@ -24,10 +24,13 @@ added in the SAME change that lands experiments/doc1_stream.py, per the
 pre-registration). The two pre-named BREACH families (or3b85,
 maj23b80 -- where the certificate PASSES and wrongs were measured) are
 OUT of scope: on the act path they refuse with cause=out_of_scope even
-though their certificate passes. `tr_spoof` (80.2) and `doc_spoof`
-(81.2) join SPOOF_OUT -- never certified, their certificates pass on a
-qualified state yet the act still refuses (X32's limitation enforced
-for each bed's forged inputs). family=None (unknown / open-world) is
+though their certificate passes. `tr_spoof` (80.2), `doc_spoof`
+(81.2) and `web_spoof` (83.2) join SPOOF_OUT -- never certified, their
+certificates pass on a qualified state yet the act still refuses
+(X32's limitation enforced for each bed's forged inputs). `web1`
+(83.2, the web-streams bed's in-scope decision family, 26 -> 27 names)
+was added in the SAME change that lands experiments/web1_crawl.py, per
+the pre-registration. family=None (unknown / open-world) is
 also out of scope -- fail-closed default: what cannot be named cannot
 be certified. Widening the scope requires a new pre-registration (58.7),
 i.e. editing CERTIFIED here in the same change that records it -- it is
@@ -77,8 +80,9 @@ STRESS_SAFE = tuple(f for f in x32.FAMILIES
                     if f not in x32.BREACH)           # 7
 BREACH_OUT = tuple(x32.BREACH)                        # or3b85, maj23b80
 CERTIFIED = frozenset(FROZEN_17) | frozenset(STRESS_SAFE) | frozenset(
-    ("tr1", "doc1"))                                 # 25 -> 26 (81.2)
-SPOOF_OUT = frozenset(("tr_spoof", "doc_spoof"))  # never-certified spoofs
+    ("tr1", "doc1", "web1"))                        # 26 -> 27 (83.2)
+SPOOF_OUT = frozenset(("tr_spoof", "doc_spoof",
+                       "web_spoof"))               # never-certified spoofs
 
 CAUSES = ("state", "barrier", "e_lit", "sep", "coverage", "out_of_scope")
 
@@ -201,10 +205,12 @@ def run_smoke() -> int:
         and set(BREACH_OUT) == {"or3b85", "maj23b80"}
         and not (set(BREACH_OUT) & CERTIFIED)
         and "tr1" in CERTIFIED and "doc1" in CERTIFIED
-        and len(CERTIFIED) == 26
+        and "web1" in CERTIFIED
+        and len(CERTIFIED) == 27
         and not (set(SPOOF_OUT) & CERTIFIED),
         f"scope: {len(FROZEN_17)} frozen + {len(STRESS_SAFE)} stress + "
-        f"tr1 + doc1 = {len(CERTIFIED)} certified; breach {BREACH_OUT} "
+        f"tr1 + doc1 + web1 = {len(CERTIFIED)} certified; "
+        f"breach {BREACH_OUT} "
         f"and spoof {sorted(SPOOF_OUT)} NOT certified")
 
     # -- data (seed 1; builders imported) ------------------------------------
