@@ -3024,12 +3024,15 @@ unlearning, Rust runtime (G4).
 ## 86. Pre-registration: G5 — speculative dual-system learning
 (AGI_PROPOSAL Task 2; runner named and absent at freeze (GAP-10))
 
-**Status:** DRAFTED 2026-10-23, freeze PENDING owner sign-off (GAP-10:
-bars freeze before the runner). Runner `experiments/ss_tree.py` NAMED
+**Status:** FROZEN 2026-10-23 — owner signed off AS DRAFTED (the
+"Freeze as drafted" answer to the sign-off question; runner build
+authorized). Bars SS-1..SS-7, predictions P1..P8, mutations (a)(b)(c),
+population §86.3 locked. Runner `experiments/ss_tree.py` NAMED
 here with artifact `results/ss_tree.json`, smoke artifact
 `results/ss_tree_smoke.json`, ledger key `goal_gates.SS1` — all verified
-ABSENT at drafting (2026-10-23: `git ls-files` clean for ss_*; `ls`
-FALSE × 2; no `SS1`/`ss_tree` anywhere in `results/results.json`; no
+ABSENT at drafting AND re-verified ABSENT at the freeze (2026-10-23:
+`git ls-files` clean for ss_*; `ls` FALSE × 3 incl. the smoke artifact;
+no `SS1`/`ss_tree` anywhere in `results/results.json`; no
 prior `## 86.` in this file; repo-wide ss_tree search clean). Population
 numbers are pinned by the §85/§89-precedent probe run at drafting time
 (`.artifacts/diag_ss_probe.py`, landed helpers only, no runner existed):
@@ -3249,6 +3252,7 @@ port (later, unnumbered).
 | date | change | why |
 |---|---|---|
 | 2026-10-23 | **§86 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/ss_tree.py`, artifact `results/ss_tree.json` (+ smoke `results/ss_tree_smoke.json`), ledger `goal_gates.SS1` NAMED and verified ABSENT (`git ls-files` clean for ss_*; `ls` FALSE × 2; no `SS1`/`ss_tree` in `results/results.json`; no prior `## 86.`; repo-wide search clean). Numbers pinned by the pre-draft probe (§85/§89 precedent, landed helpers only — `.artifacts/diag_ss_probe.py`): pointer replay reproduces landed t 590/602/612 exactly; serial calls 726/731/739; crossing +1/+3/+4 rows (0.27-1.08%); smoke 15 vs 646/660/659 calls (≈ 43×); S1/S2 ≈ 0.52-0.56%; mutation-(a) t_end 382/430/325 < 500 pinned exactly; act faces ≈ 7%. Three declared drafting choices: **SS-7 added** (house law: wrong 0 is barred on every gate; mirrors §89's declared SL-8); **proposals gate RECORD-CLAIM roots only** (token children ride the landed per-token ≥ 2-voice law inside the same batched pass — a token-proposal gate would starve the clean state; the probe's per-leaf VERDICT IDENTITY vs serial is TRUE on all 3 seeds, which is what makes SS-1/SS-3 exact); **SS-6's bar binds on the verify_tree pass face** (S1 build vs S2 verify of the SAME batch — the gate's act unit), per-call µs + the emission-act face published only. Also declared: B persists across phases; proposer t_p ≤ 60 with abstain < 2 claims; mutation-(a)'s poison keyed sha256(f"ss:pflip|{seed}|v1|{in_idx}|{part}") at proposal time (clean runs never consume it). | board card G5 (CHECKLIST lane order after G4 landed; AGI_PROPOSAL Task 2 = §86 per proposal next-steps numbering; §86-§88 reserved for Tasks 2-4 by §89's title); GAP-10; §85/§89 pinning-probe precedent |
+| 2026-10-23 | **§86 FROZEN — owner signed off AS DRAFTED** (the "Freeze as drafted" answer to the sign-off question): bars SS-1..SS-7 (incl. the declared SS-7 wrong-0 addition), predictions P1..P8, mutations (a)(b)(c), population §86.3 (§85.3 corpus verbatim both arms + smoke slice SMOKE_K=18) locked; the three drafting choices (SS-7, record-claim-root-only proposals with per-leaf identity, SS-6 bound on the verify_tree pass face) ride the freeze as written; runner build authorized. Re-verified at the freeze: runner `experiments/ss_tree.py`, artifacts `results/ss_tree.json` + `results/ss_tree_smoke.json` ALL ABSENT (`ls` FALSE × 3, `git ls-files` clean, repo-wide search clean); ledger `goal_gates.SS1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-23 ("Freeze as drafted"); GAP-10; §80–§89 freeze precedent |
 
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)
