@@ -1,4 +1,4 @@
-# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-22, post-G3 land)
+# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-23, post-G4 land)
 
 Project: **an AGI that doesn't consume bytes to learn — shapes represent
 knowledge, and the decision-solution loop runs end to end.**
@@ -18,8 +18,17 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    `g3_beds.CORP1` — seed 2's mutation (c) stuck by the R12
    battery-family population defect; owner ruled the dual record).
    General-agency lane now: G1 LANDED ✓, G2 COMPLETE (3/3 beds),
-   G3 LANDED ✓ — **NEXT: G4 (Rust runtime) or G5 (old-benchmark
-   reconciliation)**, each with its own pre-registration (GAP-10).
+   G3 LANDED ✓, **G4 LANDED 2026-10-23 ✓ PASS — scan-time learning
+   (AGI_PROPOSAL Task 1 / §89): 24/24 bars SL-1..SL-8, P1..P8 all
+   HIT, mutations 9/9, 3 seeds, 57.7 s, wrong 0; ledger
+   `goal_gates.SL1`** — **NEXT: G5 (speculative dual-system learning,
+   AGI_PROPOSAL Task 2 / §86)**, its own pre-registration (GAP-10).
+   Full sequence: G4 ✓ → G5 → G6 → G7 → G8
+   (benchmark demo: ARC-AGI + HLE). Owner approved the AGI_PROPOSAL
+   2026-10-23; AGI_PROPOSAL.md now lives in specs/. Resolved decisions
+   recorded in AGI_PROPOSAL.md (calibration: in-walk only; order: G4 first;
+   System 2: tiered; product: research first; initial confidence: 0.4;
+   staleness decay: 0.05/scan).
 2. Read `specs/AGI_FINDINGS.md` — every load-bearing law, number and
    ruling. If a fact is not there and not in sqac, it is unestablished.
 3. Read this file top to bottom.
@@ -41,12 +50,20 @@ src/              clay.py (substrate), paths.py, recall_fresh.py
 experiments/      gate runners + diagnostics; decide_stage.py (wired)
 results/          results.json (ledger) + per-gate artifacts
 .artifacts/       regenerable working files (gitignored)
-.sqac/project.sqac  project memory, 241 entries
+.sqac/project.sqac  project memory, 244 entries
 ```
 
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
 |---|---|
 
+> **LANDED 2026-10-23 — G4 (§89) scan-time learning: ✓ PASS.**
+> 24/24 bars SL-1..SL-8 + P1..P8 all HIT + mutations (a)(b)(c) flip,
+> 3 seeds, 57.7 s, wrong 0; scan rate min 35,425/s (bar 10,000);
+> 0 appended bytes, 6/6 byte-identical checkpoints; ledger
+> `goal_gates.SL1`, artifact `results/sl_scan.json`. NOTE: the board
+> label "G4" now means scan-time learning; the Rust production port
+> is a separate, unnumbered LATER item (§89.7 retired the old label).
+>
 > **LANDED 2026-10-22 — G3 (§85) raw-corpus learning: run 2 ✓ PASS,
 > DUAL RECORD.** 8/8 bars GA-1..GA-8 + P1..P8 all HIT + mutations
 > (a)(b)(c) all flip on 3 seeds (1338.6 s); ledger `g3_beds.CORP1R`
@@ -83,7 +100,10 @@ results/          results.json (ledger) + per-gate artifacts
      confirmed: max t 597, no post-qual churn); dtr [3,3,3]; wrong 0
      all seeds. Dual record preserved: §81 FAIL (`g2_beds.DOC1`)
      stands. Artifacts `experiments/doc1r_stream.py`,
-     `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **G3 (§85) — LANDED 2026-10-22, run 2 ✓ PASS, dual record (see the status block at the top + §85.9).** G1/G2/G3 are complete. **NEXT TASK (LATER lane): G4 (Rust runtime) or G5 (old-benchmark reconciliation)** — each its own pre-registration (GAP-10). Benchmark-labelled throughout, never a
+     `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **G3 (§85) — LANDED 2026-10-22, run 2 ✓ PASS, dual record (see the status block at the top + §85.9).**G1/G2/G3/G4 are complete. **NEXT TASK (LATER lane): G5 (speculative
+     dual-system learning, §86)** — its own pre-registration (GAP-10).
+     The Rust production port is a separate, unnumbered later item (the
+     retired "G4" label — §89.7). Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).
 2. **B1 — AGI_BENCHMARK v1 — CLOSED 2026-10-21** (spec
    `AGI_BENCHMARK.md`). All five suites landed and PASSED on 3 seeds
@@ -98,8 +118,10 @@ results/          results.json (ledger) + per-gate artifacts
    the profile.
 3. **LATER lane** (AGI_CHECKLIST ▸): general agency cards — G1 ✓ LANDED
    (§84 PASS), G2 ✓ COMPLETE (3/3 beds), G3 ✓ LANDED (§85 run 2 PASS,
-   dual record) — **G4 (Rust runtime) and G5 (old-benchmark
-   reconciliation) remain. G4 (Rust) is unchanged by the exit ruling** —
+   dual record), G4 ✓ LANDED 2026-10-23 (§89 scan-time learning PASS)
+   — **G5 (speculative dual-system learning, §86) is the next card to
+   pre-register; the Rust production port (the retired "G4" label) is
+   a separate unnumbered later item, unchanged by the exit ruling** —
    candidate B was not taken, so the port does not become top of NEXT
    and the five suites are not re-scoped as an acceptance battery.
 
@@ -153,9 +175,10 @@ frozen law-changing trading replay at wrong 0**   (8/8 bars, 9/9 predictions, 3 
   profile*. The profile stands as the Python-era calibration record; the
   S-B 75.8 item is closed as disclosed; G2 unlocked, trading replay
   first (derivation §79, ledger `agi_bench.exit_ruling`). **Candidate
-  (B) was NOT taken** — G4 (Rust) stays in LATER, the five suites are
-  not re-scoped as an acceptance battery, and no G2/G3 re-scoping
-  happened.
+  (B) was NOT taken** — the Rust production port (the retired "G4"
+  label; card G4 is now scan-time learning, §89) stays in LATER, the
+  five suites are not re-scoped as an acceptance battery, and no
+  G2/G3 re-scoping happened.
 - **The G2-TR pre-registration (§80) — FROZEN then LANDED 2026-10-21
   ✓ PASS, no longer parked.** The section froze owner-signed-off AS
   DRAFTED before the runner existed (GAP-10); the bed then passed 8/8

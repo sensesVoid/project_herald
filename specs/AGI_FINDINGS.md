@@ -322,6 +322,25 @@ landing).
   refuse via SEP, parity/noise50 no evidence, adversarial neighbors
   1.0000 — memorization measured, not assumed). 16/16 pre-data
   predictions HIT.
+- **SL1 PASS (2026-10-23) — G4 SCAN-TIME LEARNING: scan IS the learning.**
+  (derivation §89, frozen pre-runner + owner sign-off the same day;
+  `experiments/sl_scan.py`, `results/sl_scan.json`, exit 0, 57.7 s;
+  ledger `goal_gates.SL1`, 3 seeds): uniform single-pass validation
+  with confidence accumulation (0.4 initial / +0.2 re-encounter match /
+  −0.05 staleness decay per scan, 2-dp quantized) passed **24/24 bars
+  SL-1..SL-8, P1..P8 all HIT, mutations (a)(b)(c) 9/9 flip, wrong 0** —
+  scan rate **min 35,425/s** (bar 10,000, scan-1 stores included);
+  initial confidences 42@0.4 / 18@0.1 exact, arrival audit
+  100,000/100,000 classified (0 undefined); boosts 99/99 at +0.2 with
+  class finals exact (1.0/0.7/0.50/0.25/0.1); corrections 9/9 exact
+  (reset 0.3); query 33/9/18 (emit/low_confidence/unvalidated) 33/33
+  exact at min z 11.859–11.994, probes 0/10; run-end digest == H0
+  across memory + reload (leak 0/70), 6/6 checkpoints byte-identical
+  at 131,072 B, **0 appended bytes**; one pre-verdict smoke repair
+  disclosed §89.8 (the first-sight store consumes the concept's
+  per-scan transition slot). **BOARD LABEL: "G4" = scan-time
+  learning — the Rust production port is an unnumbered later item
+  (§89.7 retired the old "G4 (Rust)" label).**
 - **X31 PASS — WiRULE-v2:** ONE added condition, coverage(R_i) ≥ COV_MIN
   0.79 (integer-exact 79/100, no float in the gate path), checked after
   barrier+E_LIT+SEP. **Hole closed: or3/maj23/impl3 each 1500/1500
@@ -417,8 +436,10 @@ artifact, not from a summary:
   **B1 is CLOSED**; the board unlocks **G2 (domain test beds), trading
   replay first** (documents and web streams follow), each bed its own
   GAP-10 pre-registration. Candidate (B) — defer further calibration to
-  the Rust substrate — was NOT taken, so G4 (Rust) stays in the LATER
-  lane and the five suites are NOT re-scoped as an acceptance battery.
+  the Rust substrate — was NOT taken, so the Rust production port (the
+  retired "G4" label; board card G4 is now scan-time learning, SL1
+  below) stays in the LATER lane and the five suites are NOT
+  re-scoped as an acceptance battery.
   Record: derivation §79, ledger `agi_bench.exit_ruling`, profile
   `results/agi_benchmark.json` (`ruled`, `open_owner_items: []`).
 - **HONESTY (carried, binding on every future mention):** this is a

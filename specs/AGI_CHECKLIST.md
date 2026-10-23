@@ -90,7 +90,8 @@ in full house order (ledger → tick → sqac teach → footer-free commit).
 Landing: ledger `agi_bench.exit_ruling` + `agi_bench.profile.exit` ·
 derivation §79 · profile `results/agi_benchmark.json` (`ruled`,
 `open_owner_items: []`) · sqac taught. **Candidate (B) was NOT taken:
-G4 (Rust) does not become top of NEXT and the five suites are not
+the Rust production port (the retired "G4" label — card G4 is now
+scan-time learning, landed 2026-10-23) does not become top of NEXT and the five suites are not
 re-scoped as an acceptance battery.**
 | calibration report in results/, no benchmark-score claims (§ honesty) | closed — exit ruled 2026-10-21 (A); the profile is the main profile, G2 unlocked |
 
