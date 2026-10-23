@@ -127,7 +127,8 @@ results/          results.json (ledger) + per-gate artifacts
      < 10% compute, bit-exact reconstruction, 0 bytes,
      byte-identical). Deep architectural change; depends on G5
      (LANDED). Its own pre-registration (GAP-10: bars frozen before
-     the runner exists; ledger key reserved in the pre-registration).
+     the runner exists; ledger key reserved in the pre-registration) —
+     §87 DRAFTED 2026-10-23, freeze PENDING owner sign-off.
      The Rust production port is a separate, unnumbered later item (the
      retired "G4" label — §89.7). Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).
@@ -146,12 +147,21 @@ results/          results.json (ledger) + per-gate artifacts
    (§84 PASS), G2 ✓ COMPLETE (3/3 beds), G3 ✓ LANDED (§85 run 2 PASS,
    dual record), G4 ✓ LANDED 2026-10-23 (§89 scan-time learning PASS),
    **G5 ✓ LANDED 2026-10-23 (§86 run 2 PASS, dual record — outcome
-   §86.9)** — **G6 (coarse-to-fine concept hierarchy, §87) is the next
-   card to pre-register; the Rust production port (the retired "G4"
-   label) is a separate unnumbered later item, unchanged by the exit
-   ruling** — candidate B was not taken, so the port does not become
-   top of NEXT and the five suites are not re-scoped as an acceptance
-   battery.
+   §86.9)**, **G6 DRAFTED 2026-10-23 (§87 pre-registration, freeze
+   PENDING owner sign-off)** — coarse-to-fine concept hierarchy
+   (AGI_PROPOSAL Task 3): bars CF-1..CF-6 (coarse refuses >= 90% of
+   full-level refusals at < 10% compute, bit-exact reconstruction, 0
+   bytes, byte-identical, S1 never blocks S2); runner
+   `experiments/cf_hierarchy.py` named + verified ABSENT, artifact
+   `results/cf_hierarchy.json`, ledger key `goal_gates.CF1` reserved;
+   probe-pinned (refusal overlap 1.00, D ratio 0.015625, 6/6 digest
+   equality, wrong 0); three declared drafting choices (K=2 in this
+   gate, r1 is a deterministic projection of rK, CF-6 by
+   construction). Deep architectural change; depends on G5 (LANDED). The
+   Rust production port (the retired "G4" label) is a separate
+   unnumbered later item, unchanged by the exit ruling** — candidate
+   B was not taken, so the port does not become top of NEXT and the
+   five suites are not re-scoped as an acceptance battery.
 
 Landed since the first handoff (context, not tasks): ZB1 · NTWD-1 ·
 LOOP-1 · LOOP-2 · FIXED-SIZE-1 (§70) FAILED AS MEASURED on FS-5

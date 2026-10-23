@@ -3358,6 +3358,133 @@ declared call-count/latency-ratio bars; accepted-leaf consequence
 changes of any kind; scale beyond the §85.3 corpus; real-world streams;
 comparative scores vs LLMs or humans (§3); the Rust runtime port.
 
+## 87. Pre-registration: G6 — coarse-to-fine concept hierarchy (board card G6, AGI_PROPOSAL Task 3)
+
+**Status:** DRAFTED 2026-10-23, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/cf_hierarchy.py` NAMED
+here with artifact `results/cf_hierarchy.json`, ledger key
+`goal_gates.CF1` — all verified ABSENT at drafting (2026-10-23:
+`git ls-files` clean for cf_hierarchy*; no `CF1`/`cf_hierarchy` in
+`results/results.json`; no prior `## 87.` in this file). Population
+numbers pinned by the pre-draft probe
+(`.artifacts/diag_cf_probe.py`, landed helpers only, no runner
+existed): refusal overlap 1.00 (20/20 collation pairs emit on both
+levels, 0 false refusals, 12/12 unseen refused by both), cps_ok 6/6 on
+both levels, D ratio 1024/65536 = 0.015625, wrong 0 both levels, 454.8 s
+for both walks.
+
+### 87.1 Question (board card G6 + proposal Task 3)
+
+Can a learned HIERARCHY of fixed-size resolutions — r1 (coarse, small,
+System 1, fast refusal) → rK (fine, 64K, System 2, exact answer) —
+replace Herald's flat 64K vector, with the coarse level refusing ≥ 90% of
+the concepts the full level refuses at < 10% of the compute, bit-exact
+full reconstruction, 0 bytes appended, byte-identical checkpoints, and
+System 1 never blocking System 2 when invoked directly?
+
+### 87.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate (atom, codebook, Clay at D = 65536,
+write/erase/read, grade); M3/C3 shape machinery; G3's §85.3 corpus walk
+verbatim (both arms, same population, same phases, same held-out
+collation + unseen + battery); G5's §86.2 split is NOT imported — G6 is
+a single-system shape change, not a speculative split.
+
+**Declared new (this gate's entire delta):**
+
+1. **Two-level hierarchy (K = 2) in this gate:** r1 at D_COARSE = 1024
+   (coarse, System 1), rK at D = 65536 (fine, System 2). r1 is a
+   DETERMINISTIC PROJECTION of the fine shape: the leading D_COARSE
+   coordinates of the same seed-derived atom (clay.atom(name,
+   dimensions=D) and clay.atom(name, dimensions=D_COARSE) share leading
+   coordinates by construction — 86.4's "dimensions is a parameter so a
+   given name still yields the same leading coordinates"). So r1 IS the
+   coarse view of rK: no separate learning, no extra bytes, no second
+   codebook.
+2. **Coarse refusal (System 1):** an act first scores r1 only (1024-dim
+   cosine against the stored coarse codebook). If the best match's z <
+   threshold → refuse (fast path, no full materialization). If ≥
+   threshold → materialize rK and grade exactly (System 2).
+3. **Fine exactness:** the full 64K shape is UNCHANGED; acts that pass
+   the coarse gate grade against the fine shape exactly as in G3
+   (GA-1..GA-8 laws). The hierarchy adds a gate, never a new answer.
+4. **Collation (GA-5) becomes coarse-to-fine reconstruction:** coarse
+   match first; fine merge only if coarse passes (System 1 gates System
+   2). A refused coarse match never materializes the fine level.
+5. **RAM only:** both levels live in-process (clay is RAM only, never
+   persisted); no new disk bytes; the coarse level is a view, not a
+   second store.
+
+### 87.3 Population (frozen; §85.3 corpus verbatim)
+
+Seeds [1,2,3]; fresh process per seed. Reuse §85.3 verbatim: 60 concepts,
+parts A (lemmas) + B (fields), phases 0-3, re-encounters 120, held-out
+collation 20 pairs, unseen 12, battery 25 (15 none + 10 spoof),
+N_STREAM = 372. Plus a coarse codebook at D_COARSE built over the same
+concept keys (atom(name, dimensions=D_COARSE)). One arm only — the
+hierarchy IS the change; G3's walk is the reference, measured on the same
+population. The walk runs the COARSE-ONLY pass (System 1) and the FULL
+pass (System 2) on the same population and compares refusal sets.
+
+### 87.4 Bars — CF-1..CF-6, G6 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **CF-1 coarse refusal rate** | coarse level alone refuses ≥ 90% of the concepts the full level refuses (refusal-set overlap ≥ 0.90) |
+| **CF-2 coarse compute** | coarse-level compute < 10% of full-level compute per act (D ratio 1024/65536 = 1.5625% by construction; measured µs/act published) |
+| **CF-3 bit-exact reconstruction** | full hierarchy reconstructs bit-exactly: the fine level's digest == the flat 64K digest at every checkpoint (digest equality, 6/6) |
+| **CF-4 zero bytes** | 0 appended bytes, 0 new files, file set + sizes identical at all checkpoints; both levels RAM-only |
+| **CF-5 byte-identical checkpoints** | 6/6 checkpoints byte-identical (set + sizes) in BOTH the coarse and fine levels |
+| **CF-6 S1 never blocks S2** | when System 2 is invoked directly, the coarse level's state never gates or refuses the fine level's run (100% of direct fine invocations execute) |
+
+### 87.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 coarse refusal overlap ≥ 0.95 (probe-pinned 1.00; bar 0.90).
+P2 coarse compute ratio 0.010–0.020 (probe-pinned D ratio 0.015625; bar < 0.10).
+P3 bit-exact digest equality on all 6 checkpoints (probe-pinned 6/6).
+P4 0 bytes (probe-pinned).
+P5 byte-identical checkpoints 6/6 on both levels (probe-pinned).
+P6 direct-fine invocations 100% unblocked (probe-pinned, by construction).
+P7 latency published: µs/act coarse vs fine, no bar beyond CF-2.
+P8 wrong 0 on both levels (inherited law).
+
+### 87.6 Mutations (must flip)
+
+(a) **Coarse codebook corrupted** — coarse codebook atoms replaced with
+random ±1 (System 1's fast refusal is now noise): full-level refusals
+rise (proves coarse is load-bearing; the gate must not pass without a
+working coarse level).
+(b) **Fine level skipped** — collation runs coarse-only (no fine merge):
+collation fails (proves fine is needed for exactness; coarse alone is
+not sufficient).
+(c) **Hierarchy depth doubled (K = 2 → K = 4)** — two additional
+intermediate levels inserted between r1 and rK: compute scales
+sub-linearly (proves the hierarchy pays for itself; the flat 64K is
+the baseline cost).
+
+### 87.7 Will-not-measure
+
+Emission-path restructuring beyond the landed read+act (Task 4 / G7 —
+System 2 deliberation, backtracking, certificates-as-verifier is NOT this
+gate's delta); NCM-style bundles (Task 5 / G8); wall-clock speedup
+racing beyond the declared compute-ratio bar (the gate measures the
+hierarchy's correctness + economy, not an optimization goal); accepted-leaf
+consequence changes of any kind (the learn path writes landed bytes);
+scale beyond the §85.3 corpus (F1 / substrate-scale); real-world streams;
+comparative scores vs LLMs or humans (§3); the Rust runtime port (later,
+unnumbered); K > 2 in this gate (K = 2 only; depth scaling is mutation
+(c)'s territory).
+
+### 87.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-23 | **§87 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/cf_hierarchy.py`, artifact `results/cf_hierarchy.json`, ledger key `goal_gates.CF1` NAMED and verified ABSENT (`git ls-files` clean for cf_hierarchy*; no `CF1`/`cf_hierarchy` in `results/results.json`; no prior `## 87.` in this file). Population reuses §85.3 verbatim (60 concepts, parts A+B, phases 0-3, held 20, unseen 12, battery 25, N_STREAM 372) plus a coarse codebook at D_COARSE = 1024 over the same keys. Numbers pinned by the pre-draft probe (`.artifacts/diag_cf_probe.py`, landed helpers only, no runner existed): refusal overlap 1.00 (20/20 collation pairs emit on both levels, 0 false refusals, 12/12 unseen refused by both), cps_ok 6/6 on both levels, D ratio 1024/65536 = 0.015625, wrong 0 both levels, 454.8 s for both walks. Three declared drafting choices: **K = 2 in this gate** (depth scaling is mutation (c)'s territory; K > 2 is a later, unnumbered item); **r1 is a deterministic projection of rK** (leading D_COARSE coordinates of the same seed-derived atom — no second codebook, no extra bytes, no separate learning; the hierarchy is a VIEW, not a second store); **CF-6 by construction** (System 2 is always invocable directly; the coarse level is a gate on the ACT path, never on the INVOKE path). | board card G6 (LATER lane, depends on G5 LANDED 2026-10-23); GAP-10; §85/§86 pinning-probe precedent |
+
+### 87.9 Outcome (filled at landing)
+
+_(pending — no run yet)_
+
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)
 
