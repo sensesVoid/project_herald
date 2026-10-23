@@ -1,4 +1,4 @@
-# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-23, post-G4 land)
+# AGI_HANDOFF — read this first in a new session (written 2026-10-19; refreshed 2026-10-23, post-G5 land)
 
 Project: **an AGI that doesn't consume bytes to learn — shapes represent
 knowledge, and the decision-solution loop runs end to end.**
@@ -21,18 +21,23 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    G3 LANDED ✓, **G4 LANDED 2026-10-23 ✓ PASS — scan-time learning
    (AGI_PROPOSAL Task 1 / §89): 24/24 bars SL-1..SL-8, P1..P8 all
    HIT, mutations 9/9, 3 seeds, 57.7 s, wrong 0; ledger
-   `goal_gates.SL1`** — **NEXT: G5 (speculative dual-system learning,
-   AGI_PROPOSAL Task 2 / §86)**, its own pre-registration (GAP-10).
-   **§86 FROZEN 2026-10-23** — owner signed off AS DRAFTED ("Freeze as
-   drafted"); bars
-   SS-1..SS-7 (SS-7 = wrong-0 house-law addition, §89's SL-8 pattern),
-   runner `experiments/ss_tree.py` named + ABSENT, artifact
-   `results/ss_tree.json`, ledger `goal_gates.SS1` reserved; numbers
-   pinned by `.artifacts/diag_ss_probe.py` (landed helpers only;
-   pointer replay reproduces landed t 590/602/612 exactly; serial calls
-   726/731/739; tree 17 passes; crossing +1/+3/+4 rows; smoke 15 vs
-   646-659 calls ≈ 43×; S1/S2 ≈ 0.5%; mut-(a) t_end 382/430/325 < 500).
-   Full sequence: G4 ✓ → G5 → G6 → G7 → G8
+   `goal_gates.SL1`** — **G5 LANDED 2026-10-23 ✓ PASS, run 2 DUAL
+   RECORD — speculative dual-system learning (AGI_PROPOSAL Task 2 /
+   §86, outcome §86.9): 7/7 bars SS-1..SS-7 + mutations 3/3 flip on
+   every seed, 3 seeds, 4622.2 s; verify_tree 17/17/17 vs serial
+   claims 726/731/739 (≈ 43×), smoke 16 vs 646/660/659 claims,
+   t_max EXACT 590/602/612, crossing +3/+5/+6 rows (≤ 5%),
+   emissions 180/seed == serial at wrong 0; ledger
+   `goal_gates.SS1R` PASS=true; run-1 FAIL stands at
+   `goal_gates.SS1` (STUCK on the pre-draft probe's P6 pin legs —
+   undeclared hash key vs frozen §86.2.6's declared key; the
+   mechanism held the frozen chain on every seed; FAIL never
+   re-graded, §85.9-style); repairs R1-R5 + the probe-model defect
+   class disclosed in §86.9 + the runner docstring** — **NEXT: G6
+   (coarse-to-fine concept hierarchy, AGI_PROPOSAL Task 3 / §87)**,
+   its own pre-registration (GAP-10), deep architectural change,
+   depends on G5 (landed). Full sequence: G4 ✓ → G5 ✓ → G6 → G7 →
+   G8
    (benchmark demo: ARC-AGI + HLE). Owner approved the AGI_PROPOSAL
    2026-10-23; AGI_PROPOSAL.md now lives in specs/. Resolved decisions
    recorded in AGI_PROPOSAL.md (calibration: in-walk only; order: G4 first;
@@ -59,7 +64,7 @@ src/              clay.py (substrate), paths.py, recall_fresh.py
 experiments/      gate runners + diagnostics; decide_stage.py (wired)
 results/          results.json (ledger) + per-gate artifacts
 .artifacts/       regenerable working files (gitignored)
-.sqac/project.sqac  project memory, 244 entries
+.sqac/project.sqac  project memory, 247 entries
 ```
 
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
@@ -110,11 +115,19 @@ results/          results.json (ledger) + per-gate artifacts
      all seeds. Dual record preserved: §81 FAIL (`g2_beds.DOC1`)
      stands. Artifacts `experiments/doc1r_stream.py`,
      `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **G3 (§85) — LANDED 2026-10-22, run 2 ✓ PASS, dual record (see the status block at the top + §85.9).**G1/G2/G3/G4 are complete. **NEXT TASK (LATER lane): G5 (speculative
-     dual-system learning, §86)** — §86 FROZEN 2026-10-23 (owner
-     signed off AS DRAFTED; SS-1..SS-7 with SS-7 the declared
-     house-law wrong-0 bar; runner `experiments/ss_tree.py` +
-     ledger `goal_gates.SS1` named and ABSENT; pinned by
-     `.artifacts/diag_ss_probe.py`, GAP-10). Its own pre-registration.
+     dual-system learning, §86)** — §86 FROZEN 2026-10-23 and now
+     LANDED 2026-10-23, run 2 ✓ PASS, dual record (status block +
+     §86.9).**G1/G2/G3/G4/G5 are complete. **NEXT TASK (LATER lane):
+     G6 (coarse-to-fine concept hierarchy, §87; AGI_PROPOSAL Task
+     3)** — board card G6: replace the flat 64K vector with a
+     learned hierarchy of fixed-size resolutions r1 (coarse,
+     System 1, fast refusal) → rK (fine, System 2, exact answer);
+     collation becomes coarse-to-fine reconstruction; bars
+     CF-1..CF-6 (coarse refuses ≥ 90% of full-level refusals at
+     < 10% compute, bit-exact reconstruction, 0 bytes,
+     byte-identical). Deep architectural change; depends on G5
+     (LANDED). Its own pre-registration (GAP-10: bars frozen before
+     the runner exists; ledger key reserved in the pre-registration).
      The Rust production port is a separate, unnumbered later item (the
      retired "G4" label — §89.7). Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).
@@ -131,12 +144,14 @@ results/          results.json (ledger) + per-gate artifacts
    the profile.
 3. **LATER lane** (AGI_CHECKLIST ▸): general agency cards — G1 ✓ LANDED
    (§84 PASS), G2 ✓ COMPLETE (3/3 beds), G3 ✓ LANDED (§85 run 2 PASS,
-   dual record), G4 ✓ LANDED 2026-10-23 (§89 scan-time learning PASS)
-   — **G5 (speculative dual-system learning, §86) is the next card to
-   pre-register; the Rust production port (the retired "G4" label) is
-   a separate unnumbered later item, unchanged by the exit ruling** —
-   candidate B was not taken, so the port does not become top of NEXT
-   and the five suites are not re-scoped as an acceptance battery.
+   dual record), G4 ✓ LANDED 2026-10-23 (§89 scan-time learning PASS),
+   **G5 ✓ LANDED 2026-10-23 (§86 run 2 PASS, dual record — outcome
+   §86.9)** — **G6 (coarse-to-fine concept hierarchy, §87) is the next
+   card to pre-register; the Rust production port (the retired "G4"
+   label) is a separate unnumbered later item, unchanged by the exit
+   ruling** — candidate B was not taken, so the port does not become
+   top of NEXT and the five suites are not re-scoped as an acceptance
+   battery.
 
 Landed since the first handoff (context, not tasks): ZB1 · NTWD-1 ·
 LOOP-1 · LOOP-2 · FIXED-SIZE-1 (§70) FAILED AS MEASURED on FS-5

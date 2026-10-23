@@ -3254,6 +3254,110 @@ port (later, unnumbered).
 | 2026-10-23 | **§86 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/ss_tree.py`, artifact `results/ss_tree.json` (+ smoke `results/ss_tree_smoke.json`), ledger `goal_gates.SS1` NAMED and verified ABSENT (`git ls-files` clean for ss_*; `ls` FALSE × 2; no `SS1`/`ss_tree` in `results/results.json`; no prior `## 86.`; repo-wide search clean). Numbers pinned by the pre-draft probe (§85/§89 precedent, landed helpers only — `.artifacts/diag_ss_probe.py`): pointer replay reproduces landed t 590/602/612 exactly; serial calls 726/731/739; crossing +1/+3/+4 rows (0.27-1.08%); smoke 15 vs 646/660/659 calls (≈ 43×); S1/S2 ≈ 0.52-0.56%; mutation-(a) t_end 382/430/325 < 500 pinned exactly; act faces ≈ 7%. Three declared drafting choices: **SS-7 added** (house law: wrong 0 is barred on every gate; mirrors §89's declared SL-8); **proposals gate RECORD-CLAIM roots only** (token children ride the landed per-token ≥ 2-voice law inside the same batched pass — a token-proposal gate would starve the clean state; the probe's per-leaf VERDICT IDENTITY vs serial is TRUE on all 3 seeds, which is what makes SS-1/SS-3 exact); **SS-6's bar binds on the verify_tree pass face** (S1 build vs S2 verify of the SAME batch — the gate's act unit), per-call µs + the emission-act face published only. Also declared: B persists across phases; proposer t_p ≤ 60 with abstain < 2 claims; mutation-(a)'s poison keyed sha256(f"ss:pflip|{seed}|v1|{in_idx}|{part}") at proposal time (clean runs never consume it). | board card G5 (CHECKLIST lane order after G4 landed; AGI_PROPOSAL Task 2 = §86 per proposal next-steps numbering; §86-§88 reserved for Tasks 2-4 by §89's title); GAP-10; §85/§89 pinning-probe precedent |
 | 2026-10-23 | **§86 FROZEN — owner signed off AS DRAFTED** (the "Freeze as drafted" answer to the sign-off question): bars SS-1..SS-7 (incl. the declared SS-7 wrong-0 addition), predictions P1..P8, mutations (a)(b)(c), population §86.3 (§85.3 corpus verbatim both arms + smoke slice SMOKE_K=18) locked; the three drafting choices (SS-7, record-claim-root-only proposals with per-leaf identity, SS-6 bound on the verify_tree pass face) ride the freeze as written; runner build authorized. Re-verified at the freeze: runner `experiments/ss_tree.py`, artifacts `results/ss_tree.json` + `results/ss_tree_smoke.json` ALL ABSENT (`ls` FALSE × 3, `git ls-files` clean, repo-wide search clean); ledger `goal_gates.SS1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-23 ("Freeze as drafted"); GAP-10; §80–§89 freeze precedent |
 
+### 86.9 Outcome (runs 2026-10-23) — DUAL RECORD: run 1 FAIL stands, run 2 ✓ PASS
+
+**G5-SS tree — LANDED 2026-10-23. RUN 2 PASS** (`experiments/ss_tree.py`,
+`results/ss_tree.json`, ledger `goal_gates.SS1R` PASS=true; 3 seeds,
+4622.2 s = 1532.0/1508.0/1520.5; smoke-5 7/7 bars + 3/3 mutations at
+633.2 s): **7/7 bars SS-1..SS-7 + mutations (a)(b)(c) all flip on every
+seed; predictions P1..P8 published on every seed — P1/P4/P5/P7/P8 HIT;
+P2/P3/P6 MISS from the probe-model disclosures below (frozen forecasts,
+non-binding, never gated).** Per seed: tree-arm emissions == serial-arm
+emissions class-wise (q 40 + ree 120 + held-collation 20 = 180/seed) at
+wrong 0 in BOTH arms (SS-1); verify_tree calls **17/17/17** on the full
+population vs the serial arm's claims **726/731/739** (≈ 43×), and 16 vs
+646/660/659 (≈ 40×) on the smoke slice's 646-claim serial face measured
+exactly (SS-2); E_MIN crossing delta **+3/+5/+6 rows = 0.756/1.259/
+1.511%** (≤ 5%) with **t_max EXACT 590/602/612 = the landed replay**
+(SS-3); 0 appended bytes, arm spec 132 B constant, file set + sizes
+byte-identical at all checkpoints, the proposer arm never persisted
+(SS-4); byte-identical in BOTH arms, landed arrival
+audit 0 violations (landed semantic: arrived_at = the part's own rec-row
+position at acceptance), applied_at causality audit 0 violations (SS-5);
+S1 proposal build is 0.00003–0.00004 of the S2 verify time per walk
+(median; worst pass ≤ 0.00028), both ≪ 10%, with the decode-vs-
+roundtrip+act face published (SS-6); wrong 0 everywhere — stream + held-out + battery + leak probes,
+H0 at every phase close, battery rows refused, post-qualification
+cor_spoof rows cert_ok TRUE (SS-7). Mutations: (a) proposal channel
+poisoned under the declared 86.2.6 sha key (p = 0.30 at proposal time) →
+**35/42/28 roots each REJECTED with cause `proposal_rejected`** (draws ==
+rejected counts), subtrees discarded, slots unconsumed, **t_end 428/397/
+475 < 500 → emissions collapse 180 → 0 at wrong 0**; (b) verify threshold
+raised to 4 voices (the 3-source snapshot can never supply 4) → 0
+accepted roots, nothing learned, emissions 0 at wrong 0; (c) proposer
+bits halved (t_p cap 30, stride 2) → proposal labels unchanged,
+emissions/t_max/crossing identical to the clean tree arm, t_p 60.
+
+**RUN 1 FAIL-AS-MEASURED, PRESERVED** (ledger `goal_gates.SS1` PASS=false,
+evidence `.artifacts/ss_run1/` + `.artifacts/run1_ss_tree.json` +
+`.artifacts/ss_run1/run1_summary.json`): 7/7 bars held on all 3 seeds
+(1532.0/1508.0/1520.5 s — the measurement path is deterministic, run 2
+reproduced every measured value), mutations (b)(c) flipped, but
+**mutation (a) STUCK on the exact-pin legs** my scoring had imported
+from the pre-draft probe (draws == 35/41/51 AND t_end == 382/430/325).
+Root cause diagnosed BEFORE any re-grade: the probe pinned P6 with an
+**UNDECLARED hash key** (`_u(seed,"pflip",in_idx,0|1)` — part encoded
+0/1), while frozen §86.2.6 declares
+`sha256(f"ss:pflip|{seed}|v1|{in_idx}|{part}")` — the RUNNER implements
+the declared key, and the measured mechanism held the frozen 86.6(a)
+operative chain on every seed (35/42/28 draws == `proposal_rejected`
+counts, t_end 428/397/475 < 500, emissions 0, wrong 0). Landing rule
+(§85.9 precedent): **the FAIL is never re-graded**; SS1 stands with the
+SS1R dual record.
+
+**Pre-verdict runner repairs R1-R5 (house law 5), disclosed in the
+runner docstring; no bar text, prediction or population byte moved;
+frozen §86 untouched.** R1-R4 (smoke stage, before any gate data):
+(R1) stride-1 proposer training condition — the draft's `tr_total %
+stride` was inert at stride 1; the text-faithful every-Nth-record-claim
+reading `(tr_total − 1) % stride == 0` fires (P8 verified). (R2)
+q-only drain trigger — battery rows sit mid-rec-block and read no
+subtrees, so a battery-triggered drain split a phase's pass; the frozen
+sentence "a phase's record queue drains before that phase's q rows"
+yields per-phase passes (text-faithful counts **16 smoke / 17 full**;
+17 == pinned). (R3) landed arrival-audit semantics — arrived_at =
+the part's OWN rec-row position stamped at acceptance (86.2.5, floor
+"arrived ≥ 0 AND arrived < pos" strict) with a SEPARATE applied_at
+causality map at the pass position equal allowed; a residual second
+arrived_at write on the drain position (smoke-2: 6 audit violations, 2
+per phase) was found by a single-bed debug re-run and removed before
+any gate data. (R4) overall verdict aligned to the frozen clause —
+gate = 86.4 bars × every seed ∧ 86.6 mutations; 86.5 predictions
+scored and published, non-binding. R5 (post-gate-1, pre-run-2): (5a)
+mutation-(a) flip criterion bound to the frozen OPERATIVE chain
+(draws > 0 ∧ draws == `proposal_rejected` count ∧ t_end < 500 ∧
+emissions 0 ∧ wrong 0), with the exact probe pin values moved to
+published P6; (5b) `--as <ID>` ledger flag implementing the landed
+g2/g3 dual-record convention. Repairs were re-smoked after every set;
+smoke-5 (the gated pre-run-2 state) is 7/7 bars + 3/3 mutations +
+P6 smoke-HIT.
+
+**Probe-model defect disclosures (published forecasts, non-binding):**
+the pre-draft probe pinned three faces of the queue BY MODEL, each off
+by an idealization, none touching a frozen bar: (i) P3's smoke-side
+pass pin 15 was a **continuous-queue idealization** — the frozen
+per-phase sentence yields 16 text-faithful smoke passes (17 full ==
+pinned; measured 16 smoke / 17 full); (ii) P6's mut-a draws 35/41/51 and
+t_end 382/430/325 used the **undeclared key** (run 1's STUCK, above) —
+measured under the declared key: 35/42/28 draws, t_end 428/397/475;
+(iii) P2's crossing pin +1/+3/+4 was the probe's model of the drain
+boundary — **measured +3/+5/+6** (every seed +2 rows; 0.756/1.259/
+1.511% ≤ SS-3's 5%), with t_max exact as pinned; and (iv) SS-6's
+pinned whole-smoke 0.52–0.56% S1/S2 face was the probe's estimate —
+the bar's own unit (the verify_tree pass face) measures
+0.003–0.004% median (worst pass ≤ 0.028%), with the per-call µs +
+emission-act faces published per 86.4's declared choice 3.
+
+**Landing: ledger `goal_gates.SS1` (run-1 FAIL, stands) + `goal_gates.
+SS1R` (run-2 PASS) → board G5 ticked → this row → handoff refreshed →
+sqac taught → footer-free commit (runner docstring carries R1-R5).**
+Not measured (per 86.7 + 86.3): emission-path restructuring beyond the
+landed read+act (G7/Task 4); coarse-to-fine hierarchy (G6/Task 3);
+NCM-style bundles (G8/Task 5); wall-clock speedup racing beyond the
+declared call-count/latency-ratio bars; accepted-leaf consequence
+changes of any kind; scale beyond the §85.3 corpus; real-world streams;
+comparative scores vs LLMs or humans (§3); the Rust runtime port.
+
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)
 

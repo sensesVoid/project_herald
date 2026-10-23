@@ -1,0 +1,64 @@
+{
+ "gate": "G5-SS tree",
+ "run_id": "SS1",
+ "seeds": [
+  1
+ ],
+ "bars": {
+  "SS_1_emission_equivalence": true,
+  "SS_2_call_reduction": true,
+  "SS_3_qualification": true,
+  "SS_4_zero_bytes": true,
+  "SS_5_checkpoints_causality": true,
+  "SS_6_latency": true,
+  "SS_7_wrong0_house": true
+ },
+ "prediction_scoring": {
+  "P1": "HIT",
+  "P2": "HIT",
+  "P3": "MISS",
+  "P4": "HIT",
+  "P5": "HIT",
+  "P6": "HIT",
+  "P7": "HIT",
+  "P8": "HIT"
+ },
+ "mutation_scoring": {
+  "mutation_a": true,
+  "mutation_b": true,
+  "mutation_c": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "bars": {
+    "SS_1_emission_equivalence": true,
+    "SS_2_call_reduction": true,
+    "SS_3_qualification": true,
+    "SS_4_zero_bytes": true,
+    "SS_5_checkpoints_causality": true,
+    "SS_6_latency": true,
+    "SS_7_wrong0_house": true
+   },
+   "predictions": {
+    "P1": "HIT",
+    "P2": "HIT",
+    "P3": "MISS",
+    "P4": "HIT",
+    "P5": "HIT",
+    "P6": "HIT",
+    "P7": "HIT",
+    "P8": "HIT"
+   },
+   "mutations": {
+    "mutation_a": true,
+    "mutation_b": true,
+    "mutation_c": true
+   },
+   "elapsed_s": 630.9
+  }
+ ],
+ "PASS": true,
+ "spec": "AGI_DERIVATION.md section 86 (frozen before this runner existed, commit 7e7dae5)",
+ "elapsed_s": 633.2
+}

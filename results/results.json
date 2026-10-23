@@ -202962,6 +202962,74 @@
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
       }
+    },
+    "SS1": {
+      "gate": "G5-SS tree",
+      "bars": {
+        "SS_1_emission_equivalence": true,
+        "SS_2_call_reduction": true,
+        "SS_3_qualification": true,
+        "SS_4_zero_bytes": true,
+        "SS_5_checkpoints_causality": true,
+        "SS_6_latency": true,
+        "SS_7_wrong0_house": true
+      },
+      "prediction_scoring": {
+        "P1": "HIT",
+        "P2": "MISS",
+        "P3": "MISS",
+        "P4": "HIT",
+        "P5": "HIT",
+        "P6": "MISS",
+        "P7": "HIT",
+        "P8": "HIT"
+      },
+      "mutation_scoring": {
+        "mutation_a": false,
+        "mutation_b": true,
+        "mutation_c": true
+      },
+      "PASS": false,
+      "seed_elapsed": [
+        1539.0,
+        1571.9,
+        1572.6
+      ],
+      "note": "run 1 FAIL-as-measured: mutation-(a) gate legs imported the pre-draft probe pin values computed with an UNDECLARED hash key (draws 35/41/51, t_end 382/430/325); the measured mechanism held the frozen 86.6(a) operative chain on every seed (draws 35/42/28 all rejecting with cause proposal_rejected, t_end 428/397/475, emissions 0, wrong 0); superseded by SS1R -- see AGI_DERIVATION 86.9"
+    },
+    "SS1R": {
+      "gate": "G5-SS tree",
+      "bars": {
+        "SS_1_emission_equivalence": true,
+        "SS_2_call_reduction": true,
+        "SS_3_qualification": true,
+        "SS_4_zero_bytes": true,
+        "SS_5_checkpoints_causality": true,
+        "SS_6_latency": true,
+        "SS_7_wrong0_house": true
+      },
+      "prediction_scoring": {
+        "P1": "HIT",
+        "P2": "MISS",
+        "P3": "MISS",
+        "P4": "HIT",
+        "P5": "HIT",
+        "P6": "MISS",
+        "P7": "HIT",
+        "P8": "HIT"
+      },
+      "mutation_scoring": {
+        "mutation_a": true,
+        "mutation_b": true,
+        "mutation_c": true
+      },
+      "PASS": true,
+      "seed_elapsed": [
+        1532.0,
+        1508.0,
+        1520.5
+      ],
+      "note": "run 2 after gate-1 repairs: 86.6(a) flip criterion bound to the frozen operative chain (probe-key pin numbers moved to published P6); see AGI_DERIVATION 86.8"
     }
   },
   "headline_z_bar": 6.5,
