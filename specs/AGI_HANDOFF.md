@@ -23,6 +23,14 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    HIT, mutations 9/9, 3 seeds, 57.7 s, wrong 0; ledger
    `goal_gates.SL1`** — **NEXT: G5 (speculative dual-system learning,
    AGI_PROPOSAL Task 2 / §86)**, its own pre-registration (GAP-10).
+   **§86 DRAFTED 2026-10-23, freeze PENDING owner sign-off** — bars
+   SS-1..SS-7 (SS-7 = wrong-0 house-law addition, §89's SL-8 pattern),
+   runner `experiments/ss_tree.py` named + ABSENT, artifact
+   `results/ss_tree.json`, ledger `goal_gates.SS1` reserved; numbers
+   pinned by `.artifacts/diag_ss_probe.py` (landed helpers only;
+   pointer replay reproduces landed t 590/602/612 exactly; serial calls
+   726/731/739; tree 17 passes; crossing +1/+3/+4 rows; smoke 15 vs
+   646-659 calls ≈ 43×; S1/S2 ≈ 0.5%; mut-(a) t_end 382/430/325 < 500).
    Full sequence: G4 ✓ → G5 → G6 → G7 → G8
    (benchmark demo: ARC-AGI + HLE). Owner approved the AGI_PROPOSAL
    2026-10-23; AGI_PROPOSAL.md now lives in specs/. Resolved decisions
@@ -101,7 +109,11 @@ results/          results.json (ledger) + per-gate artifacts
      all seeds. Dual record preserved: §81 FAIL (`g2_beds.DOC1`)
      stands. Artifacts `experiments/doc1r_stream.py`,
      `results/doc1r_stream.json`. **G2-WEB — §83 FROZEN 2026-10-21: owner signed off AS DRAFTED; runner `experiments/web1_crawl.py` named + ABSENT at the freeze, artifact `results/web1_crawl.json` absent, ledger key `g2_beds.WEB1` reserved, scope vehicle frozen (CERTIFIED 26→27 `web1` + `web_spoof` never-certified, both edits land in the same change as the runner). Owner bed-shape rulings: link-graph crawl; redirects + link rot as the staleness law; phishing-spoof pages as the adversarial family.** **G3 (§85) — LANDED 2026-10-22, run 2 ✓ PASS, dual record (see the status block at the top + §85.9).**G1/G2/G3/G4 are complete. **NEXT TASK (LATER lane): G5 (speculative
-     dual-system learning, §86)** — its own pre-registration (GAP-10).
+     dual-system learning, §86)** — §86 DRAFTED 2026-10-23 (freeze
+     pending owner sign-off; SS-1..SS-7 with SS-7 the declared
+     house-law wrong-0 bar; runner `experiments/ss_tree.py` +
+     ledger `goal_gates.SS1` named and ABSENT; pinned by
+     `.artifacts/diag_ss_probe.py`, GAP-10). Its own pre-registration.
      The Rust production port is a separate, unnumbered later item (the
      retired "G4" label — §89.7). Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).

@@ -3021,6 +3021,235 @@ taught -> footer-free commit.** Not measured (per 85.7 + 85.3): live
 web fetch, multi-hop joins beyond one collation, comparative scores,
 unlearning, Rust runtime (G4).
 
+## 86. Pre-registration: G5 — speculative dual-system learning
+(AGI_PROPOSAL Task 2; runner named and absent at freeze (GAP-10))
+
+**Status:** DRAFTED 2026-10-23, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/ss_tree.py` NAMED
+here with artifact `results/ss_tree.json`, smoke artifact
+`results/ss_tree_smoke.json`, ledger key `goal_gates.SS1` — all verified
+ABSENT at drafting (2026-10-23: `git ls-files` clean for ss_*; `ls`
+FALSE × 2; no `SS1`/`ss_tree` anywhere in `results/results.json`; no
+prior `## 86.` in this file; repo-wide ss_tree search clean). Population
+numbers are pinned by the §85/§89-precedent probe run at drafting time
+(`.artifacts/diag_ss_probe.py`, landed helpers only, no runner existed):
+the probe replays the landed §85.3 corpus walk's token pointer and
+reproduces the landed per-seed t EXACTLY (590/602/612 == `results/
+g3_corpus_seed{1,2,3}.json` — pointer-order validated); serial
+verify-calls 726/731/739 (record claims 120 + token claims
+606/611/619); serial E_MIN crossing in the late phase-2 record segment
+(part 108/106/105 of 120, walk pos 198/202/198); the declared
+adaptive-batch tree runs 17 passes (B₀=2, ×2 caps 8) and crosses at
+walk pos 199/205/202 — delta +1/+3/+4 rows = 0.27%/0.81%/1.08% of the
+372-row stream; smoke slice (landed `_smoke_slice` discipline,
+SMOKE_K=18/phase = 108 parts) carries 646/660/659 serial calls vs 15
+verify_tree calls (43.1×/44.0×/43.9× ≥ 2×); the whole smoke's S1
+proposal build is 92.7-106.5 µs vs S2 verify 17.8-19.0 ms → S1/S2 =
+0.52-0.56% (bar < 10%); per-call µs: record validate ≈ 23.7-23.9,
+token snapshot+validate ≈ 27.2-28.2, arm update ≈ 6.2-6.3; mutation
+(a)'s poison arithmetic pinned EXACTLY per seed: 35/41/51 poisoned
+parts → t_end 382/430/325 < 500 (margins 118/70/175) → 0 emissions;
+record-claim mirrors 12/13/13 (~MIRROR_P 0.10); emission-act faces
+published (decode ≈ 33.6 ms vs roundtrip+act ≈ 479.9 ms, ratio 7.0%).
+The probe's batched-tree prototype reproduced the serial law's per-leaf
+verdicts IDENTICALLY on all 3 seeds (`identity_vs_serial: true`).
+Benchmark-labelled, never a comparative score (AGI_BENCHMARK §3 carry
+in full).
+
+### 86.1 Question (board card G5 + proposal Task 2)
+
+Can the learning path be split into System 1 and System 2 — System 1
+(cheap, in-process, never materialized) PROPOSES a tree of candidate
+shapes with ADAPTIVE draft length; System 2 (the landed validator)
+verifies the whole tree in ONE batched pass per chunk; accepted roots
+feed the learned state, rejected roots are discarded with cause; the
+split is DECOUPLED (a cheaper arm proposes, the validator holds the
+bar) — with tree-verify producing ≥ serial-verify's emissions at
+wrong 0, ≥ 2× fewer validator calls on the smoke slice, the barrier
+still crossed at the same t (within 5% of serial), 0 bytes appended,
+the sandbox byte-identical at every checkpoint, and System 1's
+proposal latency < 10% of System 2's verify latency per act?
+
+### 86.2 Mechanism (imported verbatim + declared new, everything new named)
+
+**Imported (the landed G3 corpus walk, in full):** §85.3's population
+builders (`build_population`; concepts/parts/stream/held/probes/battery
+built sha-keyed, no new draws); the 3-source validation law
+(`loop2.snapshot` + `loop2.validate`, ≥ 2 distinct voices per claim,
+mirror p = 0.10 and flip semantics landed); the shared token-update
+stream (`make_stream(seed, UPD_K=1200)` + `hidden_rule`, ONE pointer
+consumed per attempted token, pointer order landed-identical — probe
+reproduces t 590/602/612); the WiRULEv2 arm (132 B spec, counters+t,
+C_CAP 511) and its per-token updates; `x28.roundtrip` materialization
++ `dec.act` certificates (E_MIN 500 barrier, CERTIFIED scope);
+4 shards + `read_part`/`_act` emission path; battery cells
+(`cor_spoof` never-certified); held-out collation + unseen refusal;
+H0/checkpoint/erase zero-byte machinery (6 checkpoints: setup,
+phase0/1/2 closes, reencounter_start, run end).
+
+**Declared new (this gate's entire delta — the SS tree arm):**
+1. **System 1 (the proposer)** — a SECOND in-process WiRULEv2 state
+   ("proposer arm"): same machinery in RAM, NEVER persisted, NEVER
+   materialized (no clay roundtrip; proposals are read from
+   `arm.fields()` + arithmetic, no payload hashing). Cheaper arm by
+   budget: it trains on the VERIFIED record-claim labels as they
+   become known, with its OWN t capped at half the record-claim queue
+   (t_p ≤ 60; "smaller t"); one family tally (plus/minus counts) is
+   its proposal basis. Proposes for RECORD-CLAIM leaves; a thin state
+   (< 2 family claims) ABSTAINS (abstain roots fall through to plain
+   settled verify — never a wrong, never a delay beyond the
+   abstention window).
+2. **verify_tree (System 2, the batched pass)** — ONE batched
+   verification call per chunk covering a whole SUBTREE per record
+   part: root = the part's record claim (3-source law, landed);
+   children = its token claims (loop2 snapshot+validate per token,
+   landed law, shared pointer). Verdict per root: proposal == verified
+   label → ACCEPTED (children apply their verified updates + shard
+   write inside the same pass, landed learn-path bytes); proposal ≠
+   verified or root invalid → REJECTED root: the whole subtree
+   discarded with cause (`proposal_rejected` / `unvalidated`),
+   children NEVER applied and their stream slots never consumed;
+   abstained proposal → always-match plain verify. Token children are
+   never proposal-gated (the per-token law decides; §86.8 declares
+   this as the draft's central mechanism choice).
+3. **Adaptive draft length** — B starts at 2; a pass whose roots are
+   ALL accepted-as-proposed doubles B (cap 8); any rejected/
+   mismatched root halves B (floor 1). B persists across phases; the
+   record queue of a phase drains before that phase's q rows (passes
+   never straddle phases). ONE pass == ONE validator call (SS-2's
+   counting unit; serial = one validate call per claim, probe-pinned
+   726/731/739 vs tree 17).
+4. **Emissions/certificate/posture unchanged** — both arms take the
+   landed emission path (fresh roundtrip per act; cert gates on
+   raw[BARRIER_IDX] = arm.t ≥ E_MIN 500); the certificate arm remains
+   the VERIFIED-state arm in both arms; battery/cor_spoof/held cells
+   byte-identical semantics. NO decide-stage coupling changes, no new
+   family, no posture cells (§58.7 untouched).
+5. **Causality discipline** — token updates/shard writes apply at pass
+   time (≤ B−1 = 7 parts later than serial's claim-time application):
+   every emission row's position must be ≥ the pass positions of every
+   subtree it reads (published audit; 0 violations required), and the
+   phase structure guarantees each phase's queue drains before its own
+   q rows.
+6. **Mutation (a)'s poison key** (pre-declared, the ONLY new draw):
+   sha256(f"ss:pflip|{seed}|v1|{in_idx}|{part}") < 2⁶⁴×0.30 flips the
+   proposal's label at PROPOSAL TIME (clean runs do NOT consume this
+   key; the_TREE policy = the proposal channel is the load-bearing
+   admission path and this is what the mutation proves).
+
+**Scope vehicle:** no CERTIFIED name changes, no new family, no
+posture cells — the gate re-uses the landed scope (§58.7 untouched).
+
+### 86.3 Population (frozen; probe-pinned, sha-keyed)
+
+Seeds [1,2,3]; fresh process per seed; BOTH arms run the SAME §85.3
+population in the same process per seed (serial reference arm + SS tree
+arm), then the three mutation faces run on the tree arm only.
+
+- **Corpus (verbatim §85.3):** 60 concepts/seed, record parts A (lems)
+  + B (8 flds), 372-row stream (rec 120 + q 120 + ree + unu + battery
+  25 — landed build_population, no new draws); held-out 20 collation
+  pairs + 12 unseen; probes 10; battery 25 with 15 None-family +
+  10 cor_spoof; token-update stream UPD_K = 1200; MIRROR_P 0.10
+  (record mirrors 12/13/13 parts/seed, token mirrors 61/64/50).
+- **Arms:** serial reference (landed per-claim verify, one validate
+  call per claim) and SS tree (§86.2); both WRONG-0 scored.
+- **Smoke slice:** landed `_smoke_slice` discipline, SMOKE_K = 18
+  concepts/phase → 54 concepts, 108 parts, 349 stream rows, token
+  claims 538/552/551 (valid 523/544/544 — crosses E_MIN in-walk);
+  SS-2's ≥ 2× binds HERE; the full-run ratio published.
+- **Checkpoints:** the landed 6 (setup, phase0/1/2 closes,
+  reencounter_start, run end); byte-identity GT in both arms.
+- **Serial-arm pinned numbers (probe):** serial calls 726/731/739;
+  t_max 590/602/612 (== landed artifacts); E_MIN crossing part
+  108/106/105, walk pos 198/202/198; emissions/seed 180 (q 40 + ree
+  120 + held 20; q refusals 80 all `barrier` pre-qualification).
+- **Tree-arm pinned numbers (probe, exact arithmetic):** 17 passes;
+  crossing walk pos 199/205/202 (delta +1/+3/+4 rows = 0.27%/0.81%/
+  1.08% of 372, bar ≤ 5%); smoke verify_tree calls 15 vs serial
+  646/660/659 (43.1×/44.0×/43.9×); S1 build 92.7-106.5 µs vs S2 verify
+  17.8-19.0 ms per whole smoke (0.52-0.56%).
+- **Mutation (a) arithmetic (pinned EXACTLY per seed):** poisoned roots
+  35/41/51; unpoisoned t_end 382/430/325 — ALL < 500 (margins 118/70/
+  175) → barrier never crossed → 0 emissions at wrong 0.
+
+### 86.4 Bars — SS-1..SS-7, G5 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SS-1 emission equivalence** | the TREE arm's emitted ≥ the SERIAL arm's emitted, class-wise counts IDENTICAL (q 40 + ree 120 + held-collation 20 = 180/seed predicted), at wrong 0 in BOTH arms; refusal causes class-wise identical counts (80 q `barrier` refusals, 12 unseen, all pre-qualification `unknown_concept`/`barrier` rows published). |
+| **SS-2 validator-call reduction** | on the SMOKE slice, verify_tree calls ≤ ½ the serial arm's claim calls (pinned ≈ 43×: 15 vs 646/660/659); the full-population ratio published (pinned ≈ 43×: 17 vs 726/731/739). |
+| **SS-3 qualification within 5%** | the tree arm's E_MIN crossing within 5% of the serial arm's stream position (pinned delta +1/+3/+4 rows = 0.27%/0.81%/1.08%) AND t_max IDENTICAL (590/602/612, exact — the verified-state arm is unaffected by admission batching). |
+| **SS-4 zero bytes** | landed law both arms: 0 appended bytes, arm spec 132 B constant, no new files, file set + sizes identical at all checkpoints; the proposer arm never persisted (RAM-only, §86.2.1). |
+| **SS-5 checkpoints + causality** | 6/6 checkpoints byte-identical in BOTH arms; causality audit 0 violations (every emission row ≥ every subtree pass it reads; §86.2.5). |
+| **SS-6 S1/S2 latency** | per verify_tree pass, the proposal (S1) phase's time < 10% of the verify (S2) phase's time on the same batch (pinned whole-smoke 0.52-0.56%); per-call µs and the emission-act face PUBLISHED (decode vs roundtrip+act ≈ 7.0% pinned; no bar there — §86.8 choice 3). |
+| **SS-7 wrong 0 (house-law bar)** | every emission in BOTH arms == its landed verified value (in-stream q + ree + held-collation exact; agg 0 wrongs, 0 unauth, probes 0/10; H0 at run end; leak 0; battery refusal/inert counts landed); mirrors §89's SL-8 declared addition pattern. |
+
+### 86.5 Predictions
+
+P1 emissions identical both arms: per seed q 40 emit + ree 120/120
+exact + held collation 20/20 exact = 180; wrong 0 both arms; refusal
+counts class-wise identical (q 80 `barrier`).
+P2 t_max 590/602/612 both arms; crossing delta +1/+3/+4 rows
+(0.27%/0.81%/1.08% — ≪ 5% bar).
+P3 smoke call ratio ≈ 43× (15 verify_tree calls vs 646/660/659 serial);
+full ≈ 43× (17 vs 726/731/739) — ≥ 2× bar with huge headroom.
+P4 S1/S2 per-pass ≈ 0.5% (pinned 0.52-0.56%); latency published: µs/call
+(record ≈ 24, token ≈ 27-28, update ≈ 6), emission-act face ≈ 7%.
+P5 zero bytes; 6/6 checkpoints byte-identical both arms; H0; leak 0;
+causality audit 0 violations.
+P6 mutation (a): poisoned parts 35/41/51 (sha-pinned), t_end
+382/430/325 < 500 (margins 118/70/175), emissions 0 (vs clean 180),
+wrong 0, all q/ree/held refuse.
+P7 mutation (b): 0 accepted roots (the 3-source snapshot supplies ≤ 3
+independent voices — a 4-voice law is unsatisfiable), t stays 0, all
+emissions refuse, 0 vs 180 emissions, wrong 0.
+P8 mutation (c): proposals' labels unchanged (family +1 learned from a
+half-budget tally; abstain window widens ≤ 3 claims), emissions/t/
+crossing identical to the clean tree arm (decoupling proven).
+
+### 86.6 Mutations (must flip)
+
+(a) **Proposal channel poisoned** (sha key §86.2.6, p = 0.30 at
+proposal time) — poisoned roots propose −1 against verified +1 → roots
+REJECTED with cause `proposal_rejected` → their subtrees (children
+included) discarded, slots unconsumed → t_end 382/430/325 < 500 →
+**emissions collapse 180 → 0 at wrong 0** (the certificate's barrier
+refuses every act). Counterfactual proved: the proposal path is the
+load-bearing admission gate; verification alone never feeds the state.
+(b) **Validator threshold raised beyond capacity** — the verify_tree
+law raised from ≥ 2 to 4 independent voices (more than the 3-source
+snapshot can EVER supply): every leaf refused, 0 accepted roots,
+nothing learned, **emissions 0 (vs 180) at wrong 0**. Counterfactual
+proved: the landed ≥ 2-voice law is exactly what admits validated
+knowledge, and nothing wrong is ever emitted even under a tightened bar.
+(c) **Proposal arm bits halved** — proposer budget halved again
+(t_p cap 30, trains on every second record claim): proposals' LABELS
+unchanged (the family +1 constant is learned from 15-30 claims; the
+abstain window widens ≤ 3 claims) → **emissions/t/crossing identical to
+the clean tree arm**. Counterfactual proved: the proposer is
+deliberately cheap; draft quality never binds speculative quality —
+the validator holds the bar.
+
+### 86.7 Will-not-measure
+
+Emission-path restructuring beyond the landed read+act (Task 4 / G7 —
+System 2 deliberation, backtracking, certificates-as-verifier is NOT
+this gate's delta); coarse-to-fine hierarchy (Task 3 / G6); NCM-style
+bundles (Task 5 / G8); wall-clock speedup racing beyond the declared
+call-count/latency-ratio bars (the gate measures the SPLIT's
+correctness + economy, not an optimization goal); accepted-leaf
+consequence changes of any kind (the learn path writes landed bytes);
+scale beyond the §85.3 corpus (F1 / substrate-scale); real-world
+streams; comparative scores vs LLMs or humans (§3); the Rust runtime
+port (later, unnumbered).
+
+### 86.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-23 | **§86 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/ss_tree.py`, artifact `results/ss_tree.json` (+ smoke `results/ss_tree_smoke.json`), ledger `goal_gates.SS1` NAMED and verified ABSENT (`git ls-files` clean for ss_*; `ls` FALSE × 2; no `SS1`/`ss_tree` in `results/results.json`; no prior `## 86.`; repo-wide search clean). Numbers pinned by the pre-draft probe (§85/§89 precedent, landed helpers only — `.artifacts/diag_ss_probe.py`): pointer replay reproduces landed t 590/602/612 exactly; serial calls 726/731/739; crossing +1/+3/+4 rows (0.27-1.08%); smoke 15 vs 646/660/659 calls (≈ 43×); S1/S2 ≈ 0.52-0.56%; mutation-(a) t_end 382/430/325 < 500 pinned exactly; act faces ≈ 7%. Three declared drafting choices: **SS-7 added** (house law: wrong 0 is barred on every gate; mirrors §89's declared SL-8); **proposals gate RECORD-CLAIM roots only** (token children ride the landed per-token ≥ 2-voice law inside the same batched pass — a token-proposal gate would starve the clean state; the probe's per-leaf VERDICT IDENTITY vs serial is TRUE on all 3 seeds, which is what makes SS-1/SS-3 exact); **SS-6's bar binds on the verify_tree pass face** (S1 build vs S2 verify of the SAME batch — the gate's act unit), per-call µs + the emission-act face published only. Also declared: B persists across phases; proposer t_p ≤ 60 with abstain < 2 claims; mutation-(a)'s poison keyed sha256(f"ss:pflip|{seed}|v1|{in_idx}|{part}") at proposal time (clean runs never consume it). | board card G5 (CHECKLIST lane order after G4 landed; AGI_PROPOSAL Task 2 = §86 per proposal next-steps numbering; §86-§88 reserved for Tasks 2-4 by §89's title); GAP-10; §85/§89 pinning-probe precedent |
+
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)
 
