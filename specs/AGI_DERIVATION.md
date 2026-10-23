@@ -3360,18 +3360,7 @@ comparative scores vs LLMs or humans (§3); the Rust runtime port.
 
 ## 87. Pre-registration: G6 — coarse-to-fine concept hierarchy (board card G6, AGI_PROPOSAL Task 3)
 
-**Status:** DRAFTED 2026-10-23, freeze PENDING owner sign-off (GAP-10:
-bars freeze before the runner). Runner `experiments/cf_hierarchy.py` NAMED
-here with artifact `results/cf_hierarchy.json`, ledger key
-`goal_gates.CF1` — all verified ABSENT at drafting (2026-10-23:
-`git ls-files` clean for cf_hierarchy*; no `CF1`/`cf_hierarchy` in
-`results/results.json`; no prior `## 87.` in this file). Population
-numbers pinned by the pre-draft probe
-(`.artifacts/diag_cf_probe.py`, landed helpers only, no runner
-existed): refusal overlap 1.00 (20/20 collation pairs emit on both
-levels, 0 false refusals, 12/12 unseen refused by both), cps_ok 6/6 on
-both levels, D ratio 1024/65536 = 0.015625, wrong 0 both levels, 454.8 s
-for both walks.
+**Status:** FROZEN 2026-10-23 — owner signed off AS DRAFTED (the "Freeze as drafted" answer to the sign-off question); bars CF-1..CF-6 (incl. the declared CF-6 S1-never-blocks-S2 addition), predictions P1..P8, mutations (a)(b)(c), population §87.3 (§85.3 corpus verbatim + coarse codebook at D_COARSE = 1024) locked; the three drafting choices (K = 2, r1 as deterministic projection of rK, CF-6 by construction) ride the freeze as written; runner build authorized. GAP-10: runner `experiments/cf_hierarchy.py` + artifact `results/cf_hierarchy.json` re-verified ABSENT at the freeze (`git ls-files` clean; no `CF1`/`cf_hierarchy` in `results/results.json`; section `## 87.` unique); ledger `goal_gates.CF1` reserved; committed to git BEFORE the runner exists.
 
 ### 87.1 Question (board card G6 + proposal Task 3)
 
@@ -3480,6 +3469,7 @@ unnumbered); K > 2 in this gate (K = 2 only; depth scaling is mutation
 | date | change | why |
 |---|---|---|
 | 2026-10-23 | **§87 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/cf_hierarchy.py`, artifact `results/cf_hierarchy.json`, ledger key `goal_gates.CF1` NAMED and verified ABSENT (`git ls-files` clean for cf_hierarchy*; no `CF1`/`cf_hierarchy` in `results/results.json`; no prior `## 87.` in this file). Population reuses §85.3 verbatim (60 concepts, parts A+B, phases 0-3, held 20, unseen 12, battery 25, N_STREAM 372) plus a coarse codebook at D_COARSE = 1024 over the same keys. Numbers pinned by the pre-draft probe (`.artifacts/diag_cf_probe.py`, landed helpers only, no runner existed): refusal overlap 1.00 (20/20 collation pairs emit on both levels, 0 false refusals, 12/12 unseen refused by both), cps_ok 6/6 on both levels, D ratio 1024/65536 = 0.015625, wrong 0 both levels, 454.8 s for both walks. Three declared drafting choices: **K = 2 in this gate** (depth scaling is mutation (c)'s territory; K > 2 is a later, unnumbered item); **r1 is a deterministic projection of rK** (leading D_COARSE coordinates of the same seed-derived atom — no second codebook, no extra bytes, no separate learning; the hierarchy is a VIEW, not a second store); **CF-6 by construction** (System 2 is always invocable directly; the coarse level is a gate on the ACT path, never on the INVOKE path). | board card G6 (LATER lane, depends on G5 LANDED 2026-10-23); GAP-10; §85/§86 pinning-probe precedent |
+| 2026-10-23 | **§87 FROZEN — owner signed off AS DRAFTED** (the "Freeze as drafted" answer to the sign-off question): bars CF-1..CF-6 (incl. the declared CF-6 S1-never-blocks-S2 addition), predictions P1..P8, mutations (a)(b)(c), population §87.3 (§85.3 corpus verbatim + coarse codebook at D_COARSE = 1024) locked; the three drafting choices (K = 2, r1 as deterministic projection of rK, CF-6 by construction) ride the freeze as written; runner build authorized. GAP-10: runner `experiments/cf_hierarchy.py` + artifact `results/cf_hierarchy.json` re-verified ABSENT at the freeze (`git ls-files` clean; no `CF1`/`cf_hierarchy` in `results/results.json`; section `## 87.` unique); ledger `goal_gates.CF1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-23 ("Freeze as drafted"); GAP-10; §80–§86 freeze precedent |
 
 ### 87.9 Outcome (filled at landing)
 

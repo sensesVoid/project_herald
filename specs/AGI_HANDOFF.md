@@ -35,8 +35,16 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    re-graded, §85.9-style); repairs R1-R5 + the probe-model defect
    class disclosed in §86.9 + the runner docstring** — **NEXT: G6
    (coarse-to-fine concept hierarchy, AGI_PROPOSAL Task 3 / §87)**,
-   its own pre-registration (GAP-10), deep architectural change,
-   depends on G5 (landed). Full sequence: G4 ✓ → G5 ✓ → G6 → G7 →
+   **§87 FROZEN 2026-10-23** — owner signed off AS DRAFTED; bars
+   CF-1..CF-6 (coarse refuses >= 90% of full-level refusals at < 10%
+   compute, bit-exact, 0 bytes, byte-identical, S1 never blocks S2);
+   runner `experiments/cf_hierarchy.py` build AUTHORIZED, artifact
+   `results/cf_hierarchy.json`, ledger `goal_gates.CF1` reserved
+   (GAP-10: runner verified ABSENT at the freeze; population reuses
+   §85.3 verbatim + coarse codebook at D_COARSE = 1024; probe-pinned
+   refusal overlap 1.00, cps_ok 6/6 both levels, D ratio 0.015625,
+   wrong 0 both, 454.8 s both walks). Deep architectural change;
+   depends on G5 (LANDED). Full sequence: G4 ✓ → G5 ✓ → G6 → G7 →
    G8
    (benchmark demo: ARC-AGI + HLE). Owner approved the AGI_PROPOSAL
    2026-10-23; AGI_PROPOSAL.md now lives in specs/. Resolved decisions
@@ -128,7 +136,7 @@ results/          results.json (ledger) + per-gate artifacts
      byte-identical). Deep architectural change; depends on G5
      (LANDED). Its own pre-registration (GAP-10: bars frozen before
      the runner exists; ledger key reserved in the pre-registration) —
-     §87 DRAFTED 2026-10-23, freeze PENDING owner sign-off.
+     §87 FROZEN 2026-10-23, runner build authorized.
      The Rust production port is a separate, unnumbered later item (the
      retired "G4" label — §89.7). Benchmark-labelled throughout, never a
      comparative score (§3 honesty rules).
@@ -147,9 +155,8 @@ results/          results.json (ledger) + per-gate artifacts
    (§84 PASS), G2 ✓ COMPLETE (3/3 beds), G3 ✓ LANDED (§85 run 2 PASS,
    dual record), G4 ✓ LANDED 2026-10-23 (§89 scan-time learning PASS),
    **G5 ✓ LANDED 2026-10-23 (§86 run 2 PASS, dual record — outcome
-   §86.9)**, **G6 DRAFTED 2026-10-23 (§87 pre-registration, freeze
-   PENDING owner sign-off)** — coarse-to-fine concept hierarchy
-   (AGI_PROPOSAL Task 3): bars CF-1..CF-6 (coarse refuses >= 90% of
+   §86.9)**, **G6 FROZEN 2026-10-23 (§87, runner build authorized)**
+   — coarse-to-fine concept hierarchy (AGI_PROPOSAL Task 3): bars CF-1..CF-6 (coarse refuses >= 90% of
    full-level refusals at < 10% compute, bit-exact reconstruction, 0
    bytes, byte-identical, S1 never blocks S2); runner
    `experiments/cf_hierarchy.py` named + verified ABSENT, artifact
