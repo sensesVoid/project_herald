@@ -4620,3 +4620,77 @@ embodiment (F6) are separate gates.
 - F4G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/f4g1_selfmod.json`; ledger `goal_gates.F4G1` PASS=true. Research-grade (AGI_PROPOSAL F4).
+## 100. Pre-registration: F5G-1 - physical grounding (AGI_PROPOSAL F5)
+(board card F3G-1..F6G-1, AGI_PROPOSAL F5; bars F5G-1..F5G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/f5g1_world.py` NAMED here
+with artifact `results/f5g1_world.json`, ledger key `goal_gates.F5G1` - all
+verified ABSENT at drafting (git ls-files clean for f5g1_world*; no F5G1 in
+results/results.json; no prior `## 100.` in this file). World model / physical
+grounding: concepts grounded in physics (causal reasoning). Add a causal world
+model as a shape-family. Research-grade. Builds on G7, MATH-1, F2G-1.
+Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 100.1 Question (board card F5 + proposal F5)
+
+Can Herald ground concepts in physical causality - encode and reason about
+physical causal chains (e.g., force -> acceleration -> motion) - at wrong 0,
+with validated grounded shapes, at 0 bytes appended, posture preserved?
+
+### 100.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; MATH-1 (validation); F2G-1
+(novel concept invention); the decide stage.
+
+**Declared new (this gate's delta):**
+1. **Causal world model** - physical concepts as shapes with causal roles
+   (force, mass, acceleration, velocity, position).
+2. **Causal reasoning** - reason about causal chains (if F increases, a
+   increases, v changes).
+3. **Grounding** - concepts grounded in simulation (validated against a
+   physical simulator).
+4. **Validation** - grounded shapes validated (re-decode + recompute).
+
+### 100.3 Population (physical simulation scenarios, no new substrate)
+
+No new substrate: F5G-1 uses simulated physical scenarios (force, mass, motion).
+In-walk (owner ruling).
+
+### 100.4 Bars - F5G-1..F5G-4, F5G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **F5G-1 grounding** | physical concepts grounded in simulation (causal reasoning) at wrong 0. |
+| **F5G-2 causal reasoning** | causal chains reasoned about correctly (>= 90% accuracy). |
+| **F5G-3 validation** | grounded concepts validated (re-decode + recompute) at 100%. |
+| **F5G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 100.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 grounding accuracy >= 90%.
+P2 causal reasoning accuracy >= 90%.
+P3 validation pass rate 100%.
+P4 0 bytes appended (inherited law).
+
+### 100.6 Mutations (must flip)
+
+(a) Grounding disabled -> concepts ungrounded (proves grounding is load-bearing).
+(b) Causal reasoning disabled -> causal chains wrong (proves reasoning is load-bearing).
+(c) Posture bent -> grounded concepts emitted on truly unknown items (proves posture preservation).
+
+### 100.7 Will-not-measure
+
+Real physical environments (simulation only); comparative scores vs LLMs or
+humans; latency bars beyond published; Rust runtime port; embodiment (F6) is
+a separate gate.
+
+### 100.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 100 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/f5g1_world.py`, artifact `results/f5g1_world.json`, ledger key `goal_gates.F5G1` NAMED and verified ABSENT. Bars F5G-1..F5G-4 + predictions P1..P4 + mutations (a)-(c) + population (physical simulation scenarios, no new substrate) locked at drafting. | board card F3G-1..F6G-1 (LATER lane, AGI_PROPOSAL F5); GAP-10; all landed gates precedent; owner ruling: calibration uses in-walk data only. |
+
+### 100.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
