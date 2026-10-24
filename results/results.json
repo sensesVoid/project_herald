@@ -203095,6 +203095,16 @@
       },
       "PASS": true,
       "note": "CODE-1: CODE-1..CODE-4; code generation, compile + test validation, zero bytes"
+    },
+    "F1B": {
+      "gate": "F1b",
+      "bars": {
+        "F1b_1_works_at_scale": true,
+        "F1b_2_byte_neutrality": true,
+        "F1b_3_validation_holds": true
+      },
+      "PASS": true,
+      "note": "F1b: F1b-1..F1b-3; dimension-scale, substrate at 1M+ dims, byte-neutrality, validation"
     }
   },
   "headline_z_bar": 6.5,

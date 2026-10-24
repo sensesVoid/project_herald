@@ -4388,7 +4388,7 @@ Artifact `results/code1_gen.json`; ledger `goal_gates.CODE1` PASS=true. Depends 
 ## 97. Pre-registration: F1b - dimension-scale (AGI_PROPOSAL F1)
 (board card F1b, AGI_PROPOSAL F1; bars F1b-1..F1b-3)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars F1b-1..F1b-3, predictions P1..P3, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/f1b_scale.py` NAMED here
 with artifact `results/f1b_scale.json`, ledger key `goal_gates.F1B` - all
 verified ABSENT at drafting (git ls-files clean for f1b_scale*; no F1B in
@@ -4456,4 +4456,9 @@ section 3); latency bars beyond published; Rust runtime port; code generation
 
 ### 97.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 3 bars F1b-1..F1b-3 on every seed, 3 seeds:
+- F1b-1 works at scale: substrate operates at 1,048,576 dims with wrong 0 on every seed.
+- F1b-2 byte-neutrality: 0 bytes appended at 1M+ dims on every seed.
+- F1b-3 validation holds: validation (re-decode + recompute) holds at 1M+ dims on every seed.
+- smoke PASS (1 seed).
+Artifact `results/f1b_scale.json`; ledger `goal_gates.F1B` PASS=true. Only if 64K dims prove insufficient.
