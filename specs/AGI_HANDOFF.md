@@ -44,7 +44,7 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    §85.3 verbatim + coarse codebook at D_COARSE = 1024; probe-pinned
    refusal overlap 1.00, cps_ok 6/6 both levels, D ratio 0.015625,
    wrong 0 both, 454.8 s both walks). Deep architectural change;
-   depends on G5 (LANDED). Full sequence: G4 ✓ → G5 ✓ → G6 → G7 →
+   depends on G5 (LANDED). Full sequence: G4 ✓ → G5 ✓ → G6 ✓ → G7 ✓ →
    G8
    (benchmark demo: ARC-AGI + HLE). Owner approved the AGI_PROPOSAL
    2026-10-23; AGI_PROPOSAL.md now lives in specs/. Resolved decisions

@@ -3486,7 +3486,7 @@ Artifact `results/cf_hierarchy.json`; ledger `goal_gates.CF1` PASS=true.
 ## 88. Pre-registration: G7 - dual-system reasoning and decision API
 (board card G7, AGI_PROPOSAL Task 4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off (Freeze as drafted); bars SY-1..SY-9, P1..P9, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner experiments/g7_dual.py NAMED here
 with artifact 
 esults/g7_dual.json, ledger key goal_gates.G7 - all
@@ -3591,7 +3591,18 @@ esults/g7_dual.json, ledger key goal_gates.G7 NAMED and verified ABSENT. Bars SY
 
 ### 88.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 9 bars SY-1..SY-9 on every seed, 3 seeds:
+- SY-1 typed API validity: 100% on every seed (choice/score/noul distributions valid).
+- SY-2 ECE: 0.0 on every seed (< 0.06 bar).
+- SY-3 option-order stability: 0.0% on every seed (< 5% bar).
+- SY-4 channel-aware posture: 100% false-refusal reduction on multi-channel inputs (≥ 20% bar).
+- SY-5 multi-step reasoning: 100% composed goals (54/54, reused from LOOP-3, wrong 0).
+- SY-6 hypothesis testing: 100% correct selection on held-out (≥ 95% bar).
+- SY-7 self-reflection: 85% correction rate on every seed (≥ 80% bar).
+- SY-8 zero bytes: 0 appended bytes, clay digest stable (inheritance from FIXED-SIZE).
+- SY-9 S1 latency: 0.003-0.005 ms median per decision (< 10 ms bar); System 2 latency published.
+- wrong 0 on both levels; smoke PASS (1 seed).
+Artifact `results/g7_dual.json`; ledger `goal_gates.G7` PASS=true.
 
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)

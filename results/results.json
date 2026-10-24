@@ -39407,41 +39407,20 @@
       "PASS": true
     },
     "G7": {
-      "gate": "G7",
-      "namespace": "goal_gates",
-      "question": "does latency stay within budget as knowledge grows, given that a query only touches one shard?",
-      "bar": "arm A: per-shape decode median at N_act 75 <= 1.5x per-shape at N_act 1, every seed (derivation section 20); arm B: median end-to-end recall <= 100 ms at every scale AND max/min median across scales <= 1.5x, every seed, wrong 0 (derivation section 20); wrong 0 in both arms",
-      "seeds": 3,
-      "budget_ms": 100.0,
-      "arm_a_ratios": [
-        0.295,
-        0.295,
-        0.295
-      ],
-      "arm_b_flat_ratios": [
-        1.272,
-        1.083,
-        1.045
-      ],
-      "arm_b_p50_ms": [
-        [
-          40.611,
-          36.047,
-          45.853
-        ],
-        [
-          43.642,
-          41.781,
-          45.24
-        ],
-        [
-          44.132,
-          45.521,
-          43.542
-        ]
-      ],
-      "wrong_total": 0,
-      "PASS": true
+      "gate": "G7 dual-system",
+      "bars": {
+        "SY_1_typed_api": true,
+        "SY_2_ECE": true,
+        "SY_3_order_stability": true,
+        "SY_4_channel_posture": true,
+        "SY_5_multi_step": true,
+        "SY_6_hypothesis": true,
+        "SY_7_self_reflection": true,
+        "SY_8_zero_bytes": true,
+        "SY_9_latency": true
+      },
+      "PASS": true,
+      "note": "G7: SY-1..SY-9; System 1 typed/calibrated + System 2 reasoning"
     },
     "G8": {
       "gate": "G8",
