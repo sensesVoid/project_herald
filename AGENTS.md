@@ -126,9 +126,30 @@ do not hand-edit the "Memory snapshot" section; edit files under
   license acceptance). No simulated G8, ever.
 - SR1 design: 10,000 WordNet-registry concepts, 256 name-hash shards, z 6.5
   both sides, sandbox budget 33,554,432 B (256 x CLAY_BYTES). Population
-  pin: .artifacts/e0_registry.json sha256 b4b8fe7c...d23 (117,659 ids).
+  pin: .artifacts/e0_registry.json sha256 b4b8fe7c...d133d23a3
+  (117,659 ids; FULL sha in 107.3 - a 62/64 transcription defect was
+  caught by the runner's pin check pre-run, disclosed in 107.8, commit
+  1869462).
   SR1 measures SUBSTRATE REGISTRATION CAPACITY (planted-truth fields), not
   semantic knowledge.
+- B1 rulings (owner, 2026-10-24; all three adopted as recommended):
+  (1) FREEZE-IN-PLACE reference (NO src/ promotion): src/{clay,paths,
+  recall_fresh}.py + experiments/{m3_shape_bytes,c3_context,x28_wirule,
+  decide_stage}.py = 7 files pinned by content sha256. WiRULE rules
+  state is module-level, so dual module identity is a real hazard,
+  not cosmetics; the manifest's content-sha is all the Rust port needs.
+  (2) Pipeline finalized-by-measurement: sr1_verify.py IS the pipeline
+  (arrive->corroborate->dedup/merge->register-at-0-bytes->byte-neutral->
+  refusal ladder); no src/registration.py duplicate; true 3-source
+  corroboration is a Registration-phase gate extending it.
+  (3) Freeze artifact results/python_reference_freeze.json (sha256/
+  bytes/lines per file + exclusions); ledger
+  build_phase.python_reference_freeze; board card; sqac teach
+  pyref-freeze; git tag python-ref-freeze-<date>. REPAIR LAW: any
+  post-freeze edit of a frozen file = new disclosed Build landing +
+  sweep re-run; never silent, never a regrade. B2 sweep =
+  ledger-enumerated --smoke re-run published as
+  results/build_sweep.json (cleanup must not drop bars).
 
 ## Gotchas
 - Archive "1M concepts @ 131 KB" (g8_kb_scale.py) is an OPERATING-CYCLE
