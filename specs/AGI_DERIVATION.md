@@ -4700,3 +4700,79 @@ a separate gate.
 - F5G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/f5g1_world.json`; ledger `goal_gates.F5G1` PASS=true. Research-grade (AGI_PROPOSAL F5).
+## 101. Pre-registration: F6G-1 - embodiment (AGI_PROPOSAL F6)
+(board card F3G-1..F6G-1, AGI_PROPOSAL F6; bars F6G-1..F6G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/f6g1_embod.py` NAMED here
+with artifact `results/f6g1_embod.json`, ledger key `goal_gates.F6G1` - all
+verified ABSENT at drafting (git ls-files clean for f6g1_embod*; no F6G1 in
+results/results.json; no prior `## 101.` in this file). Embodiment: connect
+Herald to a simple physical environment (simulation first). Task completion
+rate. Add an action/observation interface: Herald proposes actions (System 1),
+observes outcomes (System 2), validates the causal link. Research-grade.
+Builds on G7, F5G-1. Calibration uses in-walk data only (owner ruling
+2026-10-23).
+
+### 101.1 Question (board card F6 + proposal F6)
+
+Can Herald complete tasks in a simulated physical environment - proposing
+actions (System 1), observing outcomes (System 2), validating the causal link -
+at a task completion rate >= threshold, at 0 bytes appended, posture preserved?
+
+### 101.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; F5G-1 (physical grounding);
+the decide stage (think->decide->act->debug loop).
+
+**Declared new (this gate's delta):**
+1. **Action/observation interface** - Herald proposes actions, observes
+   outcomes, validates the causal link (action -> outcome).
+2. **Task completion** - measure task completion rate in a simulated
+   environment.
+3. **Causal validation** - every action-outcome link validated before
+   registration.
+4. **0 bytes** - no new files, no appended bytes.
+
+### 101.3 Population (simulated environment, no new substrate)
+
+No new substrate: F6G-1 uses a simulated physical environment (grid world /
+simple manipulation). In-walk (owner ruling).
+
+### 101.4 Bars - F6G-1..F6G-4, F6G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **F6G-1 task completion** | task completion rate >= 70% in simulated environment. |
+| **F6G-2 action/observation** | action proposed, outcome observed, causal link validated for >= 90% of actions. |
+| **F6G-3 validation** | all actions validated before execution (100%). |
+| **F6G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 101.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 task completion rate >= 75% (target >= 70%).
+P2 action/observation rate >= 95% (target >= 90%).
+P3 validation pass rate 100%.
+P4 0 bytes appended (inherited law).
+
+### 101.6 Mutations (must flip)
+
+(a) Action validation disabled -> unvalidated actions executed (proves validation is load-bearing).
+(b) Observation disabled -> causal links unvalidated (proves observation is load-bearing).
+(c) Posture bent -> actions on truly unknown items (proves posture preservation).
+
+### 101.7 Will-not-measure
+
+Real physical environments (simulation only); comparative scores vs LLMs or
+humans; latency bars beyond published; Rust runtime port; S1-S5 are separate
+composites.
+
+### 101.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 101 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/f6g1_embod.py`, artifact `results/f6g1_embod.json`, ledger key `goal_gates.F6G1` NAMED and verified ABSENT. Bars F6G-1..F6G-4 + predictions P1..P4 + mutations (a)-(c) + population (simulated environment, no new substrate) locked at drafting. | board card F3G-1..F6G-1 (LATER lane, AGI_PROPOSAL F6); GAP-10; F5G-1 (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 101.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
