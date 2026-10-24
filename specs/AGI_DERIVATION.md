@@ -4098,3 +4098,94 @@ gate, depends on MATH-1 + COT-1).
 - COT-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/cot1_trace.json`; ledger `goal_gates.COT1` PASS=true. Depends on E1 (LANDED via OWG-1) + G7 (LANDED).
+## 94. Pre-registration: F2G-1 - novel concept invention (AGI_PROPOSAL F2)
+(board card F2G-1, AGI_PROPOSAL F2; bars F2G-1..F2G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/f2g1_invent.py` NAMED here
+with artifact `results/f2g1_invent.json`, ledger key `goal_gates.F2G1` - all
+verified ABSENT at drafting (git ls-files clean for f2g1_invent*; no F2G1 in
+results/results.json; no prior `## 94.` in this file). System 2 proposes novel
+shape combinations; System 1 validates them cheaply. If a novel combination
+validates, it becomes a new concept. Unlocks ARC-AGI (G8). Builds on G7
+(System 1/2), MATH-1 (validation), OWG-1 (generation), COT-1 (trace
+emission). Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 94.1 Question (board card F2G-1 + proposal F2)
+
+Can Herald invent a concept it was never taught - System 2 proposes novel shape
+combinations, System 1 validates them cheaply, and a validated novel combination
+becomes a new concept - measured as invention rate on problems requiring
+untaught concepts? Mutation: disable validation -> spurious concepts appear.
+
+### 94.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1 (typed decision API, calibrated,
+fast validation) + System 2 (multi-step reasoning, hypothesis testing,
+self-reflection); MATH-1 (independent checker validation); OWG-1 (open-word
+generation, shape-to-text); COT-1 (chain-of-thought emission, step validation);
+the decide stage (act by margin, refuse-driven).
+
+**Declared new (this gate's delta):**
+1. **Generative search layer** - System 2 proposes novel shape combinations
+   (new concepts) by composing existing shapes. Search may be exponential; System
+   1 validates each proposal cheaply (< 10 ms).
+2. **Validation gate** - a proposed novel combination becomes a concept ONLY if
+   System 1 validates it (re-decode + recompute). Unvalidated proposals are
+   refused, not stored.
+3. **Invention rate** - measured as the fraction of problems requiring an
+   untaught concept that Herald solves by inventing (and validating) the needed
+   concept.
+4. **Concept registration** - a validated novel combination is registered as a
+   new concept (0 bytes appended - the concept lives in the existing substrate
+   via a new shape, no new files).
+
+### 94.3 Population (reuses G7/LOOP-3 + novel-concept problems, no new substrate)
+
+No new substrate: F2G-1 reuses G7/LOOP-3 world (54 goals, held-out 1,500/1,500)
+plus a set of problems requiring untaught concepts (invented on the fly from
+existing shapes). No new concepts pre-taught; the concepts are invented during
+the run. No new shapes beyond the existing substrate vocabulary. In-walk (owner
+ruling).
+
+### 94.4 Bars - F2G-1..F2G-4, F2G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **F2G-1 invention rate** | Herald invents (proposes + validates) the needed concept on >= 50% of problems requiring an untaught concept. |
+| **F2G-2 validation** | 100% of invented concepts pass validation before registration; 0 unvalidated inventions. |
+| **F2G-3 no spurious invention** | 0 spurious concepts registered (every registered concept validated). |
+| **F2G-4 zero bytes + posture** | 0 bytes appended, substrate bytes identical at all checkpoints; posture preserved. |
+
+### 94.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 invention rate 50-70% (target >= 50%).
+P2 validation pass rate 100% (all inventions validated).
+P3 0 spurious inventions.
+P4 0 bytes appended (inherited law).
+P5 posture preserved.
+
+### 94.6 Mutations (must flip)
+
+(a) Validation disabled -> spurious concepts appear (proves validation is load-bearing).
+(b) System 2 search disabled -> invention rate 0 (proves search is load-bearing).
+(c) System 1 validation too strict -> invention rate drops (proves calibration).
+(d) Posture bent -> invention on truly unknown items (proves posture preservation).
+
+### 94.7 Will-not-measure
+
+Scale beyond the novel-concept problem set (F1/substrate-scale); real-world
+streams; comparative scores vs LLMs or humans (AGI_BENCHMARK section 3);
+latency bars beyond published; Rust runtime port; code generation (CODE-1,
+separate gate, depends on MATH-1 + COT-1); base-knowledge bootstrap (E4G-1,
+separate gate).
+
+### 94.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 94 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/f2g1_invent.py`, artifact `results/f2g1_invent.json`, ledger key `goal_gates.F2G1` NAMED and verified ABSENT. Bars F2G-1..F2G-4 + predictions P1..P5 + mutations (a)-(d) + population (reuses G7/LOOP-3 + novel-concept problems, no new substrate) locked at drafting. | board card F2G-1 (LATER lane, AGI_PROPOSAL F2); GAP-10; G7 (LANDED) + MATH-1/OWG-1/COT-1 (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 94.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
