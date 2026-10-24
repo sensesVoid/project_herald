@@ -5096,3 +5096,78 @@ beyond published; Rust runtime port; S5 is a separate composite.
 - S4G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/s4g1_math.json`; ledger `goal_gates.S4G1` PASS=true. Research-grade composite (AGI_PROPOSAL S4).
+## 106. Pre-registration: S5G-1 - creative generation (AGI_PROPOSAL S5)
+(board card S1G-1..S5G-1, AGI_PROPOSAL S5; bars S5G-1..S5G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/s5g1_creative.py` NAMED here
+with artifact `results/s5g1_creative.json`, ledger key `goal_gates.S5G1` - all
+verified ABSENT at drafting (git ls-files clean for s5g1_creative*; no S5G1 in
+results/results.json; no prior `## 106.` in this file). Creative generation:
+generating novel creative artifacts (text, pattern, design) at target quality,
+each artifact validated and novel. Requires language generation (E1) +
+creativity (F2) + scale (F1). Research-grade composite. Builds on COT-1
+(E1), F2G-1, F1b. Calibration uses in-walk data only (owner ruling
+2026-10-23).
+
+### 106.1 Question (board card S5 + proposal S5)
+
+Can Herald generate novel creative artifacts at target quality - every artifact
+validated, novel (not duplicated), and traceable (COT-1 emission) - at 0 bytes
+appended, posture preserved?
+
+### 106.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; F2G-1 (novel concept
+invention); COT-1 (validated trace emission, E1); F1b (scale).
+
+**Declared new (this gate's delta):**
+1. **Creative generation** - System 2 generates novel creative artifacts
+   (compositions over shapes); System 1 validates each artifact.
+2. **Novelty check** - each artifact checked against existing shapes (not a
+   duplicate).
+3. **Quality gate** - generated artifacts meet a quality threshold (validated,
+   traceable).
+4. **0 bytes** - no new files, no appended bytes.
+
+### 106.3 Population (creative composition scenarios, no new substrate)
+
+No new substrate: S5G-1 uses creative composition scenarios (pattern/text
+compositions over existing vocabulary). In-walk (owner ruling).
+
+### 106.4 Bars - S5G-1..S5G-4, S5G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **S5G-1 generation** | generates >= 80% of target creative artifacts. |
+| **S5G-2 quality** | >= 90% of generated artifacts pass validation. |
+| **S5G-3 novelty** | 0 duplicated artifacts (every artifact novel). |
+| **S5G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 106.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 generation rate >= 85% (target >= 80%).
+P2 quality pass rate >= 95% (target >= 90%).
+P3 duplications 0.
+P4 0 bytes appended (inherited law).
+
+### 106.6 Mutations (must flip)
+
+(a) Validation disabled -> invalid artifacts registered (proves validation is load-bearing).
+(b) Novelty check disabled -> duplicates appear (proves novelty is load-bearing).
+(c) Posture bent -> artifacts on truly unknown items (proves posture preservation).
+
+### 106.7 Will-not-measure
+
+Human evaluators; real art/literature/music corpora; comparative scores vs
+LLMs or humans; latency bars beyond published; Rust runtime port.
+
+### 106.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 106 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/s5g1_creative.py`, artifact `results/s5g1_creative.json`, ledger key `goal_gates.S5G1` NAMED and verified ABSENT. Bars S5G-1..S5G-4 + predictions P1..P4 + mutations (a)-(c) + population (creative composition scenarios, no new substrate) locked at drafting. | board card S1G-1..S5G-1 (LAST lanes, AGI_PROPOSAL S5); GAP-10; COT-1/F2G-1/F1b (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 106.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
