@@ -4462,3 +4462,76 @@ section 3); latency bars beyond published; Rust runtime port; code generation
 - F1b-3 validation holds: validation (re-decode + recompute) holds at 1M+ dims on every seed.
 - smoke PASS (1 seed).
 Artifact `results/f1b_scale.json`; ledger `goal_gates.F1B` PASS=true. Only if 64K dims prove insufficient.
+## 98. Pre-registration: F3G-1 - open-ended stream (AGI_PROPOSAL F3)
+(board card F3G-1..F6G-1, AGI_PROPOSAL F3; bars F3G-1..F3G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/f3g1_stream.py` NAMED here
+with artifact `results/f3g1_stream.json`, ledger key `goal_gates.F3G1` - all
+verified ABSENT at drafting (git ls-files clean for f3g1_stream*; no F3G1 in
+results/results.json; no prior `## 98.` in this file). Open-ended learning:
+run Herald on a live, open-ended stream. Measure degradation, adaptation rate,
+refusal calibration. Research-grade. Builds on G3 (corpus learning), G7
+(System 1/2), G1 (refuse side). Calibration uses in-walk data only (owner
+ruling 2026-10-23).
+
+### 98.1 Question (board card F3 + proposal F3)
+
+Can Herald run on an open-ended stream (simulated live data) with bounded
+degradation, sustained adaptation (new concepts learned), and maintained refusal
+calibration - at 0 bytes appended, posture preserved?
+
+### 98.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G3 (raw-corpus learning); G1 (refuse-and-
+record discovery, posture); G7 System 1/2; the decide stage.
+
+**Declared new (this gate's delta):**
+1. **Open-ended stream** - a simulated live stream of novel items (concepts,
+   facts, queries) that changes over time (non-stationary).
+2. **Degradation bound** - accuracy degrades by < threshold over N steps.
+3. **Adaptation rate** - new concepts learned per step >= threshold.
+4. **Refusal calibration** - refusal rate stays within bounds (no drift).
+
+### 98.3 Population (simulated open-ended stream, no new substrate)
+
+No new substrate: F3G-1 simulates an open-ended stream of novel items drawn
+from the existing vocabulary. In-walk (owner ruling).
+
+### 98.4 Bars - F3G-1..F3G-4, F3G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **F3G-1 degradation** | degradation rate < 5% over the stream (accuracy stays within 5% of initial). |
+| **F3G-2 adaptation** | adaptation rate >= 1 new concept per 10 items. |
+| **F3G-3 refusal calibration** | refusal rate stays within +/- 10% of initial (no drift). |
+| **F3G-4 zero bytes + posture** | 0 bytes appended, substrate bytes identical; posture preserved. |
+
+### 98.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 degradation < 3% (target < 5%).
+P2 adaptation rate >= 0.15 concepts/item (target >= 0.1).
+P3 refusal drift < 5% (target < 10%).
+P4 0 bytes appended (inherited law).
+
+### 98.6 Mutations (must flip)
+
+(a) Stream noise increased -> degradation exceeds bound (proves bound is load-bearing).
+(b) Adaptation disabled -> adaptation rate 0 (proves adaptation is load-bearing).
+(c) Refusal calibration disabled -> refusal drift exceeds bound (proves calibration is load-bearing).
+
+### 98.7 Will-not-measure
+
+Real-world live streams (weeks of data); comparative scores vs LLMs or humans;
+latency bars beyond published; Rust runtime port; self-modification (F4),
+physical grounding (F5), embodiment (F6) are separate gates.
+
+### 98.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 98 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/f3g1_stream.py`, artifact `results/f3g1_stream.json`, ledger key `goal_gates.F3G1` NAMED and verified ABSENT. Bars F3G-1..F3G-4 + predictions P1..P4 + mutations (a)-(c) + population (simulated open-ended stream, no new substrate) locked at drafting. | board card F3G-1..F6G-1 (LATER lane, AGI_PROPOSAL F3); GAP-10; all landed gates precedent; owner ruling: calibration uses in-walk data only. |
+
+### 98.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
