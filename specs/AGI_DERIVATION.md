@@ -4385,3 +4385,75 @@ gate, LANDED).
 - CODE-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/code1_gen.json`; ledger `goal_gates.CODE1` PASS=true. Depends on E1 (LANDED) + MATH-1 (LANDED) + COT-1 (LANDED).
+## 97. Pre-registration: F1b - dimension-scale (AGI_PROPOSAL F1)
+(board card F1b, AGI_PROPOSAL F1; bars F1b-1..F1b-3)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/f1b_scale.py` NAMED here
+with artifact `results/f1b_scale.json`, ledger key `goal_gates.F1B` - all
+verified ABSENT at drafting (git ls-files clean for f1b_scale*; no F1B in
+results/results.json; no prior `## 97.` in this file). Scale the substrate to
+1M+ dimensions. If byte-neutrality and validation hold, the approach scales.
+If not, find the ceiling and determine if it's fundamental. Bars: F1b-1 (works
+at 1M+ dims), F1b-2 (byte-neutrality at scale), F1b-3 (validation holds at
+scale). Only if 64K dims prove insufficient. Builds on all landed gates.
+Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 97.1 Question (board card F1b + proposal F1)
+
+Does the substrate work at 1M+ dimensions with the same properties (byte-
+neutrality, validation, refusal) as at 64K? If yes, the approach scales. If
+not, find the ceiling and determine if it's fundamental.
+
+### 97.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate (all gates); byte-neutrality law; validation
+law (re-decode + recompute); refusal law (act by margin).
+
+**Declared new (this gate's delta):**
+1. **Scale test** - run the substrate at 1M+ dimensions with the same bars as
+   at 64K (wrong 0, 0 bytes, validation holds).
+2. **Ceiling detection** - if properties fail at some dimension, identify the
+   ceiling and whether it's fundamental or engineering.
+3. **Byte-neutrality at scale** - 0 bytes appended at 1M+ dims (inherited law).
+
+### 97.3 Population (reuses existing, scaled substrate)
+
+No new population: F1b reuses the existing gate populations but runs on a 1M+
+dimension substrate. In-walk (owner ruling).
+
+### 97.4 Bars - F1b-1..F1b-3, F1b PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **F1b-1 works at scale** | substrate operates at 1M+ dimensions with same properties as 64K (wrong 0). |
+| **F1b-2 byte-neutrality** | 0 bytes appended at 1M+ dims. |
+| **F1b-3 validation holds** | validation (re-decode + recompute) holds at 1M+ dims. |
+
+### 97.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 substrate works at 1M+ dims (wrong 0).
+P2 0 bytes appended (inherited law).
+P3 validation holds (re-decode + recompute).
+
+### 97.6 Mutations (must flip)
+
+(a) Dimension reduced below ceiling -> properties hold (proves scale is the variable).
+(b) Byte-neutrality violated at scale -> wrongs appear (proves law holds).
+(c) Validation disabled at scale -> wrongs appear (proves validation is load-bearing).
+
+### 97.7 Will-not-measure
+
+Real-world streams; comparative scores vs LLMs or humans (AGI_BENCHMARK
+section 3); latency bars beyond published; Rust runtime port; code generation
+(CODE-1, LANDED); novel concept invention (F2G-1, LANDED).
+
+### 97.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 97 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/f1b_scale.py`, artifact `results/f1b_scale.json`, ledger key `goal_gates.F1B` NAMED and verified ABSENT. Bars F1b-1..F1b-3 + predictions P1..P3 + mutations (a)-(c) + population (reuses existing, scaled substrate) locked at drafting. | board card F1b (LATER lane, AGI_PROPOSAL F1); GAP-10; all landed gates precedent; owner ruling: calibration uses in-walk data only. |
+
+### 97.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
