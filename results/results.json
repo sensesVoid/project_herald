@@ -203084,6 +203084,17 @@
       },
       "PASS": true,
       "note": "E4G-1: E4G-1..E4G-4; base-knowledge bootstrap, selective refinement, unlearning, zero bytes"
+    },
+    "CODE1": {
+      "gate": "CODE-1",
+      "bars": {
+        "CODE_1_generation": true,
+        "CODE_2_compilation": true,
+        "CODE_3_test_pass": true,
+        "CODE_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "CODE-1: CODE-1..CODE-4; code generation, compile + test validation, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

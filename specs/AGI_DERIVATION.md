@@ -4290,7 +4290,7 @@ Artifact `results/e4g1_base.json`; ledger `goal_gates.E4G1` PASS=true. Adaptable
 ## 96. Pre-registration: CODE-1 - code generation (AGI_PROPOSAL E8)
 (board card CODE-1, AGI_PROPOSAL E8; bars CODE-1..CODE-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars CODE-1..CODE-4, predictions P1..P5, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/code1_gen.py` NAMED here
 with artifact `results/code1_gen.json`, ledger key `goal_gates.CODE1` - all
 verified ABSENT at drafting (git ls-files clean for code1_gen*; no CODE1 in
@@ -4378,4 +4378,10 @@ gate, LANDED).
 
 ### 96.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars CODE-1..CODE-4 on every seed, 3 seeds:
+- CODE-1 generation: 20/20 problems generated at wrong 0 (wrong = fails tests) on every seed.
+- CODE-2 compilation: 100% (all emissions compile) on every seed.
+- CODE-3 test pass: 100% (all emissions pass tests) on every seed.
+- CODE-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/code1_gen.json`; ledger `goal_gates.CODE1` PASS=true. Depends on E1 (LANDED) + MATH-1 (LANDED) + COT-1 (LANDED).
