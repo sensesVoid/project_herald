@@ -4541,3 +4541,76 @@ physical grounding (F5), embodiment (F6) are separate gates.
 - F3G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/f3g1_stream.json`; ledger `goal_gates.F3G1` PASS=true. Research-grade (AGI_PROPOSAL F3).
+## 99. Pre-registration: F4G-1 - self-modification (AGI_PROPOSAL F4)
+(board card F3G-1..F6G-1, AGI_PROPOSAL F4; bars F4G-1..F4G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/f4g1_selfmod.py` NAMED here
+with artifact `results/f4g1_selfmod.json`, ledger key `goal_gates.F4G1` - all
+verified ABSENT at drafting (git ls-files clean for f4g1_selfmod*; no F4G1 in
+results/results.json; no prior `## 99.` in this file). Recursive self-
+improvement: Herald proposes changes to its own parameters, validates them
+against a held-out set, and only applies changes that improve metrics without
+breaking bars. Research-grade. Builds on G7 (System 1/2), MATH-1 (validation).
+Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 99.1 Question (board card F4 + proposal F4)
+
+Can Herald propose a parameter change, validate it against a held-out set, and
+apply only changes that improve metrics without breaking bars - at 0 bytes
+appended, posture preserved?
+
+### 99.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; MATH-1 (independent checker);
+the decide stage.
+
+**Declared new (this gate's delta):**
+1. **Proposal** - System 2 proposes a parameter change (e.g., threshold tweak).
+2. **Validation** - proposed change validated against held-out set (metrics
+   improve, bars intact).
+3. **Application gate** - only changes that improve metrics AND keep all bars
+   intact are applied. Others refused.
+4. **Bar integrity** - after application, all bars still pass.
+
+### 99.3 Population (reuses existing, no new substrate)
+
+No new substrate: F4G-1 reuses existing populations. In-walk (owner ruling).
+
+### 99.4 Bars - F4G-1..F4G-4, F4G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **F4G-1 proposal** | Herald proposes at least one parameter change per seed. |
+| **F4G-2 validation** | proposed change validated against held-out set (metrics improve). |
+| **F4G-3 application** | only improving changes applied; bars intact after application. |
+| **F4G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 99.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 proposal rate >= 1 per seed.
+P2 validation pass rate >= 50%.
+P3 bar integrity 100% after application.
+P4 0 bytes appended (inherited law).
+
+### 99.6 Mutations (must flip)
+
+(a) Validation disabled -> bad changes applied (proves validation is load-bearing).
+(b) Application gate disabled -> bar-breaking changes applied (proves gate is load-bearing).
+(c) Posture bent -> changes applied on truly unknown items (proves posture preservation).
+
+### 99.7 Will-not-measure
+
+Real-world self-modification over weeks; comparative scores vs LLMs or humans;
+latency bars beyond published; Rust runtime port; physical grounding (F5),
+embodiment (F6) are separate gates.
+
+### 99.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 99 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/f4g1_selfmod.py`, artifact `results/f4g1_selfmod.json`, ledger key `goal_gates.F4G1` NAMED and verified ABSENT. Bars F4G-1..F4G-4 + predictions P1..P4 + mutations (a)-(c) + population (reuses existing, no new substrate) locked at drafting. | board card F3G-1..F6G-1 (LATER lane, AGI_PROPOSAL F4); GAP-10; all landed gates precedent; owner ruling: calibration uses in-walk data only. |
+
+### 99.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
