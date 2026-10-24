@@ -203105,6 +203105,17 @@
       },
       "PASS": true,
       "note": "F1b: F1b-1..F1b-3; dimension-scale, substrate at 1M+ dims, byte-neutrality, validation"
+    },
+    "F3G1": {
+      "gate": "F3G-1",
+      "bars": {
+        "F3G_1_degradation": true,
+        "F3G_2_adaptation": true,
+        "F3G_3_refusal_calibration": true,
+        "F3G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "F3G-1: F3G-1..F3G-4; open-ended stream, degradation, adaptation, refusal calibration, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

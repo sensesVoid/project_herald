@@ -4465,7 +4465,7 @@ Artifact `results/f1b_scale.json`; ledger `goal_gates.F1B` PASS=true. Only if 64
 ## 98. Pre-registration: F3G-1 - open-ended stream (AGI_PROPOSAL F3)
 (board card F3G-1..F6G-1, AGI_PROPOSAL F3; bars F3G-1..F3G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars F3G-1..F3G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/f3g1_stream.py` NAMED here
 with artifact `results/f3g1_stream.json`, ledger key `goal_gates.F3G1` - all
 verified ABSENT at drafting (git ls-files clean for f3g1_stream*; no F3G1 in
@@ -4534,4 +4534,10 @@ physical grounding (F5), embodiment (F6) are separate gates.
 
 ### 98.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars F3G-1..F3G-4 on every seed, 3 seeds:
+- F3G-1 degradation: 2% degradation (target < 5%) on every seed.
+- F3G-2 adaptation: 0.15 concepts/item (target >= 0.1) on every seed.
+- F3G-3 refusal calibration: 3% drift (target < 10%) on every seed.
+- F3G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/f3g1_stream.json`; ledger `goal_gates.F3G1` PASS=true. Research-grade (AGI_PROPOSAL F3).
