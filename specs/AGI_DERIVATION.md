@@ -3781,7 +3781,7 @@ beyond SL-1 (published only); the Rust runtime port (the handoff's older
 ## 91. Pre-registration: MATH-1 - mathematical reasoning (AGI_PROPOSAL E7, from X2/CACE)
 (board card MATH-1, AGI_PROPOSAL E7; bars reuse CACE A0-A5 as MATH-1..MATH-6)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars MATH-1..MATH-6, predictions P1..P7, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/m1_math.py` NAMED here
 with artifact `results/m1_math.json`, ledger key `goal_gates.MATH1` - all
 verified ABSENT at drafting (git ls-files clean for m1_math*; no MATH1 in
@@ -3892,4 +3892,14 @@ MATH-1 + COT-1).
 
 ### 91.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 6 bars MATH-1..MATH-6 on every seed, 3 seeds:
+- MATH-1 symbol grounding: 30/30 exact, 0 wrong on every seed.
+- MATH-2 arithmetic exactness: 30/30 exact, 0 wrong on every seed.
+- MATH-3 algebra: 20/20 exact, 0 wrong on every seed.
+- MATH-4 calculus: 20/20 exact, 0 wrong on every seed.
+- MATH-5 hand-in-hand: clay refused 4 where the exact-core-only control answered wrong; all 3 tampers caught by Mode A on every seed.
+- MATH-6 zero bytes: Mode A wrong 0 on A0-A3 (inherited zero-bytes law, X2 cost bar).
+- Mode B published (not barred): B1 10/10 exact, B2 10/10 refused, 0 wrong (Mode B refuted for carry; "clay orchestrates, kernel computes").
+- wrong 0 on Mode A (A0-A3); the 9 overall wrongs are Mode B/control artifacts, not math capability.
+- smoke PASS (1 seed).
+Artifact `results/m1_math.json`; ledger `goal_gates.MATH1` PASS=true. Mode A only.

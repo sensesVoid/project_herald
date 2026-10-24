@@ -203027,6 +203027,19 @@
         null
       ],
       "note": "G6 coarse-to-fine: CF-1..CF-6; r1 = projection of rK; 3 seeds, overlap 1.0, wrong 0, cps_ok 6/6, max_t 590/602/612, coarse 1.6-1.7 us vs fine 672-680 ms."
+    },
+    "MATH1": {
+      "gate": "MATH-1",
+      "bars": {
+        "MATH_1_symbol_grounding": true,
+        "MATH_2_arithmetic": true,
+        "MATH_3_algebra": true,
+        "MATH_4_calculus": true,
+        "MATH_5_hand_in_hand": true,
+        "MATH_6_zero_bytes": true
+      },
+      "PASS": true,
+      "note": "MATH-1: MATH-1..MATH-6; reuses X2 Mode A (210/210 exact) on diversified population; Mode A only"
     }
   },
   "headline_z_bar": 6.5,
