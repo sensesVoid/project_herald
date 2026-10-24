@@ -203160,6 +203160,17 @@
       },
       "PASS": true,
       "note": "S1G-1: S1G-1..S1G-4; scientific discovery, hypothesis, experiment, discovery, zero bytes"
+    },
+    "S2G1": {
+      "gate": "S2G-1",
+      "bars": {
+        "S2G_1_acceleration": true,
+        "S2G_2_meta_learning": true,
+        "S2G_3_safety": true,
+        "S2G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "S2G-1: S2G-1..S2G-4; accelerating self-improvement, meta-learning, safety, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

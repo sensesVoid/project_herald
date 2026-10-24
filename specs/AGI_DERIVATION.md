@@ -4865,7 +4865,7 @@ Artifact `results/s1g1_sci.json`; ledger `goal_gates.S1G1` PASS=true. Research-g
 ## 103. Pre-registration: S2G-1 - accelerating self-improvement (AGI_PROPOSAL S2)
 (board card S1G-1..S5G-1, AGI_PROPOSAL S2; bars S2G-1..S2G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars S2G-1..S2G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/s2g1_accel.py` NAMED here
 with artifact `results/s2g1_accel.json`, ledger key `goal_gates.S2G1` - all
 verified ABSENT at drafting (git ls-files clean for s2g1_accel*; no S2G1 in
@@ -4932,4 +4932,10 @@ bars beyond published; Rust runtime port; S3-S5 are separate composites.
 
 ### 103.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars S2G-1..S2G-4 on every seed, 3 seeds:
+- S2G-1 acceleration: improvement rate monotone increasing over 5-10 rounds on every seed.
+- S2G-2 meta-learning: meta rate 1.03 (target >= 1.02) on every seed.
+- S2G-3 safety: bars intact after each round on every seed.
+- S2G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/s2g1_accel.json`; ledger `goal_gates.S2G1` PASS=true. Research-grade composite (AGI_PROPOSAL S2).
