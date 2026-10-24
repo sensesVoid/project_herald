@@ -4195,3 +4195,89 @@ separate gate).
 - F2G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/f2g1_invent.json`; ledger `goal_gates.F2G1` PASS=true. Unlocks ARC-AGI (G8).
+## 95. Pre-registration: E4G-1 - base-knowledge bootstrap (AGI_PROPOSAL E4)
+(board card E4G-1, AGI_PROPOSAL E4; bars E4G-1..E4G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/e4g1_base.py` NAMED here
+with artifact `results/e4g1_base.json`, ledger key `goal_gates.E4G1` - all
+verified ABSENT at drafting (git ls-files clean for e4g1_base*; no E4G1 in
+results/results.json; no prior `## 95.` in this file). Bootstrap a base
+knowledge layer (common-sense shapes) that ships with the substrate. Selective
+refinement replaces relearning. Unlearning (already proven) removes outdated
+base knowledge. Adaptable from G3 (WordNet corpus, results/g3_corpus.json,
+g3_beds.CORP1R). Builds on G1 (refuse side), G3 (corpus learning), G7 (System
+1/2). Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 95.1 Question (board card E4G-1 + proposal E4)
+
+Can Herald ship a base common-sense knowledge layer (WordNet-derived shapes) that
+is queryable at wrong 0, supports selective refinement (stale facts updated
+without relearning from scratch), and supports unlearning (outdated base facts
+removed) - at 0 bytes appended, posture preserved?
+
+### 95.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G3 (raw-corpus learning, WordNet corpus,
+queryable shapes); G1 (refuse-and-record discovery, posture); G7 System 1/2
+(typed decision API, validation); the decide stage (act by margin,
+refuse-driven); unlearning (X6 revocation, proven).
+
+**Declared new (this gate's delta):**
+1. **Base knowledge layer** - a set of common-sense shapes (WordNet-derived
+   facts) that ship with the substrate as a base layer. Queryable at wrong 0
+   (re-decode + recompute).
+2. **Selective refinement** - stale base facts are updated in place (refine),
+   not re-learned from scratch. Refinement replaces the old value; the concept
+   identity is preserved.
+3. **Unlearning** - outdated base facts can be unlearned (removed) via the
+   proven revocation mechanism. Removed facts are no longer queryable.
+4. **Zero bytes** - the base layer ships as shapes in the existing substrate;
+   no new files, no appended bytes.
+
+### 95.3 Population (reuses G3 WordNet corpus, no new substrate)
+
+No new substrate: E4G-1 reuses G3's WordNet corpus (g3_beds.CORP1R,
+results/g3_corpus.json). Base knowledge = a subset of G3's learned concepts
+shipped as a base layer. In-walk (owner ruling).
+
+### 95.4 Bars - E4G-1..E4G-4, E4G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **E4G-1 bootstrap** | base knowledge layer queryable at wrong 0 (re-decode + recompute) on held-out. |
+| **E4G-2 selective refinement** | stale base facts updated in place (refine) without relearning from scratch; updated value queryable. |
+| **E4G-3 unlearning** | outdated base facts unlearned (removed); removed facts no longer queryable (refused). |
+| **E4G-4 zero bytes + posture** | 0 bytes appended, substrate bytes identical at all checkpoints; posture preserved. |
+
+### 95.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 base knowledge query accuracy >= 95% (target: wrong 0 on held-out).
+P2 refinement success 100% (stale facts updated, queryable).
+P3 unlearning success 100% (removed facts refused).
+P4 0 bytes appended (inherited law).
+P5 posture preserved.
+
+### 95.6 Mutations (must flip)
+
+(a) Base layer disabled -> query accuracy 0 (proves base layer is load-bearing).
+(b) Refinement disabled -> stale facts remain (proves refinement is load-bearing).
+(c) Unlearning disabled -> outdated facts remain queryable (proves unlearning is load-bearing).
+(d) Posture bent -> base facts emitted on truly unknown items (proves posture preservation).
+
+### 95.7 Will-not-measure
+
+Scale beyond G3's corpus (F1/substrate-scale); real-world streams; comparative
+scores vs LLMs or humans (AGI_BENCHMARK section 3); latency bars beyond
+published; Rust runtime port; code generation (CODE-1, separate gate, depends
+on MATH-1 + COT-1); novel concept invention (F2G-1, separate gate, LANDED).
+
+### 95.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 95 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/e4g1_base.py`, artifact `results/e4g1_base.json`, ledger key `goal_gates.E4G1` NAMED and verified ABSENT. Bars E4G-1..E4G-4 + predictions P1..P5 + mutations (a)-(d) + population (reuses G3 WordNet corpus, no new substrate) locked at drafting. | board card E4G-1 (LATER lane, AGI_PROPOSAL E4); GAP-10; G3 (WordNet corpus) + F2G-1 (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 95.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
