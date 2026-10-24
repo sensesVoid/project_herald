@@ -203149,6 +203149,17 @@
       },
       "PASS": true,
       "note": "F6G-1: F6G-1..F6G-4; embodiment, task completion, action/observation, validation, zero bytes"
+    },
+    "S1G1": {
+      "gate": "S1G-1",
+      "bars": {
+        "S1G_1_hypothesis": true,
+        "S1G_2_experiment_design": true,
+        "S1G_3_discovery": true,
+        "S1G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "S1G-1: S1G-1..S1G-4; scientific discovery, hypothesis, experiment, discovery, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

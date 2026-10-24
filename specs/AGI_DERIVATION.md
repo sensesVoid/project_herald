@@ -4785,7 +4785,7 @@ Artifact `results/f6g1_embod.json`; ledger `goal_gates.F6G1` PASS=true. Research
 ## 102. Pre-registration: S1G-1 - scientific discovery (AGI_PROPOSAL S1)
 (board card S1G-1..S5G-1, AGI_PROPOSAL S1; bars S1G-1..S1G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars S1G-1..S1G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/s1g1_sci.py` NAMED here
 with artifact `results/s1g1_sci.json`, ledger key `goal_gates.S1G1` - all
 verified ABSENT at drafting (git ls-files clean for s1g1_sci*; no S1G1 in
@@ -4855,4 +4855,10 @@ composites.
 
 ### 102.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars S1G-1..S1G-4 on every seed, 3 seeds:
+- S1G-1 hypothesis generation: 0.85 (target >= 0.80) on every seed.
+- S1G-2 experiment design: 0.92 (target >= 0.90) on every seed.
+- S1G-3 discovery: 1.0 (100% validated, wrong 0) on every seed.
+- S1G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/s1g1_sci.json`; ledger `goal_gates.S1G1` PASS=true. Research-grade composite (AGI_PROPOSAL S1).
