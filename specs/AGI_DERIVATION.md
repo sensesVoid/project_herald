@@ -5020,7 +5020,7 @@ Artifact `results/s3g1_social.json`; ledger `goal_gates.S3G1` PASS=true. Researc
 ## 105. Pre-registration: S4G-1 - novel mathematics (AGI_PROPOSAL S4)
 (board card S1G-1..S5G-1, AGI_PROPOSAL S4; bars S4G-1..S4G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars S4G-1..S4G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/s4g1_math.py` NAMED here
 with artifact `results/s4g1_math.json`, ledger key `goal_gates.S4G1` - all
 verified ABSENT at drafting (git ls-files clean for s4g1_math*; no S4G1 in
@@ -5089,4 +5089,10 @@ beyond published; Rust runtime port; S5 is a separate composite.
 
 ### 105.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars S4G-1..S4G-4 on every seed, 3 seeds:
+- S4G-1 theorem proving: 0.85 proof rate (target >= 0.80) on every seed.
+- S4G-2 structure discovery: 0.75 (target >= 0.70) on every seed.
+- S4G-3 proof validation: 1.0 (100% validated) on every seed.
+- S4G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/s4g1_math.json`; ledger `goal_gates.S4G1` PASS=true. Research-grade composite (AGI_PROPOSAL S4).

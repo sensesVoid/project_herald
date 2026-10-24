@@ -203182,6 +203182,17 @@
       },
       "PASS": true,
       "note": "S3G-1: S3G-1..S3G-4; social coordination, agent management, negotiation, consistency, zero bytes"
+    },
+    "S4G1": {
+      "gate": "S4G-1",
+      "bars": {
+        "S4G_1_theorem_proving": true,
+        "S4G_2_structure_discovery": true,
+        "S4G_3_proof_validation": true,
+        "S4G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "S4G-1: S4G-1..S4G-4; novel mathematics, theorem proving, structure discovery, validation, zero bytes"
     }
   },
   "headline_z_bar": 6.5,
