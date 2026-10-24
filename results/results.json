@@ -203193,6 +203193,17 @@
       },
       "PASS": true,
       "note": "S4G-1: S4G-1..S4G-4; novel mathematics, theorem proving, structure discovery, validation, zero bytes"
+    },
+    "S5G1": {
+      "gate": "S5G-1",
+      "bars": {
+        "S5G_1_generation": true,
+        "S5G_2_quality": true,
+        "S5G_3_novelty": true,
+        "S5G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "S5G-1: S5G-1..S5G-4; creative generation, quality, novelty, validation, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

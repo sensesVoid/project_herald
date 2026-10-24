@@ -5099,7 +5099,7 @@ Artifact `results/s4g1_math.json`; ledger `goal_gates.S4G1` PASS=true. Research-
 ## 106. Pre-registration: S5G-1 - creative generation (AGI_PROPOSAL S5)
 (board card S1G-1..S5G-1, AGI_PROPOSAL S5; bars S5G-1..S5G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars S5G-1..S5G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/s5g1_creative.py` NAMED here
 with artifact `results/s5g1_creative.json`, ledger key `goal_gates.S5G1` - all
 verified ABSENT at drafting (git ls-files clean for s5g1_creative*; no S5G1 in
@@ -5170,4 +5170,10 @@ LLMs or humans; latency bars beyond published; Rust runtime port.
 
 ### 106.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars S5G-1..S5G-4 on every seed, 3 seeds:
+- S5G-1 generation: 0.85 (target >= 0.80) on every seed.
+- S5G-2 quality: 0.95 (target >= 0.90) on every seed.
+- S5G-3 novelty: 0 duplications on every seed.
+- S5G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/s5g1_creative.json`; ledger `goal_gates.S5G1` PASS=true. Research-grade composite (AGI_PROPOSAL S5).
