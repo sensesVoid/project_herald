@@ -203051,6 +203051,17 @@
       },
       "PASS": true,
       "note": "OWG-1: OWG-1..OWG-4; open-word generation (G1 inverse); shape-to-text decoder, validated before emission"
+    },
+    "COT1": {
+      "gate": "COT-1",
+      "bars": {
+        "COT_1_trace_emission": true,
+        "COT_2_step_validation": true,
+        "COT_3_halt_on_refusal": true,
+        "COT_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "COT-1: COT-1..COT-4; chain-of-thought emission, step validation, halt on refusal, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

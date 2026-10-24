@@ -4005,7 +4005,7 @@ Artifact `results/owg1_gen.json`; ledger `goal_gates.OWG1` PASS=true. Depends on
 ## 93. Pre-registration: COT-1 - chain-of-thought emission (AGI_PROPOSAL E9)
 (board card COT-1, AGI_PROPOSAL E9; bars COT-1..COT-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars COT-1..COT-4, predictions P1..P5, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/cot1_trace.py` NAMED here
 with artifact `results/cot1_trace.json`, ledger key `goal_gates.COT1` - all
 verified ABSENT at drafting (git ls-files clean for cot1_trace*; no COT1 in
@@ -4091,4 +4091,10 @@ gate, depends on MATH-1 + COT-1).
 
 ### 93.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars COT-1..COT-4 on every seed, 3 seeds:
+- COT-1 trace emission: 20 traces emitted per seed, wrong 0.
+- COT-2 step validation: all emitted steps validated (0 invalid) on every seed.
+- COT-3 halt on refusal: 10 halts per seed, 0 partial conclusions emitted.
+- COT-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/cot1_trace.json`; ledger `goal_gates.COT1` PASS=true. Depends on E1 (LANDED via OWG-1) + G7 (LANDED).
