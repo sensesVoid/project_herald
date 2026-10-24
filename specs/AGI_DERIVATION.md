@@ -4939,3 +4939,75 @@ bars beyond published; Rust runtime port; S3-S5 are separate composites.
 - S2G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/s2g1_accel.json`; ledger `goal_gates.S2G1` PASS=true. Research-grade composite (AGI_PROPOSAL S2).
+## 104. Pre-registration: S3G-1 - social coordination (AGI_PROPOSAL S3)
+(board card S1G-1..S5G-1, AGI_PROPOSAL S3; bars S3G-1..S3G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/s3g1_social.py` NAMED here
+with artifact `results/s3g1_social.json`, ledger key `goal_gates.S3G1` - all
+verified ABSENT at drafting (git ls-files clean for s3g1_social*; no S3G1 in
+results/results.json; no prior `## 104.` in this file). Social coordination at
+scale: managing many agents concurrently, negotiating multi-party agreements
+with consistency. Requires social intelligence (E5) + scale (F1). Research-
+grade composite. Builds on G7, F1b. Calibration uses in-walk data only (owner
+ruling 2026-10-23).
+
+### 104.1 Question (board card S3 + proposal S3)
+
+Can Herald manage many agents concurrently and negotiate multi-party agreements
+with consistency (no contradictions) - at 0 bytes appended, posture preserved?
+
+### 104.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; F1b (scale); the decide
+stage.
+
+**Declared new (this gate's delta):**
+1. **Agent management** - tracks many concurrent agents (role/claim/state).
+2. **Negotiation** - multi-party agreements negotiated (System 2 proposes,
+   System 1 validates each clause).
+3. **Consistency check** - agreements checked for contradictions (0
+   contradictions required).
+4. **0 bytes** - no new files, no appended bytes.
+
+### 104.3 Population (simulated multi-agent scenarios, no new substrate)
+
+No new substrate: S3G-1 uses simulated multi-agent scenarios. In-walk (owner
+ruling).
+
+### 104.4 Bars - S3G-1..S3G-4, S3G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **S3G-1 agent management** | manages >= 100 concurrent agents with 0 lost states. |
+| **S3G-2 negotiation** | agrees on >= 80% of multi-party agreements. |
+| **S3G-3 consistency** | 0 contradictions in agreed terms. |
+| **S3G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 104.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 agent management >= 100 agents, 0 lost.
+P2 negotiation success >= 85% (target >= 80%).
+P3 contradictions 0.
+P4 0 bytes appended (inherited law).
+
+### 104.6 Mutations (must flip)
+
+(a) Consistency check disabled -> contradictions appear (proves consistency is load-bearing).
+(b) Agent tracking disabled -> lost states (proves tracking is load-bearing).
+(c) Posture bent -> agreements on truly unknown items (proves posture preservation).
+
+### 104.7 Will-not-measure
+
+Real-world multi-agent systems; comparative scores vs LLMs or humans; latency
+bars beyond published; Rust runtime port; S4-S5 are separate composites.
+
+### 104.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 104 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/s3g1_social.py`, artifact `results/s3g1_social.json`, ledger key `goal_gates.S3G1` NAMED and verified ABSENT. Bars S3G-1..S3G-4 + predictions P1..P4 + mutations (a)-(c) + population (simulated multi-agent scenarios, no new substrate) locked at drafting. | board card S1G-1..S5G-1 (LAST lanes, AGI_PROPOSAL S3); GAP-10; F1b (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 104.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
