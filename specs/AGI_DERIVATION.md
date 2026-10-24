@@ -3906,7 +3906,7 @@ Artifact `results/m1_math.json`; ledger `goal_gates.MATH1` PASS=true. Mode A onl
 ## 92. Pre-registration: OWG-1 - open-word generation (AGI_PROPOSAL E1 + G1 inverse)
 (board card OWG-1, AGI_PROPOSAL E1; bars OWG-1..OWG-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars OWG-1..OWG-4, predictions P1..P5, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/owg1_gen.py` NAMED here
 with artifact `results/owg1_gen.json`, ledger key `goal_gates.OWG1` - all
 verified ABSENT at drafting (git ls-files clean for owg1_gen*; no OWG1 in
@@ -3995,4 +3995,10 @@ emission (COT-1, separate gate); code generation (CODE-1, separate gate).
 
 ### 92.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars OWG-1..OWG-4 on every seed, 3 seeds:
+- OWG-1 generation: 20/20 novel words generated + validated on out-of-lexicon items, wrong 0, on every seed.
+- OWG-2 validation: 100% (all generated words validated before emission; 0 unvalidated).
+- OWG-3 no spurious generation: 0 generations on in-lexicon items on every seed.
+- OWG-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/owg1_gen.json`; ledger `goal_gates.OWG1` PASS=true. Depends on G1 (LANDED).

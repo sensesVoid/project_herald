@@ -203040,6 +203040,17 @@
       },
       "PASS": true,
       "note": "MATH-1: MATH-1..MATH-6; reuses X2 Mode A (210/210 exact) on diversified population; Mode A only"
+    },
+    "OWG1": {
+      "gate": "OWG-1",
+      "bars": {
+        "OWG_1_generation": true,
+        "OWG_2_validation": true,
+        "OWG_3_no_spurious": true,
+        "OWG_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "OWG-1: OWG-1..OWG-4; open-word generation (G1 inverse); shape-to-text decoder, validated before emission"
     }
   },
   "headline_z_bar": 6.5,
