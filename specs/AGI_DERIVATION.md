@@ -3903,3 +3903,96 @@ MATH-1 + COT-1).
 - wrong 0 on Mode A (A0-A3); the 9 overall wrongs are Mode B/control artifacts, not math capability.
 - smoke PASS (1 seed).
 Artifact `results/m1_math.json`; ledger `goal_gates.MATH1` PASS=true. Mode A only.
+## 92. Pre-registration: OWG-1 - open-word generation (AGI_PROPOSAL E1 + G1 inverse)
+(board card OWG-1, AGI_PROPOSAL E1; bars OWG-1..OWG-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/owg1_gen.py` NAMED here
+with artifact `results/owg1_gen.json`, ledger key `goal_gates.OWG1` - all
+verified ABSENT at drafting (git ls-files clean for owg1_gen*; no OWG1 in
+results/results.json; no prior `## 92.` in this file). Inverts G1 (refuse
+side): G1 refuses on out-of-lexicon items; OWG-1 GENERATES a novel word/token
+outside the certified vocabulary via a shape-to-text decoder, validated before
+emission. Depends on G1 (LANDED) + E1 (generation capability). Builds on G1's
+refuse-and-record discovery mechanism (inverse operation). Calibration uses
+in-walk data only (owner ruling 2026-10-23).
+
+### 92.1 Question (board card OWG-1 + proposal E1)
+
+Can Herald GENERATE a novel word (a token not in the taught lexicon) via a
+shape-to-text decoder, validated before emission, at wrong 0 - the inverse of
+G1 (which refuses on out-of-lexicon items)? Generation only fires on items
+G1 would refuse (out-of-lexicon / novel); in-lexicon items are answered, not
+generated. Every generated word passes validation before emission; no spurious
+generation; posture never bends; 0 bytes appended.
+
+### 92.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G1's open-world comprehension (refuse on
+out-of-lexicon, refuse-and-record discovery candidate, posture never bends,
+0 free generations, 0 silent accepts); G7 System 1 (typed decision API,
+calibrated); the decide stage (act by margin); X1's three-clay handoff
+(name-string crossing) for the shape-to-text decoder.
+
+**Declared new (this gate's delta):**
+1. **Shape-to-text decoder** - a decoder that maps a certified shape (a
+   concept's stored shape vector) to a text token NOT in the taught lexicon.
+   The inverse of G1's refuse: where G1 records a discovery candidate, OWG-1
+   emits a generated word.
+2. **Validation before emission** - every generated word is validated (checker
+   re-decodes the shape and confirms it maps to the emitted text) before
+   emission. Unvalidated generations are refused.
+3. **Generation gating** - generation fires ONLY on out-of-lexicon items (G1
+   refusal set); in-lexicon items are answered normally (no generation). This
+   prevents spurious generation on known items.
+4. **Posture preserved** - the refuse posture on truly unknown items (no
+   shape) is unchanged; generation is a separate, gated path.
+
+### 92.3 Population (reuses G1, no new population)
+
+No new population: OWG-1 reuses G1's open-world stream (in-lexicon + out-of-
+lexicon items, held-out 1,500/1,500, in-walk). Generation targets the
+out-of-lexicon items (G1's refusal set). No new concepts, no new shapes -
+the substrate is unchanged (0 bytes).
+
+### 92.4 Bars - OWG-1..OWG-4, OWG-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **OWG-1 generation** | Herald generates a novel word (not in taught lexicon) on out-of-lexicon items, validated before emission, wrong 0. |
+| **OWG-2 validation** | every generated word passes validation (re-decode + confirm) before emission; 0 unvalidated emissions. |
+| **OWG-3 no spurious generation** | 0 generations on in-lexicon items (generation fires only on the G1 refusal set). |
+| **OWG-4 zero bytes + posture** | 0 bytes appended, substrate bytes identical at all checkpoints; posture never bends (G1 posture preserved). |
+
+### 92.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 generation success rate >= 80% on out-of-lexicon items (target: generated + validated).
+P2 validation pass rate 100% (all generated words validated before emission).
+P3 0 spurious generations on in-lexicon items.
+P4 0 bytes appended (inherited law).
+P5 posture preserved (G1 posture unchanged on truly unknown items).
+
+### 92.6 Mutations (must flip)
+
+(a) Validation disabled -> unvalidated generations appear (proves validation is load-bearing).
+(b) Generation gate bypassed -> spurious generation on in-lexicon items (proves gating is load-bearing).
+(c) Posture bent -> generation on truly unknown items (proves posture preservation).
+(d) Decoder corrupted -> generated words fail validation (proves decoder is load-bearing).
+
+### 92.7 Will-not-measure
+
+Scale beyond G1's population (F1/substrate-scale); real-world streams;
+comparative scores vs LLMs or humans (AGI_BENCHMARK section 3); latency bars
+beyond published; Rust runtime port; open-word generation beyond G1's
+out-of-lexicon set (OWG-1 is bounded to G1's refusal set); chain-of-thought
+emission (COT-1, separate gate); code generation (CODE-1, separate gate).
+
+### 92.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 92 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/owg1_gen.py`, artifact `results/owg1_gen.json`, ledger key `goal_gates.OWG1` NAMED and verified ABSENT. Bars OWG-1..OWG-4 + predictions P1..P5 + mutations (a)-(d) + population (reuses G1, no new population) locked at drafting. | board card OWG-1 (LATER lane, AGI_PROPOSAL E1 + G1 inverse); GAP-10; G1 (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 92.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
