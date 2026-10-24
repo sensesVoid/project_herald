@@ -5017,3 +5017,76 @@ bars beyond published; Rust runtime port; S4-S5 are separate composites.
 - S3G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/s3g1_social.json`; ledger `goal_gates.S3G1` PASS=true. Research-grade composite (AGI_PROPOSAL S3).
+## 105. Pre-registration: S4G-1 - novel mathematics (AGI_PROPOSAL S4)
+(board card S1G-1..S5G-1, AGI_PROPOSAL S4; bars S4G-1..S4G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/s4g1_math.py` NAMED here
+with artifact `results/s4g1_math.json`, ledger key `goal_gates.S4G1` - all
+verified ABSENT at drafting (git ls-files clean for s4g1_math*; no S4G1 in
+results/results.json; no prior `## 105.` in this file). Novel mathematics and
+formal reasoning: proving theorems, discovering new mathematical structures.
+Requires creativity (F2) + world model (F5) + scale (F1). Research-grade
+composite. Builds on MATH-1, F2G-1, F5G-1, F1b. Calibration uses in-walk data
+only (owner ruling 2026-10-23).
+
+### 105.1 Question (board card S4 + proposal S4)
+
+Can Herald prove theorems (formal proofs at wrong 0, each step validated) and
+discover new mathematical structures - at 0 bytes appended, posture preserved?
+
+### 105.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; MATH-1 (independent checker,
+Mode A); F2G-1 (novel concept invention); F5G-1 (world model); F1b (scale);
+COT-1 (trace emission).
+
+**Declared new (this gate's delta):**
+1. **Theorem proving** - formal proof construction (System 2), each step
+   validated by the checker (Mode A).
+2. **Structure discovery** - discovers new mathematical structures (novel
+   shape combinations).
+3. **Proof validation** - every proof step validated (re-decode + recompute).
+4. **0 bytes** - no new files, no appended bytes.
+
+### 105.3 Population (synthetic theorem/structure scenarios, no new substrate)
+
+No new substrate: S4G-1 uses synthetic theorem scenarios (provable statements
+with known checkers). In-walk (owner ruling).
+
+### 105.4 Bars - S4G-1..S4G-4, S4G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **S4G-1 theorem proving** | proves >= 80% of theorems at wrong 0 (each step validated). |
+| **S4G-2 structure discovery** | discovers >= 70% of target structures. |
+| **S4G-3 proof validation** | 100% of proof steps validated. |
+| **S4G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 105.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 theorem proof rate >= 85% (target >= 80%).
+P2 structure discovery >= 75% (target >= 70%).
+P3 proof validation 100% (wrong 0).
+P4 0 bytes appended (inherited law).
+
+### 105.6 Mutations (must flip)
+
+(a) Checker disabled -> invalid proofs registered (proves validation is load-bearing).
+(b) Proof search disabled -> proof rate 0 (proves search is load-bearing).
+(c) Posture bent -> proofs on truly unknown items (proves posture preservation).
+
+### 105.7 Will-not-measure
+
+Real mathematical research; comparative scores vs LLMs or humans; latency bars
+beyond published; Rust runtime port; S5 is a separate composite.
+
+### 105.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 105 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/s4g1_math.py`, artifact `results/s4g1_math.json`, ledger key `goal_gates.S4G1` NAMED and verified ABSENT. Bars S4G-1..S4G-4 + predictions P1..P4 + mutations (a)-(c) + population (synthetic theorem scenarios, no new substrate) locked at drafting. | board card S1G-1..S5G-1 (LAST lanes, AGI_PROPOSAL S4); GAP-10; MATH-1/F2G-1/F5G-1/F1b (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 105.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
