@@ -203116,6 +203116,17 @@
       },
       "PASS": true,
       "note": "F3G-1: F3G-1..F3G-4; open-ended stream, degradation, adaptation, refusal calibration, zero bytes"
+    },
+    "F4G1": {
+      "gate": "F4G-1",
+      "bars": {
+        "F4G_1_proposal": true,
+        "F4G_2_validation": true,
+        "F4G_3_application": true,
+        "F4G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "F4G-1: F4G-1..F4G-4; self-modification, proposal, validation, application, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

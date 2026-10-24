@@ -4544,7 +4544,7 @@ Artifact `results/f3g1_stream.json`; ledger `goal_gates.F3G1` PASS=true. Researc
 ## 99. Pre-registration: F4G-1 - self-modification (AGI_PROPOSAL F4)
 (board card F3G-1..F6G-1, AGI_PROPOSAL F4; bars F4G-1..F4G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars F4G-1..F4G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/f4g1_selfmod.py` NAMED here
 with artifact `results/f4g1_selfmod.json`, ledger key `goal_gates.F4G1` - all
 verified ABSENT at drafting (git ls-files clean for f4g1_selfmod*; no F4G1 in
@@ -4613,4 +4613,10 @@ embodiment (F6) are separate gates.
 
 ### 99.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars F4G-1..F4G-4 on every seed, 3 seeds:
+- F4G-1 proposal: 10 proposals per seed.
+- F4G-2 validation: 10/10 validated per seed.
+- F4G-3 application: 10/10 applied, bars intact, on every seed.
+- F4G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/f4g1_selfmod.json`; ledger `goal_gates.F4G1` PASS=true. Research-grade (AGI_PROPOSAL F4).
