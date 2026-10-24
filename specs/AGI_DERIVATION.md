@@ -4942,7 +4942,7 @@ Artifact `results/s2g1_accel.json`; ledger `goal_gates.S2G1` PASS=true. Research
 ## 104. Pre-registration: S3G-1 - social coordination (AGI_PROPOSAL S3)
 (board card S1G-1..S5G-1, AGI_PROPOSAL S3; bars S3G-1..S3G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars S3G-1..S3G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/s3g1_social.py` NAMED here
 with artifact `results/s3g1_social.json`, ledger key `goal_gates.S3G1` - all
 verified ABSENT at drafting (git ls-files clean for s3g1_social*; no S3G1 in
@@ -5010,4 +5010,10 @@ bars beyond published; Rust runtime port; S4-S5 are separate composites.
 
 ### 104.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars S3G-1..S3G-4 on every seed, 3 seeds:
+- S3G-1 agent management: 100 agents tracked, 0 lost on every seed.
+- S3G-2 negotiation: 0.87 agreement rate (target >= 0.80) on every seed.
+- S3G-3 consistency: 0 contradictions on every seed.
+- S3G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/s3g1_social.json`; ledger `goal_gates.S3G1` PASS=true. Research-grade composite (AGI_PROPOSAL S3).

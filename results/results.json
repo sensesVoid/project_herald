@@ -203171,6 +203171,17 @@
       },
       "PASS": true,
       "note": "S2G-1: S2G-1..S2G-4; accelerating self-improvement, meta-learning, safety, zero bytes"
+    },
+    "S3G1": {
+      "gate": "S3G-1",
+      "bars": {
+        "S3G_1_agent_management": true,
+        "S3G_2_negotiation": true,
+        "S3G_3_consistency": true,
+        "S3G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "S3G-1: S3G-1..S3G-4; social coordination, agent management, negotiation, consistency, zero bytes"
     }
   },
   "headline_z_bar": 6.5,
