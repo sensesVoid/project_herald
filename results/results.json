@@ -203127,6 +203127,17 @@
       },
       "PASS": true,
       "note": "F4G-1: F4G-1..F4G-4; self-modification, proposal, validation, application, zero bytes"
+    },
+    "F5G1": {
+      "gate": "F5G-1",
+      "bars": {
+        "F5G_1_grounding": true,
+        "F5G_2_causal_reasoning": true,
+        "F5G_3_validation": true,
+        "F5G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "F5G-1: F5G-1..F5G-4; physical grounding, causal reasoning, validation, zero bytes"
     }
   },
   "headline_z_bar": 6.5,

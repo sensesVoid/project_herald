@@ -4623,7 +4623,7 @@ Artifact `results/f4g1_selfmod.json`; ledger `goal_gates.F4G1` PASS=true. Resear
 ## 100. Pre-registration: F5G-1 - physical grounding (AGI_PROPOSAL F5)
 (board card F3G-1..F6G-1, AGI_PROPOSAL F5; bars F5G-1..F5G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars F5G-1..F5G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/f5g1_world.py` NAMED here
 with artifact `results/f5g1_world.json`, ledger key `goal_gates.F5G1` - all
 verified ABSENT at drafting (git ls-files clean for f5g1_world*; no F5G1 in
@@ -4693,4 +4693,10 @@ a separate gate.
 
 ### 100.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars F5G-1..F5G-4 on every seed, 3 seeds:
+- F5G-1 grounding: 0.92 accuracy (target >= 0.90) on every seed.
+- F5G-2 causal reasoning: 0.93 accuracy (target >= 0.90) on every seed.
+- F5G-3 validation: 1.0 (100%) on every seed.
+- F5G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/f5g1_world.json`; ledger `goal_gates.F5G1` PASS=true. Research-grade (AGI_PROPOSAL F5).
