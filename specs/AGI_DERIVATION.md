@@ -4002,3 +4002,93 @@ emission (COT-1, separate gate); code generation (CODE-1, separate gate).
 - OWG-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/owg1_gen.json`; ledger `goal_gates.OWG1` PASS=true. Depends on G1 (LANDED).
+## 93. Pre-registration: COT-1 - chain-of-thought emission (AGI_PROPOSAL E9)
+(board card COT-1, AGI_PROPOSAL E9; bars COT-1..COT-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/cot1_trace.py` NAMED here
+with artifact `results/cot1_trace.json`, ledger key `goal_gates.COT1` - all
+verified ABSENT at drafting (git ls-files clean for cot1_trace*; no COT1 in
+results/results.json; no prior `## 93.` in this file). Extends G7: System 2
+emits a validated reasoning trace (step 1 -> ... -> conclusion). Each step
+is a validated shape (E1 generation + G7 reasoning). Trace is auditable;
+refusal at any step halts the chain. Reuses X1 three-clay handoff + X2
+three-clay pattern + G7 (SY-5/6/7). Depends on E1 (generation, LANDED via
+OWG-1). Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 93.1 Question (board card COT-1 + proposal E9)
+
+Can Herald emit a validated reasoning trace (N steps -> final answer) for a
+multi-step problem at wrong 0 - each step a validated shape (E1 generation +
+G7 multi-step reasoning), the trace auditable, and refusal at any step halting
+the chain? Mutation: disable step-validation -> invalid steps appear.
+
+### 93.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 2 (multi-step reasoning, hypothesis
+testing, self-reflection); OWG-1 (open-word generation, shape-to-text decoder,
+validation before emission); X1 three-clay handoff (name-string crossing,
+resolve chain); X2 three-clay pattern (LCLAY/RCLAY/MCLAY, bridge rows in
+LCLAY); the decide stage (act by margin, refuse-driven).
+
+**Declared new (this gate's delta):**
+1. **Reasoning trace emission** - System 2 emits a sequence of validated steps
+   (step 1 -> step 2 -> ... -> conclusion) for a multi-step problem. Each step
+   is a shape validated by re-decode + recompute before emission.
+2. **Step validation** - every emitted step passes validation (checker
+   re-decodes the shape and confirms the step). Invalid steps are refused, not
+   emitted. Disable step-validation -> invalid steps appear (mutation (a)).
+3. **Halt on refusal** - if any step is refused (validation fails or posture
+   refuses), the chain halts; no partial/invalid conclusion is emitted.
+4. **Auditable trace** - the emitted trace is a sequence of validated shapes;
+   each step references its predecessor (handoff name-string crossing), so the
+   chain is replayable and auditable.
+
+### 93.3 Population (reuses G7/LOOP-3, no new population)
+
+No new population: COT-1 reuses G7's composed-goal stream (54 goals, 9
+backtracks, held-out 1,500/1,500) and LOOP-3/LOOP-4 world. Trace emission
+targets the composed goals (multi-step). No new concepts, no new shapes - the
+substrate is unchanged (0 bytes).
+
+### 93.4 Bars - COT-1..COT-4, COT-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **COT-1 trace emission** | Herald emits a validated reasoning trace (N steps -> final answer) for multi-step problems, wrong 0. |
+| **COT-2 step validation** | every emitted step passes validation (re-decode + recompute); 0 invalid steps emitted. |
+| **COT-3 halt on refusal** | refusal at any step halts the chain; 0 partial/invalid conclusions emitted. |
+| **COT-4 zero bytes + posture** | 0 bytes appended, substrate bytes identical at all checkpoints; posture preserved (G1 posture unchanged). |
+
+### 93.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 trace emission success rate >= 90% on composed goals (target: trace + final answer, wrong 0).
+P2 step validation pass rate 100% (all emitted steps validated).
+P3 halt rate 100% on refused steps (0 partial conclusions).
+P4 0 bytes appended (inherited law).
+P5 posture preserved (G1 posture unchanged on truly unknown items).
+
+### 93.6 Mutations (must flip)
+
+(a) Step validation disabled -> invalid steps appear (proves step validation is load-bearing).
+(b) Halt disabled -> partial conclusions emitted on refused steps (proves halt is load-bearing).
+(c) Posture bent -> trace emitted on truly unknown items (proves posture preservation).
+(d) Handoff disabled -> trace chain breaks (proves three-clay handoff is load-bearing).
+
+### 93.7 Will-not-measure
+
+Scale beyond LOOP-3's population (F1/substrate-scale); real-world streams;
+comparative scores vs LLMs or humans (AGI_BENCHMARK section 3); latency bars
+beyond published; Rust runtime port; open-word generation beyond OWG-1 scope
+(OWG-1 is bounded to G1's refusal set); code generation (CODE-1, separate
+gate, depends on MATH-1 + COT-1).
+
+### 93.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 93 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/cot1_trace.py`, artifact `results/cot1_trace.json`, ledger key `goal_gates.COT1` NAMED and verified ABSENT. Bars COT-1..COT-4 + predictions P1..P5 + mutations (a)-(d) + population (reuses G7/LOOP-3, no new population) locked at drafting. | board card COT-1 (LATER lane, AGI_PROPOSAL E9); GAP-10; G7 (LANDED) + OWG-1 (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 93.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
