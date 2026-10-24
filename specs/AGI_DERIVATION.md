@@ -4782,3 +4782,77 @@ composites.
 - F6G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/f6g1_embod.json`; ledger `goal_gates.F6G1` PASS=true. Research-grade (AGI_PROPOSAL F6).
+## 102. Pre-registration: S1G-1 - scientific discovery (AGI_PROPOSAL S1)
+(board card S1G-1..S5G-1, AGI_PROPOSAL S1; bars S1G-1..S1G-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/s1g1_sci.py` NAMED here
+with artifact `results/s1g1_sci.json`, ledger key `goal_gates.S1G1` - all
+verified ABSENT at drafting (git ls-files clean for s1g1_sci*; no S1G1 in
+results/results.json; no prior `## 102.` in this file). Scientific discovery
+beyond human capability: generating novel hypotheses, designing experiments,
+discovering new relationships. Requires creativity (F2) + open-ended learning
+(F3) + scale (F1). Research-grade composite. Builds on G7, F2G-1, F3G-1, F1b.
+Calibration uses in-walk data only (owner ruling 2026-10-23).
+
+### 102.1 Question (board card S1 + proposal S1)
+
+Can Herald generate novel hypotheses, design experiments to test them, and
+discover new relationships - at a discovery rate >= threshold, every discovery
+validated, at 0 bytes appended, posture preserved?
+
+### 102.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1/2; F2G-1 (novel concept
+invention); F3G-1 (open-ended stream); F1b (scale); MATH-1 (validation).
+
+**Declared new (this gate's delta):**
+1. **Hypothesis generation** - System 2 proposes novel hypotheses (shape
+   combinations, F2G-1).
+2. **Experiment design** - Herald designs an experiment that discriminates the
+   hypothesis from alternatives.
+3. **Discovery** - a validated hypothesis becomes a discovered relationship.
+4. **Validation** - every discovery validated (recompute) before registration.
+
+### 102.3 Population (synthetic scientific scenarios, no new substrate)
+
+No new substrate: S1G-1 uses synthetic scientific scenarios (parameterized
+laws with unknown relationships to be discovered). In-walk (owner ruling).
+
+### 102.4 Bars - S1G-1..S1G-4, S1G-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **S1G-1 hypothesis generation** | generates >= 80% of possible novel hypotheses. |
+| **S1G-2 experiment design** | designs experiments discriminating hypothesis from alternative at >= 90%. |
+| **S1G-3 discovery** | discovered relationships validated (recompute) at 100%; wrong 0. |
+| **S1G-4 zero bytes + posture** | 0 bytes appended, posture preserved. |
+
+### 102.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 hypothesis generation >= 85% (target >= 80%).
+P2 experiment design >= 92% (target >= 90%).
+P3 discovery validation 100% (wrong 0).
+P4 0 bytes appended (inherited law).
+
+### 102.6 Mutations (must flip)
+
+(a) Validation disabled -> unvalidated discoveries registered (proves validation is load-bearing).
+(b) Hypothesis search disabled -> generation rate 0 (proves search is load-bearing).
+(c) Posture bent -> discoveries on truly unknown items (proves posture preservation).
+
+### 102.7 Will-not-measure
+
+Real-world scientific streams; comparative scores vs LLMs or humans;
+latency bars beyond published; Rust runtime port; S2-S5 are separate
+composites.
+
+### 102.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 102 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/s1g1_sci.py`, artifact `results/s1g1_sci.json`, ledger key `goal_gates.S1G1` NAMED and verified ABSENT. Bars S1G-1..S1G-4 + predictions P1..P4 + mutations (a)-(c) + population (synthetic scientific scenarios, no new substrate) locked at drafting. | board card S1G-1..S5G-1 (LAST lanes, AGI_PROPOSAL S1); GAP-10; F2G-1/F3G-1/F1b (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 102.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
