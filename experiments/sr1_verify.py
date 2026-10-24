@@ -48,6 +48,17 @@ Run:
 House pattern (sl_scan.py): driver spawns --seed subprocesses and
 aggregates; writes results/sr1_verify.json, ledger goal_gates.SR1 (with
 the SR metric publish), exit 0 on PASS / 1 on FAIL.
+
+Pre-verdict runner repairs (smoke stage, BEFORE any full run; disclosed
+per house law 5, no bar text moved):
+  1. unpadded shard names made the setup snapshot compare numeric
+     order against lexicographic snap order (equal lengths, unequal
+     lists) -- shard files are now zero-padded and the expected list
+     sorted with them;
+  2. mutation (a) closed its sessions BEFORE grading, so the tampered
+     battery graded an erased clay (measured 0/0) -- the bypass arm now
+     grades LIVE and closes after; mutation (b) publishes its battery
+     as well (decode-exact against hypo fields, count-based flip).
 """
 from __future__ import annotations
 
@@ -96,7 +107,7 @@ LEAK_AFTER_CLOSE = 1_000                   # declared registered-name subset
 PIN_SHA = "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3"
 REGISTRY_PATH = os.path.join(ARTIFACTS, "e0_registry.json")
 SANDBOX = os.path.join(ARTIFACTS, "sr1_sandbox")
-SHARD_FILE = "sr1_shard_{}.bin"
+SHARD_FILE = "sr1_shard_{:03d}.bin"
 RESULT_PATH = os.path.join(RESULTS, "sr1_verify.json")
 SMOKE_PATH = os.path.join(RESULTS, "sr1_verify_smoke.json")
 
@@ -225,7 +236,10 @@ def battery(clay: Clay, names: list[str], truths: dict[str, list[int]]) -> dict:
 
 # ----------------------------------------------------------------- sandbox
 def expected_snapshot() -> list[tuple[str, int]]:
-    return [(SHARD_FILE.format(i), CLAY_BYTES) for i in range(N_SHARD)]
+    """Zero-padded shard names: numeric build order == lexicographic
+    snap order (pre-verdict repair, smoke stage -- the unpadded names
+    made numeric vs lexicographic order disagree)."""
+    return sorted([(SHARD_FILE.format(i), CLAY_BYTES) for i in range(N_SHARD)])
 
 
 def snap() -> list:
@@ -402,7 +416,10 @@ def run_seed(seed: int) -> dict:
     muts = {}
 
     # (a) corroboration bypass: 200 tampered first-sights registered,
-    #     battery graded against the DERIVED truth
+    #     battery graded against the DERIVED truth - graded LIVE
+    #     (pre-verdict repair, smoke stage: the first build graded on a
+    #     closed clay -- erase-before-grade -- and measured 0/0; the
+    #     frozen predictions are unchanged, house law 5)
     a_clays = [Clay() for _ in range(N_SHARD)]
     a_sessions = [c3ctx.Session(c) for c in a_clays]
     tam_names = [pop.pop[i] for i in pop.tamper_idx]
@@ -410,8 +427,6 @@ def run_seed(seed: int) -> dict:
     for n in tam_names:
         a_sessions[shard_of(n)].write(n, tam_delivered[n])
         m3._ATOMS.pop(n, None)
-    for s in a_sessions:
-        s.close()
     a_by: dict[int, list[str]] = {}
     for n in tam_names:
         a_by.setdefault(shard_of(n), []).append(n)
@@ -420,19 +435,33 @@ def run_seed(seed: int) -> dict:
         b = battery(a_clays[s], names, pop.truth)
         a_exact += b["exact"]
         a_wrong += b["wrong"]
+    for s in a_sessions:
+        s.close()
     muts["a"] = {"wrong": a_wrong, "exact": a_exact, "n": len(tam_names),
                  "flip": a_wrong >= 5}
 
     # (b) registry-membership bypass: the 100 absent candidates
-    #     registered without the membership check
+    #     registered without the membership check; their battery is
+    #     published while LIVE (decode-exact against the hypo fields -
+    #     the uncorroborated registrations stand in the store)
     b_clays = [Clay() for _ in range(N_SHARD)]
     b_sessions = [c3ctx.Session(c) for c in b_clays]
+    b_hypo = {n: hypo_fields(seed, n) for n in pop.absents}
     for n in pop.absents:
-        b_sessions[shard_of(n)].write(n, hypo_fields(seed, n))
+        b_sessions[shard_of(n)].write(n, b_hypo[n])
         m3._ATOMS.pop(n, None)
+    b_by: dict[int, list[str]] = {}
+    for n in pop.absents:
+        b_by.setdefault(shard_of(n), []).append(n)
+    b_exact = b_wrong = b_refused = 0
+    for s, names in b_by.items():
+        b = battery(b_clays[s], names, b_hypo)
+        b_exact += b["exact"]; b_wrong += b["wrong"]; b_refused += b["refused"]
     for s in b_sessions:
         s.close()
-    muts["b"] = {"hallucinated": N_ABSENT, "flip": N_ABSENT > 0}
+    muts["b"] = {"hallucinated": N_ABSENT, "exact": b_exact,
+                 "wrong": b_wrong, "refused": b_refused,
+                 "flip": N_ABSENT > 0}
 
     # (c) flat-composition arm: the declared 2,000 slice in ONE clay
     #     (landed flat hardware); decode battery graded exactly

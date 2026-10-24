@@ -120,6 +120,11 @@ do not hand-edit the "Memory snapshot" section; edit files under
 ## build-entry (2026-10-24)
 
 ## Decisions
+- SR1 LANDED 2026-10-24 PASS AS MEASURED: SR = 10,000 (3 seeds, 18/18
+  bars, 9/9 mutations, predictions 14/15 with P1 non-binding miss on
+  seed 3). Ledger goal_gates.SR1; artifact results/sr1_verify.json;
+  outcome AGI_DERIVATION 107.9. NEXT Build: B2 cleanup + sweep ->
+  B3 freeze (experiments/pyref_freeze.py).
 - Owner delegated the phase call ("Your call... Make the best choice"):
   Development PAUSED with G8 open; Build entered; SR1 is Build's first
   gate. G8 stays FROZEN pending owner inputs (ARC-AGI subset, HLE token +

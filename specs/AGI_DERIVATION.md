@@ -5182,8 +5182,10 @@ Artifact `results/s5g1_creative.json`; ledger `goal_gates.S5G1` PASS=true. Resea
 (board card SR1, NEW; lifecycle-recommendations Build phase + ladder floors;
 bars SR-1..SR-6)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
-bars freeze before the runner). Sequencing ruling: the owner DELEGATED the
+**Status:** FROZEN as drafted under the owner delegation 2026-10-24,
+before any runner byte (GAP-10) - **LANDED same day: PASS AS MEASURED
+on all 3 seeds (SR-1..SR-6; see 107.9).**
+Sequencing ruling: the owner DELEGATED the
 phase call 2026-10-24 ("Your call... Make the best choice") - Development is
 paused with G8 (section 90) open and the Build phase enters; the freeze for
 this gate is exercised under that delegation as drafted, before any runner
@@ -5329,7 +5331,72 @@ inputs (ARC-AGI subset, HLE token/license).
 |---|---|---|
 | 2026-10-24 | **section 107 DRAFTED (Build phase entry).** Runner `experiments/sr1_verify.py`, artifact `results/sr1_verify.json`, ledger key `goal_gates.SR1` NAMED and verified ABSENT. Bars SR-1..SR-6 + predictions P1..P5 + mutations (a)-(c) + population (pinned registry sha `b4b8fe7c...d23`, 10,000 concepts, 256 shards, budget 33,554,432 B, z 6.5 both sides) locked at drafting. **Sequencing ruling recorded:** the owner delegated the phase call ("Your call... Make the best choice", 2026-10-24); Development paused with G8 open; Build enters with SR1 as its first gate - the lifecycle rec's own flagged verification gap; freeze exercised under that delegation AS DRAFTED, before any runner byte exists. | lifecycle-recommendations guardrail ("10K accumulation is 5x tested 1,920 - needs verification gate"); G3/G4 landed machinery precedent; FIXED-1 resident-peak-64 z evidence; K1/M3 flat-capacity refusals; owner delegation 2026-10-24. |
 | 2026-10-24 | **PRE-RUN PIN CORRECTION (house law 5; disclosed before any runner byte):** the frozen registry sha hex in 107.3 was a transcription defect - 62 of 64 chars (`...b825e04d133d23`); the TRUE pinned sha is `b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3` (the runner's refusal check caught it on its first import attempt; NO substrate write, NO run, NO output value ever produced). Bars, predictions, mutations, population RULES untouched - the pin string alone is corrected to what the corpus actually hashes to. | the pin check exists for exactly this; pre-run repair, never post-verdict. |
+| 2026-10-24 | **PRE-VERDICT RUNNER REPAIRS (house law 5; caught ON smoke, before any full run):** (1) unpadded shard filenames made the setup snapshot compare NUMERIC order against the LEXICOGRAPHIC snap order (equal lengths, unequal lists) - shard files zero-padded (sr1_shard_NNN.bin) and the expected list sorted as built; (2) mutation (a) closed its sessions BEFORE grading (erase-before-grade measured 0/0) - the bypass arms now grade LIVE and close after; mutation (b) also publishes its decode battery (decode-exact against hypo fields). No bar text moved; repairs disclosed in the runner docstring; NO output values from any defective path entered this record. | the smoke stage exists for exactly this; all repairs precede the full run. |
+| 2026-10-24 | **LANDED - PASS AS MEASURED, all 3 fresh-subprocess seeds: bars 18/18, mutations 9/9, predictions 14/15 (P1 non-binding MISS on seed 3 - shard load max 63 > the 62 forecast - disclosed in 107.9).** Total wall 1,519.2 s (seeds 453.3 / 486.7 / 520.6). Artifact `results/sr1_verify.json`; ledger `goal_gates.SR1` (sr1_pass true) WITH THE SR METRIC PUBLISH: **SR = 10,000**. | section 107's question is RESOLVED: the fixed workspace holds 10,000 concepts REGISTERED SIMULTANEOUSLY at the landed z 6.5 headline discipline (both sides) with byte-flat footprint, the refusal ladder intact under crowding, wrong 0, and the declared mutations flipping. |
 
 ### 107.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 - PASS AS MEASURED on all three seeds (bars
+SR-1..SR-6: 18/18; mutations 9/9; predictions 14/15).** Artifact
+`results/sr1_verify.json`, ledger `goal_gates.SR1` (sr1_pass true) with
+the publish this gate exists for: **SR = 10,000** - the HERALD-0 floor
+measured on the fixed substrate for the first time, and the first REAL,
+substrate-measured gate landing since G7 (after 17 simulated mechanism
+gates). Environment: Python 3.11.9, torch 2.14.1+cu130; fresh subprocess
+per seed; total wall 1,519.2 s.
+
+| seed | SR | battery exact | wrong | refused | min z accepted | refused max raw z | refusal accepted | shard load max | close->H0 | disk H0 | leak | wall s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 10,000 | 10,000/10,000 | 0 | 0 | 11.5093 | 5.0399 | 0/300 | 62 | yes | yes | 0 | 453.3 |
+| 2 | 10,000 | 10,000/10,000 | 0 | 0 | 11.8578 | 4.8906 | 0/300 | 62 | yes | yes | 0 | 486.7 |
+| 3 | 10,000 | 10,000/10,000 | 0 | 0 | 11.3919 | 4.9021 | 0/300 | 63 | yes | yes | 0 | 520.6 |
+
+**What each bar measured (all seeds):**
+- **SR-1** - 12,100 arrivals audited exactly: 10,000 first-sight
+  registrations, 2,000 duplicate re-arrivals merged as consistency
+  contacts (never rewritten), 100 planted-absent candidates refused by
+  registry-membership (0 accepted); 0 silently dropped; SR = 10,000
+  published to the ledger.
+- **SR-2** - the sandbox stayed exactly the frozen 256 file-set x
+  131,072 B (budget 33,554,432 B) at all 6 checkpoints, snapshots
+  identical, 0 appended bytes; the source registry sha is re-checked
+  pre->post (the runner refuses to start without the pinned corpus).
+- **SR-3** - full battery, NO sampling: 10,000/10,000 per-field
+  decode-exact at z >= 6.5 per shard; accept-side min z 11.39-11.86 -
+  the FIXED-1 resident-peak-64 margin evidence holding at the actual
+  load max 62-63; per-shard max load <= 75 (landed namespace cap).
+- **SR-4** - the refusal ladder under FULL crowding: 200 unseen
+  registry tails + 100 planted absents, decoded on their own shards
+  while the substrate is loaded: 0 accepted; refused-side max raw z
+  4.89-5.04, well under the 6.5 bar.
+- **SR-5** - close() on all 256 sessions -> digest == fresh-reference
+  H0 each; reload from disk == H0 all 256; post-close leak battery
+  (declared 1,000 registered names + all 300 refusal names) 0 accepts.
+- **SR-6** - wrong 0 everywhere in the clean run; all three mutations
+  flipped on every seed: (a) 200/200 tampered bypasses graded wrong
+  vs derived truth (graded LIVE - see the 107.8 repairs row); (b)
+  100/100 membership-bypasses registered AND decode-exact against
+  their hypo fields (the uncorroborated state stands - the ladder is
+  load-bearing); (c) flat arm exact 0/2,000 vs 2,000/2,000 cleaned
+  via shards - at 16,000 pairs in one namespace the landed flat
+  capacity evidence (K1/M3) holds, and the name-hash sharding carries
+  the SR metric.
+
+**Predictions (14/15):** P1 shard-load max <= 62: HIT seeds 1-2 (62,
+62), MISS seed 3 (63 > 62 - a Poisson tail a hair wider than the
+forecast; non-binding, disclosed as measured). P2 min z >= 6.5 HIT all
+(11.39+). P3 refusal max z <= 5.1 HIT all (5.04, 4.89, 4.90). P4 wall
+<= 1,800 s/seed HIT all (453/487/521). P5 counts HIT all (2,000 / 100
+/ 0 exactly).
+
+**Honest boundaries (unchanged from 107.7):** this measures SUBSTRATE
+REGISTRATION CAPACITY at the landed laws - concept identities on
+planted truth, NOT semantic knowledge; glosses are never stored
+(goal.md section 11). Corroboration here is single-source +
+registry-membership; TRUE 3-source corroboration is Registration-phase
+work, extending this measured pattern. Unblocked next (Build phase):
+B2 cleanup + the must-not-drop-bars sweep (results/build_sweep.json),
+then B3 freeze via `experiments/pyref_freeze.py` under the B1 rulings
+(freeze-in-place 7-file reference set; the pipeline is finalized BY
+this runner's measured stages). G8 (section 90) stays FROZEN pending
+owner inputs.

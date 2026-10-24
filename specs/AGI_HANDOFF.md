@@ -11,7 +11,29 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
 
 ## 1. Retrieval procedure (in order)
 
-1. Read `specs/AGI_CHECKLIST.md` — the source of truth. **G3 §85
+1. Read `specs/AGI_CHECKLIST.md` — the source of truth.
+   **STATUS 2026-10-24: Development PAUSED with G8 open (owner inputs
+   pending: ARC-AGI subset + HLE token/license; no simulated G8);
+   BUILD PHASE ENTERED (owner delegated the phase call), and the
+   phase's first gate LANDED: SR1 (§107) ✓ PASS AS MEASURED — the SR
+   verification gate, the first REAL substrate-measured gate since
+   G7 (after 17 simulated mechanism gates). SR = 10,000 from a
+   117,659-id pinned WordNet registry (E0 sha b4b8fe7c...d133d23a3),
+   256 name-hash shards, frozen budget 33,554,432 B, z 6.5 both
+   sides: 3 fresh-subprocess seeds, bars 18/18, mutations 9/9, wrong
+   0 everywhere; full battery 10,000/10,000 decode-exact at min z
+   11.392; refusal ladder 0/300 (max raw z 5.040); close→H0 all 256 +
+   disk reload + leak 0; predictions 14/15 (P1 non-binding miss:
+   seed 3 load 63 > 62). Ledger `goal_gates.SR1` (sr1_pass true, SR =
+   10,000 publish), artifact `results/sr1_verify.json`, outcome
+   §107.9. Pre-verdict repairs disclosed §107.8 (house law 5). B1
+   rulings ADOPTED 2026-10-24: freeze-in-place 7-file reference
+   (src/{clay,paths,recall_fresh} + experiments/{m3,c3,x28,
+   decide_stage}), pipeline finalized BY sr1_verify.py's measured
+   stages, manifest+tag+repair law. NEXT (Build): B2 cleanup +
+   must-not-drop-bars sweep → B3 freeze (experiments/pyref_freeze.py),
+   then Registration phase.**
+   Then the prior trail: **G3 §85
    LANDED 2026-10-22 — run 2 ✓ PASS, DUAL RECORD** (8/8 bars GA-1..GA-8
    + P1..P8 all HIT + mutations (a)(b)(c) all flip, 3 seeds, 1338.6 s;
    ledger `g3_beds.CORP1R` PASS=true; run-1 FAIL stands at
@@ -78,6 +100,15 @@ results/          results.json (ledger) + per-gate artifacts
 | Interpreter | `.venv\Scripts\python.exe` (py 3.11.9, torch 2.14.1+cu130, GPU RTX 3050 Ti) |
 |---|---|
 
+> **LANDED 2026-10-24 — SR1 (§107), the SR verification gate: ✓ PASS
+> AS MEASURED.** Build phase's first gate; first real substrate-measured
+> landing since G7. 3 seeds, 18/18 bars, 9/9 mutations, **SR = 10,000
+> published** (ledger `goal_gates.SR1`, artifact
+> `results/sr1_verify.json`, outcome §107.9). B1 rulings adopted the
+> same day (freeze-in-place reference, pipeline finalized by measured
+> code, manifest+tag+repair law); `experiments/pyref_freeze.py` staged
+> for B3.
+>
 > **LANDED 2026-10-23 — G4 (§89) scan-time learning: ✓ PASS.**
 > 24/24 bars SL-1..SL-8 + P1..P8 all HIT + mutations (a)(b)(c) flip,
 > 3 seeds, 57.7 s, wrong 0; scan rate min 35,425/s (bar 10,000);
@@ -99,6 +130,22 @@ results/          results.json (ledger) + per-gate artifacts
 > earlier the same day: §83.9, commit 3904f70.)
 
 ## 3. The next task delegations (in order)
+
+0. **Build phase (active lane).** SR1 landed (see the status block).
+   Next: **B2 — cleanup + the must-not-drop-bars sweep**: clean the
+   tree bar-neutrally (docs, strays; landed spec text is amended ONLY
+   via amendment rows), then enumerate the landed gates from
+   `results/results.json` goal_gates, re-run each landed runner's own
+   `--smoke` mode, diff PASS state vs the frozen artifacts, publish
+   `results/build_sweep.json`. Then **B3 — the freeze**: run
+   `experiments/pyref_freeze.py` (procedural order per B1: B2's sweep
+   must precede it; the tool hard-requires the SR1 artifact and
+   refuses a manifest overwrite - a re-run IS a new disclosed
+   landing), then board
+   card + ledger `build_phase.python_reference_freeze` + sqac
+   `pyref-freeze` + git tag. **G8 (§90) stays FROZEN** pending owner
+   inputs (ARC-AGI subset, HLE token/license); during B2 downtime,
+   draft the G8 §90 pre-registration so it is not lost.
 
 1. **G2-TR — the trading-replay test bed — LANDED 2026-10-21 ✓
    PASS** (board card G2, outcome derivation §80.9): 8/8 bars +
