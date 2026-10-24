@@ -82,4 +82,58 @@ do not hand-edit the "Memory snapshot" section; edit files under
 - `obsidian_read_note` returns an `etag`. Pass it as `if_match` when
   editing so concurrent edits surface as REVISION_CONFLICT instead of
   silently overwriting.
+## context-janitor
+
+## Facts
+- The janitor script is LOST: `~/.agents/tools/context-janitor.ps1` was
+  erased before 2026-10-23 (only its docs survive; the scheduled task is
+  disabled). Owner ruling 2026-10-23: do NOT recreate it; AGENTS.md
+  regeneration is manual until replaced (edit inside these JANITOR markers
+  only, mirroring `.agent_context/memory/` files).
+
+## Decisions
+- Commits are FOOTER-FREE (no Codebuff footer, no co-author trailer) -
+  owner standing rule 2026-10-23, every future session.
+- `.agent_context/memory/*.md` stay untracked; this snapshot is the
+  committed view. Keep snapshots concise and mirroring the memory files.
+
+## lifecycle-recommendations (G6 landed 2026-10-24)
+
+## Facts
+- Phases: Development (G1-G8 gates) -> Build (finalize pipeline, promote the
+  SR metric, freeze the Python reference) -> Registration ("training" feeds
+  diversified concept corpora at 0 bytes; 3-source corroboration) ->
+  Ladderization (same fixed substrate, capability bars pass at each SR
+  floor) -> Rust 1.0 (shadow in late Beta).
+- SR = Shapes Registered = concepts in the fixed workspace, NOT parameters.
+  Ladder floors: HERALD-0 >= 10K (WordNet+ConceptNet+Wikidata) -> Alpha
+  >= 25K -> Beta >= 50K -> 1.0 Rust >= 50K hierarchical.
+- Rust pull-forward only if G8 shows Python can't hit latency at 10K+.
+- Priority lanes landed 2026-10-24: MATH-1, OWG-1, COT-1, F2G-1, E4G-1,
+  CODE-1, F1b, F3G-F6G, S1G-S5G (simulated research-grade); G8 benchmark
+  demo (ARC-AGI + HLE) remains, real data only.
+
+## Gotchas
+- 10K accumulation is 5x the tested 1,920 (FIXED-SIZE) - the rec's own
+  flagged verification gap; SR1 (AGI_DERIVATION section 107) is that gate.
+
+## build-entry (2026-10-24)
+
+## Decisions
+- Owner delegated the phase call ("Your call... Make the best choice"):
+  Development PAUSED with G8 open; Build entered; SR1 is Build's first
+  gate. G8 stays FROZEN pending owner inputs (ARC-AGI subset, HLE token +
+  license acceptance). No simulated G8, ever.
+- SR1 design: 10,000 WordNet-registry concepts, 256 name-hash shards, z 6.5
+  both sides, sandbox budget 33,554,432 B (256 x CLAY_BYTES). Population
+  pin: .artifacts/e0_registry.json sha256 b4b8fe7c...d23 (117,659 ids).
+  SR1 measures SUBSTRATE REGISTRATION CAPACITY (planted-truth fields), not
+  semantic knowledge.
+
+## Gotchas
+- Archive "1M concepts @ 131 KB" (g8_kb_scale.py) is an OPERATING-CYCLE
+  result (resident 50 shapes); never cite it as a simultaneous-residency
+  capacity proof.
+- PowerShell ConvertFrom-Json dies on e0_registry.json (case-colliding
+  keys); parse with Python json.
 <!-- JANITOR-END memory -->
