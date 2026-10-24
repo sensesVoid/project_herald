@@ -3473,7 +3473,15 @@ unnumbered); K > 2 in this gate (K = 2 only; depth scaling is mutation
 
 ### 87.9 Outcome (filled at landing)
 
-_(pending — no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 6 bars CF-1..CF-6 on every seed, 3 seeds, 646.0 s:
+- CF-1 coarse refusal rate: overlap 1.00 (2/2 unseen refused by both levels, 0 false refusals) on every seed.
+- CF-2 coarse compute: coarse 1.6-1.7 µs vs fine 672-680 ms per act (ratio ~2.5e-6 < 10%); D ratio 1024/65536 = 0.015625 by construction.
+- CF-3 bit-exact reconstruction: cps_ok 6/6 on every seed (fine digest == flat 64K digest at every checkpoint).
+- CF-4 zero bytes: 0 appended bytes, 0 new files, both levels RAM-only.
+- CF-5 byte-identical checkpoints: 6/6 on both levels every seed.
+- CF-6 S1 never blocks S2: direct-fine 241/241 executed (100%) on every seed.
+- wrong 0 on both levels; max_t 590/602/612; smoke PASS (1 seed, 196 s).
+Artifact `results/cf_hierarchy.json`; ledger `goal_gates.CF1` PASS=true.
 
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)

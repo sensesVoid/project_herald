@@ -400,6 +400,8 @@ def run(*, smoke: bool = False, seed: int | None = None,
     assert_population(pop0)
     if seed is not None:
         seeds = (seed,)
+    elif smoke:
+        seeds = (1,)          # smoke = seed 1 only (g3 smoke convention)
     else:
         seeds = SEEDS
     res = []

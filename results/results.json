@@ -203030,6 +203030,24 @@
         1520.5
       ],
       "note": "run 2 after gate-1 repairs: 86.6(a) flip criterion bound to the frozen operative chain (probe-key pin numbers moved to published P6); see AGI_DERIVATION 86.8"
+    },
+    "CF1": {
+      "gate": "G6-CF hierarchy",
+      "bars": {
+        "CF_1_coarse_refusal_rate": true,
+        "CF_2_coarse_compute": true,
+        "CF_3_bit_exact": true,
+        "CF_4_zero_bytes": true,
+        "CF_5_byte_identical": true,
+        "CF_6_direct_fine": true
+      },
+      "PASS": true,
+      "seed_elapsed": [
+        null,
+        null,
+        null
+      ],
+      "note": "G6 coarse-to-fine: CF-1..CF-6; r1 = projection of rK; 3 seeds, overlap 1.0, wrong 0, cps_ok 6/6, max_t 590/602/612, coarse 1.6-1.7 us vs fine 672-680 ms."
     }
   },
   "headline_z_bar": 6.5,

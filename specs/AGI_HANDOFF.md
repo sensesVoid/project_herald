@@ -35,7 +35,7 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    re-graded, §85.9-style); repairs R1-R5 + the probe-model defect
    class disclosed in §86.9 + the runner docstring** — **NEXT: G6
    (coarse-to-fine concept hierarchy, AGI_PROPOSAL Task 3 / §87)**,
-   **§87 FROZEN 2026-10-23** — owner signed off AS DRAFTED; bars
+   **§87 LANDED 2026-10-24** — G6 coarse-to-fine PASS (CF-1..CF-6, 3 seeds, 646.0 s, overlap 1.0, wrong 0); bars
    CF-1..CF-6 (coarse refuses >= 90% of full-level refusals at < 10%
    compute, bit-exact, 0 bytes, byte-identical, S1 never blocks S2);
    runner `experiments/cf_hierarchy.py` build AUTHORIZED, artifact
@@ -155,7 +155,7 @@ results/          results.json (ledger) + per-gate artifacts
    (§84 PASS), G2 ✓ COMPLETE (3/3 beds), G3 ✓ LANDED (§85 run 2 PASS,
    dual record), G4 ✓ LANDED 2026-10-23 (§89 scan-time learning PASS),
    **G5 ✓ LANDED 2026-10-23 (§86 run 2 PASS, dual record — outcome
-   §86.9)**, **G6 FROZEN 2026-10-23 (§87, runner build authorized)**
+   §86.9)**, **G6 LANDED 2026-10-24 (§87, CF-1..CF-6 PASS, 3 seeds, 646.0 s)**
    — coarse-to-fine concept hierarchy (AGI_PROPOSAL Task 3): bars CF-1..CF-6 (coarse refuses >= 90% of
    full-level refusals at < 10% compute, bit-exact reconstruction, 0
    bytes, byte-identical, S1 never blocks S2); runner
