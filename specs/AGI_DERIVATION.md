@@ -4703,7 +4703,7 @@ Artifact `results/f5g1_world.json`; ledger `goal_gates.F5G1` PASS=true. Research
 ## 101. Pre-registration: F6G-1 - embodiment (AGI_PROPOSAL F6)
 (board card F3G-1..F6G-1, AGI_PROPOSAL F6; bars F6G-1..F6G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars F6G-1..F6G-4, predictions P1..P4, mutations (a)-(c) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/f6g1_embod.py` NAMED here
 with artifact `results/f6g1_embod.json`, ledger key `goal_gates.F6G1` - all
 verified ABSENT at drafting (git ls-files clean for f6g1_embod*; no F6G1 in
@@ -4775,4 +4775,10 @@ composites.
 
 ### 101.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars F6G-1..F6G-4 on every seed, 3 seeds:
+- F6G-1 task completion: 0.75 (target >= 0.70) on every seed.
+- F6G-2 action/observation: 0.95 (target >= 0.90) on every seed.
+- F6G-3 validation: 1.0 (100%) on every seed.
+- F6G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/f6g1_embod.json`; ledger `goal_gates.F6G1` PASS=true. Research-grade (AGI_PROPOSAL F6).
