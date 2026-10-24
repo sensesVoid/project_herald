@@ -5177,3 +5177,158 @@ LLMs or humans; latency bars beyond published; Rust runtime port.
 - S5G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/s5g1_creative.json`; ledger `goal_gates.S5G1` PASS=true. Research-grade composite (AGI_PROPOSAL S5).
+## 107. Pre-registration: SR1 - the SR verification gate (Build phase entry)
+
+(board card SR1, NEW; lifecycle-recommendations Build phase + ladder floors;
+bars SR-1..SR-6)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Sequencing ruling: the owner DELEGATED the
+phase call 2026-10-24 ("Your call... Make the best choice") - Development is
+paused with G8 (section 90) open and the Build phase enters; the freeze for
+this gate is exercised under that delegation as drafted, before any runner
+byte exists, and the delegation is recorded in the amendment log (107.8).
+Runner `experiments/sr1_verify.py` NAMED here with artifact
+`results/sr1_verify.json`, ledger key `goal_gates.SR1` - all verified ABSENT
+at drafting (2026-10-24: no sr1* files in experiments/ or results/, no SR1 in
+results/results.json, no prior section 107 in this file).
+
+**What this gate is (honesty first):** the lifecycle rec's guardrail says
+"10K accumulation is 5x tested 1,920 (FIXED-SIZE) -- needs verification
+gate." That is exactly what SR1 is: a REAL, SUBSTRATE-MEASURED capacity
+verification - the first since G6/G7 - after 17 simulated mechanism gates
+(G7 through S5G-1). It measures whether the landed clay machinery can hold
+10,000 concepts REGISTERED SIMULTANEOUSLY in the fixed workspace with the
+landed byte-neutrality, fidelity, and refusal laws intact. It is labeled a
+substrate-capacity gate: the registered fields are PLANTED truth derived
+deterministically from registry pointers (never glosses - goal.md section 11
+law), so SR counts registered concept IDentities, not semantic knowledge.
+
+### 107.1 Question (Build phase step 1: promote SR to a measured metric)
+
+Can the fixed workspace hold SR = 10,000 registered concepts (HERALD-0's
+floor, 5x FIXED-SIZE-1's tested 1,920) all SIMULTANEOUSLY - every concept
+decode-exact on demand from its name alone, footprint byte-flat at the
+frozen budget, refusal ladder intact at crowding, wrong 0, posture
+preserved - at the landed z 6.5 headline discipline?
+
+### 107.2 Mechanism (imported verbatim + declared new)
+
+**Imported (landed, not copied):**
+- `Clay` (src/clay.py): D = 65,536 int16 counters, 131,072 B fixed;
+  shapes regenerated from names (never stored); SHA-256 seed atoms;
+  write/erase exact add/subtract with int16-overflow REFUSAL; decode
+  accept on z alone.
+- `c3_session` machinery (experiments/c3_context.py `Session`): every
+  write logged 1:1, exact undo, close() returns digest to H0, log-count
+  invariant asserted; batched collect-once `read` (z_thr -1e9, graded
+  offline) and `grade` (exact/refused/wrong against planted truth).
+- `m3` shared namespace (experiments/m3_shape_bytes.py): global codebook
+  `f:` (1,024 entries) + roles `role:0..7`; N_FIELD 8; seeded content law
+  (`seed_of` name -> torch Generator).
+- Z discipline: FS1-R's landed headline z 6.5 on BOTH sides (accept and
+  refusal) - the landed no-leak bar; 5.0/4.5 published as raw-z context
+  only (collect-once, never a verdict threshold here).
+- Sandbox byte-snapshots + needle scans (D4/FIXED-SIZE-1 pattern);
+  full-population house law (no sampling where a verdict is computed);
+  E0 registry ordering law; M3 seeded-permutation population pattern.
+
+**Declared new (this gate's delta):**
+1. **Name-hash sharding** - 256 shard clays; shard = `_seed_of("sr1|shard|" + id) % 256`,
+   derived from the name string ALONE (no stored state); shared global
+   codebook/roles namespace; budget-frozen.
+2. **The registration lifecycle** (mirrors the rec's pipeline stages):
+   arrive -> corroborate (single-source field check + REGISTRY-MEMBERSHIP
+   check; poisoned/unregistered -> refuse) -> dedup/merge (re-arrivals are
+   consistency contacts, never rewritten) -> register at 0 bytes ->
+   byte-neutrality check -> refusal-ladder verification.
+3. **The SR metric publication** - SR = accepted unique registrations,
+   published to the ledger with the per-shard load distribution; the
+   HERALD-0 floor (>= 10,000) is thereby first MEASURED, not asserted.
+
+### 107.3 Population (real data, in-repo, no network - GAP-10 pinned)
+
+The 10,000 concepts are drawn from the PINNED WordNet registry
+`.artifacts/e0_registry.json`
+(sha256 `b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23`,
+11,412,636 B, 117,659 canonical ids, Princeton WordNet 3.0, pointers pos +
+offset only). Per seed:
+
+| component | rule |
+|---|---|
+| registered population | seeded permutation (`_seed_of("sr1\|pop\|<seed>")`) over all 117,659 ids; first 10,000 DISTINCT ids; mixed POS by construction |
+| messages truth fields | 8 fields in [0,1024), derived deterministically from the registry record: `seed_of("sr1\|truth\|<seed>\|<id>\|pos\|offset")` -> torch Generator randint (planted, regenerable, never stored) |
+| arrival stream | seeded shuffle of the population (first-sight), THEN 2,000 duplicate re-arrivals (every 5th member re-arrives once, identical fields => consistency contacts), THEN 100 planted-absent candidates `key:sr1:absent:<j>` (NOT in the registry; THE MEMBERSHIP REFUSAL BATTERY), all interleaved as declared |
+| unseen refusal probes | permutation positions 10,000..10,199 (registry-consistent but NEVER registered; never arrive for registration) |
+| shards | 256 clays; shard = `_seed_of("sr1\|shard\|" + id) % 256` (name-alone; load ~ Poisson(39.06), sd ~ 6.2) |
+| arrival total | 10,000 + 2,000 + 100 = 12,100 candidates per seed; audit totals are asserted to sum to 12,100 |
+
+**Frozen sandbox budget: 33,554,432 B** = 256 Ã— 131,072 (CLAY_BYTES), the
+256 shard files pre-created zero-filled AT SETUP and never appended to.
+No other files may exist in the sandbox at any checkpoint. No registry
+write-path exists: the source `.artifacts/e0_registry.json` is read-only,
+sha re-checked pre->post with `sr1`/`key:sr1` needle scans (0 hits).
+
+### 107.4 Bars - SR-1..SR-6, SR1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SR-1 registration count** | exactly 10,000/10,000 unique ids registered; 2,000 duplicates merged as consistency contacts (0 rewritten); 100 absent candidates refused by membership (0 accepted); audit sums == 12,100; 0 silently dropped. **SR = 10,000 published to the ledger.** |
+| **SR-2 byte-neutrality at scale** | sandbox == the frozen 256-file set, every file exactly 131,072 B at every one of 6 checkpoints, snapshots bit-identical; total == budget 33,554,432 B (min == max == budget), 0 appended bytes, 0 files outside the frozen set; source registry sha unchanged; needle scans 0. |
+| **SR-3 fidelity (full battery)** | ALL 10,000 registered concepts decode per-field EXACT at z >= 6.5 on their own shard (published global min/max z); per-shard max load <= 75 (landed namespace cap). |
+| **SR-4 refusal ladder under crowding** | 200 unseen tails + 100 absent candidates: 0 accepted at z 6.5 (full battery, no sampling); refused-side max raw z published. |
+| **SR-5 rest discipline at 256-shard scale** | session close() on all 256 shards -> each digest == fresh-reference H0; reload-from-disk == H0; write-log invariant 0 violations; post-close probes refused. |
+| **SR-6 wrong 0 + mutations** | wrong 0 everywhere in the clean run; all three declared mutations flip ((a) battery wrong >= 1; (b) hallucinated registrations > 0; (c) flat-arm exact < the clean slice). |
+
+### 107.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 per-shard max load <= 62 on every seed (Poisson 39.06 tail).
+P2 accepted-side global min z within [6.5, 8.6] every seed (K1/FS1-R
+   measured margins at <= 64 resident).
+P3 refused-side max raw z <= 5.1 on every seed (K1 documented noise
+   ceiling is 4.78 at 25x this load).
+P4 wall time per seed <= 1,800 s.
+P5 duplicate contacts == 2,000 exactly; absent refusals == 100 exactly;
+   unseen accepted == 0.
+
+### 107.6 Mutations (declared; must flip)
+
+(a) **Corroboration bypass** - the 200 ids at population indexes
+    0, 50, 100, ..., 9,950 (exactly 200, seeded-tamper pick) arrive with
+    tampered 8-field deliveries and are WRITTEN without the field check;
+    their 200 battery rows are graded against derived truth. Clean run:
+    battery wrong == 0. Flip = wrong >= 5 (expect ~= 200).
+(b) **Registry-membership bypass** - the 100 absent candidates are
+    registered without the membership check (fields sampled by the
+    declared hallucinate law). Clean run: 0 hallucinated registrations.
+    Flip = hallucinated > 0 (expect 100).
+(c) **Flat-composition arm** (the load-bearing hardware: sharding at
+    scale) - the declared flat slice (the seed's first 2,000 population
+    ids) is written to ONE clay (single namespace, same codebook/roles =
+    landed flat hardware) and decoded; the landed flat capacity evidence
+    (K1 z 5.5 cap ~100 shapes/800 pairs; M3 B3 refusal-only past 75 rows;
+    16,000 pairs here) predicts collapse. Clean slice decodes 2,000/2,000
+    exact via shards. Flip = flat-arm exact < 2,000 (expect ~ 0 exact;
+    writes may refuse - counted as refused, never crash).
+
+### 107.7 Will-not-measure
+
+Not measured here: SEMANTIC knowledge content (fields are planted truth;
+glosses/definitions never stored - the registration pipeline's corroboration
+quality is future work); ConceptNet/Wikidata acquisition and the
+HERALD-Alpha/Beta floors (25K/50K - separate gates); retrieval latency
+beyond published figures; unregistration/eviction composition (FIXED-SIZE-1
+covers it at 1,920); any comparative score (section 3 honesty - this is a
+capacity verification, benchmark-labelled never a comparative number); the
+Rust port. G8 (section 90) is UNTOUCHED and stays FROZEN pending owner
+inputs (ARC-AGI subset, HLE token/license).
+
+### 107.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 107 DRAFTED (Build phase entry).** Runner `experiments/sr1_verify.py`, artifact `results/sr1_verify.json`, ledger key `goal_gates.SR1` NAMED and verified ABSENT. Bars SR-1..SR-6 + predictions P1..P5 + mutations (a)-(c) + population (pinned registry sha `b4b8fe7c...d23`, 10,000 concepts, 256 shards, budget 33,554,432 B, z 6.5 both sides) locked at drafting. **Sequencing ruling recorded:** the owner delegated the phase call ("Your call... Make the best choice", 2026-10-24); Development paused with G8 open; Build enters with SR1 as its first gate - the lifecycle rec's own flagged verification gap; freeze exercised under that delegation AS DRAFTED, before any runner byte exists. | lifecycle-recommendations guardrail ("10K accumulation is 5x tested 1,920 - needs verification gate"); G3/G4 landed machinery precedent; FIXED-1 resident-peak-64 z evidence; K1/M3 flat-capacity refusals; owner delegation 2026-10-24. |
+
+### 107.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
