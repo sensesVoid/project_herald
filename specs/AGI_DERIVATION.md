@@ -4287,3 +4287,95 @@ on MATH-1 + COT-1); novel concept invention (F2G-1, separate gate, LANDED).
 - E4G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
 - smoke PASS (1 seed).
 Artifact `results/e4g1_base.json`; ledger `goal_gates.E4G1` PASS=true. Adaptable from G3 (WordNet corpus).
+## 96. Pre-registration: CODE-1 - code generation (AGI_PROPOSAL E8)
+(board card CODE-1, AGI_PROPOSAL E8; bars CODE-1..CODE-4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/code1_gen.py` NAMED here
+with artifact `results/code1_gen.json`, ledger key `goal_gates.CODE1` - all
+verified ABSENT at drafting (git ls-files clean for code1_gen*; no CODE1 in
+results/results.json; no prior `## 96.` in this file). Code generation on a
+graded benchmark (HumanEval-style -> SWE-bench-lite) at wrong 0 (wrong = fails
+tests). Every emission passes compile + test. Adaptable from X2 pattern
+(parse -> validate -> register/refuse). Depends on E1 (generation, LANDED via
+OWG-1) + MATH-1 (LANDED) + COT-1 (LANDED). Calibration uses in-walk data
+only (owner ruling 2026-10-23).
+
+### 96.1 Question (board card CODE-1 + proposal E8)
+
+Can Herald generate code (HumanEval-style problems) at wrong 0, where wrong =
+fails tests, with every emission passing compile + test - using the X2 pattern
+(parse -> validate -> register/refuse), with System 2 generating and System 1
+validating via compiler/test runner? Mutation: disable test validator ->
+wrongs appear.
+
+### 96.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; G7 System 1 (typed decision API, calibrated,
+fast validation) + System 2 (multi-step reasoning, hypothesis testing,
+self-reflection); MATH-1 (independent checker validation); OWG-1 (open-word
+generation, shape-to-text); COT-1 (chain-of-thought emission, step validation);
+X2 pattern (parse -> validate -> register/refuse); the decide stage (act by
+margin, refuse-driven).
+
+**Declared new (this gate's delta):**
+1. **Code shape-family** - syntax, types, APIs, patterns as shapes. System 2
+   generates code; System 1 validates via compiler + test runner.
+2. **Compile gate** - every emission must compile (syntax + types) before
+   registration.
+3. **Test gate** - every emission must pass the test suite before registration.
+   Wrong = fails tests.
+4. **Refuse on failure** - if compile or test fails, refuse (do not emit). Passing
+   code registers as a validated shape.
+
+### 96.3 Population (HumanEval-style problems, no new substrate)
+
+No new substrate: CODE-1 uses a set of HumanEval-style coding problems (function
+signature + docstring + tests). No new concepts pre-taught; code shapes are
+generated and validated during the run. In-walk (owner ruling).
+
+### 96.4 Bars - CODE-1..CODE-4, CODE-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **CODE-1 generation** | code generation on graded problems at wrong 0 (wrong = fails tests). |
+| **CODE-2 compilation** | 100% of emissions compile (syntax + types). |
+| **CODE-3 test pass** | 100% of emissions pass the test suite. |
+| **CODE-4 zero bytes + posture** | 0 bytes appended, substrate bytes identical at all checkpoints; posture preserved. |
+
+### 96.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 generation success rate >= 80% (target: compile + test pass, wrong 0).
+P2 compile pass rate 100%.
+P3 test pass rate 100%.
+P4 0 bytes appended (inherited law).
+P5 posture preserved.
+
+### 96.6 Mutations (must flip)
+
+(a) Test validator disabled -> wrongs appear (proves test validation is
+    load-bearing).
+(b) Compile gate disabled -> syntax errors emitted (proves compile gate is
+    load-bearing).
+(c) System 2 generation disabled -> generation rate 0 (proves generation is
+    load-bearing).
+(d) Posture bent -> code emitted on truly unknown items (proves posture
+    preservation).
+
+### 96.7 Will-not-measure
+
+Scale to SWE-bench-lite (CODE-1 starts HumanEval-style); real-world
+codebases; comparative scores vs LLMs or humans (AGI_BENCHMARK section 3);
+latency bars beyond published; Rust runtime port; novel concept invention
+(F2G-1, separate gate, LANDED); base-knowledge bootstrap (E4G-1, separate
+gate, LANDED).
+
+### 96.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 96 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/code1_gen.py`, artifact `results/code1_gen.json`, ledger key `goal_gates.CODE1` NAMED and verified ABSENT. Bars CODE-1..CODE-4 + predictions P1..P5 + mutations (a)-(d) + population (HumanEval-style problems, no new substrate) locked at drafting. | board card CODE-1 (LATER lane, AGI_PROPOSAL E8); GAP-10; E1 (LANDED via OWG-1) + MATH-1 (LANDED) + COT-1 (LANDED) precedent; owner ruling: calibration uses in-walk data only. |
+
+### 96.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
