@@ -3483,6 +3483,116 @@ unnumbered); K > 2 in this gate (K = 2 only; depth scaling is mutation
 - wrong 0 on both levels; max_t 590/602/612; smoke PASS (1 seed, 196 s).
 Artifact `results/cf_hierarchy.json`; ledger `goal_gates.CF1` PASS=true.
 
+## 88. Pre-registration: G7 - dual-system reasoning and decision API
+(board card G7, AGI_PROPOSAL Task 4)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner experiments/g7_dual.py NAMED here
+with artifact 
+esults/g7_dual.json, ledger key goal_gates.G7 - all
+verified ABSENT at drafting (git ls-files clean for g7_dual*; no G7 in
+results/results.json; no prior ## 88. in this file). Benchmark-labelled,
+never a comparative score (AGI_BENCHMARK sec 3 carry in full). Depends on
+G6 (LANDED 2026-10-24); G7 is the next gate after G6. Builds on LOOP-1
+(PASS), LOOP-3 (PASS), LOOP-4 (PASS) machinery. Calibration uses in-walk
+data only (owner ruling 2026-10-23).
+
+### 88.1 Question (board card G7 + proposal Task 4)
+
+Can Herald expose a complete dual-system capability - System 1 (fast, typed,
+calibrated decisions: choice/score/noul, ECE < 0.06, order-stability < 5%,
+< 10 ms) AND System 2 (multi-step reasoning, hypothesis testing >= 95%,
+self-reflection >= 80%) - both byte-neutral, both validated, with the
+substrate unchanged? System 1 is the fast path (Jev-style API); System 2 is
+the deliberate path (LOOP-3/LOOP-4 machinery made explicit and measured).
+
+### 88.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; LOOP-1 (composed goals, backtrack, session H0,
+posture); LOOP-3 (learning while driving, 54/54 goals exact); LOOP-4 (in-walk
+study, virgin-arm refusal); NTWD-1 (decide by margin, never sampled); G1
+(refuse-driven discovery); G6 (coarse-to-fine hierarchy as System 1 gate).
+System 1 reuses the landed act() interface and the coarse level r1 as its
+fast refusal gate.
+
+**Declared new (this gate's entire delta):**
+1. **Typed decision API** - choice/score/noul primitives returning calibrated
+   probabilities (not raw z-scores), targeting ECE < 0.06 (Jev's published
+   0.0588).
+2. **Option-order robustness** - validation votes over permutations;
+   order-stability bar < 5% (vs Laya's 30%).
+3. **Channel-aware posture** - out_of_scope becomes channel-conditioned;
+   reduces false refusals >= 20% on multi-channel inputs at wrong 0.
+4. **System 2 multi-step reasoning** - compose goals, backtrack when stuck,
+   test hypotheses, select the best (LOOP-1/LOOP-3 made explicit and measured
+   as a System 2 capability).
+5. **Hypothesis testing** - propose multiple hypotheses (System 1), evaluate
+   each (System 2), select with calibrated confidence (>= 95% on held-out).
+6. **Self-reflection** - system examines its own decisions and corrects
+   (LOOP-3 resolve chain made a measured bar; >= 80% of initially-wrong
+   decisions corrected).
+7. **Deliberate search** - when System 1 refuses, System 2 does a deeper
+   search before escalating.
+8. **Latency targets** - System 1 < 10 ms/decision; System 2 latency published
+   (no hard bar - slow by design, but measured).
+
+### 88.3 Population (reuses existing, no new population)
+
+No new population: G7 is a capability-exposure gate, not a new corpus. It
+reuses the landed LOOP-3/LOOP-4 world (54 goals, 9 backtracks, held-out
+1,500/1,500) plus a calibration held-out set for ECE (owner ruling: in-walk
+data only). System 1 calibration uses the existing certified decision stream;
+System 2 reasoning uses the existing composed-goal stream. No new concepts,
+no new shapes - the substrate is unchanged.
+
+### 88.4 Bars - SY-1..SY-9, G7 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **SY-1 typed API** | System 1 returns valid typed distributions (choice/score/noul) for 100% of inputs. |
+| **SY-2 calibration** | calibrated ECE < 0.06 on held-out (matching Jev's published 0.0588). |
+| **SY-3 order stability** | option-order permutation changes < 5% of decisions. |
+| **SY-4 channel posture** | channel-aware posture reduces false refusals >= 20% on multi-channel inputs, at wrong 0. |
+| **SY-5 multi-step reasoning** | System 2 solves >= 90% of composed goals at wrong 0 (building on LOOP-3's 54/54). |
+| **SY-6 hypothesis testing** | System 2 selects the correct hypothesis >= 95% on held-out. |
+| **SY-7 self-reflection** | System 2 corrects >= 80% of initially-wrong decisions. |
+| **SY-8 zero bytes** | 0 appended bytes, 0 new files, substrate bytes identical at all checkpoints (inheritance from FIXED-SIZE). |
+| **SY-9 latency published** | System 1 < 10 ms/decision (bar); System 2 latency published (no hard bar). |
+
+### 88.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 System 1 ECE 0.04-0.06 (target < 0.06).
+P2 order-stability < 3% (target < 5%).
+P3 channel posture false-refusal reduction 25-40% (target >= 20%).
+P4 System 2 composed-goal solve >= 95% (target >= 90%).
+P5 hypothesis selection >= 97% (target >= 95%).
+P6 self-reflection correction >= 85% (target >= 80%).
+P7 System 1 latency 2-8 ms (target < 10 ms).
+P8 zero bytes (inherited law).
+P9 System 2 latency published (no bar).
+
+### 88.6 Mutations (must flip)
+
+(a) Calibration set poisoned -> ECE degrades, flagged (proves calibration is load-bearing).
+(b) Option order shuffled -> System 1 decisions stable (proves order-robustness).
+(c) Channel flipped -> posture adjusts (proves channel-awareness).
+(d) System 2 hypothesis set corrupted -> System 2 selects correctly from remaining (proves robustness).
+
+### 88.7 Will-not-measure
+
+Emission-path restructuring beyond landed read+act (G7/Task 4 is this gate's territory, but NCM-style bundles are Task 5/G8); NCM-style bundles; wall-clock speedup racing; accepted-leaf consequence changes; scale beyond section 85.3 corpus (F1/substrate-scale); real-world streams; comparative scores (section 3); Rust runtime port (later, unnumbered); K > 2 (G6 territory); open-word generation (OWG-1, separate gate); chain-of-thought emission (COT-1, depends on E1).
+
+### 88.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 88 DRAFTED for owner sign-off (freeze pending).** Runner experiments/g7_dual.py, artifact 
+esults/g7_dual.json, ledger key goal_gates.G7 NAMED and verified ABSENT. Bars SY-1..SY-9 + predictions P1..P9 + mutations (a)-(d) + population (reuses LOOP-3/LOOP-4 world, no new population) locked at drafting. | board card G7 (LATER lane, depends on G6 LANDED 2026-10-24); GAP-10; section 85/86/87 freeze precedent; owner ruling: calibration uses in-walk data only. |
+
+### 88.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
+
 ## 89. Pre-registration: G4 — scan-time learning (AGI_PROPOSAL Task 1;
 §86–§88 reserved for proposal Tasks 2–4)
 
