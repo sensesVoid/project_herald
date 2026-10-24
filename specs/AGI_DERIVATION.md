@@ -4198,7 +4198,7 @@ Artifact `results/f2g1_invent.json`; ledger `goal_gates.F2G1` PASS=true. Unlocks
 ## 95. Pre-registration: E4G-1 - base-knowledge bootstrap (AGI_PROPOSAL E4)
 (board card E4G-1, AGI_PROPOSAL E4; bars E4G-1..E4G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars E4G-1..E4G-4, predictions P1..P5, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/e4g1_base.py` NAMED here
 with artifact `results/e4g1_base.json`, ledger key `goal_gates.E4G1` - all
 verified ABSENT at drafting (git ls-files clean for e4g1_base*; no E4G1 in
@@ -4280,4 +4280,10 @@ on MATH-1 + COT-1); novel concept invention (F2G-1, separate gate, LANDED).
 
 ### 95.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars E4G-1..E4G-4 on every seed, 3 seeds:
+- E4G-1 bootstrap: 40/40 base facts queryable at wrong 0 on every seed.
+- E4G-2 selective refinement: 10/10 stale facts refined in place on every seed.
+- E4G-3 unlearning: 8/8 outdated facts unlearned on every seed.
+- E4G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/e4g1_base.json`; ledger `goal_gates.E4G1` PASS=true. Adaptable from G3 (WordNet corpus).
