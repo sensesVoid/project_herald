@@ -5250,7 +5250,7 @@ preserved - at the landed z 6.5 headline discipline?
 
 The 10,000 concepts are drawn from the PINNED WordNet registry
 `.artifacts/e0_registry.json`
-(sha256 `b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23`,
+(sha256 `b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3`,
 11,412,636 B, 117,659 canonical ids, Princeton WordNet 3.0, pointers pos +
 offset only). Per seed:
 
@@ -5328,6 +5328,7 @@ inputs (ARC-AGI subset, HLE token/license).
 | date | change | why |
 |---|---|---|
 | 2026-10-24 | **section 107 DRAFTED (Build phase entry).** Runner `experiments/sr1_verify.py`, artifact `results/sr1_verify.json`, ledger key `goal_gates.SR1` NAMED and verified ABSENT. Bars SR-1..SR-6 + predictions P1..P5 + mutations (a)-(c) + population (pinned registry sha `b4b8fe7c...d23`, 10,000 concepts, 256 shards, budget 33,554,432 B, z 6.5 both sides) locked at drafting. **Sequencing ruling recorded:** the owner delegated the phase call ("Your call... Make the best choice", 2026-10-24); Development paused with G8 open; Build enters with SR1 as its first gate - the lifecycle rec's own flagged verification gap; freeze exercised under that delegation AS DRAFTED, before any runner byte exists. | lifecycle-recommendations guardrail ("10K accumulation is 5x tested 1,920 - needs verification gate"); G3/G4 landed machinery precedent; FIXED-1 resident-peak-64 z evidence; K1/M3 flat-capacity refusals; owner delegation 2026-10-24. |
+| 2026-10-24 | **PRE-RUN PIN CORRECTION (house law 5; disclosed before any runner byte):** the frozen registry sha hex in 107.3 was a transcription defect - 62 of 64 chars (`...b825e04d133d23`); the TRUE pinned sha is `b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3` (the runner's refusal check caught it on its first import attempt; NO substrate write, NO run, NO output value ever produced). Bars, predictions, mutations, population RULES untouched - the pin string alone is corrected to what the corpus actually hashes to. | the pin check exists for exactly this; pre-run repair, never post-verdict. |
 
 ### 107.9 Outcome (filled at landing)
 
