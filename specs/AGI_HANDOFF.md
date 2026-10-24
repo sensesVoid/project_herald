@@ -33,7 +33,7 @@ task; the board is `AGI_CHECKLIST.md`; the facts are `AGI_FINDINGS.md`.
    undeclared hash key vs frozen §86.2.6's declared key; the
    mechanism held the frozen chain on every seed; FAIL never
    re-graded, §85.9-style); repairs R1-R5 + the probe-model defect
-   class disclosed in §86.9 + the runner docstring** — **NEXT: G6
+   class disclosed in §86.9 + the runner docstring** — **NEXT: MATH-1 pre-registration (GAP-10)
    (coarse-to-fine concept hierarchy, AGI_PROPOSAL Task 3 / §87)**,
    **§87 LANDED 2026-10-24** — G6 coarse-to-fine PASS (CF-1..CF-6, 3 seeds, 646.0 s, overlap 1.0, wrong 0); bars
    CF-1..CF-6 (coarse refuses >= 90% of full-level refusals at < 10%

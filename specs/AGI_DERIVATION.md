@@ -3778,3 +3778,118 @@ beyond SL-1 (published only); the Rust runtime port (the handoff's older
 | 2026-10-23 | **§89 FROZEN** — owner signed off AS DRAFTED (the "Freeze as drafted" answer to the sign-off question): bars SL-1..SL-8 (incl. the declared SL-8 wrong-0 addition), predictions P1..P8, mutations (a)(b)(c), population §89.3 (60 concepts × 5 classes, 4 scans × 25,000 arrivals) locked; the three drafting choices (SL-8, one-transition-per-scan, 2-dp quantization) ride the freeze as written; runner build authorized. GAP-10: runner `experiments/sl_scan.py` + artifact `results/sl_scan.json` re-verified ABSENT at the freeze (`ls` FALSE × 2, repo-wide search clean); ledger `goal_gates.SL1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-23 ("Freeze as drafted"); GAP-10; §80–§85 freeze precedent |
 | 2026-10-23 | **PRE-VERDICT REPAIR (smoke stage, before any gate data — house law 5).** The runner's first-sight store did not consume the concept's per-scan transition slot (89.2.3), so same-scan re-arrivals added a SECOND scan-1 transition: smoke showed the 42 pass-class concepts at 0.6 (initial counts 0/18), boosts 141 vs frozen 99, young class at 0.70 (wrongly emit-eligible), query 42/9/9 vs frozen 33/9/18 — 8/13 smoke checks failed. Fixed by marking the concept `seen` at its first-sight store (scan 1's transition IS the store); re-smoke 13/13 BEFORE the first gate run; no bar text, prediction or population byte moved. | house law 5; §84/§85 pre-verdict repair precedent |
 | 2026-10-23 | **§89 OUTCOME — SL gate ✓ PASS** (`experiments/sl_scan.py`, `results/sl_scan.json`, ledger `goal_gates.SL1` PASS; 3 seeds, 57.7 s gate; smoke 13/13): **all 8 bars SL-1..SL-8 = 24/24, predictions P1..P8 all HIT on every seed, mutations 9/9 flip, wrong 0.** Per seed: scan rates min 35,425–39,964/s (bar 10,000; scan-1's 60 stores inside the timed region); initial 42@0.4 / 18@0.1 exact, arrival audit 100,000/100,000 classified, 0 undefined; boosts 99/99 at exactly +0.2, finals exact per class (clean 1.0 / transient 0.7 / young 0.50 / stale 0.25 / persistent 0.1); mismatches 9/9 corrected to planted truth at reset 0.3, persistent eligible 0 (tampered never emitted); query **33/9/18** (emit / low_confidence / unvalidated) with 33/33 exact at min emitted z 11.859–11.994, query-time probes 0/10 accepted (z 4.04–4.26 published); run-end digest == H0 in memory AND on disk reload, leak probes 0/70 accepted (raw z 0.0), checkpoints 6/6 byte-identical (131,072 B), 0 appended bytes, RAM-only confidence table proven by the file set. Mutation faces: (a) check disabled → 9 wrongs (clean 0), (b) re-encounter disabled → emissions 0 (clean 33), (c) decay disabled → stale-unvalidated 0 (clean 9). | first verdict for the frozen §89 bars; owner sign-off 2026-10-23 |
+## 91. Pre-registration: MATH-1 - mathematical reasoning (AGI_PROPOSAL E7, from X2/CACE)
+(board card MATH-1, AGI_PROPOSAL E7; bars reuse CACE A0-A5 as MATH-1..MATH-6)
+
+**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+bars freeze before the runner). Runner `experiments/m1_math.py` NAMED here
+with artifact `results/m1_math.json`, ledger key `goal_gates.MATH1` - all
+verified ABSENT at drafting (git ls-files clean for m1_math*; no MATH1 in
+results/results.json; no prior `## 91.` in this file). Mode A only (clay
+orchestrates, kernel computes; Mode B refuted - "clay orchestrates, kernel
+computes" is the law, X2 33.8). Population is DIVERSIFIED (PROPOSED_THINKER
+caveat: X2 Mode A passed 210/210 on synthetic single-domain; MATH-1 must
+test on diversified populations). Builds on X2 Mode A (210/210 exact) +
+CACE (PLAN.md section 6, gates A0-A5) + G7 System 2 (multi-step reasoning,
+hypothesis testing, self-reflection). Calibration uses in-walk data only
+(owner ruling 2026-10-23).
+
+### 91.1 Question (board card MATH-1 + proposal E7)
+
+Can Herald do graded mathematics (arithmetic -> algebra -> calculus -> proof)
+at wrong 0, validated by an independent checker (int/Fraction recompute, never
+a decoded value), with intermediate proof steps emitted, on a DIVERSIFIED
+population (not the synthetic single-domain of X2) - Mode A only (clay
+orchestrates, kernel computes)? Mutation: disable the checker -> wrongs
+appear. The clay adds value the exact core alone cannot (refusal where the
+core answers wrong, hand-in-hand).
+
+### 91.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** the clay substrate; X1's three-clay handoff (LCLAY/RCLAY/MCLAY,
+name-string crossing, resolve chain); X2 Mode A (symbol grounding, arithmetic,
+algebra, calculus, hand-in-hand, cost); G7 System 2 (multi-step reasoning,
+hypothesis testing, self-reflection as the proof-construction engine); the
+decide stage (act by margin, refuse-driven). Independent checker = int/Fraction
+recompute (X2 rule: truth is always an independent kernel recompute, never a
+decoded value, never a cached dispatch result; floating point never truth).
+
+**Declared new (this gate's delta):**
+1. **Diversified population** - multi-domain math (not X2's synthetic
+   single-domain). Arithmetic/algebra/calculus expressions drawn from varied
+   domains (geometry, probability, number theory, physics-style units) with
+   diversified variable names and constants. (PROPOSED_THINKER caveat.)
+2. **Proof construction** - System 2 builds proof chains (multi-step, G7
+   SY-5/6/7) where each step is validated by the checker; CACE listed "proof
+   search" as out of v0 - MATH-1 adds proof construction as a stretch
+   sub-bar, not a headline bar.
+3. **Independent checker as validator** - every emission passes the checker;
+   the checker is the single source of truth. Disable checker -> wrongs appear
+   (mutation (a)).
+4. **Hand-in-hand preserved** - clay refuses where the exact-core-only control
+   answers wrong (A4); refusal is the value the clay adds.
+5. **Mode A only** - clay orchestrates, kernel computes. Mode B (superposition
+   of numbers under the same key) refuted (X2 33.8): B2 (carry) must REFUSE
+   and never answer wrong. No Mode B bars.
+
+### 91.3 Population (diversified, not X2's single-domain)
+
+Diversified math population: expressions drawn across arithmetic, algebra,
+calculus (derivative/integral) over varied domains (geometry, probability,
+number theory, unit-carrying quantities), with diversified variable names,
+constants, and operator mixes. Bridge rows live in LCLAY (Gap 10 rule: bridge
+lives in the clay that owns the SOURCE vocabulary; math's source vocabulary is
+words). No new substrate concepts beyond X2's MCLAY vocabulary extended with
+the diversified constants. Held-out 1,500/1,500 (in-walk, owner ruling).
+Probe-pinned population counts at freeze (X2 precedent: 30 arithmetic + 20
+algebra + 20 calculus = 70 per seed, plus diversified extension).
+
+### 91.4 Bars - MATH-1..MATH-6, MATH-1 PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **MATH-1 symbol grounding** | digits, operators, variables, multi-digit numbers decode exactly (A0: 30/30 style), 0 wrong. |
+| **MATH-2 arithmetic exactness** | generated arithmetic expression set: exact/refused/wrong counts (A1); wrong 0. |
+| **MATH-3 algebra** | expand/solve set: exact/refused/wrong counts (A2); wrong 0. |
+| **MATH-4 calculus** | derivative/integral set: exact/refused/wrong counts (A3); wrong 0. |
+| **MATH-5 hand-in-hand** | clay refuses where exact-core-only control answers wrong (A4); refusal count > 0, wrong 0 on both. |
+| **MATH-6 cost/bytes** | 0 bytes appended, substrate bytes identical at all checkpoints; latency published (A5, never barred). |
+
+Mode A only: no Mode B bars (B2 must REFUSE, never wrong - published, not barred).
+
+### 91.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 symbol grounding 30/30 (100%).
+P2 arithmetic exactness 30/30 (100%), wrong 0, refused 0 on in-scope.
+P3 algebra 20/20 (100%), wrong 0.
+P4 calculus 20/20 (100%), wrong 0.
+P5 hand-in-hand refusal count >= 1 (clay refuses >= 1 that the control answers wrong).
+P6 0 bytes appended (inherited law).
+P7 latency published (dispatch+validation dominate; handoff hop ~0.15 ms/40 hops).
+
+### 91.6 Mutations (must flip)
+
+(a) Checker disabled -> wrongs appear (proves the checker is load-bearing; X2 truth rule).
+(b) Clay disabled (exact-core-only control) -> hand-in-hand collapses: control answers wrong where clay refused (A4).
+(c) Handoff disabled -> cross-clay recall fails (proves three-clay handoff load-bearing).
+(d) Population narrowed to single-domain -> bars still pass but the diversified claim is not tested (proves the
+    diversified population is the load-bearing addition; mutation is a no-op on bars but a fail on the claim).
+
+### 91.7 Will-not-measure
+
+Mode B superposition (refuted, X2 33.8: B2 must REFUSE, published not barred); proof search as a headline bar
+(CACE out-of-v0; proof construction is a stretch sub-bar only, not a headline bar); scale beyond the diversified
+population (F1/substrate-scale); real-world math streams; comparative scores vs LLMs or humans (AGI_BENCHMARK
+section 3); latency bars beyond published (A5 never barred); Rust runtime port; open-word generation (OWG-1,
+separate gate); chain-of-thought emission (COT-1, separate gate, depends on E1); code generation (CODE-1, depends on
+MATH-1 + COT-1).
+
+### 91.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-24 | **section 91 DRAFTED for owner sign-off (freeze pending).** Runner `experiments/m1_math.py`, artifact `results/m1_math.json`, ledger key `goal_gates.MATH1` NAMED and verified ABSENT. Bars MATH-1..MATH-6 + predictions P1..P7 + mutations (a)-(d) + population (diversified, PROPOSED_THINKER caveat) locked at drafting. | board card MATH-1 (LATER lane, AGI_PROPOSAL E7); GAP-10; X2 Mode A (210/210 exact) + CACE (PLAN.md section 6, A0-A5) precedent; owner ruling: Mode A only, diversified population. |
+
+### 91.9 Outcome (filled at landing)
+
+_(pending - no run yet)_
