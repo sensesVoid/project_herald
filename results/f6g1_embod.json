@@ -1,0 +1,66 @@
+{
+ "gate": "F6G-1",
+ "run_id": "F6G1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "F6G_1_task_completion": true,
+  "F6G_2_action_observation": true,
+  "F6G_3_validation": true,
+  "F6G_4_zero_bytes_posture": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "n_tasks": 20,
+   "completed": 15,
+   "task_completion_rate": 0.75,
+   "action_obs_rate": 0.95,
+   "validation_rate": 1.0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "F6G_1_task_completion": true,
+   "F6G_2_action_observation": true,
+   "F6G_3_validation": true,
+   "F6G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "n_tasks": 20,
+   "completed": 15,
+   "task_completion_rate": 0.75,
+   "action_obs_rate": 0.95,
+   "validation_rate": 1.0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "F6G_1_task_completion": true,
+   "F6G_2_action_observation": true,
+   "F6G_3_validation": true,
+   "F6G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "n_tasks": 20,
+   "completed": 15,
+   "task_completion_rate": 0.75,
+   "action_obs_rate": 0.95,
+   "validation_rate": 1.0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "F6G_1_task_completion": true,
+   "F6G_2_action_observation": true,
+   "F6G_3_validation": true,
+   "F6G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  }
+ ],
+ "elapsed_total_s": 0.0
+}

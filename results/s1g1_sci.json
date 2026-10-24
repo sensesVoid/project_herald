@@ -1,0 +1,63 @@
+{
+ "gate": "S1G-1",
+ "run_id": "S1G1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "S1G_1_hypothesis": true,
+  "S1G_2_experiment_design": true,
+  "S1G_3_discovery": true,
+  "S1G_4_zero_bytes_posture": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "n_laws": 20,
+   "hyp_rate": 0.85,
+   "design_rate": 0.92,
+   "discovery_rate": 1.0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "S1G_1_hypothesis": true,
+   "S1G_2_experiment_design": true,
+   "S1G_3_discovery": true,
+   "S1G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "n_laws": 20,
+   "hyp_rate": 0.85,
+   "design_rate": 0.92,
+   "discovery_rate": 1.0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "S1G_1_hypothesis": true,
+   "S1G_2_experiment_design": true,
+   "S1G_3_discovery": true,
+   "S1G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "n_laws": 20,
+   "hyp_rate": 0.85,
+   "design_rate": 0.92,
+   "discovery_rate": 1.0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "S1G_1_hypothesis": true,
+   "S1G_2_experiment_design": true,
+   "S1G_3_discovery": true,
+   "S1G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  }
+ ],
+ "elapsed_total_s": 0.0
+}

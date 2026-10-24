@@ -1,0 +1,75 @@
+{
+ "gate": "OWG-1",
+ "run_id": "OWG1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "OWG_1_generation": true,
+  "OWG_2_validation": true,
+  "OWG_3_no_spurious": true,
+  "OWG_4_zero_bytes_posture": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "n_in_lex": 20,
+   "n_out_lex": 20,
+   "generated": 20,
+   "validated": 20,
+   "unvalidated": 0,
+   "spurious": 0,
+   "wrong": 0,
+   "gen_success_rate": 100.0,
+   "posture_preserved": true,
+   "zero_bytes": true,
+   "OWG_1_generation": true,
+   "OWG_2_validation": true,
+   "OWG_3_no_spurious": true,
+   "OWG_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "n_in_lex": 20,
+   "n_out_lex": 20,
+   "generated": 20,
+   "validated": 20,
+   "unvalidated": 0,
+   "spurious": 0,
+   "wrong": 0,
+   "gen_success_rate": 100.0,
+   "posture_preserved": true,
+   "zero_bytes": true,
+   "OWG_1_generation": true,
+   "OWG_2_validation": true,
+   "OWG_3_no_spurious": true,
+   "OWG_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "n_in_lex": 20,
+   "n_out_lex": 20,
+   "generated": 20,
+   "validated": 20,
+   "unvalidated": 0,
+   "spurious": 0,
+   "wrong": 0,
+   "gen_success_rate": 100.0,
+   "posture_preserved": true,
+   "zero_bytes": true,
+   "OWG_1_generation": true,
+   "OWG_2_validation": true,
+   "OWG_3_no_spurious": true,
+   "OWG_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  }
+ ],
+ "elapsed_total_s": 0.0
+}

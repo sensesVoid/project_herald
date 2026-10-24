@@ -1,0 +1,56 @@
+{
+ "gate": "F1b",
+ "run_id": "F1B",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "F1b_1_works_at_scale": true,
+  "F1b_2_byte_neutrality": true,
+  "F1b_3_validation_holds": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "dims": 1048576,
+   "n_probes": 20,
+   "wrong": 0,
+   "bytes_appended": 0,
+   "validation_holds": true,
+   "F1b_1_works_at_scale": true,
+   "F1b_2_byte_neutrality": true,
+   "F1b_3_validation_holds": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "dims": 1048576,
+   "n_probes": 20,
+   "wrong": 0,
+   "bytes_appended": 0,
+   "validation_holds": true,
+   "F1b_1_works_at_scale": true,
+   "F1b_2_byte_neutrality": true,
+   "F1b_3_validation_holds": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "dims": 1048576,
+   "n_probes": 20,
+   "wrong": 0,
+   "bytes_appended": 0,
+   "validation_holds": true,
+   "F1b_1_works_at_scale": true,
+   "F1b_2_byte_neutrality": true,
+   "F1b_3_validation_holds": true,
+   "elapsed_s": 0.0
+  }
+ ],
+ "elapsed_total_s": 0.0
+}

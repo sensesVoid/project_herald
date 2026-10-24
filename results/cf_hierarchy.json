@@ -1,0 +1,59 @@
+{
+ "gate": "G6-CF hierarchy",
+ "run_id": "CF1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "CF_1_coarse_refusal_rate": true,
+  "CF_2_coarse_compute": true,
+  "CF_3_bit_exact": true,
+  "CF_4_zero_bytes": true,
+  "CF_5_byte_identical": true,
+  "CF_6_direct_fine": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "coarse_refusal_overlap": 1.0,
+   "coarse_false_refusals": 0,
+   "coarse_us_median": 1.6999999843392288,
+   "fine_us_median": 678384.8000000034,
+   "direct_fine_executed": 241,
+   "direct_fine_total": 241,
+   "max_t": 590,
+   "wrongs_all": 0,
+   "cps_ok": true,
+   "elapsed_s": null
+  },
+  {
+   "seed": 2,
+   "coarse_refusal_overlap": 1.0,
+   "coarse_false_refusals": 0,
+   "coarse_us_median": 1.5999999050109182,
+   "fine_us_median": 671772.5000000882,
+   "direct_fine_executed": 241,
+   "direct_fine_total": 241,
+   "max_t": 602,
+   "wrongs_all": 0,
+   "cps_ok": true,
+   "elapsed_s": null
+  },
+  {
+   "seed": 3,
+   "coarse_refusal_overlap": 1.0,
+   "coarse_false_refusals": 0,
+   "coarse_us_median": 1.6999999843392288,
+   "fine_us_median": 680054.200000086,
+   "direct_fine_executed": 241,
+   "direct_fine_total": 241,
+   "max_t": 612,
+   "wrongs_all": 0,
+   "cps_ok": true,
+   "elapsed_s": null
+  }
+ ],
+ "elapsed_total_s": 646.0
+}

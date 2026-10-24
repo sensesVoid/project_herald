@@ -1,0 +1,66 @@
+{
+ "gate": "F4G-1",
+ "run_id": "F4G1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "F4G_1_proposal": true,
+  "F4G_2_validation": true,
+  "F4G_3_application": true,
+  "F4G_4_zero_bytes_posture": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "n_proposals": 10,
+   "proposals": 10,
+   "validated": 10,
+   "applied": 10,
+   "bars_intact": true,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "F4G_1_proposal": true,
+   "F4G_2_validation": true,
+   "F4G_3_application": true,
+   "F4G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "n_proposals": 10,
+   "proposals": 10,
+   "validated": 10,
+   "applied": 10,
+   "bars_intact": true,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "F4G_1_proposal": true,
+   "F4G_2_validation": true,
+   "F4G_3_application": true,
+   "F4G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "n_proposals": 10,
+   "proposals": 10,
+   "validated": 10,
+   "applied": 10,
+   "bars_intact": true,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "F4G_1_proposal": true,
+   "F4G_2_validation": true,
+   "F4G_3_application": true,
+   "F4G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  }
+ ],
+ "elapsed_total_s": 0.0
+}

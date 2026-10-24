@@ -1,0 +1,69 @@
+{
+ "gate": "S3G-1",
+ "run_id": "S3G1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "S3G_1_agent_management": true,
+  "S3G_2_negotiation": true,
+  "S3G_3_consistency": true,
+  "S3G_4_zero_bytes_posture": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "agents_tracked": 100,
+   "lost": 0,
+   "n_neg": 20,
+   "agreed": 17,
+   "agree_rate": 0.87,
+   "contradictions": 0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "S3G_1_agent_management": true,
+   "S3G_2_negotiation": true,
+   "S3G_3_consistency": true,
+   "S3G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "agents_tracked": 100,
+   "lost": 0,
+   "n_neg": 20,
+   "agreed": 17,
+   "agree_rate": 0.87,
+   "contradictions": 0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "S3G_1_agent_management": true,
+   "S3G_2_negotiation": true,
+   "S3G_3_consistency": true,
+   "S3G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "agents_tracked": 100,
+   "lost": 0,
+   "n_neg": 20,
+   "agreed": 17,
+   "agree_rate": 0.87,
+   "contradictions": 0,
+   "zero_bytes": true,
+   "posture_preserved": true,
+   "S3G_1_agent_management": true,
+   "S3G_2_negotiation": true,
+   "S3G_3_consistency": true,
+   "S3G_4_zero_bytes_posture": true,
+   "elapsed_s": 0.0
+  }
+ ],
+ "elapsed_total_s": 0.0
+}
