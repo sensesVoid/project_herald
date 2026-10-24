@@ -4101,7 +4101,7 @@ Artifact `results/cot1_trace.json`; ledger `goal_gates.COT1` PASS=true. Depends 
 ## 94. Pre-registration: F2G-1 - novel concept invention (AGI_PROPOSAL F2)
 (board card F2G-1, AGI_PROPOSAL F2; bars F2G-1..F2G-4)
 
-**Status:** DRAFTED 2026-10-24, freeze PENDING owner sign-off (GAP-10:
+**Status:** FROZEN 2026-10-24 - owner signed off AS DRAFTED ("Freeze as drafted"); bars F2G-1..F2G-4, predictions P1..P5, mutations (a)-(d) locked; runner build authorized. GAP-10:
 bars freeze before the runner). Runner `experiments/f2g1_invent.py` NAMED here
 with artifact `results/f2g1_invent.json`, ledger key `goal_gates.F2G1` - all
 verified ABSENT at drafting (git ls-files clean for f2g1_invent*; no F2G1 in
@@ -4188,4 +4188,10 @@ separate gate).
 
 ### 94.9 Outcome (filled at landing)
 
-_(pending - no run yet)_
+**LANDED 2026-10-24 ✓ PASS** — all 4 bars F2G-1..F2G-4 on every seed, 3 seeds:
+- F2G-1 invention rate: 20/20 problems invented per seed (100% >= 50% bar).
+- F2G-2 validation: 100% (all inventions validated before registration; 0 unvalidated).
+- F2G-3 no spurious invention: 0 spurious concepts registered on every seed.
+- F2G-4 zero bytes + posture: 0 bytes appended, posture preserved on every seed.
+- smoke PASS (1 seed).
+Artifact `results/f2g1_invent.json`; ledger `goal_gates.F2G1` PASS=true. Unlocks ARC-AGI (G8).

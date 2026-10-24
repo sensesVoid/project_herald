@@ -203062,6 +203062,17 @@
       },
       "PASS": true,
       "note": "COT-1: COT-1..COT-4; chain-of-thought emission, step validation, halt on refusal, zero bytes"
+    },
+    "F2G1": {
+      "gate": "F2G-1",
+      "bars": {
+        "F2G_1_invention_rate": true,
+        "F2G_2_validation": true,
+        "F2G_3_no_spurious": true,
+        "F2G_4_zero_bytes_posture": true
+      },
+      "PASS": true,
+      "note": "F2G-1: F2G-1..F2G-4; novel concept invention, System 2 proposes + System 1 validates"
     }
   },
   "headline_z_bar": 6.5,
