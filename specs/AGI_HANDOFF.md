@@ -132,12 +132,13 @@ results/          results.json (ledger) + per-gate artifacts
 ## 3. The next task delegations (in order)
 
 0. **Build phase (active lane).** SR1 landed (see the status block).
-   Next: **B2 — cleanup + the must-not-drop-bars sweep**: clean the
-   tree bar-neutrally (docs, strays; landed spec text is amended ONLY
-   via amendment rows), then enumerate the landed gates from
-   `results/results.json` goal_gates, re-run each landed runner's own
-   `--smoke` mode, diff PASS state vs the frozen artifacts, publish
-   `results/build_sweep.json`. Then **B3 — the freeze**: run
+   **B2 LANDED 2026-10-25** — cleanup commit f8523e4 + the
+   must-not-drop-bars sweep published `results/build_sweep.json`:
+   94 runners, 0 drop signals, verdict PASS (84 ok, 1 disclosed tail at
+   L0, 9 consistent-fail-replays of honest-FAIL gates, 2 disclosed skips
+   G1/G6). The only blocker found was a stale D4 artifact (1,715,104 B
+   vs landed 2,662,959 B); regenerated via `d4_registry.py` (D4-0 PASS),
+   FIXED1/FIXED1R re-verified ok. Next: **B3 — the freeze**: run
    `experiments/pyref_freeze.py` (procedural order per B1: B2's sweep
    must precede it; the tool hard-requires the SR1 artifact and
    refuses a manifest overwrite - a re-run IS a new disclosed

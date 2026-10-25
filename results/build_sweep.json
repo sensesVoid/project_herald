@@ -1,0 +1,1987 @@
+{
+ "artifact": "results/build_sweep.json",
+ "phase": "Build B2",
+ "scope": "goal_gates ledger keys (B1 ruling); smoke-mode re-run on cleaned tree; smoke scores NO bar (never a re-grade)",
+ "ledger_keys_total": 101,
+ "runs": [
+  {
+   "keys": [
+    "G2"
+   ],
+   "runner": "g2_sparsity",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/g2_sparsity.py --smoke",
+   "rc": 0,
+   "wall_s": 6.2,
+   "pass_lines": 23,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G4"
+   ],
+   "runner": "g4_reset",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/g4_reset.py --smoke",
+   "rc": 0,
+   "wall_s": 28.1,
+   "pass_lines": 6,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R0"
+   ],
+   "runner": "gr0_dictionary",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 2
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr0_dictionary.py --smoke",
+   "rc": 0,
+   "wall_s": 0.3,
+   "pass_lines": 13,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R1"
+   ],
+   "runner": "gr1_codebook",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 2
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr1_codebook.py --smoke",
+   "rc": 0,
+   "wall_s": 12.2,
+   "pass_lines": 17,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R2"
+   ],
+   "runner": "gr2_depth",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 2
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr2_depth.py --smoke",
+   "rc": 0,
+   "wall_s": 17.2,
+   "pass_lines": 21,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R4"
+   ],
+   "runner": "gr4_composition",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 2
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr4_composition.py --smoke",
+   "rc": 0,
+   "wall_s": 16.5,
+   "pass_lines": 21,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R3"
+   ],
+   "runner": "gr3_headrole",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 3
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr3_headrole.py --smoke",
+   "rc": 0,
+   "wall_s": 15.3,
+   "pass_lines": 40,
+   "fail_lines": 3,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R5"
+   ],
+   "runner": "gr5_dct",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 3
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr5_dct.py --smoke",
+   "rc": 0,
+   "wall_s": 11.9,
+   "pass_lines": 40,
+   "fail_lines": 3,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R6"
+   ],
+   "runner": "gr6_latency",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 2
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr6_latency.py --smoke",
+   "rc": 0,
+   "wall_s": 60.6,
+   "pass_lines": 18,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R7"
+   ],
+   "runner": "gr7_reuse",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/gr7_reuse.py --smoke",
+   "rc": 0,
+   "wall_s": 69.0,
+   "pass_lines": 25,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G-R8"
+   ],
+   "runner": "gr8_hopz",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 1
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/gr8_hopz.py --smoke",
+   "rc": 0,
+   "wall_s": 17.5,
+   "pass_lines": 19,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "R0"
+   ],
+   "runner": "r0_depth",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 3
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/r0_depth.py --smoke",
+   "rc": 0,
+   "wall_s": 31.9,
+   "pass_lines": 20,
+   "fail_lines": 3,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "R1"
+   ],
+   "runner": "r1_recipe_size",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {
+    "documented_fail_tokens_at_rc0": 3
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/r1_recipe_size.py --smoke",
+   "rc": 0,
+   "wall_s": 23.2,
+   "pass_lines": 15,
+   "fail_lines": 3,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "M0",
+    "M1",
+    "M2"
+   ],
+   "runner": "m0_morphology",
+   "note": "docstring: 'M0 / M1 / M2 - toy morphology' (M1/M2 are RECORD gates)",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/m0_morphology.py --smoke",
+   "rc": 0,
+   "wall_s": 19.4,
+   "pass_lines": 26,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "D4-0"
+   ],
+   "runner": "d4_registry",
+   "note": "docstring: D4-0 signature addressing",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/d4_registry.py --smoke",
+   "rc": 0,
+   "wall_s": 13.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "D4-1"
+   ],
+   "runner": "d4_erase",
+   "note": "docstring: D4-1 sig-erase",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/d4_erase.py --smoke",
+   "rc": 0,
+   "wall_s": 17.6,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "C0",
+    "C1",
+    "C2"
+   ],
+   "runner": "context_gates",
+   "note": "docstring: 'C0 / C1 / C2 - context matching'",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/context_gates.py --smoke",
+   "rc": 0,
+   "wall_s": 23.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G5"
+   ],
+   "runner": "g5_forget",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/g5_forget.py --smoke",
+   "rc": 1,
+   "wall_s": 22.9,
+   "pass_lines": 0,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": [
+    "results/g5_forget.json"
+   ],
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "G7"
+   ],
+   "runner": "g7_dual",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/g7_dual.py --smoke",
+   "rc": 0,
+   "wall_s": 17.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "G8"
+   ],
+   "runner": "g8_kb_scale",
+   "note": "ARCHIVE kb-scale gate (never cite as residency capacity; benchmark G8 section 90 is out of scope)",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/g8_kb_scale.py --smoke",
+   "rc": 0,
+   "wall_s": 24.8,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "R2"
+   ],
+   "runner": "r2_verify",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/r2_verify.py --smoke",
+   "rc": 0,
+   "wall_s": 19.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "R3"
+   ],
+   "runner": "r3_forget",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/r3_forget.py --smoke",
+   "rc": 0,
+   "wall_s": 48.5,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "R4"
+   ],
+   "runner": "r4_depth_cost",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/r4_depth_cost.py --smoke",
+   "rc": 0,
+   "wall_s": 47.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "P0"
+   ],
+   "runner": "p0_sentence",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/p0_sentence.py --smoke",
+   "rc": 0,
+   "wall_s": 12.8,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "L0"
+   ],
+   "runner": "l0_reasoning",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "disclose",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks; documented-at-landing smoke tail (see details)",
+    "landing_time_disclosure": "Landing-time disclosure (sqac record of goal gate L0, landed 2026-10-13): the 10-leaf smoke saw one vacuity false accept at z 5.062 - K1 documented z-5.0 unwritten-key tail (clay.py _verdicts defaults to 5.5); frozen population stayed under 4.20. Full-run vacuity z margins 3.79/3.84/4.15 (results.json L0 per_seed); the smoke slice runs 10 leaves so one probe may tip the z*=5.0 waterline exactly as documented. Fresh smoke must match that shape (1 false accept, max z ~5.0-5.1); it did (59/60, max z 5.06)."
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/l0_reasoning.py --smoke",
+   "rc": 1,
+   "wall_s": 16.9,
+   "pass_lines": 0,
+   "fail_lines": 2,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "M3"
+   ],
+   "runner": "m3_shape_bytes",
+   "note": "FROZEN reference file (python-ref-freeze set)",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/m3_shape_bytes.py --smoke",
+   "rc": 0,
+   "wall_s": 26.0,
+   "pass_lines": 52,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "M3R"
+   ],
+   "runner": "m3r_wordnet",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/m3r_wordnet.py --smoke",
+   "rc": 0,
+   "wall_s": 38.3,
+   "pass_lines": 20,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "C3"
+   ],
+   "runner": "c3_context",
+   "note": "docstring: C3 context clay lifecycle",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/c3_context.py --smoke",
+   "rc": 0,
+   "wall_s": 14.4,
+   "pass_lines": 10,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "X0"
+   ],
+   "runner": "x0_thinker",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x0_thinker.py --smoke",
+   "rc": 0,
+   "wall_s": 15.7,
+   "pass_lines": 19,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "P1"
+   ],
+   "runner": "p1_crossshard",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/p1_crossshard.py --smoke",
+   "rc": 0,
+   "wall_s": 13.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X1"
+   ],
+   "runner": "x1_thinker",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x1_thinker.py --smoke",
+   "rc": 0,
+   "wall_s": 11.9,
+   "pass_lines": 24,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "X2"
+   ],
+   "runner": "x2_math",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x2_math.py --smoke",
+   "rc": 0,
+   "wall_s": 12.2,
+   "pass_lines": 16,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "X3"
+   ],
+   "runner": "x3_depth",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x3_depth.py --smoke",
+   "rc": 0,
+   "wall_s": 12.2,
+   "pass_lines": 14,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "X4"
+   ],
+   "runner": "x4_signed",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x4_signed.py --smoke",
+   "rc": 0,
+   "wall_s": 11.1,
+   "pass_lines": 9,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "X5"
+   ],
+   "runner": "x5_harvest",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x5_harvest.py --smoke",
+   "rc": 0,
+   "wall_s": 11.4,
+   "pass_lines": 8,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "X6"
+   ],
+   "runner": "x6_revoke",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x6_revoke.py --smoke",
+   "rc": 0,
+   "wall_s": 10.8,
+   "pass_lines": 8,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "D4-2"
+   ],
+   "runner": "d4_growth",
+   "note": "docstring: D4-2 byte-growth rule",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/d4_growth.py --smoke",
+   "rc": 0,
+   "wall_s": 88.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X7"
+   ],
+   "runner": "x7_opdepth",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x7_opdepth.py --smoke",
+   "rc": 0,
+   "wall_s": 12.8,
+   "pass_lines": 13,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "SYNONYM"
+   ],
+   "runner": "synonym_rule",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/synonym_rule.py --smoke",
+   "rc": 0,
+   "wall_s": 39.8,
+   "pass_lines": 12,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X8"
+   ],
+   "runner": "x8_beyond64",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x8_beyond64.py --smoke",
+   "rc": 0,
+   "wall_s": 17.9,
+   "pass_lines": 9,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X9"
+   ],
+   "runner": "x9_wall",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x9_wall.py --smoke",
+   "rc": 0,
+   "wall_s": 17.7,
+   "pass_lines": 15,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X10"
+   ],
+   "runner": "x10_signed_store",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x10_signed_store.py --smoke",
+   "rc": 0,
+   "wall_s": 33.5,
+   "pass_lines": 17,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X11"
+   ],
+   "runner": "x11_math_remainder",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x11_math_remainder.py --smoke",
+   "rc": 0,
+   "wall_s": 22.5,
+   "pass_lines": 18,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X12"
+   ],
+   "runner": "x12_interned_recall",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x12_interned_recall.py --smoke",
+   "rc": 0,
+   "wall_s": 19.5,
+   "pass_lines": 19,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X13"
+   ],
+   "runner": "x13_crossclay_depth",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x13_crossclay_depth.py --smoke",
+   "rc": 0,
+   "wall_s": 22.9,
+   "pass_lines": 25,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X14"
+   ],
+   "runner": "x14_comprehension",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x14_comprehension.py --smoke",
+   "rc": 0,
+   "wall_s": 25.3,
+   "pass_lines": 22,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X15"
+   ],
+   "runner": "x15_coding_clay",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x15_coding_clay.py --smoke",
+   "rc": 0,
+   "wall_s": 58.2,
+   "pass_lines": 30,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X16"
+   ],
+   "runner": "x16_real_errors",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x16_real_errors.py --smoke",
+   "rc": 0,
+   "wall_s": 18.1,
+   "pass_lines": 15,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X17"
+   ],
+   "runner": "x17_scan_vs_write",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x17_scan_vs_write.py --smoke",
+   "rc": 0,
+   "wall_s": 65.4,
+   "pass_lines": 17,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X18"
+   ],
+   "runner": "x18_internet",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x18_internet.py --smoke",
+   "rc": 0,
+   "wall_s": 12.5,
+   "pass_lines": 16,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X19"
+   ],
+   "runner": "x19_two_tier",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x19_two_tier.py --smoke",
+   "rc": 0,
+   "wall_s": 65.0,
+   "pass_lines": 17,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S1"
+   ],
+   "runner": "s1_decision",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s1_decision.py --smoke",
+   "rc": 0,
+   "wall_s": 25.6,
+   "pass_lines": 24,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S2"
+   ],
+   "runner": "s2_think",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s2_think.py --smoke",
+   "rc": 0,
+   "wall_s": 33.2,
+   "pass_lines": 28,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": [
+    "results/s2_think_smoke.json"
+   ],
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X20"
+   ],
+   "runner": "x20_learn_probe",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x20_learn_probe.py --smoke",
+   "rc": 1,
+   "wall_s": 14.7,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X21"
+   ],
+   "runner": "x21_clause_ensemble",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x21_clause_ensemble.py --smoke",
+   "rc": 1,
+   "wall_s": 16.9,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X22"
+   ],
+   "runner": "x22_ternary_vote",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x22_ternary_vote.py --smoke",
+   "rc": 1,
+   "wall_s": 20.5,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X23"
+   ],
+   "runner": "x23_include_fixes",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x23_include_fixes.py --smoke",
+   "rc": 1,
+   "wall_s": 26.4,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X24"
+   ],
+   "runner": "x24_vote_gate",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x24_vote_gate.py --smoke",
+   "rc": 1,
+   "wall_s": 21.8,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X25"
+   ],
+   "runner": "x25_head_to_head",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x25_head_to_head.py --smoke",
+   "rc": 1,
+   "wall_s": 25.8,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X26"
+   ],
+   "runner": "x26_probe",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x26_probe.py --smoke",
+   "rc": 0,
+   "wall_s": 31.6,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X27"
+   ],
+   "runner": "x27_witness",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x27_witness.py --smoke",
+   "rc": 0,
+   "wall_s": 15.3,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X28"
+   ],
+   "runner": "x28_wirule",
+   "note": "FROZEN reference file (python-ref-freeze set)",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x28_wirule.py --smoke",
+   "rc": 0,
+   "wall_s": 17.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X29"
+   ],
+   "runner": "x29_generalization",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x29_generalization.py --smoke",
+   "rc": 1,
+   "wall_s": 29.2,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X30"
+   ],
+   "runner": "x30_boundary",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "consistent-fail-replay",
+   "details": {
+    "reason": "rc!=0 with printed FAIL checks, but every key's landed ledger verdict is PASS=false (honest FAIL standing and never re-graded); number comparison left to sweep review"
+   },
+   "cmd": ".venv/Scripts/python.exe experiments/x30_boundary.py --smoke",
+   "rc": 1,
+   "wall_s": 21.9,
+   "pass_lines": 0,
+   "fail_lines": 1,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X31"
+   ],
+   "runner": "x31_coverage",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x31_coverage.py --smoke",
+   "rc": 0,
+   "wall_s": 38.4,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "X32"
+   ],
+   "runner": "x32_stress",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/x32_stress.py --smoke",
+   "rc": 0,
+   "wall_s": 220.7,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "ZB1"
+   ],
+   "runner": "zb1_zero_byte",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/zb1_zero_byte.py --smoke",
+   "rc": 0,
+   "wall_s": 22.5,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "NTWD1"
+   ],
+   "runner": "ntwd",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/ntwd.py --smoke",
+   "rc": 0,
+   "wall_s": 14.3,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "LOOP1"
+   ],
+   "runner": "loop1",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/loop1.py --smoke",
+   "rc": 0,
+   "wall_s": 16.9,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "LOOP2"
+   ],
+   "runner": "loop2",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/loop2.py --smoke",
+   "rc": 0,
+   "wall_s": 39.9,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "FIXED1"
+   ],
+   "runner": "fixed1",
+   "note": "gate verdict PASS=false as landed (honest FAIL, never re-graded); FIXED1R is the revision",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": "C:\\Users\\geral\\Project_Herald\\.venv\\Scripts\\python.exe experiments\\fixed1.py --smoke",
+   "rc": 0,
+   "wall_s": 45.8,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": [
+    "results/d4_registry.json",
+    "results/results.json"
+   ],
+   "stdout_tail": [
+    "== FIXED-SIZE-1 smoke (seeds (1,), waves 2) ==",
+    "   seed 1 wave 0: t=96 held 0/500 refuse 500 wrong 0 rt_exact=True spec_ok=True",
+    "   seed 1 wave 1: t=192 held 0/500 refuse 500 wrong 0 rt_exact=True spec_ok=True",
+    "   seed 1: retained 64/64 evicted-refused 64/64 relearn 64/64 ref-digest 2/2 t=192",
+    "   mutations: store_path growth=1200B detected=True | eviction_skip residue=4 digest_miss=True | expanded_store new_files=10 detected=True",
+    "",
+    "FIXED1 PASS - retained 64/64 evicted-refused 64/64 relearn 64/64 | digest-ref 2/2 | footprint max 2794031 == budget 2794031 | wrongs 0 | probes 0 | scan-hits 0 | mut True | median ms learn/evict/rt 12.220/11.876/597.8"
+   ],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "FIXED1R"
+   ],
+   "runner": "fixed1r",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": "C:\\Users\\geral\\Project_Herald\\.venv\\Scripts\\python.exe experiments\\fixed1r.py --smoke",
+   "rc": 0,
+   "wall_s": 43.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [
+    "== FIXED-SIZE-1-R smoke (seeds (1,), waves 2, resident z 6.5) ==",
+    "   seed 1 wave 0: t=96 held 0/500 refuse 500 wrong 0 rt_exact=True spec_ok=True",
+    "   seed 1 wave 1: t=192 held 0/500 refuse 500 wrong 0 rt_exact=True spec_ok=True",
+    "   seed 1: retained 64/64 evicted-refused 64/64 relearn 64/64 ref-digest 2/2 t=192",
+    "   mutations: store_path growth=1200B detected=True | eviction_skip residue=4 digest_miss=True | expanded_store new_files=10 detected=True",
+    "",
+    "FIXED1R PASS - retained 64/64 evicted-refused 64/64 relearn 64/64 | digest-ref 2/2 | verify_min_z 9.6054 | footprint max 2794031 == budget 2794031 | wrongs 0 | probes 0 | scan-hits 0 | mut True | median ms learn/evict/rt 12.180/11.402/494.9"
+   ],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "LOOP3"
+   ],
+   "runner": "loop3",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/loop3.py --smoke",
+   "rc": 0,
+   "wall_s": 75.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "LOOP4"
+   ],
+   "runner": "loop4",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/loop4.py --smoke",
+   "rc": 0,
+   "wall_s": 78.7,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "SL1"
+   ],
+   "runner": "sl_scan",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/sl_scan.py --smoke",
+   "rc": 0,
+   "wall_s": 18.9,
+   "pass_lines": 13,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  },
+  {
+   "keys": [
+    "SS1",
+    "SS1R"
+   ],
+   "runner": "ss_tree",
+   "note": "SS1 verdict PASS=false as landed; SS1R revision PASS",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/ss_tree.py --smoke",
+   "rc": 0,
+   "wall_s": 658.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": [
+    "results/ss_tree_smoke.json"
+   ],
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "CF1"
+   ],
+   "runner": "cf_hierarchy",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/cf_hierarchy.py --smoke",
+   "rc": 0,
+   "wall_s": 185.3,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": [
+    "results/cf_hierarchy_seed1.json"
+   ],
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "MATH1"
+   ],
+   "runner": "m1_math",
+   "note": "MATH-1 (not to be confused with record gate M1 -> m0_morphology)",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/m1_math.py --smoke",
+   "rc": 0,
+   "wall_s": 29.9,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "OWG1"
+   ],
+   "runner": "owg1_gen",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/owg1_gen.py --smoke",
+   "rc": 0,
+   "wall_s": 10.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "COT1"
+   ],
+   "runner": "cot1_trace",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/cot1_trace.py --smoke",
+   "rc": 0,
+   "wall_s": 10.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "F2G1"
+   ],
+   "runner": "f2g1_invent",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/f2g1_invent.py --smoke",
+   "rc": 0,
+   "wall_s": 10.0,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "E4G1"
+   ],
+   "runner": "e4g1_base",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/e4g1_base.py --smoke",
+   "rc": 0,
+   "wall_s": 10.8,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "CODE1"
+   ],
+   "runner": "code1_gen",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/code1_gen.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "F1B"
+   ],
+   "runner": "f1b_scale",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/f1b_scale.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "F3G1"
+   ],
+   "runner": "f3g1_stream",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/f3g1_stream.py --smoke",
+   "rc": 0,
+   "wall_s": 0.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "F4G1"
+   ],
+   "runner": "f4g1_selfmod",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/f4g1_selfmod.py --smoke",
+   "rc": 0,
+   "wall_s": 0.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "F5G1"
+   ],
+   "runner": "f5g1_world",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/f5g1_world.py --smoke",
+   "rc": 0,
+   "wall_s": 0.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "F6G1"
+   ],
+   "runner": "f6g1_embod",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/f6g1_embod.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S1G1"
+   ],
+   "runner": "s1g1_sci",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s1g1_sci.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S2G1"
+   ],
+   "runner": "s2g1_accel",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s2g1_accel.py --smoke",
+   "rc": 0,
+   "wall_s": 0.1,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S3G1"
+   ],
+   "runner": "s3g1_social",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s3g1_social.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S4G1"
+   ],
+   "runner": "s4g1_math",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s4g1_math.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "S5G1"
+   ],
+   "runner": "s5g1_creative",
+   "note": null,
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/s5g1_creative.py --smoke",
+   "rc": 0,
+   "wall_s": 0.2,
+   "pass_lines": 0,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": true
+  },
+  {
+   "keys": [
+    "SR1"
+   ],
+   "runner": "sr1_verify",
+   "note": "Build phase entry gate; smoke ~453 s",
+   "support": "discovered --smoke in source",
+   "args": [],
+   "signal": "ok",
+   "details": {},
+   "cmd": ".venv/Scripts/python.exe experiments/sr1_verify.py --smoke",
+   "rc": 0,
+   "wall_s": 515.3,
+   "pass_lines": 10,
+   "fail_lines": 0,
+   "smoke_overwrote_frozen_artifact": null,
+   "stdout_tail": [],
+   "stderr_tail": [],
+   "frozen_smoke_existed": false
+  }
+ ],
+ "skips": [
+  {
+   "keys": [
+    "G1"
+   ],
+   "runner": "g1_capacity",
+   "reason": "skip-no --smoke mode in source"
+  },
+  {
+   "keys": [
+    "G6"
+   ],
+   "runner": "g6_accounting",
+   "reason": "skip-no --smoke mode in source"
+  }
+ ],
+ "unmapped_keys": [],
+ "summary": {
+  "runners_executed": 94,
+  "ok": 84,
+  "disclosures": 1,
+  "consistent_fail_replays": 9,
+  "consistent_record_smokes": 0,
+  "bar_drop_signals": 0
+ },
+ "verdict": "PASS"
+}

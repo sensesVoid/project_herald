@@ -162,4 +162,28 @@ do not hand-edit the "Memory snapshot" section; edit files under
   capacity proof.
 - PowerShell ConvertFrom-Json dies on e0_registry.json (case-colliding
   keys); parse with Python json.
+## architecture-canon
+
+## Facts
+- Herald is an AI model and AGI aspirant (Goal: AGI; Aspiration:
+  Super-intelligence, `specs/AGI_PROPOSAL.md` header) — NEVER a
+  "decision engine"; decision-making is one capability of many.
+- Neuro-symbolic model: WNN learning core **WiRULE** (weightless neural
+  network, fixed 132 B counter state, regenerated-rule readout; X28/X31)
+  + HDC/VSA Clay (65,536 ternary coordinates, checkpoint 131,072 B,
+  shapes regenerate from compact generators). WiRULE IDENTIFIES the
+  shape; the Clay BECOMES it — neither part grows; zero appended bytes.
+- Dual-system on one substrate: S1 fast typed calibrated decisions (G7:
+  typed API 100%, ECE 0.0, order stability 0%); S2 deliberate reasoning
+  (composed goals 9/9). Loop end to end: think → decide → act →
+  debug/solve → repeat → complete; the unit of progress is a validated
+  decision, never an emitted token (owner 2026-10-19).
+- WNN = WEIGHTLESS neural network, never wavelet. Live authority = the
+  `specs/AGI_*.md` set; `specs/archive/*` is superseded (history only).
+
+## Decisions
+- Anything framing Herald narrower (decision engine, HDC-only) gets
+  rewritten before landing (2026-10-25 owner audit; HERALD-P/R spec
+  rev 2 is the reference tone). Full canon:
+  `.agent_context/memory/architecture.md`.
 <!-- JANITOR-END memory -->
