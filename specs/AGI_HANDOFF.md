@@ -148,11 +148,15 @@ results/          results.json (ledger) + per-gate artifacts
    10,000 concepts, 200 poisoned, bars REG-1..REG-3 + inherited SR-1..SR-6,
    mutations (a)-(d)). Runner `experiments/reg1_corr.py` LANDED 2026-10-25
    (PASS, 3 seeds, 27/27 bars, 12/12 mutations, SR=9,718). **ALPHA1
-   PRE-REGISTERED 2026-10-25** — §109 in AGI_DERIVATION.md:
+   LANDED 2026-10-25** — §109 in AGI_DERIVATION.md:
    Alpha registration gate (25K: 10K Tier 0 + 15K Tier 1, GO+UMLS+DBpedia,
    >= 2-of-3 threshold, 400 poisoned, bars ALPHA-1..ALPHA-6 + inherited
    REG-1..REG-3 + SR-1..SR-6, mutations (a)-(e)). Runner
-   `experiments/alpha_register.py` NAMED and ABSENT (GAP-10). Next: build
+   `experiments/alpha_register.py` LANDED 2026-10-25 (FAIL AS MEASURED: SR-3 fidelity,
+   23,083-23,213/24,220-24,284 exact, 1,071-1,137 refused, min z
+   8.008-8.112; bars 36/39; mutations 15/15; predictions 21/24). SR =
+   24,284. The 6.5 z-bar does not hold at 25K (~4.5% refused). Owner
+   decision needed on z-bar. Next:
    the runner, then run at 25K. Then Ladderization capability bars at 25K.
    G8 (§90) PRE-REG DRAFTED 2026-10-25 -
 ## 4. Rules of engagement (restated; full set in FINDINGS §1)
