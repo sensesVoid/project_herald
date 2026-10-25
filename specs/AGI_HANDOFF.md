@@ -146,7 +146,15 @@ results/          results.json (ledger) + per-gate artifacts
    LANDED 2026-10-25** — §108 in AGI_DERIVATION.md: 3-source
    corroboration gate (WordNet + ConceptNet + Wikidata, >= 2-of-3 threshold,
    10,000 concepts, 200 poisoned, bars REG-1..REG-3 + inherited SR-1..SR-6,
-   mutations (a)-(d)). Runner `experiments/reg1_corr.py` NAMED and ABSENT
+   mutations (a)-(d)). Runner `experiments/reg1_corr.py` LANDED 2026-10-25
+   (PASS, 3 seeds, 27/27 bars, 12/12 mutations, SR=9,718). **ALPHA1
+   PRE-REGISTERED 2026-10-25** — §109 in AGI_DERIVATION.md:
+   Alpha registration gate (25K: 10K Tier 0 + 15K Tier 1, GO+UMLS+DBpedia,
+   >= 2-of-3 threshold, 400 poisoned, bars ALPHA-1..ALPHA-6 + inherited
+   REG-1..REG-3 + SR-1..SR-6, mutations (a)-(e)). Runner
+   `experiments/alpha_register.py` NAMED and ABSENT (GAP-10). Next: build
+   the runner, then run at 25K. Then Ladderization capability bars at 25K.
+   G8 (§90) PRE-REG DRAFTED 2026-10-25 -
 ## 4. Rules of engagement (restated; full set in FINDINGS §1)
 
 1. Honest numbers only — every claim carries its measured count.
