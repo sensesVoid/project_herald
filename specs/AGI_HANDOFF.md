@@ -138,13 +138,15 @@ results/          results.json (ledger) + per-gate artifacts
    L0, 9 consistent-fail-replays of honest-FAIL gates, 2 disclosed skips
    G1/G6). The only blocker found was a stale D4 artifact (1,715,104 B
    vs landed 2,662,959 B); regenerated via `d4_registry.py` (D4-0 PASS),
-   FIXED1/FIXED1R re-verified ok. Next: **B3 — the freeze**: run
-   `experiments/pyref_freeze.py` (procedural order per B1: B2's sweep
-   must precede it; the tool hard-requires the SR1 artifact and
-   refuses a manifest overwrite - a re-run IS a new disclosed
-   landing), then board
-   card + ledger `build_phase.python_reference_freeze` + sqac
-   `pyref-freeze` + git tag. **G8 (§90) PRE-REG DRAFTED 2026-10-25** -
+   FIXED1/FIXED1R re-verified ok. **B3 LANDED 2026-10-25** — Python
+   reference freeze: 8 files pinned by content sha256 in
+   `results/python_reference_freeze.json` (src/{clay,paths,recall_fresh}.py +
+   experiments/{m3_shape_bytes,c3_context,x28_wirule,decide_stage,sr1_verify}.py).
+   Tag `python-ref-freeze-2026-10-25` pushed. Repair law live. Next:
+   **Registration phase** — 3-source corroboration extending the measured
+   pipeline at 0 bytes (SR1's corroboration is single-source + membership
+   only). Then Ladderization (10K→25K→50K SR floors). G8 (§90) PRE-REG
+   DRAFTED 2026-10-25 -
    the draft is in the derivation (bars BM-1..BM-6 + mutations imported
    verbatim from AGI_PROPOSAL Task 5; two drafting choices declared
    pre-data) and stays **FROZEN pending owner inputs** (ARC pick +
