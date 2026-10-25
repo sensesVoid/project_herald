@@ -142,10 +142,13 @@ results/          results.json (ledger) + per-gate artifacts
    reference freeze: 8 files pinned by content sha256 in
    `results/python_reference_freeze.json` (src/{clay,paths,recall_fresh}.py +
    experiments/{m3_shape_bytes,c3_context,x28_wirule,decide_stage,sr1_verify}.py).
-   Tag `python-ref-freeze-2026-10-25` pushed. Repair law live. Next:
-   **Registration phase** — 3-source corroboration extending the measured
-   pipeline at 0 bytes (SR1's corroboration is single-source + membership
-   only). Then Ladderization (10K→25K→50K SR floors). G8 (§90) PRE-REG
+   Tag `python-ref-freeze-2026-10-25` pushed. Repair law live. **REG1
+   PRE-REGISTERED 2026-10-25** — §108 in AGI_DERIVATION.md: 3-source
+   corroboration gate (WordNet + ConceptNet + Wikidata, >= 2-of-3 threshold,
+   10,000 concepts, 200 poisoned, bars REG-1..REG-3 + inherited SR-1..SR-6,
+   mutations (a)-(d)). Runner `experiments/reg1_corr.py` NAMED and ABSENT
+   (GAP-10). Next: build the runner, then run at 10K. Then Ladderization
+   (10K→25K→50K SR floors). G8 (§90) PRE-REG
    DRAFTED 2026-10-25 -
    the draft is in the derivation (bars BM-1..BM-6 + mutations imported
    verbatim from AGI_PROPOSAL Task 5; two drafting choices declared
