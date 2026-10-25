@@ -152,7 +152,15 @@ results/          results.json (ledger) + per-gate artifacts
    Alpha registration gate (25K: 10K Tier 0 + 15K Tier 1, GO+UMLS+DBpedia,
    >= 2-of-3 threshold, 400 poisoned, bars ALPHA-1..ALPHA-6 + inherited
    REG-1..REG-3 + SR-1..SR-6, mutations (a)-(e)). Runner
-   `experiments/alpha_register.py` LANDED 2026-10-25 (FAIL AS MEASURED: SR-3 fidelity,
+   `experiments/alpha_register.py` RECALIBRATED (Z_BAR 6.5 -> 6.0, section 110) +
+   RE-RAN 2026-10-25 (STILL FAIL: SR-3, 23,898-24,009/24,220-24,284 exact,
+   275-322 refused, min z 7.947-8.068). Recalibration did NOT fix: refused
+   concepts have z < 5.3 (leak band), not 5.5-6.0. Lowering further risks
+   false accepts. Owner decision needed: (1) accept FAIL, (2) increase
+   shards (512), (3) increase dims, (4) lower bar to 5.5. ALPHA1 LANDED
+   2026-10-25 (FAIL AS MEASURED: SR-3 fidelity, 23,083-23,213/24,220-24,284
+   exact, 1,071-1,137 refused, min z 8.008-8.112; bars 36/39; mutations 15/15;
+   predictions 21/24). SR = 24,284. The 6.5 z-bar does not hold at 25K. ALPHA1 LANDED 2026-10-25 (FAIL AS MEASURED: SR-3 fidelity,
    23,083-23,213/24,220-24,284 exact, 1,071-1,137 refused, min z
    8.008-8.112; bars 36/39; mutations 15/15; predictions 21/24). SR =
    24,284. The 6.5 z-bar does not hold at 25K (~4.5% refused). Owner
