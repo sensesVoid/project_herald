@@ -1,4 +1,4 @@
-﻿# Shared agent context
+# Shared agent context
 /mo
 This file is auto-read by every coding agent that opens this project
 (opencode, cline, freebuff, antigravity, kilo). It is the single shared entrypoint
@@ -10,9 +10,9 @@ do not hand-edit the "Memory snapshot" section; edit files under
 
 ## Project layout
 
-- `.agent_context/memory/` Ã¢â‚¬â€ durable facts, decisions, gotchas (one file per topic)
-- `.agent_context/docs/` Ã¢â‚¬â€ kanban, rules, PRD, histlog (agent instructions)
-- `.agent_context/research/` Ã¢â‚¬â€ research docs and implementation plans
+- .agent_context/memory/ — durable facts, decisions, gotchas (one file per topic)
+- .agent_context/docs/ — kanban, rules, PRD, histlog (agent instructions)
+- .agent_context/research/ — research docs and implementation plans
 - (project-specific dirs below)
 
 ## Project rules
