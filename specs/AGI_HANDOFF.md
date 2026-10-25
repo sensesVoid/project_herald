@@ -143,9 +143,12 @@ results/          results.json (ledger) + per-gate artifacts
    refuses a manifest overwrite - a re-run IS a new disclosed
    landing), then board
    card + ledger `build_phase.python_reference_freeze` + sqac
-   `pyref-freeze` + git tag. **G8 (§90) stays FROZEN** pending owner
-   inputs (ARC-AGI subset, HLE token/license); during B2 downtime,
-   draft the G8 §90 pre-registration so it is not lost.
+   `pyref-freeze` + git tag. **G8 (§90) PRE-REG DRAFTED 2026-10-25** -
+   the draft is in the derivation (bars BM-1..BM-6 + mutations imported
+   verbatim from AGI_PROPOSAL Task 5; two drafting choices declared
+   pre-data) and stays **FROZEN pending owner inputs** (ARC pick +
+   attempts rule; HLE snapshot/subset/terms under the owner's HF
+   account): no simulated G8, the gate waits for real data.
 
 1. **G2-TR — the trading-replay test bed — LANDED 2026-10-21 ✓
    PASS** (board card G2, outcome derivation §80.9): 8/8 bars +

@@ -3778,6 +3778,144 @@ beyond SL-1 (published only); the Rust runtime port (the handoff's older
 | 2026-10-23 | **§89 FROZEN** — owner signed off AS DRAFTED (the "Freeze as drafted" answer to the sign-off question): bars SL-1..SL-8 (incl. the declared SL-8 wrong-0 addition), predictions P1..P8, mutations (a)(b)(c), population §89.3 (60 concepts × 5 classes, 4 scans × 25,000 arrivals) locked; the three drafting choices (SL-8, one-transition-per-scan, 2-dp quantization) ride the freeze as written; runner build authorized. GAP-10: runner `experiments/sl_scan.py` + artifact `results/sl_scan.json` re-verified ABSENT at the freeze (`ls` FALSE × 2, repo-wide search clean); ledger `goal_gates.SL1` reserved; committed to git BEFORE the runner exists. | owner sign-off 2026-10-23 ("Freeze as drafted"); GAP-10; §80–§85 freeze precedent |
 | 2026-10-23 | **PRE-VERDICT REPAIR (smoke stage, before any gate data — house law 5).** The runner's first-sight store did not consume the concept's per-scan transition slot (89.2.3), so same-scan re-arrivals added a SECOND scan-1 transition: smoke showed the 42 pass-class concepts at 0.6 (initial counts 0/18), boosts 141 vs frozen 99, young class at 0.70 (wrongly emit-eligible), query 42/9/9 vs frozen 33/9/18 — 8/13 smoke checks failed. Fixed by marking the concept `seen` at its first-sight store (scan 1's transition IS the store); re-smoke 13/13 BEFORE the first gate run; no bar text, prediction or population byte moved. | house law 5; §84/§85 pre-verdict repair precedent |
 | 2026-10-23 | **§89 OUTCOME — SL gate ✓ PASS** (`experiments/sl_scan.py`, `results/sl_scan.json`, ledger `goal_gates.SL1` PASS; 3 seeds, 57.7 s gate; smoke 13/13): **all 8 bars SL-1..SL-8 = 24/24, predictions P1..P8 all HIT on every seed, mutations 9/9 flip, wrong 0.** Per seed: scan rates min 35,425–39,964/s (bar 10,000; scan-1's 60 stores inside the timed region); initial 42@0.4 / 18@0.1 exact, arrival audit 100,000/100,000 classified, 0 undefined; boosts 99/99 at exactly +0.2, finals exact per class (clean 1.0 / transient 0.7 / young 0.50 / stale 0.25 / persistent 0.1); mismatches 9/9 corrected to planted truth at reset 0.3, persistent eligible 0 (tampered never emitted); query **33/9/18** (emit / low_confidence / unvalidated) with 33/33 exact at min emitted z 11.859–11.994, query-time probes 0/10 accepted (z 4.04–4.26 published); run-end digest == H0 in memory AND on disk reload, leak probes 0/70 accepted (raw z 0.0), checkpoints 6/6 byte-identical (131,072 B), 0 appended bytes, RAM-only confidence table proven by the file set. Mutation faces: (a) check disabled → 9 wrongs (clean 0), (b) re-encounter disabled → emissions 0 (clean 33), (c) decay disabled → stale-unvalidated 0 (clean 9). | first verdict for the frozen §89 bars; owner sign-off 2026-10-23 |
+## 90. Pre-registration: G8 - the benchmark demo (ARC-AGI + Humanity's Last Exam)
+(board card G8, AGI_PROPOSAL Task 5; bars BM-1..BM-6; the capstone; REAL data only - no simulated G8, standing owner ruling)
+
+**Status:** DRAFTED 2026-10-25 for owner sign-off (freeze pending). Nothing below is frozen yet; the owner may amend this
+text AT SIGN-OFF (always pre-data); after sign-off it is FROZEN and never renegotiated - bars freeze before the runner
+exists (GAP-10). Two owner inputs are the ONLY things blocking the freeze, and neither can be simulated away:
+  (i)  the ARC pick - ARC-AGI-1 public evaluation (400 tasks; sha256-manifested at freeze) or ARC-AGI-2 public
+       evaluation (120 calibrated tasks, each solved pass@2 by >= 2 humans; repo arcprize/ARC-AGI-2, Apache-2.0),
+       or both; plus the attempts rule (official convention pass@2 as declared in 90.4, amendable at sign-off).
+  (ii) HLE access + scope - which snapshot (gated HF `cais/hle` canonical test = 2,500 questions, or
+       `cais/hle-rolling` pinned to a stated date) downloaded under the OWNER's HF account; the integrity terms
+       ride along (no public re-sharing/redistribution; the local copy + sha manifest live in gitignored
+       bench_data/g8/ like the x18 snapshot); the text-only-subset rule (Herald has no image pathway - E2 does
+       not exist; any questions WITHOUT a text-only field are excluded by a DECLARED rule applied BEFORE scoring,
+       never post-hoc); and the owner's acceptance of the dataset terms, recorded in the ledger at freeze.
+Ledger key: `goal_gates.BM1` (bars are named BM-1..BM-6). NOT `goal_gates.G8` - that key EXISTS and stays: it is the
+ARCHIVE kb-scale gate (`experiments/g8_kb_scale.py`, the "1M concepts @ 131 KB" operating-cycle result, resident
+50 shapes; standing ruling: NEVER cite it as a simultaneous-residency capacity proof). Runner
+`experiments/bench_g8.py`, artifact `results/bench_g8.json` - both verified ABSENT at drafting (Test-Path FALSE x 2,
+zero `bench_g8` mentions anywhere in specs/, no BM1 key, no prior `## 90.` in this file). bench_g8 has NO relation to
+the AGI_BENCHMARK S-A..S-E simulated suite (`experiments/{sa_stream,sb_reconstruct,sc_marathon,sd_gauntlet,
+se_unlearn}.py` -> `results/agi_benchmark.json`): simulated lanes, already landed, different assertions, NOT this gate.
+
+### 90.1 Question (board card G8 + proposal Task 5)
+
+Can Herald prove the AGI claim on the two hardest public benchmarks on the fixed 64K substrate: score >= 30% on
+ARC-AGI (fluid intelligence - infer a transformation rule from 2-3 example grid pairs and apply it to a novel test
+grid; pixel-perfect emission; tests novel concept invention F2), and >= 15% on Humanity's Last Exam (expert-level
+knowledge + reasoning across domains - closed-ended questions answered in validated text via the shape-to-text
+decoder; tests crystallized intelligence E4+F5+E1)? Both runs byte-neutral (0 bytes appended) with all answers
+validated (refusal over hallucination), the whole demo published as measured.
+
+Context numbers (NON-BINDING, citation-class only, never a bar): the proposal's framing said LLMs score
+~5-15% on ARC-AGI-2 and ~10-20% on HLE; as of 2026-10 leaderboards show materially higher scrutiny-adjusted scores
+(ARC-AGI-1 public eval o3 87.5% high-compute; HLE full-set self-reports up to ~64.4% no-tools). CONTEXT MOVES; THE
+BARS DO NOT (the owner may refresh BM-1/BM-2 numbers only AT sign-off, before any data).
+
+### 90.2 Mechanism (imported verbatim + declared new)
+
+Imported from the proposal (all LANDED as gates): grids must be encoded as shapes via a deterministic projection -
+CF machinery (G6 LANDED) for coarse transformation-family recognition; novel-transformation invention + validation
+via F2G-1 (LANDED; its card: "Unlocks ARC-AGI (G8)"); multi-step hypothesis testing via G7 System 2 / COT-1 traces
+(LANDED); output = grid, no language for ARC. HLE: question-to-shape via the existing text encoders, answer
+production through the E1 shape-to-text decoder path (OWG-1 LANDED), common-sense base via E4G-1 (LANDED), causal
+and domain reasoning via F5G-1 (LANDED), multi-step construction via G7/COT-1. Dependencies per the card ("G4-G7
+complete and gaps F2, E1, E4, F5 addressed"): G4 SL-1 LANDED PASS, G5 LANDED (dual record §86.9 - run 2 PASS),
+G6 CF-1 LANDED PASS, G7 LANDED PASS, F2G-1/E4G-1/F5G-1/OWG-1 all LANDED 2026-10-24 - structurally UNBLOCKED; only
+the two owner inputs above hold it.
+
+Declared new (the only affordances this gate adds): the runner orchestration (`experiments/bench_g8.py` - one
+process, ARC and HLE phases, no benchmark content pre-taught), the deterministic grid->shape projection and
+shape->grid emission (JSON grids, 10 colors, <= 30x30, lossless round-trip on the arrived task files), refusal
+accounting per benchmark, the zero-byte + sandbox-sha256 audit instrumentation (BM-3/4/6), and score ingestion
+(ARC: exact grid match per test input per the pinned attempts rule; HLE: exact-match/multiple-choice keyed from
+the arrived dataset's own answer fields - no external grader needed for the pinned subsets).
+
+### 90.3 Population (frozen; owner-pinned; real data only - GAP-10 pinned)
+
+- ARC: the owner-chosen public eval partition AS ARRIVED (the whole partition - no sampling, no task selection,
+  no reordering), pinned by a sha256 manifest at freeze; a partition's own 2-3 example pairs are IN-TASK
+  reasoning input, NOT learning (the task's test grid is what gets scored).
+- HLE: the owner-chosen snapshot's text-only subset AS ARRIVED (whole subset, dataset order, question phrasing
+  VERBATIM; image-carrying questions are EXCLUDED by the declared field rule of the Status block, decided BEFORE
+  any scoring), pinned by sha256 manifest at freeze.
+- Pre-run state: the substrate taught ONLY from non-benchmark sources - a sha256-pinned state built from landed
+  specs (the E4G-1 base layer + whatever the freeze pins). Forbidden outright: any benchmark task, question,
+  answer, transformation, or paraphrase encoded, taught, summarized, or cached into the substrate before the run
+  (that would be contamination the zero-byte bars cannot see but the state pin can).
+- No network during a run: everything is local and pinned before the runner exists.
+
+### 90.4 Bars - BM-1..BM-6, G8 PASSES iff ON EVERY SEED (imported from the proposal verbatim; owner may amend numbers AT sign-off only)
+
+  BM-1: ARC-AGI-1 (or ARC-AGI-2) score >= 30% (above current LLM baselines, below human ceiling).
+  BM-2: HLE score >= 15% (above current LLM baselines, below human expert ceiling).
+  BM-3: both benchmarks run on the fixed 64K substrate (no growth during benchmark).
+  BM-4: 0 bytes appended during benchmark runs.
+  BM-5: all answers are validated (refused if confidence < 0.7, not hallucinated).
+  BM-6: sandbox byte-identical before and after benchmark runs.
+
+Declared drafting choices, pinned BEFORE data (85.3/89.2 precedent), each strikable by the owner at sign-off:
+
+  (1) Score semantics (the refusal denominator, the one genuinely open choice): ARC score = fraction of partition
+      tasks solved (per 90.2's exact-match rule + attempts) over the WHOLE partition - refused = unsolved.
+      HLE score = #correct / #SUBMITTED over the text-only subset, refusals published per-question but NOT in
+      the numerator - the proposal's own semantics ("refusing is better than hallucinating; validated decisions
+      mean it refuses what it doesn't know; on HLE refusing is penalized as wrong but hallucinating is worse")
+      make unanswered-count-into-wrong the wrong denominator for a fail-closed system; hallucinated wrongs must
+      be 0 regardless (BM-5 rides separately). Owner can override at sign-off.
+  (2) ARC attempts: pass@2 (official convention): attempt 2 allowed only after attempt 1 is graded pixel-perfect
+      wrong; BOTH attempts validated (BM-5 applies to both).
+
+### 90.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+Named here; NUMBERS pinned at the owner-sign-off freeze from pre-runner probes on the ARRIVED real datasets with
+landed helpers only (85.3 pre-draft-probe precedent), before the runner exists:
+
+  P1: coarse-tier refusal - of ARC held grids probed, tier-1 (coarse) refuses >= N% (number at freeze);
+  P2: invention validation - transformation candidates F2 machinery accepts survive validation at rate >= N%;
+  P3: HLE posture - the validated-answer fraction of submitted HLE answers is >= N%;
+  P4: HLE calibration - stated confidence correlates with exactness (rank agreement >= N);
+  P5: audit variance - per-run sandbox sha256 pre/post diffs observed across probe runs: 0;
+  P6: refusal asymmetry - hallucinated-wrong rate 0 at every probe threshold in [0.5, 0.7].
+
+### 90.6 Mutations (must flip)
+
+Imported verbatim from the proposal; implementations declared:
+
+  (a) Substrate size halved -> scores degrade but don't collapse (proves the approach is robust to capacity
+      reduction). Decl: D 65536 -> 32768 per F1b's dimension-halve precedent; both benchmark phases re-scored.
+  (b) Validation disabled -> scores drop (proves validation is load-bearing, not decorative). Decl: the COT-1/
+      MATH-1 checker-disable precedent - the independent validator off; wrongs appear and are published.
+  (c) Language generation disabled -> HLE score collapses to 0 (proves generation is needed for HLE, not just
+      decisions). Decl: shape-to-text decode off -> SUBMITTED count 0 while the ARC phase is unaffected EXACTLY
+      as claimed (the two scores separate).
+
+### 90.7 Will-not-measure
+
+Image/multimodal perception (E2 - no visual model exists; image-carrying HLE questions excluded by declared rule;
+ARC grids arrive as JSON, never pixels); ARC-AGI-2 semi-private/private sets (not in the public repos; attempted
+only if the owner later obtains organizer-authorized terms - that would be a NEW disclose, never a claim inside
+this gate); in-run learning on any benchmark item (bars BM-3/4 forbid appends and 90.3 forbids pre-taught
+content); any live concurrent LLM comparison (citation-class context only - comparative scoring vs LLMs is
+outside this gate forever, standing ruling, section 3); the simulated AGI_BENCHMARK S-A..S-E lanes (different
+data, different assertions - NOT this gate); free-form long-form text grading (the public HLE set is
+closed-ended MC/short-answer only); latency/footprint beyond what BM-3/4/6 audit; teaching any
+benchmark-derived piece INTO the substrate (before or within the run) - never allowed.
+
+### 90.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-25 | **90 DRAFTED for owner sign-off (freeze pending).** Bars BM-1..BM-6 + mutations (a)(b)(c) imported VERBATIM from AGI_PROPOSAL Task 5's "Frozen bars (rough)"; two owner inputs named (i) ARC pick + attempts rule, (ii) HLE snapshot/subset/terms. Two drafting choices declared PRE-DATA: the HLE refusal-denominator convention score = #correct / #SUBMITTED (refusals published, not in the numerator; hallucinated wrongs 0 is a separate bar) and pass@2 as the ARC attempts rule. Runner `experiments/bench_g8.py`, artifact `results/bench_g8.json` named + verified ABSENT (Test-Path FALSE x 2, zero mentions in specs, no BM1 key in results.json, no prior ## 90.). Ledger key pinned as goal_gates.BM1 - the goal_gates.G8 key is the ARCHIVE kb-scale gate and stays (never removed; standing gotcha). | board card G8 (FROZEN pending); GAP-10 (bars freeze before runner; absence re-verified at drafting); AGI_PROPOSAL Task 5 verbatim; owner standing ruling "real data only / no simulated G8"; 85.3/89.2 pre-data drafting-choice precedent; context-numbers staleness disclosed (90.1, non-binding) |
+
+### 90.9 Outcome (filled at landing)
+
+Not run. FROZEN pending the two owner inputs of the Status block (i) the ARC pick + attempts rule, (ii) the HLE
+snapshot/subset/terms under the owner's HF account. No simulated G8 - the gate waits for real data.
+
 ## 91. Pre-registration: MATH-1 - mathematical reasoning (AGI_PROPOSAL E7, from X2/CACE)
 (board card MATH-1, AGI_PROPOSAL E7; bars reuse CACE A0-A5 as MATH-1..MATH-6)
 
