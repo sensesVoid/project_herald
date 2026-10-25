@@ -1,0 +1,73 @@
+{
+ "artifact": "python_reference_freeze",
+ "generation": 1,
+ "phase": "Build/B3",
+ "date": "2026-10-25T12:25:28",
+ "file_set": [
+  {
+   "path": "src/clay.py",
+   "sha256": "c9dd9396160cac43aaccb6dfcf1e2d7bfe686fab1da7a12d21354964ab1e088f",
+   "bytes": 14300,
+   "lines": 329,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "src/paths.py",
+   "sha256": "aea5ac971d0f3ee03febcbca8ca5937a4e04c5d4fa9c733a970906a5155c3048",
+   "bytes": 2657,
+   "lines": 67,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "src/recall_fresh.py",
+   "sha256": "3e508eb4c1170d474aec487ee727c0cbfef16d82d6b8d8e7a700e63c6bdca191",
+   "bytes": 2924,
+   "lines": 91,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "experiments/m3_shape_bytes.py",
+   "sha256": "e54738d86bf577ea4f6398a8a5e7d91cffd3bb15c4bdc821e0d5762e6a5b1be4",
+   "bytes": 25513,
+   "lines": 592,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "experiments/c3_context.py",
+   "sha256": "720ab937bff77b7605554de083083731967c1a5616e53ad19446c2266c58ad98",
+   "bytes": 17217,
+   "lines": 426,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "experiments/x28_wirule.py",
+   "sha256": "8a77c0ad672e2edfe1ae35465fc35fa0392076ef318d2dffd75d7f63da610dbe",
+   "bytes": 16867,
+   "lines": 438,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "experiments/decide_stage.py",
+   "sha256": "efde04c04c4f9dcc836b8309d042f7d540e86a605a56e5392018dc073dcff3a2",
+   "bytes": 16665,
+   "lines": 366,
+   "role": "substrate/machinery (frozen)"
+  },
+  {
+   "path": "experiments/sr1_verify.py",
+   "sha256": "7d005b92d3f1e7330994fd8e486aea7ca3eaa5b093c30b192a12c937385cb09f",
+   "bytes": 27023,
+   "lines": 635,
+   "role": "registration pipeline (measured; B1 ruling 2)"
+  }
+ ],
+ "excluded": [
+  "the ~100 landed gate runners (evidence generators; keep evolving through Registration/Ladderization)",
+  "benchmark/corpus data and artifacts (.artifacts/, results/*.json contents)",
+  "experiments/gates.py - a gate runner (T0), NOT shared machinery",
+  "experiments/smoke.py - printer-path hygiene; the sweep drives each landed runner's own --smoke mode"
+ ],
+ "repair_law": "any post-freeze edit of a frozen file = a NEW disclosed Build landing + full sweep re-run (results/build_sweep.json); never a silent edit, never a regrade of landed gates",
+ "sweep_reference": "results/build_sweep.json (B2)",
+ "styled_tag": "python-ref-freeze-2026-10-25"
+}
