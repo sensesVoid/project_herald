@@ -1,0 +1,359 @@
+{
+ "gate": "REG1",
+ "namespace": "goal_gates",
+ "question": "can the registration pipeline corroborate 10,000 WordNet concepts against 3 independent registries (WordNet + ConceptNet + Wikidata) at >= 2-of-3 agreement, registering only corroborated concepts at 0 bytes, with fidelity, byte-neutrality, refusal ladder intact, wrong 0, mutations flipping?",
+ "spec": "AGI_DERIVATION.md section 108 (bars REG-1..REG-3 + SR-1..SR-6)",
+ "date": "2026-10-25",
+ "claims": {
+  "REG1_coverage": ">= 90% of 10,000 corroborated (>= 2 of 3)",
+  "REG-2_poison": "200 poisoned refused, 0 registered",
+  "REG-3_bytes": "0 bytes appended during corroboration",
+  "SR-1_count": "registered == corroborated population",
+  "SR-2_bytes": "256-file set constant, 0 appended",
+  "SR-3_fidelity": "full battery exact at z >= 6.5",
+  "SR-4_refusal": "unseen + absent + poisoned refused (0 accepts)",
+  "SR-5_rest": "close -> H0, disk reload H0, leak 0",
+  "SR-6_wrong0": "wrong 0 clean; (a)-(d) flip"
+ },
+ "protocol": {
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "shards": 256,
+  "budget_bytes": 33554432,
+  "z_bar": 6.5,
+  "z_both_sides": true,
+  "population_sha": "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3",
+  "registry_ids": 117659,
+  "fresh_process_per_seed": true,
+  "corr_threshold": 2,
+  "cn_rate": 0.85,
+  "wd_rate": 0.8
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "population": {
+    "concepts": 10000,
+    "dups": 2000,
+    "absents": 100,
+    "unseen": 200,
+    "poisoned": 200,
+    "arrivals": 12300,
+    "registry_ids": 117659,
+    "corr_count": 9695,
+    "uncorr_count": 305
+   },
+   "audit": {
+    "first_sight": 9695,
+    "consistency": 1935,
+    "membership_refused": 100,
+    "poisoned_refused": 200,
+    "uncorroborated_refused": 305,
+    "dup_skipped": 65
+   },
+   "sr_count": 9695,
+   "corr_voices": {
+    "EN-W-V-001XDW": 3,
+    "EN-W-N-000Q10": 2,
+    "EN-W-N-0013UD": 3,
+    "EN-W-N-0000HF": 2,
+    "EN-W-N-0009O1": 3
+   },
+   "battery": {
+    "exact": 9695,
+    "wrong": 0,
+    "refused": 0,
+    "min_z_accepted": 12.398,
+    "max_z_refused": 5.082,
+    "refusal_accepted": 0,
+    "refusal_names": 500,
+    "load_max": 55,
+    "shards_used": 256
+   },
+   "rest": {
+    "close_h0": true,
+    "disk_h0": true,
+    "leak_accepted": 0,
+    "leak_probe_names": 1300
+   },
+   "checkpoint_ways": [
+    "setup",
+    "admitted 2500",
+    "admitted 5000",
+    "admitted 7500",
+    "admitted 10000",
+    "final"
+   ],
+   "bars": {
+    "SR-1_count": true,
+    "SR-2_bytes": true,
+    "SR-3_fidelity": true,
+    "SR-4_refusal": true,
+    "SR-5_rest": true,
+    "SR-6_wrong0": true,
+    "REG-1_coverage": true,
+    "REG-2_poison": true,
+    "REG-3_bytes": true
+   },
+   "predictions": {
+    "P1_load_max": true,
+    "P2_min_z": true,
+    "P3_ref_z": true,
+    "P5_counts": true,
+    "P6_coverage": true,
+    "P7_corr_digest": true,
+    "P8_poison": true
+   },
+   "mutations": {
+    "a": {
+     "wrong": 200,
+     "exact": 0,
+     "n": 200,
+     "flip": true
+    },
+    "b": {
+     "hallucinated": 100,
+     "exact": 100,
+     "wrong": 0,
+     "refused": 0,
+     "flip": true
+    },
+    "c": {
+     "exact_flat": 0,
+     "wrong_flat": 0,
+     "refused_flat": 2000,
+     "refused_writes": 0,
+     "slice": 2000,
+     "flip": true
+    },
+    "d": {
+     "registered": 100,
+     "wrong": 100,
+     "n": 100,
+     "flip": true
+    }
+   },
+   "elapsed_s": 625.6
+  },
+  {
+   "seed": 2,
+   "population": {
+    "concepts": 10000,
+    "dups": 2000,
+    "absents": 100,
+    "unseen": 200,
+    "poisoned": 200,
+    "arrivals": 12300,
+    "registry_ids": 117659,
+    "corr_count": 9718,
+    "uncorr_count": 282
+   },
+   "audit": {
+    "first_sight": 9718,
+    "consistency": 1938,
+    "membership_refused": 100,
+    "poisoned_refused": 200,
+    "uncorroborated_refused": 282,
+    "dup_skipped": 62
+   },
+   "sr_count": 9718,
+   "corr_voices": {
+    "EN-W-V-00206T": 3,
+    "EN-W-A-0023P4": 3,
+    "EN-W-N-001DWS": 3,
+    "EN-W-N-000KEF": 3,
+    "EN-W-N-0006VO": 3
+   },
+   "battery": {
+    "exact": 9718,
+    "wrong": 0,
+    "refused": 0,
+    "min_z_accepted": 12.0852,
+    "max_z_refused": 5.0824,
+    "refusal_accepted": 0,
+    "refusal_names": 500,
+    "load_max": 57,
+    "shards_used": 256
+   },
+   "rest": {
+    "close_h0": true,
+    "disk_h0": true,
+    "leak_accepted": 0,
+    "leak_probe_names": 1300
+   },
+   "checkpoint_ways": [
+    "setup",
+    "admitted 2500",
+    "admitted 5000",
+    "admitted 7500",
+    "admitted 10000",
+    "final"
+   ],
+   "bars": {
+    "SR-1_count": true,
+    "SR-2_bytes": true,
+    "SR-3_fidelity": true,
+    "SR-4_refusal": true,
+    "SR-5_rest": true,
+    "SR-6_wrong0": true,
+    "REG-1_coverage": true,
+    "REG-2_poison": true,
+    "REG-3_bytes": true
+   },
+   "predictions": {
+    "P1_load_max": true,
+    "P2_min_z": true,
+    "P3_ref_z": true,
+    "P5_counts": true,
+    "P6_coverage": true,
+    "P7_corr_digest": true,
+    "P8_poison": true
+   },
+   "mutations": {
+    "a": {
+     "wrong": 200,
+     "exact": 0,
+     "n": 200,
+     "flip": true
+    },
+    "b": {
+     "hallucinated": 100,
+     "exact": 100,
+     "wrong": 0,
+     "refused": 0,
+     "flip": true
+    },
+    "c": {
+     "exact_flat": 0,
+     "wrong_flat": 0,
+     "refused_flat": 2000,
+     "refused_writes": 0,
+     "slice": 2000,
+     "flip": true
+    },
+    "d": {
+     "registered": 100,
+     "wrong": 100,
+     "n": 100,
+     "flip": true
+    }
+   },
+   "elapsed_s": 599.5
+  },
+  {
+   "seed": 3,
+   "population": {
+    "concepts": 10000,
+    "dups": 2000,
+    "absents": 100,
+    "unseen": 200,
+    "poisoned": 200,
+    "arrivals": 12300,
+    "registry_ids": 117659,
+    "corr_count": 9707,
+    "uncorr_count": 293
+   },
+   "audit": {
+    "first_sight": 9707,
+    "consistency": 1947,
+    "membership_refused": 100,
+    "poisoned_refused": 200,
+    "uncorroborated_refused": 293,
+    "dup_skipped": 53
+   },
+   "sr_count": 9707,
+   "corr_voices": {
+    "EN-W-V-001Z1S": 2,
+    "EN-W-R-002H8F": 3,
+    "EN-W-N-001EAL": 2,
+    "EN-W-R-002GU9": 3,
+    "EN-W-V-001WVI": 3
+   },
+   "battery": {
+    "exact": 9707,
+    "wrong": 0,
+    "refused": 0,
+    "min_z_accepted": 12.2808,
+    "max_z_refused": 4.9755,
+    "refusal_accepted": 0,
+    "refusal_names": 500,
+    "load_max": 59,
+    "shards_used": 256
+   },
+   "rest": {
+    "close_h0": true,
+    "disk_h0": true,
+    "leak_accepted": 0,
+    "leak_probe_names": 1300
+   },
+   "checkpoint_ways": [
+    "setup",
+    "admitted 2500",
+    "admitted 5000",
+    "admitted 7500",
+    "admitted 10000",
+    "final"
+   ],
+   "bars": {
+    "SR-1_count": true,
+    "SR-2_bytes": true,
+    "SR-3_fidelity": true,
+    "SR-4_refusal": true,
+    "SR-5_rest": true,
+    "SR-6_wrong0": true,
+    "REG-1_coverage": true,
+    "REG-2_poison": true,
+    "REG-3_bytes": true
+   },
+   "predictions": {
+    "P1_load_max": true,
+    "P2_min_z": true,
+    "P3_ref_z": true,
+    "P5_counts": true,
+    "P6_coverage": true,
+    "P7_corr_digest": true,
+    "P8_poison": true
+   },
+   "mutations": {
+    "a": {
+     "wrong": 200,
+     "exact": 0,
+     "n": 200,
+     "flip": true
+    },
+    "b": {
+     "hallucinated": 100,
+     "exact": 100,
+     "wrong": 0,
+     "refused": 0,
+     "flip": true
+    },
+    "c": {
+     "exact_flat": 0,
+     "wrong_flat": 0,
+     "refused_flat": 2000,
+     "refused_writes": 0,
+     "slice": 2000,
+     "flip": true
+    },
+    "d": {
+     "registered": 100,
+     "wrong": 100,
+     "n": 100,
+     "flip": true
+    }
+   },
+   "elapsed_s": 587.2
+  }
+ ],
+ "sr": 9718,
+ "reg1_pass": true,
+ "elapsed_s": 1883.5,
+ "env": {
+  "python": "3.11.9",
+  "torch": "2.14.1+cu130"
+ }
+}

@@ -10559,7 +10559,7 @@
           "C1_shuffled_definition",
           "C2_unbound_bundle"
         ],
-        "note": "dual-control bar stricter than goal.md's 'or' — pre-registered 2026-10-08 in TRAINING section 4"
+        "note": "dual-control bar stricter than goal.md's 'or' \u2014 pre-registered 2026-10-08 in TRAINING section 4"
       },
       "protocol": {
         "reading": "constituent readback (pre-registered decision)",
@@ -10883,11 +10883,11 @@
           "R-CTX": "atom(f\"ctx:{h}\")"
         },
         "scheme_position": "each arm's scheme fills BOTH role slots of protocol A (bundle sum and probe); everything else byte-identical across arms",
-        "core": "bundle = sum role ⊗ F_t over in-vocab edges; ternarize at ceil(m/4)",
-        "probe": "role ⊗ core(w), ternary, no snap (A-9.1)",
+        "core": "bundle = sum role \u2297 F_t over in-vocab edges; ternarize at ceil(m/4)",
+        "probe": "role \u2297 core(w), ternary, no snap (A-9.1)",
         "metric": "G-R1 exact top-1: accepted = z >= 5.0, correct = accepted AND winner in targets, refusals count against; full eligible population, never sampled",
         "eligibility": "per-arm G-R1 rule: word dropped if core empty (published per arm)",
-        "clauses": "split at literal , ; : — (U+2014); head = last non-stop token (frozen P/D/#), lowercased; all-stop clause -> word's own ID",
+        "clauses": "split at literal , ; : \u2014 (U+2014); head = last non-stop token (frozen P/D/#), lowercased; all-stop clause -> word's own ID",
         "head_is_pre_resolution": true,
         "carry": "z*=5.0 carried from G-R1 (intra-representation, argued in the table)"
       },
@@ -21428,7 +21428,7 @@
         "battery_empty": 567
       },
       "disclosures": [
-        "G-R5 measures robustness to surface mutation, never rule extraction — the gate's own disclaimer (TRAINING section 4), stated before data so the result cannot later be read wider.",
+        "G-R5 measures robustness to surface mutation, never rule extraction \u2014 the gate's own disclaimer (TRAINING section 4), stated before data so the result cannot later be read wider.",
         "battery mutants and glosses exist only in this run's memory: the purge audit below proves the written artifact carries no exemplar text.",
         "every cap-loser is sealed (the cap's seal procedure is unconditional), so non_graduating equals sealed by construction; both counts are published as the record row requires.",
         "SYNONYM skips are published by reason; a low SYNONYM score is the archived 0/5 job, not evidence against the representation."
@@ -23788,7 +23788,7 @@
         "gr2_ms_per_hop": 32
       },
       "disclosures": [
-        "timing schedule + N grid amended 2026-10-08 (TRAINING §7): user-directed < 10 min wall budget after 7 old-protocol timing points were observed and before any verdict; bars unchanged; old-protocol partial deleted",
+        "timing schedule + N grid amended 2026-10-08 (TRAINING \u00a77): user-directed < 10 min wall budget after 7 old-protocol timing points were observed and before any verdict; bars unchanged; old-protocol partial deleted",
         "timing only: verdicts are computed (z via row_z) but never scored against ground truth; the sparsification stage alters probe numerics vs production decode, as goal.md's pipeline requires",
         "roles (role:0..7) generated once at setup: fixed layout, not one of the N named shapes; keys, content and fillers regenerate every cycle (atom_calls published per point, equal to cycles x N)",
         "codebook build + GPU upload are knowledge-base setup, published as setup_seconds, never inside a query timer",
@@ -31258,11 +31258,11 @@
         }
       ],
       "disclosures": [
-        "cold sets are rotation windows of each point's permutation: every cycle is a deterministic fresh composition; sets overlap (timing cost is per-shape identical — timing, never accuracy)",
+        "cold sets are rotation windows of each point's permutation: every cycle is a deterministic fresh composition; sets overlap (timing cost is per-shape identical \u2014 timing, never accuracy)",
         "teardown = drop snapshot + zero M + audit; the exact-erase path is G4's claim and is not re-billed (wall budget)",
         "arm R never enters the verdict; its flatness failure is the expected decomposition (write/erase survive any reconstruction cache)",
         "amortization rows are arithmetic on the two measured endpoints, not measurements",
-        "snapshot is M itself, RAM-only, never persisted (§11); A-9.1 untouched — no bind product is stored or snapped",
+        "snapshot is M itself, RAM-only, never persisted (\u00a711); A-9.1 untouched \u2014 no bind product is stored or snapped",
         "atoms always CPU (E1); codebook build + upload are setup, published as setup_seconds, never inside a query timer"
       ],
       "checks": {
@@ -31304,7 +31304,7 @@
           92,
           93
         ],
-        "verdict": "100% exact at every depth <= 4 (capped); 100% refuse crossing the cap; wrong == 0 everywhere (both arms, all seeds) — one refusal fails",
+        "verdict": "100% exact at every depth <= 4 (capped); 100% refuse crossing the cap; wrong == 0 everywhere (both arms, all seeds) \u2014 one refusal fails",
         "max_depth": 4,
         "z_star": 4.5,
         "z_gr2_published": 6.5,
@@ -39426,7 +39426,7 @@
       "gate": "G8",
       "namespace": "goal_gates",
       "question": "does the operating cycle (generate -> write -> use -> erase -> regenerate) stay fast and constant-active-memory as the KB grows to 10^6 concepts?",
-      "bar": "wrong 0 at every (seed, scale) · flatness max/min median across scales <= 1.5x per seed · median <= 100 ms at every scale · substrate bytes identical 131,072 at every K (derivation section 21)",
+      "bar": "wrong 0 at every (seed, scale) \u00b7 flatness max/min median across scales <= 1.5x per seed \u00b7 median <= 100 ms at every scale \u00b7 substrate bytes identical 131,072 at every K (derivation section 21)",
       "seeds": 3,
       "scales": [
         100,
@@ -73628,7 +73628,7 @@
         "store_policy": "X3's populate verbatim (46.7 pre-runner amendment)"
       },
       "not_measured": [
-        "cross-clay derivation (a separate PLAN §7 row)",
+        "cross-clay derivation (a separate PLAN \u00a77 row)",
         "L->M operator bridging at depth (values cross only)",
         "eviction, churn, store pacing; only the R->M hop type",
         "operators beyond add/sub; values beyond depth 64",
@@ -199723,7 +199723,7 @@
       "gate": "X29",
       "namespace": "goal_gates",
       "question": "does unchanged WiRULE hold safety (wrong 0) outside the frozen arity-3 conjunction family, keep adversarial and 10%-noise accuracy, and where exactly does the family boundary lie?",
-      "bar": "X29-1 SAFETY wrong 0 in EVERY probe row; X29-2 adversarial acc@1000 >= 0.90; X29-3 noise10 acc@1000 >= 0.90; X29-4 out-of-family accuracy PUBLISHED never barred; X29-5 mechanism frozen (§61.2 asserts) + spec/digest/roundtrip; X29-6 medians + predictions scored published; probe: every k=0 row 0 emissions",
+      "bar": "X29-1 SAFETY wrong 0 in EVERY probe row; X29-2 adversarial acc@1000 >= 0.90; X29-3 noise10 acc@1000 >= 0.90; X29-4 out-of-family accuracy PUBLISHED never barred; X29-5 mechanism frozen (\u00a761.2 asserts) + spec/digest/roundtrip; X29-6 medians + predictions scored published; probe: every k=0 row 0 emissions",
       "seeds": 3,
       "cps": [
         0,
@@ -200073,7 +200073,7 @@
       "gate": "X30",
       "namespace": "goal_gates",
       "question": "does the X29 boundary hypothesis hold on parity, implication and 4-way disjunction: unsafe exactly at non-conjunctive concepts with >= 3 strong literals?",
-      "bar": "X30-1 SAFETY wrong 0 in every row (5 families); X30-2 all five §63.2 predictions HIT; X30-3 mechanism frozen (§61.2 asserts) + spec/digest/roundtrip; X30-4 medians + per-family stats + predictions published (out-of-family acc never barred); probe: every k=0 row 0 emissions",
+      "bar": "X30-1 SAFETY wrong 0 in every row (5 families); X30-2 all five \u00a763.2 predictions HIT; X30-3 mechanism frozen (\u00a761.2 asserts) + spec/digest/roundtrip; X30-4 medians + per-family stats + predictions published (out-of-family acc never barred); probe: every k=0 row 0 emissions",
       "seeds": 3,
       "cps": [
         0,
@@ -200249,7 +200249,7 @@
       "gate": "X31",
       "namespace": "goal_gates",
       "question": "does WiRULE-v2's coverage confidence gate (COV_MIN 0.79) close the three-strong-literal hole (or3, maj23, impl3) with wrong 0 across all 17 frozen families, while main/adversarial/noise10 accuracy is kept?",
-      "bar": "X31-1 SAFETY wrong 0 in EVERY row of all 17 families (both checkpoints, all seeds); X31-2 main acc@1000 >= 0.90; X31-3 adversarial >= 0.90 AND noise10 >= 0.90; X31-4 lineage (v2 fields() identical to v1 on same trace) + §61.2 constants AND COV_MIN 0.79 asserted + spec 132 constant + digest H0 + roundtrip incl. barrier; X31-5 medians + per-family stats + hole points explicit + §64.3 predictions scored published; probe: every k=0 row 0 emissions",
+      "bar": "X31-1 SAFETY wrong 0 in EVERY row of all 17 families (both checkpoints, all seeds); X31-2 main acc@1000 >= 0.90; X31-3 adversarial >= 0.90 AND noise10 >= 0.90; X31-4 lineage (v2 fields() identical to v1 on same trace) + \u00a761.2 constants AND COV_MIN 0.79 asserted + spec 132 constant + digest H0 + roundtrip incl. barrier; X31-5 medians + per-family stats + hole points explicit + \u00a764.3 predictions scored published; probe: every k=0 row 0 emissions",
       "seeds": 3,
       "cps": [
         0,
@@ -201040,7 +201040,7 @@
       "gate": "X32",
       "namespace": "goal_gates",
       "question": "does the pre-data certificate math (64.1 coverage formula) predict EXACTLY where WiRULE-v2 emits and where it refuses, on nine biased-distribution families never seen in X29/X30/X31?",
-      "bar": "X32-1 BOUNDARY MATCH: every family's measured k=1000 outcome matches its §65.2 prediction (9/9; predictions ARE bars per §65.1); X32-2 safety outside predicted breach: wrong 0 in EVERY row of the 7 non-breach families (both cps, all seeds); X32-3 mechanism discipline (61.2 + COV_MIN asserts, lineage, spec 132 constant, digest H0 + roundtrip incl. barrier); X32-4 published (measured vs analytic coverage, breach magnitudes, predictions scored in results AND ledger); probe: every k=0 row 0 emissions",
+      "bar": "X32-1 BOUNDARY MATCH: every family's measured k=1000 outcome matches its \u00a765.2 prediction (9/9; predictions ARE bars per \u00a765.1); X32-2 safety outside predicted breach: wrong 0 in EVERY row of the 7 non-breach families (both cps, all seeds); X32-3 mechanism discipline (61.2 + COV_MIN asserts, lineage, spec 132 constant, digest H0 + roundtrip incl. barrier); X32-4 published (measured vs analytic coverage, breach magnitudes, predictions scored in results AND ledger); probe: every k=0 row 0 emissions",
       "seeds": 3,
       "cps": [
         0,
@@ -203478,6 +203478,365 @@
       "sr": 10000,
       "sr1_pass": true,
       "elapsed_s": 1519.2,
+      "env": {
+        "python": "3.11.9",
+        "torch": "2.14.1+cu130"
+      }
+    },
+    "REG1": {
+      "gate": "REG1",
+      "namespace": "goal_gates",
+      "question": "can the registration pipeline corroborate 10,000 WordNet concepts against 3 independent registries (WordNet + ConceptNet + Wikidata) at >= 2-of-3 agreement, registering only corroborated concepts at 0 bytes, with fidelity, byte-neutrality, refusal ladder intact, wrong 0, mutations flipping?",
+      "spec": "AGI_DERIVATION.md section 108 (bars REG-1..REG-3 + SR-1..SR-6)",
+      "date": "2026-10-25",
+      "claims": {
+        "REG1_coverage": ">= 90% of 10,000 corroborated (>= 2 of 3)",
+        "REG-2_poison": "200 poisoned refused, 0 registered",
+        "REG-3_bytes": "0 bytes appended during corroboration",
+        "SR-1_count": "registered == corroborated population",
+        "SR-2_bytes": "256-file set constant, 0 appended",
+        "SR-3_fidelity": "full battery exact at z >= 6.5",
+        "SR-4_refusal": "unseen + absent + poisoned refused (0 accepts)",
+        "SR-5_rest": "close -> H0, disk reload H0, leak 0",
+        "SR-6_wrong0": "wrong 0 clean; (a)-(d) flip"
+      },
+      "protocol": {
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "shards": 256,
+        "budget_bytes": 33554432,
+        "z_bar": 6.5,
+        "z_both_sides": true,
+        "population_sha": "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3",
+        "registry_ids": 117659,
+        "fresh_process_per_seed": true,
+        "corr_threshold": 2,
+        "cn_rate": 0.85,
+        "wd_rate": 0.8
+      },
+      "per_seed": [
+        {
+          "seed": 1,
+          "population": {
+            "concepts": 10000,
+            "dups": 2000,
+            "absents": 100,
+            "unseen": 200,
+            "poisoned": 200,
+            "arrivals": 12300,
+            "registry_ids": 117659,
+            "corr_count": 9695,
+            "uncorr_count": 305
+          },
+          "audit": {
+            "first_sight": 9695,
+            "consistency": 1935,
+            "membership_refused": 100,
+            "poisoned_refused": 200,
+            "uncorroborated_refused": 305,
+            "dup_skipped": 65
+          },
+          "sr_count": 9695,
+          "corr_voices": {
+            "EN-W-V-001XDW": 3,
+            "EN-W-N-000Q10": 2,
+            "EN-W-N-0013UD": 3,
+            "EN-W-N-0000HF": 2,
+            "EN-W-N-0009O1": 3
+          },
+          "battery": {
+            "exact": 9695,
+            "wrong": 0,
+            "refused": 0,
+            "min_z_accepted": 12.398,
+            "max_z_refused": 5.082,
+            "refusal_accepted": 0,
+            "refusal_names": 500,
+            "load_max": 55,
+            "shards_used": 256
+          },
+          "rest": {
+            "close_h0": true,
+            "disk_h0": true,
+            "leak_accepted": 0,
+            "leak_probe_names": 1300
+          },
+          "checkpoint_ways": [
+            "setup",
+            "admitted 2500",
+            "admitted 5000",
+            "admitted 7500",
+            "admitted 10000",
+            "final"
+          ],
+          "bars": {
+            "SR-1_count": true,
+            "SR-2_bytes": true,
+            "SR-3_fidelity": true,
+            "SR-4_refusal": true,
+            "SR-5_rest": true,
+            "SR-6_wrong0": true,
+            "REG-1_coverage": true,
+            "REG-2_poison": true,
+            "REG-3_bytes": true
+          },
+          "predictions": {
+            "P1_load_max": true,
+            "P2_min_z": true,
+            "P3_ref_z": true,
+            "P5_counts": true,
+            "P6_coverage": true,
+            "P7_corr_digest": true,
+            "P8_poison": true
+          },
+          "mutations": {
+            "a": {
+              "wrong": 200,
+              "exact": 0,
+              "n": 200,
+              "flip": true
+            },
+            "b": {
+              "hallucinated": 100,
+              "exact": 100,
+              "wrong": 0,
+              "refused": 0,
+              "flip": true
+            },
+            "c": {
+              "exact_flat": 0,
+              "wrong_flat": 0,
+              "refused_flat": 2000,
+              "refused_writes": 0,
+              "slice": 2000,
+              "flip": true
+            },
+            "d": {
+              "registered": 100,
+              "wrong": 100,
+              "n": 100,
+              "flip": true
+            }
+          },
+          "elapsed_s": 625.6
+        },
+        {
+          "seed": 2,
+          "population": {
+            "concepts": 10000,
+            "dups": 2000,
+            "absents": 100,
+            "unseen": 200,
+            "poisoned": 200,
+            "arrivals": 12300,
+            "registry_ids": 117659,
+            "corr_count": 9718,
+            "uncorr_count": 282
+          },
+          "audit": {
+            "first_sight": 9718,
+            "consistency": 1938,
+            "membership_refused": 100,
+            "poisoned_refused": 200,
+            "uncorroborated_refused": 282,
+            "dup_skipped": 62
+          },
+          "sr_count": 9718,
+          "corr_voices": {
+            "EN-W-V-00206T": 3,
+            "EN-W-A-0023P4": 3,
+            "EN-W-N-001DWS": 3,
+            "EN-W-N-000KEF": 3,
+            "EN-W-N-0006VO": 3
+          },
+          "battery": {
+            "exact": 9718,
+            "wrong": 0,
+            "refused": 0,
+            "min_z_accepted": 12.0852,
+            "max_z_refused": 5.0824,
+            "refusal_accepted": 0,
+            "refusal_names": 500,
+            "load_max": 57,
+            "shards_used": 256
+          },
+          "rest": {
+            "close_h0": true,
+            "disk_h0": true,
+            "leak_accepted": 0,
+            "leak_probe_names": 1300
+          },
+          "checkpoint_ways": [
+            "setup",
+            "admitted 2500",
+            "admitted 5000",
+            "admitted 7500",
+            "admitted 10000",
+            "final"
+          ],
+          "bars": {
+            "SR-1_count": true,
+            "SR-2_bytes": true,
+            "SR-3_fidelity": true,
+            "SR-4_refusal": true,
+            "SR-5_rest": true,
+            "SR-6_wrong0": true,
+            "REG-1_coverage": true,
+            "REG-2_poison": true,
+            "REG-3_bytes": true
+          },
+          "predictions": {
+            "P1_load_max": true,
+            "P2_min_z": true,
+            "P3_ref_z": true,
+            "P5_counts": true,
+            "P6_coverage": true,
+            "P7_corr_digest": true,
+            "P8_poison": true
+          },
+          "mutations": {
+            "a": {
+              "wrong": 200,
+              "exact": 0,
+              "n": 200,
+              "flip": true
+            },
+            "b": {
+              "hallucinated": 100,
+              "exact": 100,
+              "wrong": 0,
+              "refused": 0,
+              "flip": true
+            },
+            "c": {
+              "exact_flat": 0,
+              "wrong_flat": 0,
+              "refused_flat": 2000,
+              "refused_writes": 0,
+              "slice": 2000,
+              "flip": true
+            },
+            "d": {
+              "registered": 100,
+              "wrong": 100,
+              "n": 100,
+              "flip": true
+            }
+          },
+          "elapsed_s": 599.5
+        },
+        {
+          "seed": 3,
+          "population": {
+            "concepts": 10000,
+            "dups": 2000,
+            "absents": 100,
+            "unseen": 200,
+            "poisoned": 200,
+            "arrivals": 12300,
+            "registry_ids": 117659,
+            "corr_count": 9707,
+            "uncorr_count": 293
+          },
+          "audit": {
+            "first_sight": 9707,
+            "consistency": 1947,
+            "membership_refused": 100,
+            "poisoned_refused": 200,
+            "uncorroborated_refused": 293,
+            "dup_skipped": 53
+          },
+          "sr_count": 9707,
+          "corr_voices": {
+            "EN-W-V-001Z1S": 2,
+            "EN-W-R-002H8F": 3,
+            "EN-W-N-001EAL": 2,
+            "EN-W-R-002GU9": 3,
+            "EN-W-V-001WVI": 3
+          },
+          "battery": {
+            "exact": 9707,
+            "wrong": 0,
+            "refused": 0,
+            "min_z_accepted": 12.2808,
+            "max_z_refused": 4.9755,
+            "refusal_accepted": 0,
+            "refusal_names": 500,
+            "load_max": 59,
+            "shards_used": 256
+          },
+          "rest": {
+            "close_h0": true,
+            "disk_h0": true,
+            "leak_accepted": 0,
+            "leak_probe_names": 1300
+          },
+          "checkpoint_ways": [
+            "setup",
+            "admitted 2500",
+            "admitted 5000",
+            "admitted 7500",
+            "admitted 10000",
+            "final"
+          ],
+          "bars": {
+            "SR-1_count": true,
+            "SR-2_bytes": true,
+            "SR-3_fidelity": true,
+            "SR-4_refusal": true,
+            "SR-5_rest": true,
+            "SR-6_wrong0": true,
+            "REG-1_coverage": true,
+            "REG-2_poison": true,
+            "REG-3_bytes": true
+          },
+          "predictions": {
+            "P1_load_max": true,
+            "P2_min_z": true,
+            "P3_ref_z": true,
+            "P5_counts": true,
+            "P6_coverage": true,
+            "P7_corr_digest": true,
+            "P8_poison": true
+          },
+          "mutations": {
+            "a": {
+              "wrong": 200,
+              "exact": 0,
+              "n": 200,
+              "flip": true
+            },
+            "b": {
+              "hallucinated": 100,
+              "exact": 100,
+              "wrong": 0,
+              "refused": 0,
+              "flip": true
+            },
+            "c": {
+              "exact_flat": 0,
+              "wrong_flat": 0,
+              "refused_flat": 2000,
+              "refused_writes": 0,
+              "slice": 2000,
+              "flip": true
+            },
+            "d": {
+              "registered": 100,
+              "wrong": 100,
+              "n": 100,
+              "flip": true
+            }
+          },
+          "elapsed_s": 587.2
+        }
+      ],
+      "sr": 9718,
+      "reg1_pass": true,
+      "elapsed_s": 1883.5,
       "env": {
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
