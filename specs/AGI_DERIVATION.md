@@ -6484,16 +6484,19 @@ runner reads ONLY this file (no fetch path, no network imports; disclosed).
 
 **Full filtered population (house law 7: full population, never samples):
 PASS = 1,088 problems / 3,606 chain steps per seed. Exclusions (231 total):
-paren-in-chain 127; final-step value != gold with gold absent from the chain
-86; zero `<<>>` steps (all arithmetic in prose) 18.** These three causes are
-published as the exclusion histogram; the tamper set draws N_TAMPER = 200
-deterministic (row_idx, step) pairs uniformly over the 3,606 in-scope steps,
-seeded ordering (the same _seed_of discipline), one tamper per pair: exactly
-one digit of the presented val altered, assertion that the tampered value
-differs from the anchor (else the pair is skipped for the next pair
-deterministically). This probe-level disclosure is the pre-data measure; the
-GAP-10 probe precedent (landed/read-only) applies - the bars below consume
-these numbers as GIVEN, they are not re-estimated at run time.
+bad_expr 127 (probe-reclassified 2026-10-26: leading-dot decimals 101 +
+parens 25 + other token 1 - the earlier "paren 127" label was a
+cause-misclassification; the count is unchanged), final-step value !=
+gold with gold absent from the chain 86, zero `<<>>` steps (all arithmetic
+in prose) 18.** These three causes are published as the exclusion
+histogram; the tamper set draws N_TAMPER = 200 deterministic (row_idx,
+step) pairs uniformly over the 3,606 in-scope steps, seeded ordering (the
+same _seed_of discipline), one tamper per pair: exactly one digit of the
+presented val altered, assertion that the tampered value differs from the
+anchor (else the pair is skipped for the next pair deterministically). A
+pair is ALSO skipped when its anchor is non-integer (39 such steps exist;
+write_number requires an int) - disclosed runner-side detail, bars
+unchanged, 200 valid pairs still drawn from 3,606.
 
 ### 112.4 Bars - MATH-1R..MATH-6R, MATH-1R PASSES iff, ON EVERY SEED
 
@@ -6573,6 +6576,7 @@ scope); G8 (frozen pending owner inputs).
 |---|---|---|
 | 2026-10-26 | **section 112 DRAFTED for owner sign-off (freeze pending).** Bars MATH-1R..MATH-6R + predictions P1..P8 + mutations (a)-(d) + frozen population (GSM8K `main/test` snapshot sha `f3b5b74c...7cbec`, 1,088 chains / 3,606 steps, exclusion histogram paren 127 / gold-absent 86 / no-steps 18, N_TAMPER 200) locked at drafting. Runner `experiments/math1_gsm8k.py`, artifact `results/math1_gsm8k.json`, ledger key `goal_gates.MATH1R` NAMED and verified ABSENT at drafting (Test-Path False x 2; no MATH1R key in results/results.json - only section 91's landed goal_gates.MATH1, which stays; no prior `## 112.`). Snapshot (`bench_data/math1_gsm8k/main_test.jsonl` + `snapshot.sha256`) is COMMITTED in this batch; the read-only probes stay in `.artifacts/` (untracked, SR1 sha-pin precedent): `step0_gsm8k_snapshot.py` sha `2299b63a...41fa`, `step0_gsm8k_probe.py` sha `ea3b7669...6fe0` (plus secondary probes `step0_gsm8k_reasons.py` sha `d7849f1b...5ab3`, `step0_gsm8k_forensics.py` sha `11fce6fb...cb32`); the probe defect trail (one regex typo in the probe's number token, `[0-9]` for `[0-9]+`, fixed probe-side only, never touched the data; disclosed in the probe session) is noted here per house law 5. | board card MATH-1@25K (lane order MATH-1 first of the 25K capability battery); GAP-10 (population measured read-only BEFORE the runner; bars frozen at drafting); owner ruling "real data only" + GSM8K choice 2026-10-26; section 91 mechanism verbatim; section 111 substrate constants verbatim; house law 7 full filtered population; <<expr=val>> anchor semantics = dataset-native, extension of X2 vs_true. |
 | 2026-10-26 | **section 112 FROZEN AS DRAFTED** - owner signed off "Freeze as drafted" (decision presented with recommendation first per the standing owner ruling; recommended option taken). Bars MATH-1R..MATH-6R, predictions P1..P8, mutations (a)-(d), population 1,088/3,606 with exclusion histogram + N_TAMPER 200 + snapshot sha `f3b5b74c...7cbec` LOCKED unchanged. Runner build authorized; absence of `experiments/math1_gsm8k.py` / `results/math1_gsm8k.json` / ledger `goal_gates.MATH1R` re-verified at freeze. Board card MATH-1@25K added at freeze; sqac freeze entry taught. | GAP-10 (bars freeze before runner, absence re-checked); owner ruling 2026-10-26; standing recommendation-first ruling |
+| 2026-10-26 | **section 112.3 exclusion-histogram cause-label correction (APPEND-only, pre-runner, no bar touched).** The "paren-in-chain 127" cause label in the §112.3 exclusion histogram is a misclassification: the runner-planning probe reclassified the 127 bad_expr rows as leading-dot decimals 101 + parens 25 + other token 1. The population count (1,088 chains / 3,606 steps) and the exclusion total (231) are UNCHANGED; the bars MATH-1R..MATH-6R reference only those two counts and never cited the cause labels. Cause: the earlier probe's bad_expr bucketing checked `if "(" in str(steps)` over ALL steps of a row, so a row whose first step had a leading-dot decimal AND a later step had a paren got labeled "paren". Discovered during the runner-planning probe (post-freeze, pre-runner); the runner uses the same filter. Probe shas: `step0_gsm8k_probe.py` ea3b7669...6fe0, `step0_gsm8k_runner_probe.py` 469d1e3a...cf62 (new, sha-pinned here). Also disclosed runner-side: 39 in-scope steps have non-integer anchor values; the tamper set skips those pairs (write_number requires an int) in addition to the frozen equal-tamper skip; 200 valid pairs still drawn from 3,606. | GAP-10 (population count frozen, not re-estimated; bars untouched); house law 5 (append-only disclosure); no runner byte involved |
 
 ### 112.9 Outcome (filled at landing)
 
