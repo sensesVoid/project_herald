@@ -6360,3 +6360,218 @@ fidelity at z >= 6.5, wrong 0, refusal ladder intact, 3-source
 corroboration, all mutations flip.
 
 **RECORD CORRECTION (2026-10-26, APPEND-only, disclosed in §111.4):** the prose summary above mis-states its own artifact (`results/alpha_register.json`) and ledger (`goal_gates.ALPHA1`); the artifact is authoritative. As landed: the runner coded P1 against the stale SR1 constant (`<= 62`; the frozen §111.3 bar is `<= 75` - at that bar P1: loads 69/73/72 HIT on all seeds) and never recorded P4 (walls 1,631.2/1,634.6/1,458.1 s <= the frozen 3,600 -> HIT at the frozen bar); P3 (`refused max raw z <= 5.1`) MISSES on seeds 1-2 (5.2604/5.2634) and HITS on seed 3 (4.9919); P2/P5/P6/P7/P8 HIT everywhere. Total wall as measured is 4,796.2 s (artifact elapsed) / 4,723.9 s (per-seed sum), not 4,503.9 s. The outcome's verdict (PASS, 39/39 bars, 15/15 mutations) and every other landed figure are unchanged and stand as measured.
+
+## 112. Pre-registration: MATH-1R - the §91 math mechanism on REAL GSM8K chains at the 25K floor
+
+(board card MATH-1@25K, NEW lane card; first gate of the 25K capability
+battery, order MATH-1 -> OWG-1 -> COT-1 -> E4G-1 -> CODE-1; AGI_PROPOSAL E7
+mechanism imported from section 91; REAL data only - GSM8K, owner chosen
+2026-10-26; GAP-10)
+
+**Status:** DRAFTED 2026-10-26 - owner sign-off PENDING (freeze pending).
+Bars MATH-1R..MATH-6R, predictions P1..P8, mutations (a)-(d), and the frozen
+population (including the exclusion histogram) are locked AS DRAFTED at this
+drafting; NO runner byte exists (GAP-10: bars freeze before the runner).
+Runner `experiments/math1_gsm8k.py` NAMED here with artifact
+`results/math1_gsm8k.json`, ledger key `goal_gates.MATH1R` - all verified
+ABSENT at drafting (Test-Path False x 2 for runner and artifact; ledger has
+no MATH1R key; no prior `## 112.` in this file; glob `experiments/math1*`
+returned zero files). The ledger key `goal_gates.MATH1` is section 91's
+LANDED artifact and STAYS untouched - the R key is new and separate
+(stop-ship lesson from section 90's G8/BM1 ruling). Mode A only (clay
+orchestrates, kernel computes; Mode B refuted, X2 33.8 - B2 must REFUSE,
+never wrong; published, not barred). The population pin was measured by
+READ-ONLY probes before this drafting and is disclosed here in full
+(section 112.3) - the B2 mojibake/§111 discipline applies: numbers below are
+from probe stdout, re-verifiable from the committed snapshot + probe file.
+
+### 112.1 Question (board card MATH-1@25K)
+
+Can the section 91 math mechanism (X2 Mode A: symbol grounding -> arithmetic
+exactness -> independent int/Fraction checker, wrong 0) hold its bars on
+REAL, human-authored numeric chains (GSM8K, grade-school math) instead of
+simulated diversified chains, while the full FIXED Alpha substrate (512
+shards, budget 67,108,864 B, z-bar 6.5, SR = 24,282-24,284 measured) is
+RESIDENT and its registration fidelity is UNCHANGED by the math run - at
+refusal discipline wrong 0 on every seed, at zero appended bytes? Mutation:
+disable the checker or corrupt an anchor -> the load-bearing piece is
+exposed; bypass the population filter -> the scope claim is abandoned
+(published, not barred). Rationale for real data (owner ruling, standing
+"real data only" law): section 91 measured on simulated generated chains;
+the Ladderization claim ("capability bars pass at each SR floor") is only
+testable on real human-generated tasks, and GSM8K is the owner's chosen
+REAL-data population for the math lane.
+
+### 112.2 Mechanism (imported verbatim + declared new)
+
+**Imported verbatim (section 91 + X2 + CACE wiring):** the clay substrate;
+X1's three-clay handoff; X2 Mode A machinery - symbol grounding, arithmetic,
+hand-in-hand, cost (`experiments/m1_math.py` reuses X2 Mode A and maps
+A0->MATH-1..A5->MATH-6; this gate reuses the SAME machinery); the decide
+stage; the independent checker = int/Fraction recompute (truth is always an
+independent kernel recompute, never a decoded value, never a cached dispatch
+result; floating point never truth); Mode A only.
+
+**Declared new (this gate's delta):**
+1. **REAL population (replaces simulated chains).** The population is
+   GSM8K's own annotated arithmetic: for each problem the runner derives the
+   deterministic chain of `<<expr=val>>` steps from the solution text, builds
+   each step as a literal expression tree (X2's node struct, `ev`-shaped),
+   converts it to the same symbol-glue rows X2 Mode A consumes, and presents
+   the written val as the step's anchored truth same as §91's exact-core
+   contract. The QUESTION text and the surrounding prose are carried for
+   provenance ONLY and are NEVER fed to any substrate or mechanism - this
+   gate does NOT measure reading comprehension; the NL claim stays out of
+   scope (declared honestly).
+2. **25K residency (co-residency bar).** Per seed the runner rebuilds the
+   Alpha registration exactly as landed (the same deterministic wiring,
+   constants, corpus arrival order, and corroboration thresholds
+   section 111 used; no §111 artifact is overwritten), then runs the X2
+   math mechanism in the SAME process while the full 512-shard substrate
+   stays resident. After the math battery the Alpha registration is
+   RE-VERIFIED (bar MATH-5R below): the mechanism must not drift the corpus
+   it shares memory with. The mechanism does NOT route math through corpus
+   concepts (that routing is COT-1/E4G-1 scope); Mode A math consumes the
+   mechanism clays exactly as section 91 did, with the 25K substrate
+   resident alongside and re-verified.
+3. **Anchor-in-chain semantics (real-chain version of assert-verify).** Each
+   step carries its own written value from the dataset (the anchor). In
+   scope, dataset steps are self-consistent (measured: 0 contradictions,
+   section 112.3), so the bar is exactness. The tamper mutation corrupts a
+   presented anchor; hand-in-hand requires the clay to refuse/there catch
+   what the exact-core-only control would carry through (A4 mapping kept).
+4. **Independent checker as validator (kept from §91 (a)).** Every emitted
+   step result and every final answer passes the frozen independent checker
+   (the filtered Grammar below, implemented runner-side on Fraction
+   arithmetic, re-parsed and re-computed independently of the X2 path);
+   disable it -> wrongs appear (mutation (a)).
+
+### 112.3 Population (frozen; REAL data; snapshot + filter pinned pre-data)
+
+**Snapshot (committed in-repo, network-free at runner time):**
+`bench_data/math1_gsm8k/main_test.jsonl` - 1,319 rows (config `main`, split
+`test`, dataset `openai/gsm8k`, MIT license), fetched 2026-10-26 once from
+the Hugging Face datasets-server rows API
+(`.artifacts/step0_gsm8k_snapshot.py`; row_idx contiguity 0-1318 verified;
+every row complete `question` + `answer`, answer ends with `#### n`).
+sha256 = `f3b5b74c39389d43f6a8f51892340c2de6c8f3b55acd18abaa1b3f8bdee7cbec`
+(771,051 B, ASCII-certified, pinned in `bench_data/math1_gsm8k/
+snapshot.sha256`). The snapshot is committed in the landing batch; the
+runner reads ONLY this file (no fetch path, no network imports; disclosed).
+**Frozen deterministic transformer (population definition):**
+1. GOLD: text after `####` parses as an integer after comma-stripping.
+   (Measured: all 1,319 golds parse; 0 negative; gold digit length 1-7.)
+2. CHAIN: every `<<expr=val>>` pair in the solution parses under the frozen
+   linear grammar - integers/decimals (`\d+(\.\d+)?`), operators `+ - * /`,
+   optional unary sign, NO parentheses - with Fraction arithmetic evaluated
+   left-term-then-+- or-*-right (the frozen probe grammar,
+   `.artifacts/step0_gsm8k_probe.py`, sha-pinned below; untracked per the
+   SR1 artifact precedent - section 107's `.artifacts/e0_registry.json`
+   sha-pin pattern). (Measured:
+   3,606 chain steps on the PASS set; steps/problem min 1, max 8, mean
+   3.314; histogram {1: 27, 2: 307, 3: 328, 4: 246, 5: 112, 6: 46, 7: 15,
+   8: 7}; operators seen exactly {+ - * /}; max operand digit length 8; max
+   numbers per step 9.)
+3. SELF-CONSISTENCY: every parseable step's written val equals its Fraction
+   recomputation EXACTLY. (Measured: 0 step mismatches across the whole
+   snapshot's parseable rows - the dataset's own annotations are exact.)
+4. ANCHOR: the chain's final step value equals gold. (Measured exclusions
+   below are exactly what this rule keeps out.)
+
+**Full filtered population (house law 7: full population, never samples):
+PASS = 1,088 problems / 3,606 chain steps per seed. Exclusions (231 total):
+paren-in-chain 127; final-step value != gold with gold absent from the chain
+86; zero `<<>>` steps (all arithmetic in prose) 18.** These three causes are
+published as the exclusion histogram; the tamper set draws N_TAMPER = 200
+deterministic (row_idx, step) pairs uniformly over the 3,606 in-scope steps,
+seeded ordering (the same _seed_of discipline), one tamper per pair: exactly
+one digit of the presented val altered, assertion that the tampered value
+differs from the anchor (else the pair is skipped for the next pair
+deterministically). This probe-level disclosure is the pre-data measure; the
+GAP-10 probe precedent (landed/read-only) applies - the bars below consume
+these numbers as GIVEN, they are not re-estimated at run time.
+
+### 112.4 Bars - MATH-1R..MATH-6R, MATH-1R PASSES iff, ON EVERY SEED
+
+| # | bar |
+|---|---|
+| **MATH-1R symbol grounding** | all 3,606 in-scope steps glue+decode exactly (numerals, decimals, operators, anchor values), 0 glue refusals, 0 wrong on every seed. |
+| **MATH-2R arithmetic exactness** | every step's kernel-computed value equals its presented anchor exactly (3,606/3,606 per seed), refused 0 in-scope, wrong 0. |
+| **MATH-3R gold anchor** | every chain's final answer equals the GSM8K gold after full-chain evaluation with the frozen checker (1,088/1,088 per seed), wrong 0. |
+| **MATH-4R refusal economics (hand-in-hand, real anchors)** | on the 200-tamper set: clay refuses/catches 200/200, wrong 0 on both clay and control paths; exact-core-only control would carry the corrupted anchor (> 0) - the clay adds the value the core alone cannot. |
+| **MATH-5R co-residency at 25K** | after the math battery, the Alpha registration re-verification: exact = the seed's registered count (24,220-24,284), min z >= 6.5 accepted-side, 0 accepted from the frozen reference refusal battery, wrong 0 - the full substrate is UNCHANGED by co-residency. |
+| **MATH-6R zero bytes** | sandbox == expected file set (512 shards x 131,072 B + the X2 mechanism clays produced by landed build_world wiring, each exactly 131,072 B, count published) at EVERY checkpoint; 0 appended bytes; latency published. |
+
+Mode A only: no Mode B bars (B2 must REFUSE, never wrong - published, not
+barred; section 91 rule kept).
+
+### 112.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 the in-run population matches the pin exactly: 1,088 chains / 3,606 steps
+   on every seed (100% - deterministic transformer + committed snapshot).
+P2 wall per seed within [1,800, 6,000] s (Alpha rebuild portion ~1,400-1,700
+   s from section 111's walls 1,458.1-1,634.6; the 3,606-step Mode A battery
+   + re-verification are the new unmeasured part; window is the honest
+   unknown, wall published).
+P3 tamper: 200/200 caught by the clay path on every seed; 0 wrong on either
+   path (matches bar MATH-4R; seed-ordered rows are deterministic).
+P4 in-scope refused == 0 at step and chain level on every seed (dataset
+   anchors are self-consistent; the mechanism has no in-scope reason to
+   refuse).
+P5 co-residency re-verification: min z accepted-side within [6.5, 12.0],
+   per-shard max load <= 75 (aligned to section 111's frozen constant),
+   reference refusal battery 0 accepted, wrong 0 (measured §111 ranges
+   10.588-11.139 and 69-73 are the priors).
+P6 zero appended bytes at every checkpoint (inherited law).
+P7 leak 0 (RSS published, close -> H0, disk reload H0 on the mechanism
+   clays; §111 SR-5 discipline).
+P8 the runner performs no socket I/O during the full run (network-free
+   population discipline; published).
+
+### 112.6 Mutations (must flip)
+
+(a) Checker disabled -> wrongs appear (proves the checker is load-bearing;
+    the wrongs are published; the bars' wrong-0 clauses stay measured WITH
+    the checker on, unchanged - precedent section 91 (a)).
+(b) Clay disabled (exact-core-only control) -> hand-in-hand collapses on the
+    200-tamper set: the control carries corrupted anchors (> 0) where the
+    clay refused/catch-all 200 (proves the clay adds the value).
+(c) Filter bypass -> the 231 excluded rows are run as-is and published:
+    paren-chains are evaluated by the same mechanism outside the frozen
+    grammar (kernel exactness still claimed, since evaluation is
+    mechanisms-deep, but the ANCHOR/gold claims are undefined out of scope -
+    measuring and publishing this is exactly what the filter is
+    load-bearing FOR; bars unchanged, scope claim tested).
+(d) Residency removed (the math battery runs with NO Alpha substrate
+    rebuilt) -> bars MATH-1R..MATH-4R, MATH-6R still pass, but the 25K
+    co-residency claim is untested (MATH-5R is vacuous without the
+    substrate - no-op on queried bars, fail on the claim; section 91 (d)
+    shape kept).
+
+### 112.7 Will-not-measure
+
+Mode B superposition (refuted, X2 33.8; B2 published not barred); reading
+comprehension or any natural-language capability (the question/prose text is
+provenance-only by construction; NL work is not this gate); percent/word-
+problem semantics BEYOND the frozen chain grammar (paren chains, prose-only
+arithmetic, and gold-absent chains are the published exclusion histogram,
+not a measured population); scale beyond the 1,088-problem population
+(Beta 50K is the next floor's gate); comparative scores vs LLMs or humans;
+latency bars beyond published; proof construction (section 91.2 stretch
+sub-bar, not carried); open-word generation (OWG-1, separate gate);
+chain-of-thought emission (COT-1, separate gate); code generation (CODE-1,
+separate gate); Rust runtime port; corpus-mediated math routing (COT-1/E4G-1
+scope); G8 (frozen pending owner inputs).
+
+### 112.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-10-26 | **section 112 DRAFTED for owner sign-off (freeze pending).** Bars MATH-1R..MATH-6R + predictions P1..P8 + mutations (a)-(d) + frozen population (GSM8K `main/test` snapshot sha `f3b5b74c...7cbec`, 1,088 chains / 3,606 steps, exclusion histogram paren 127 / gold-absent 86 / no-steps 18, N_TAMPER 200) locked at drafting. Runner `experiments/math1_gsm8k.py`, artifact `results/math1_gsm8k.json`, ledger key `goal_gates.MATH1R` NAMED and verified ABSENT at drafting (Test-Path False x 2; no MATH1R key in results/results.json - only section 91's landed goal_gates.MATH1, which stays; no prior `## 112.`). Snapshot (`bench_data/math1_gsm8k/main_test.jsonl` + `snapshot.sha256`) is COMMITTED in this batch; the read-only probes stay in `.artifacts/` (untracked, SR1 sha-pin precedent): `step0_gsm8k_snapshot.py` sha `2299b63a...41fa`, `step0_gsm8k_probe.py` sha `ea3b7669...6fe0` (plus secondary probes `step0_gsm8k_reasons.py` sha `d7849f1b...5ab3`, `step0_gsm8k_forensics.py` sha `11fce6fb...cb32`); the probe defect trail (one regex typo in the probe's number token, `[0-9]` for `[0-9]+`, fixed probe-side only, never touched the data; disclosed in the probe session) is noted here per house law 5. | board card MATH-1@25K (lane order MATH-1 first of the 25K capability battery); GAP-10 (population measured read-only BEFORE the runner; bars frozen at drafting); owner ruling "real data only" + GSM8K choice 2026-10-26; section 91 mechanism verbatim; section 111 substrate constants verbatim; house law 7 full filtered population; <<expr=val>> anchor semantics = dataset-native, extension of X2 vs_true. |
+
+### 112.9 Outcome (filled at landing)
+
+_(pending runner - no runner exists at drafting; GAP-10; owner sign-off
+required before any runner byte. Freeze sign-off form section 91 §91.9
+precedent: owner signs the bars/predictions/mutations/population AS DRAFTED,
+or amends AT sign-off only.)_

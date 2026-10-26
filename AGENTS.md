@@ -197,8 +197,20 @@ do not hand-edit the "Memory snapshot" section; edit files under
 - NEXT: capability bars at 25K with REAL data, order MATH-1 -> OWG-1 ->
   COT-1 -> E4G-1 -> CODE-1 (each its own GAP-10 pre-reg); then Beta 50K,
   then G8 (frozen on owner inputs), then Rust 1.0.
+- §112 MATH-1R pre-reg DRAFTED 2026-10-26, owner sign-off PENDING (freeze
+  pending; runner/artifact verified ABSENT; GAP-10). Real data = GSM8K
+  main/test snapshot committed bench_data/math1_gsm8k/ (1,319 rows,
+  sha256 f3b5b74c...7cbec); frozen filter: PASS 1,088 chains / 3,606 steps
+  (excluded paren 127 / gold_absent 86 / no_steps 18); bars
+  MATH-1R..MATH-6R (5R = 25K co-residency re-verification, per-seed Alpha
+  rebuild); ledger key goal_gates.MATH1R NEW (goal_gates.MATH1 stays, one
+  of §91's); probes .artifacts/step0_gsm8k_*.py sha-pinned in the §112
+  amendment row (untracked, SR1 precedent); dataset choice GSM8K by owner
+  ruling 2026-10-26; no installs made.
 
 ## Gotchas
+- RESOLVED 2026-10-26 (commit 4f28eb9): AGI_DERIVATION.md is now singly
+  UTF-8 CRLF; the encoding-split gotcha below is history.
 - specs/AGI_DERIVATION.md is encoding-split: bytes 0-385,629 ASCII, the
   rest (## 108. onward) is UTF-16LE WITHOUT BOM - grep/read see only the
   head until a content-identical re-encode lands (disclosed).
@@ -209,4 +221,8 @@ do not hand-edit the "Memory snapshot" section; edit files under
   z_bar 6.0 / date fields; §76791e1 truncated AGI_HANDOFF.md §4-§5
   (restore from 0b8813c); board cards REG1/ALPHA1* missing; untracked
   experiments/alpha_register_512.py is a stale probe copy.
+- RESOLVED 2026-10-26 (hygiene commit 4f28eb9): handoff §4/§5 restored,
+  board cards added, stale probe deleted, ledger fields refreshed,
+  §111.5 correction APPENDED (append-only, nothing regraded); the lines
+  above are the pre-batch state, kept for history.
 <!-- JANITOR-END memory -->

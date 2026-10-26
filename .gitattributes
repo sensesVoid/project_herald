@@ -1,0 +1,4 @@
+# GSM8K MATH-1R snapshot is sha256-pinned in specs/AGI_DERIVATION.md §112.3;
+# byte-exactness required (no EOL transformation checkout/add either way).
+bench_data/math1_gsm8k/*.jsonl -text
+bench_data/math1_gsm8k/snapshot.sha256 -text
