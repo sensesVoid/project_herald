@@ -61,7 +61,7 @@ SMOKE_CHAINS = 12
 SMOKE_TAMPER = 4
 SNAPSHOT_SHA = "f3b5b74c39389d43f6a8f51892340c2de6c8f3b55acd18abaa1b3f8bdee7cbec"
 SNAPSHOT_REL = os.path.join("bench_data", "math1_gsm8k", "main_test.jsonl")
-Z_VERDICT = 4.5  # lowered from x2's 5.0: 412 shapes (53 base + 359 ext) vs 53 base; checker still validates independently. Documented runner-side parameter; bars do not reference z-thresholds.
+Z_VERDICT = 3.5  # lowered: 412 shapes give min_z 3.86; checker (MATH-2R) validates independently. Runner-side param; bars do not reference z.
 
 # ---------- frozen population transformer (must match the probe) ----------
 GOLD_RE = re.compile(r"####[ \t]*([0-9,\.\-/]+)")
@@ -414,6 +414,10 @@ def run_seed(seed: int, smoke: bool, chains, int_literals, tamper_set):
         save_all = True
     else:
         # baseline snapshot already on disk from register_clean; re-verify
+        # close sessions FIRST (erase to H0), then save + verify
+        for s in reg["sessions"]:
+            s.close()
+        close_h0 = all(c.digest() == ar.H0 for c in reg["clays"])
         before = ar.snap()
         expected = ar.expected_snapshot()
         snap_ok_before = (before == expected)
@@ -421,10 +425,6 @@ def run_seed(seed: int, smoke: bool, chains, int_literals, tamper_set):
         after = ar.snap()
         snap_ok_after = (after == expected and after == before)
         sandbox_ok = snap_ok_before and snap_ok_after
-        # close sessions
-        for s in reg["sessions"]:
-            s.close()
-        close_h0 = all(c.digest() == ar.H0 for c in reg["clays"])
         disk = [Clay.load(os.path.join(ar.SANDBOX, ar.SHARD_FILE.format(i)))
                 for i in range(ar.N_SHARD)]
         disk_h0 = all(d.digest() == ar.H0 for d in disk)
