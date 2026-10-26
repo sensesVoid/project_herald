@@ -198,6 +198,9 @@ do not hand-edit the "Memory snapshot" section; edit files under
   recommendation first, with a one-line why (owner ruling 2026-10-26).
 
 ## Gotchas
+- LONG git commit messages go through `git commit -F <file>` - inline
+  multi-line messages truncated/garbled twice on 2026-10-26 (16c9d73,
+  9b19bc3; both fixed by -F amends).
 - sqac teach needs `--db .sqac/project.sqac`; `./memory.sqac` default is a
   guarded stray cartridge that once swallowed 60 facts.
 - Pre-registrations pin population numbers with a landed/read-only probe
