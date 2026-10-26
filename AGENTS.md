@@ -187,6 +187,23 @@ do not hand-edit the "Memory snapshot" section; edit files under
   rev 2 is the reference tone). Full canon:
   `.agent_context/memory/architecture.md`.
 
+## conventions
+
+## Facts
+- Commits are ALWAYS footer-free (owner, 2026-10-23): no Codebuff footer,
+  no co-author trailers, none regardless of tool defaults.
+- Gate landing order: ledger -> board card tick -> outcome row -> handoff
+  -> sqac teach -> footer-free commit.
+- Every decision point shown to the owner carries an explicit
+  recommendation first, with a one-line why (owner ruling 2026-10-26).
+
+## Gotchas
+- sqac teach needs `--db .sqac/project.sqac`; `./memory.sqac` default is a
+  guarded stray cartridge that once swallowed 60 facts.
+- Pre-registrations pin population numbers with a landed/read-only probe
+  BEFORE drafting (GAP-10 bars-then-runner; probes fine) - 85/89/112
+  precedent.
+
 ## ladderization (2026-10-26 session takeover)
 
 ## Facts
@@ -197,8 +214,10 @@ do not hand-edit the "Memory snapshot" section; edit files under
 - NEXT: capability bars at 25K with REAL data, order MATH-1 -> OWG-1 ->
   COT-1 -> E4G-1 -> CODE-1 (each its own GAP-10 pre-reg); then Beta 50K,
   then G8 (frozen on owner inputs), then Rust 1.0.
-- §112 MATH-1R pre-reg DRAFTED 2026-10-26, owner sign-off PENDING (freeze
-  pending; runner/artifact verified ABSENT; GAP-10). Real data = GSM8K
+- §112 MATH-1R pre-reg FROZEN 2026-10-26 AS DRAFTED (owner "Freeze as
+  drafted", presented recommendation-first per the standing owner ruling;
+  runner/artifact verified ABSENT at freeze; GAP-10 satisfied; runner
+  build authorized). Real data = GSM8K
   main/test snapshot committed bench_data/math1_gsm8k/ (1,319 rows,
   sha256 f3b5b74c...7cbec); frozen filter: PASS 1,088 chains / 3,606 steps
   (excluded paren 127 / gold_absent 86 / no_steps 18); bars

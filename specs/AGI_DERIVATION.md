@@ -6368,10 +6368,14 @@ battery, order MATH-1 -> OWG-1 -> COT-1 -> E4G-1 -> CODE-1; AGI_PROPOSAL E7
 mechanism imported from section 91; REAL data only - GSM8K, owner chosen
 2026-10-26; GAP-10)
 
-**Status:** DRAFTED 2026-10-26 - owner sign-off PENDING (freeze pending).
-Bars MATH-1R..MATH-6R, predictions P1..P8, mutations (a)-(d), and the frozen
-population (including the exclusion histogram) are locked AS DRAFTED at this
-drafting; NO runner byte exists (GAP-10: bars freeze before the runner).
+**Status:** FROZEN 2026-10-26 - owner signed off AS DRAFTED ("Freeze as
+drafted"; question presented 2026-10-26 with recommendation first per the
+standing owner ruling, owner chose "Freeze as drafted"); bars
+MATH-1R..MATH-6R, predictions P1..P8, mutations (a)-(d), and the frozen
+population (including the exclusion histogram) are LOCKED; runner build
+AUTHORIZED (GAP-10 satisfied: no runner byte existed at freeze; absence
+re-verified at the sign-off moment: no experiments/math1_gsm8k.py, no
+results/math1_gsm8k.json, no MATH1R ledger key).
 Runner `experiments/math1_gsm8k.py` NAMED here with artifact
 `results/math1_gsm8k.json`, ledger key `goal_gates.MATH1R` - all verified
 ABSENT at drafting (Test-Path False x 2 for runner and artifact; ledger has
@@ -6568,10 +6572,11 @@ scope); G8 (frozen pending owner inputs).
 | date | change | why |
 |---|---|---|
 | 2026-10-26 | **section 112 DRAFTED for owner sign-off (freeze pending).** Bars MATH-1R..MATH-6R + predictions P1..P8 + mutations (a)-(d) + frozen population (GSM8K `main/test` snapshot sha `f3b5b74c...7cbec`, 1,088 chains / 3,606 steps, exclusion histogram paren 127 / gold-absent 86 / no-steps 18, N_TAMPER 200) locked at drafting. Runner `experiments/math1_gsm8k.py`, artifact `results/math1_gsm8k.json`, ledger key `goal_gates.MATH1R` NAMED and verified ABSENT at drafting (Test-Path False x 2; no MATH1R key in results/results.json - only section 91's landed goal_gates.MATH1, which stays; no prior `## 112.`). Snapshot (`bench_data/math1_gsm8k/main_test.jsonl` + `snapshot.sha256`) is COMMITTED in this batch; the read-only probes stay in `.artifacts/` (untracked, SR1 sha-pin precedent): `step0_gsm8k_snapshot.py` sha `2299b63a...41fa`, `step0_gsm8k_probe.py` sha `ea3b7669...6fe0` (plus secondary probes `step0_gsm8k_reasons.py` sha `d7849f1b...5ab3`, `step0_gsm8k_forensics.py` sha `11fce6fb...cb32`); the probe defect trail (one regex typo in the probe's number token, `[0-9]` for `[0-9]+`, fixed probe-side only, never touched the data; disclosed in the probe session) is noted here per house law 5. | board card MATH-1@25K (lane order MATH-1 first of the 25K capability battery); GAP-10 (population measured read-only BEFORE the runner; bars frozen at drafting); owner ruling "real data only" + GSM8K choice 2026-10-26; section 91 mechanism verbatim; section 111 substrate constants verbatim; house law 7 full filtered population; <<expr=val>> anchor semantics = dataset-native, extension of X2 vs_true. |
+| 2026-10-26 | **section 112 FROZEN AS DRAFTED** - owner signed off "Freeze as drafted" (decision presented with recommendation first per the standing owner ruling; recommended option taken). Bars MATH-1R..MATH-6R, predictions P1..P8, mutations (a)-(d), population 1,088/3,606 with exclusion histogram + N_TAMPER 200 + snapshot sha `f3b5b74c...7cbec` LOCKED unchanged. Runner build authorized; absence of `experiments/math1_gsm8k.py` / `results/math1_gsm8k.json` / ledger `goal_gates.MATH1R` re-verified at freeze. Board card MATH-1@25K added at freeze; sqac freeze entry taught. | GAP-10 (bars freeze before runner, absence re-checked); owner ruling 2026-10-26; standing recommendation-first ruling |
 
 ### 112.9 Outcome (filled at landing)
 
-_(pending runner - no runner exists at drafting; GAP-10; owner sign-off
-required before any runner byte. Freeze sign-off form section 91 §91.9
-precedent: owner signs the bars/predictions/mutations/population AS DRAFTED,
-or amends AT sign-off only.)_
+_(pending runner - freeze locked 2026-10-26 AS DRAFTED; runner build
+authorized, no outcome data exists yet. The outcome row lands here per house
+order after the 3-seed run: ledger -> board tick -> this row -> sqac ->
+footer-free commit.)_
