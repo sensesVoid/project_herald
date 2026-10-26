@@ -2,3 +2,5 @@
 # byte-exactness required (no EOL transformation checkout/add either way).
 bench_data/math1_gsm8k/*.jsonl -text
 bench_data/math1_gsm8k/snapshot.sha256 -text
+# runner source: keep LF (Python tolerates CRLF but the diff noise is not worth it)
+experiments/math1_gsm8k.py -text
