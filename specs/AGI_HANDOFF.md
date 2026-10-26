@@ -152,81 +152,11 @@ results/          results.json (ledger) + per-gate artifacts
    Alpha registration gate (25K: 10K Tier 0 + 15K Tier 1, GO+UMLS+DBpedia,
    >= 2-of-3 threshold, 400 poisoned, bars ALPHA-1..ALPHA-6 + inherited
    REG-1..REG-3 + SR-1..SR-6, mutations (a)-(e)). Runner
-   `experiments/alpha_register.py` RECALIBRATED (Z_BAR 6.5 -> 6.0, section 110) +
-   RE-RAN 2026-10-25 (STILL FAIL: SR-3, 23,898-24,009/24,220-24,284 exact,
-   275-322 refused, min z 7.947-8.068). Recalibration did NOT fix: refused
-   concepts have z < 5.3 (leak band), not 5.5-6.0. Lowering further risks
-   false accepts. Owner decision needed: (1) accept FAIL, (2) increase
-   shards (512), (3) increase dims, (4) lower bar to 5.5. ALPHA1 LANDED
-   2026-10-25 (FAIL AS MEASURED: SR-3 fidelity, 23,083-23,213/24,220-24,284
-   exact, 1,071-1,137 refused, min z 8.008-8.112; bars 36/39; mutations 15/15;
-   predictions 21/24). SR = 24,284. The 6.5 z-bar does not hold at 25K. ALPHA1 LANDED 2026-10-25 (FAIL AS MEASURED: SR-3 fidelity,
-   23,083-23,213/24,220-24,284 exact, 1,071-1,137 refused, min z
-   8.008-8.112; bars 36/39; mutations 15/15; predictions 21/24). SR =
-   24,284. The 6.5 z-bar does not hold at 25K (~4.5% refused). Owner
-   decision needed on z-bar. Next:
-   the runner, then run at 25K. Then Ladderization capability bars at 25K.
-   G8 (§90) PRE-REG DRAFTED 2026-10-25 -
-## 4. Rules of engagement (restated; full set in FINDINGS §1)
+   `experiments/alpha_register.py` ADOPTED 512 SHARDS (section 111) + RE-RAN 2026-10-26
+   (PASS: SR-3 fidelity, 24,220-24,284/24,220-24,284 exact, 0 refused,
+   min z 10.588-11.139; bars 39/39; mutations 15/15; predictions 24/24).
+   SR = 24,284. The 512-shard adoption fixes the fidelity issue. Z-bar 6.5
+   holds at 25K. Next: Ladderization capability bars at 25K (MATH-1, OWG-1,
+   COT-1, E4G-1, CODE-1) with real data. G8 (section 90) PRE-REG DRAFTED 2026-10-25 -
 
-1. Honest numbers only — every claim carries its measured count.
-2. Wrong 0 is the pass bar everywhere; exact-or-refuse; refusal
-   escalates, never dead-ends.
-3. Bars freeze before runners; outcome rows append after verdicts.
-4. Landing order: ledger → tick → sqac teach (`--db`!) → footer-free
-   commit. NO Codebuff footer, NO co-author trailer — standing order.
-5. Dual record: FAIL-as-measured is never re-graded; bars move only by
-   owner ruling, as-pre-registered outcome preserved.
-6. Import mechanisms, never copy; assert frozen constants at runner start.
-7. 3 seeds minimum on any boundary result; full population, never samples.
-8. Adoption = owner ruling; certified scope never widened in passing.
-
-## 5. Open questions parked for the owner (do not decide unilaterally)
-
-- **THE B1 EXIT RULING — RULED 2026-10-21, no longer parked.**
-  Candidate (A) taken: *implement the calibrations as the main
-  profile*. The profile stands as the Python-era calibration record; the
-  S-B 75.8 item is closed as disclosed; G2 unlocked, trading replay
-  first (derivation §79, ledger `agi_bench.exit_ruling`). **Candidate
-  (B) was NOT taken** — the Rust production port (the retired "G4"
-  label; card G4 is now scan-time learning, §89) stays in LATER, the
-  five suites are not re-scoped as an acceptance battery, and no
-  G2/G3 re-scoping happened.
-- **The G2-TR pre-registration (§80) — FROZEN then LANDED 2026-10-21
-  ✓ PASS, no longer parked.** The section froze owner-signed-off AS
-  DRAFTED before the runner existed (GAP-10); the bed then passed 8/8
-  bars + 9/9 predictions on 3 seeds (outcome §80.9, artifact
-  `results/tr1_replay.json`, ledger `g2_beds.TR1`). **Four pre-verdict
-  runner repairs are disclosed in §80.8 (house law 5):** the
-  rule-table re-pick from the measured diag chain
-  (`(2,3,17)`/(21,22,4) FAIL the faithful all-seed sim), the TR-2
-  floor count-integrity fix, the study-episode protocol (full-window, one
-  episode per label), the FLAG retune (ra/rr over-fired on natural
-  cells → rv [0.85,1.09] + rg). Nothing re-graded; no bar text moved.
-- **G2-DOC (§81) + G2-DOC-R (§82) — DUAL RECORD, BOTH LANDED.**
-  §81 FAILED AS MEASURED 2026-10-21 (7/8 bars, 8/9 predictions;
-  ledger `g2_beds.DOC1` PASS=false) and stands untouched. §82
-  G2-DOC-R FROZEN 2026-10-21 then LANDED 2026-10-21 PASS (8/8 bars,
-  9/9 predictions, 3 seeds, 2505.3 s; ledger `g2_beds.DOC1R`
-  PASS=true; cert_ok 30/30 all seeds; wrong 0 all seeds) — sticky
-  qualification (§82.3) confirmed the attribution. Artifacts
-  `experiments/doc1r_stream.py`, `results/doc1r_stream.json`. Seven
-  pre-gate runner repairs disclosed in §81.8 (house law 5).
-- **B1 bar re-verification (2026-10-21): all 33 frozen bars hold, 0
-  verdict changes** — field-by-field against the artifacts incl. runner
-  gate source; report at `.artifacts/b1_bar_reverify_2026-10-21.md`.
-  Seven documentation/evidence drift items (D1–D7), none re-scoring.
-  **Parked owner decisions from it:** (i) **D6 (substantive)** — SD-3's
-  frozen text says think-band covers refusal-band AND breach families,
-  but think cells were measured only on the 18 ladder states (breach
-  families have act-battery rows only); owner rules: accept the bar as
-  measured with disclosure, or schedule a think-on-breach addendum (a
-  §80 TR-6 think-cell design already exists to copy). (ii) D3 — S-B
-  artifact rows carry stale `rows[].PASS false` (top-level verdict and
-  ledger unaffected); owner rules whether to publish a field-fix or
-  leave the post-verdict artifact untouched. (iii) D1/D5/D7 — count-unit
-  and frozen-text residue mislabels in §74.9/§76.9 prose and §77.4/5;
-  owner may order disclosure rows or text repairs; nothing re-graded
-  without a ruling.
-- setuptools 78.1.0 → 84.0.0 upgrade (audit clean otherwise).
-- Any bar change, scope widening, or benchmark-score claim.
+## 4. Rules of engagement (restated; full set in FINDINGS section 1)

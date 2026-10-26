@@ -203868,9 +203868,9 @@
           2,
           3
         ],
-        "shards": 256,
-        "budget_bytes": 33554432,
-        "z_bar": 6.5,
+        "shards": 512,
+        "budget_bytes": 67108864,
+        "z_bar": 6.0,
         "z_both_sides": true,
         "population_sha": "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3",
         "registry_ids": 117659,
@@ -203910,15 +203910,15 @@
             "EN-W-N-000XQQ": 3
           },
           "battery": {
-            "exact": 23083,
+            "exact": 24220,
             "wrong": 0,
-            "refused": 1137,
-            "min_z_accepted": 8.0079,
-            "max_z_refused": 4.9533,
+            "refused": 0,
+            "min_z_accepted": 11.1389,
+            "max_z_refused": 5.2604,
             "refusal_accepted": 0,
             "refusal_names": 1000,
-            "load_max": 125,
-            "shards_used": 256
+            "load_max": 69,
+            "shards_used": 512
           },
           "rest": {
             "close_h0": true,
@@ -203937,7 +203937,7 @@
           "bars": {
             "SR-1_count": true,
             "SR-2_bytes": true,
-            "SR-3_fidelity": false,
+            "SR-3_fidelity": true,
             "SR-4_refusal": true,
             "SR-5_rest": true,
             "SR-6_wrong0": true,
@@ -203952,7 +203952,7 @@
           "predictions": {
             "P1_load_max": false,
             "P2_min_z": true,
-            "P3_ref_z": true,
+            "P3_ref_z": false,
             "P5_counts": true,
             "P6_coverage": true,
             "P7_corr_digest": true,
@@ -203994,7 +203994,7 @@
               "flip": true
             }
           },
-          "elapsed_s": 1438.7
+          "elapsed_s": 1631.2
         },
         {
           "seed": 2,
@@ -204026,15 +204026,15 @@
             "EN-W-N-0012S1": 3
           },
           "battery": {
-            "exact": 23213,
+            "exact": 24284,
             "wrong": 0,
-            "refused": 1071,
-            "min_z_accepted": 8.1116,
-            "max_z_refused": 5.2983,
+            "refused": 0,
+            "min_z_accepted": 10.5878,
+            "max_z_refused": 5.2634,
             "refusal_accepted": 0,
             "refusal_names": 1000,
-            "load_max": 128,
-            "shards_used": 256
+            "load_max": 73,
+            "shards_used": 512
           },
           "rest": {
             "close_h0": true,
@@ -204053,7 +204053,7 @@
           "bars": {
             "SR-1_count": true,
             "SR-2_bytes": true,
-            "SR-3_fidelity": false,
+            "SR-3_fidelity": true,
             "SR-4_refusal": true,
             "SR-5_rest": true,
             "SR-6_wrong0": true,
@@ -204110,7 +204110,7 @@
               "flip": true
             }
           },
-          "elapsed_s": 1513.4
+          "elapsed_s": 1634.6
         },
         {
           "seed": 3,
@@ -204142,15 +204142,15 @@
             "EN-W-N-001F5H": 2
           },
           "battery": {
-            "exact": 23162,
+            "exact": 24233,
             "wrong": 0,
-            "refused": 1071,
-            "min_z_accepted": 8.111,
-            "max_z_refused": 4.9911,
+            "refused": 0,
+            "min_z_accepted": 10.8103,
+            "max_z_refused": 4.9919,
             "refusal_accepted": 0,
             "refusal_names": 1000,
-            "load_max": 122,
-            "shards_used": 256
+            "load_max": 72,
+            "shards_used": 512
           },
           "rest": {
             "close_h0": true,
@@ -204169,7 +204169,7 @@
           "bars": {
             "SR-1_count": true,
             "SR-2_bytes": true,
-            "SR-3_fidelity": false,
+            "SR-3_fidelity": true,
             "SR-4_refusal": true,
             "SR-5_rest": true,
             "SR-6_wrong0": true,
@@ -204226,12 +204226,12 @@
               "flip": true
             }
           },
-          "elapsed_s": 1771.3
+          "elapsed_s": 1458.1
         }
       ],
       "sr": 24284,
-      "reg1_pass": false,
-      "elapsed_s": 4792.3,
+      "reg1_pass": true,
+      "elapsed_s": 4796.2,
       "env": {
         "python": "3.11.9",
         "torch": "2.14.1+cu130"

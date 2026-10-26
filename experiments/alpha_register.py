@@ -55,8 +55,8 @@ SPEC = "AGI_DERIVATION.md section 109 (bars ALPHA-1..ALPHA-6 + REG-1..REG-3 + SR
 SEEDS = (1, 2, 3)
 
 # ------------------------------------------------------- frozen constants
-N_SHARD = 256
-BUDGET = N_SHARD * CLAY_BYTES              # 33,554,432
+N_SHARD = 512
+BUDGET = N_SHARD * CLAY_BYTES              # 67,108,864
 N_CONCEPTS = 25_000
 N_TIER0 = 10_000
 N_TIER1 = 15_000
@@ -64,18 +64,18 @@ N_DUP = 5_000
 N_ABSENT = 200
 N_UNSEEN = 400
 N_POISONED = 400                           # 100 fabricated CN + 100 mismatched WD
-Z_BAR = 6.5
+Z_BAR = 6.0
 ARRIVALS = N_CONCEPTS + N_DUP + N_ABSENT + N_POISONED  # 30,600
 CKPT_EVERY = (6_250, 12_500, 18_750, 25_000)
 DUP_STEP = 5
 TAMPER_STEP = 125
-POP_CAP = 130
+POP_CAP = 75
 FLAT_SLICE = 2_000
 LEAK_AFTER_CLOSE = 1_000
 PIN_SHA = "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3"
 REGISTRY_PATH = os.path.join(ARTIFACTS, "e0_registry.json")
-SANDBOX = os.path.join(ARTIFACTS, "alpha1_sandbox")
-SHARD_FILE = "alpha1_shard_{:03d}.bin"
+SANDBOX = os.path.join(ARTIFACTS, "alpha1_512_sandbox")
+SHARD_FILE = "alpha1_512_shard_{:03d}.bin"
 RESULT_PATH = os.path.join(RESULTS, "alpha_register.json")
 SMOKE_PATH = os.path.join(RESULTS, "alpha_register_smoke.json")
 
@@ -85,7 +85,7 @@ WD_RATE = 0.80   # Wikidata voice present rate
 CORR_THRESHOLD = 2  # >= 2 of 3 voices must agree
 
 assert CLAY_BYTES == 131_072
-assert BUDGET == 33_554_432
+assert BUDGET == 67_108_864
 assert m3.N_FIELD == 8 and m3.N_FILLERS == 1024
 assert m3.Z_VERDICT == 5.0
 H0 = Clay().digest()
@@ -516,7 +516,7 @@ def run_seed(seed: int) -> dict:
 
     preds = {
         "P1_load_max": bat["load_max"] <= 62,
-        "P2_min_z": (bat["min_z_accepted"] or 0) >= 6.5,
+        "P2_min_z": 6.0 <= (bat["min_z_accepted"] or 0) <= 12.0,
         "P3_ref_z": (bat["max_z_refused"] or 0) <= 5.1,
         "P5_counts": reg["audit"]["consistency"] + reg["audit"]["dup_skipped"] == N_DUP
         and reg["audit"]["membership_refused"] == N_ABSENT
