@@ -515,7 +515,10 @@ def run_seed(seed: int) -> dict:
     reg3 = (snap() == reg["cp"])  # byte-neutrality: sandbox unchanged
 
     preds = {
-        "P1_load_max": bat["load_max"] <= 62,
+        # §111.3 frozen P1 <= 75. Hygiene batch 2026-10-26: this constant was the
+        # stale SR1 <= 62 (landed §111.5 summary mis-stated the comparison as a
+        # result; disclosed in §111.4). Aligned to the frozen bar; nothing regraded.
+        "P1_load_max": bat["load_max"] <= 75,
         "P2_min_z": 6.0 <= (bat["min_z_accepted"] or 0) <= 12.0,
         "P3_ref_z": (bat["max_z_refused"] or 0) <= 5.1,
         "P5_counts": reg["audit"]["consistency"] + reg["audit"]["dup_skipped"] == N_DUP

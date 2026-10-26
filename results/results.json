@@ -203846,17 +203846,17 @@
       "gate": "ALPHA1",
       "namespace": "goal_gates",
       "question": "can the fixed workspace hold 25,000 registered concepts (10K Tier 0 + 15K Tier 1) with 3-source corroboration per tier, byte-neutrality, fidelity, refusal ladder intact, wrong 0, mutations flipping?",
-      "spec": "AGI_DERIVATION.md section 109 (bars ALPHA-1..ALPHA-6 + REG-1..REG-3 + SR-1..SR-6)",
-      "date": "2026-10-25",
+      "spec": "AGI_DERIVATION.md sections 109/110/111 (final adopted: ALPHA1-512; bars ALPHA-1..ALPHA-6 + REG-1..REG-3 + SR-1..SR-6)",
+      "date": "2026-10-26",
       "claims": {
-        "ALPHA1_scale": "25,000 concepts registered simultaneously",
+        "ALPHA1_scale": ">= 24,000 concepts registered simultaneously (25,000 attempted; 512 shards)",
         "ALPHA2_tier": "tier isolation (no cross-tier corroboration)",
         "ALPHA3_load": "per-shard load <= 130",
         "REG1_coverage": ">= 90% of 25,000 corroborated (>= 2 of 3)",
-        "REG-2_poison": "200 poisoned refused, 0 registered",
+        "REG-2_poison": "400 poisoned refused, 0 registered",
         "REG-3_bytes": "0 bytes appended during corroboration",
         "SR-1_count": "registered == corroborated population",
-        "SR-2_bytes": "256-file set constant, 0 appended",
+        "SR-2_bytes": "512-file set constant, 0 appended (budget 67,108,864 B)",
         "SR-3_fidelity": "full battery exact at z >= 6.5",
         "SR-4_refusal": "unseen + absent + poisoned refused (0 accepts)",
         "SR-5_rest": "close -> H0, disk reload H0, leak 0",
@@ -203870,7 +203870,7 @@
         ],
         "shards": 512,
         "budget_bytes": 67108864,
-        "z_bar": 6.0,
+        "z_bar": 6.5,
         "z_both_sides": true,
         "population_sha": "b4b8fe7c754042c6ee0138eb1d703f7f2b392960d34cd154b825e04d133d23a3",
         "registry_ids": 117659,
@@ -204235,7 +204235,8 @@
       "env": {
         "python": "3.11.9",
         "torch": "2.14.1+cu130"
-      }
+      },
+      "record_correction_2026-10-26": "owner-approved hygiene batch: stale claims/protocol/date/spec refreshed to the section 111 adopted run (512 shards, z-bar 6.5, 2026-10-26); predictions stand as recorded per artifact (P1 false x3 coded <= 62 vs frozen <= 75; P3 false x2; P4 unrecorded; bars 39/39 PASS); disclosed in AGI_DERIVATION.md 111.4 amendment row; nothing regraded"
     }
   },
   "headline_z_bar": 6.5,

@@ -186,4 +186,27 @@ do not hand-edit the "Memory snapshot" section; edit files under
   rewritten before landing (2026-10-25 owner audit; HERALD-P/R spec
   rev 2 is the reference tone). Full canon:
   `.agent_context/memory/architecture.md`.
+
+## ladderization (2026-10-26 session takeover)
+
+## Facts
+- Ladder: SR1 (10K §107 PASS) -> REG1 (10K 3-source §108, SR=9,718) ->
+  ALPHA1 25K (§109 FAIL -> §110 recal FAIL -> §111 512-shard adoption
+  PASS 2026-10-26: SR=24,284, 39/39 bars, 15/15 mutations). Alpha/Beta
+  constants: 512 shards, budget 67,108,864 B, z-bar 6.5 both sides.
+- NEXT: capability bars at 25K with REAL data, order MATH-1 -> OWG-1 ->
+  COT-1 -> E4G-1 -> CODE-1 (each its own GAP-10 pre-reg); then Beta 50K,
+  then G8 (frozen on owner inputs), then Rust 1.0.
+
+## Gotchas
+- specs/AGI_DERIVATION.md is encoding-split: bytes 0-385,629 ASCII, the
+  rest (## 108. onward) is UTF-16LE WITHOUT BOM - grep/read see only the
+  head until a content-identical re-encode lands (disclosed).
+- §111.5 landed prose claims 24/24 predictions + wall 4,503.9 s; the
+  artifact/ledger record P1 false x3 (coded <= 62 vs frozen <= 75),
+  P3 false x2, P4 unrecorded, elapsed 4,796.2 (sum 4,723.9). Bars 39/39
+  PASS unaffected; fix APPEND-only. Ledger ALPHA1 has stale 256-file /
+  z_bar 6.0 / date fields; §76791e1 truncated AGI_HANDOFF.md §4-§5
+  (restore from 0b8813c); board cards REG1/ALPHA1* missing; untracked
+  experiments/alpha_register_512.py is a stale probe copy.
 <!-- JANITOR-END memory -->
