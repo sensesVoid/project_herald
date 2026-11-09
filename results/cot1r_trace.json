@@ -1,0 +1,93 @@
+{
+ "gate": "COT-1R",
+ "spec": "AGI_DERIVATION section 116",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "smoke": false,
+ "n_multi_chains": 754,
+ "results": [
+  {
+   "seed": 1,
+   "n_chains": 754,
+   "full_traces": 754,
+   "halts": 0,
+   "wrong": 0,
+   "invalid_emitted": 0,
+   "partial_conclusions": 0,
+   "alpha": {
+    "exact": 24220,
+    "wrong": 0,
+    "load_max": 69
+   },
+   "mutations": {
+    "a_invalid_if_no_validate": 20,
+    "b_partial_if_no_halt": 20,
+    "c_unknown_if_bent": 1,
+    "d_tamper_halts": 50
+   },
+   "COT_1R_trace": true,
+   "COT_2R_validation": true,
+   "COT_3R_halt": true,
+   "COT_4R_zero_bytes_posture": true,
+   "elapsed_s": 881.9
+  },
+  {
+   "seed": 2,
+   "n_chains": 754,
+   "full_traces": 754,
+   "halts": 0,
+   "wrong": 0,
+   "invalid_emitted": 0,
+   "partial_conclusions": 0,
+   "alpha": {
+    "exact": 24284,
+    "wrong": 0,
+    "load_max": 73
+   },
+   "mutations": {
+    "a_invalid_if_no_validate": 20,
+    "b_partial_if_no_halt": 20,
+    "c_unknown_if_bent": 1,
+    "d_tamper_halts": 50
+   },
+   "COT_1R_trace": true,
+   "COT_2R_validation": true,
+   "COT_3R_halt": true,
+   "COT_4R_zero_bytes_posture": true,
+   "elapsed_s": 873.9
+  },
+  {
+   "seed": 3,
+   "n_chains": 754,
+   "full_traces": 754,
+   "halts": 0,
+   "wrong": 0,
+   "invalid_emitted": 0,
+   "partial_conclusions": 0,
+   "alpha": {
+    "exact": 24233,
+    "wrong": 0,
+    "load_max": 72
+   },
+   "mutations": {
+    "a_invalid_if_no_validate": 20,
+    "b_partial_if_no_halt": 20,
+    "c_unknown_if_bent": 1,
+    "d_tamper_halts": 50
+   },
+   "COT_1R_trace": true,
+   "COT_2R_validation": true,
+   "COT_3R_halt": true,
+   "COT_4R_zero_bytes_posture": true,
+   "elapsed_s": 871.0
+  }
+ ],
+ "bars": {
+  "seed1": true,
+  "seed2": true,
+  "seed3": true
+ }
+}

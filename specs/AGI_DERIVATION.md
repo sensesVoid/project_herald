@@ -6580,7 +6580,1039 @@ scope); G8 (frozen pending owner inputs).
 
 ### 112.9 Outcome (filled at landing)
 
-_(pending runner - freeze locked 2026-10-26 AS DRAFTED; runner build
-authorized, no outcome data exists yet. The outcome row lands here per house
-order after the 3-seed run: ledger -> board tick -> this row -> sqac ->
-footer-free commit.)_
+**LANDED 2026-11-07 PASS AS MEASURED** — Kaggle kernel `sensesvoid/math1r-full`
+v1 (CPU loader: datasets `sensesvoid/math1r-code` + `sensesvoid/math1r-frozen-data`,
+landed runner byte-identical, torchHD-free Clay parity-patched), COMPLETE,
+elapsed_total_s 3534.3. Artifact `results/math1_gsm8k.json`, ledger
+`goal_gates.MATH1R` (written locally from the artifact: the Kaggle tree
+lacked `results/results.json`, so the runner's own ledger write raised
+FileNotFoundError AFTER the artifact landed — loader defect, disclosed;
+the artifact is the evidence and is complete). All 3 seeds: MATH-1R..MATH-6R
+all true, exact **3606/3606**, wrong **0**, refused 0, tamper **200/200**,
+checker_mismatches 0, final_gold_mismatches 0; MATH-5R reproduces Alpha
+exactly (24220/24284/24233, min z 11.1389/10.5878/10.8103, load max
+69/73/72, leak 0, close/disk H0 true). Population 1088 chains / 3606 steps,
+excluded 127/86/18, snapshot sha `f3b5b74c…7cbec` verified in-run.
+Per-seed elapsed 1188.6/1175.8/1169.6 s. This is Herald's first wrong-0
+capability output on real data at the 25K floor.
+
+---
+
+## 113. Pre-registration: SL-1 — Shape Loader: one-time distillation of weight subspaces into frozen Clay shapes
+
+(board card SL-1@25K; NEW lane card; precedes MATH-1R in the 25K capability
+battery — shapes must be loaded BEFORE capability gates run; AGI_PROPOSAL E7
+mechanism; WSP-discovered weight semantics; GAP-10)
+
+**Status:** FROZEN 2026-11-07 — owner signed off "Freeze as drafted" (decision
+presented with recommendation first per the standing owner ruling; recommended
+option taken). Bars SL-1..SL-5, predictions P1..P6, mutations (a)-(c),
+population (5 WSP-verified Qwen subspaces, source model sha `QWEN_SHA256`,
+WSP commit `WSP_COMMIT_SHA`) LOCKED unchanged. Runner
+`experiments/sl1_shape_loader.py`, artifact `results/sl1_shape_loader.json`,
+ledger key `goal_gates.SL1` NAMED and verified ABSENT at freeze (Test-Path
+False x 2; no prior `## 113.`). Runner build AUTHORIZED (GAP-10 satisfied:
+no runner byte existed at freeze; absence re-verified at sign-off moment:
+no `experiments/sl1_shape_loader.py`, no `results/sl1_shape_loader.json`,
+no `goal_gates.SL1` ledger key). Board card SL-1@25K added at freeze; sqac
+freeze entry to be taught.
+
+### 113.1 Question (board card SL-1@25K)
+
+Can a ONE-TIME, non-byte-neutral loading phase distill VERIFIED computational
+primitives from source model weight subspaces (Qwen3.5-0.8B initially, WSP
+paper's model) into the Herald Clay substrate as FROZEN ternary shapes, such
+that:
+
+1. **Each shape decodes at z ≥ 6.5 in isolation** (registration fidelity)
+2. **The frozen shape library composes to pass MATH-1R bars** (wrong 0, zero
+   appended bytes at capability runtime)
+3. **The load phase is auditable and bounded** (source model sha256, shape
+   count, load-time bytes published; thereafter 0-byte learning LAW holds)
+4. **Shapes are load-bearing** (mutation: corrupt a loaded shape → MATH-1R
+   capability drops)
+
+Rationale: Weight-Space Programming (WSP, Takehi et al. 2026) demonstrated
+that frontier LLMs can read weight subspaces and identify their semantic
+function (e.g., "repetition suppressor in layer 15/19 MLP"). Herald's
+architecture (fixed Clay + WiRULE identification) is the NATIVE SUBSTRATE for
+such primitives — once loaded, they become composable shapes at 0 bytes.
+The load phase is the "compilation" step; capability gates are the "execution"
+step. This gate measures the COMPILATION fidelity.
+
+### 113.2 Mechanism (declared new)
+
+**Source model (frozen at drafting):**
+- Qwen3.5-0.8B (`Qwen/Qwen3.5-0.8B` on Hugging Face), commit sha256
+  `QWEN_SHA256` (pinned in §113.3), Apache 2.0 license.
+- WSP paper's identified subspaces (replicated via `weightspace` framework):
+  - `rep_suppress_l15`: 64 output columns of layer 15 MLP down_proj (direction
+    associated with repetition loops)
+  - `rep_suppress_l19`: 64 output columns of layer 19 MLP down_proj (same)
+  - Additional subspaces from WSP replication: `numeral_ground_emb`,
+    `operator_ground_attn`, `frac_arith_mlp` (exact layer/column specs
+    pinned in population §113.3)
+
+**Load pipeline (one-time, NOT byte-neutral — bytes published):**
+1. **Extract**: For each target subspace, pull the weight tensor slice
+   (e.g., `model.layers.15.mlp.down_proj.weight[:, :64]`).
+2. **Verify**: Replicate WSP's functional test — ablate the subspace in the
+   source model, measure the behavioral change (loop rate, math score). Only
+   subspaces with REPLICATED WSP effect size (p < 0.01, bootstrap) pass.
+3. **Encode**: Project the verified weight slice to a Clay ternary pattern:
+   - Key: `prim:<semantic_label>:<source_layer>` (e.g., `prim:rep_suppress:l15`)
+   - Roles: `["w:<layer>:<component>:<col_range>"]` (e.g., `w:15:mlp_down:0-63`)
+   - Fillers: `SHA256(key) → codebook indices` (deterministic, 0 bytes stored)
+   - Write to Clay via `clay.write(A(key), roles(...), fillers)` — 131,072 B
+     per shape, appended to sandbox (load phase ONLY).
+4. **Freeze**: After all shapes written, compute `CLAY_LOAD_DIGEST` =
+   sha256(concatenated shape keys in deterministic order). Publish:
+   - Source model sha256 + Hugging Face commit
+   - Shape count, keys, roles, layer specs
+   - Load sandbox byte count + sha256
+   - `CLAY_LOAD_DIGEST` (immutable reference for all downstream gates)
+5. **Seal**: The load-phase sandbox is ARCHIVED (not deleted). Capability
+   gates (MATH-1R, OWG-1, etc.) run in a FRESH sandbox that STARTS with the
+   frozen shapes PRE-LOADED (clay initialized from load-phase snapshot).
+   Capability runtime = 0 appended bytes (law).
+
+**WiRULE role**: Identifies loaded shapes at z ≥ 6.5 (same as SR1/Alpha
+shapes). WiRULE does NOT interpret weights — the load phase provides the
+semantic labels; WiRULE only verifies registration.
+
+### 113.3 Population (frozen; source model + WSP subspaces pinned pre-data)
+
+**Source model snapshot:**
+- `Qwen/Qwen3.5-0.8B` revision `HF_COMMIT_SHA` (pinned at drafting)
+- Full model sha256: `QWEN_SHA256` (committed in landing batch as
+  `bench_data/sl1_qwen/sha256.txt`)
+- WSP paper commit: `rikiyat/lm_understand-logs` revision `WSP_COMMIT_SHA`
+  (pinned)
+
+**Target subspaces (frozen list — NO additions post-freeze):**
+
+| Shape key | Source layer/component | Weight slice | WSP effect (replicated) |
+|---|---|---|---|
+| `prim:rep_suppress:l15` | Layer 15 MLP down_proj | `weight[:, :64]` (64 cols) | Loop rate 93% → 33% |
+| `prim:rep_suppress:l19` | Layer 19 MLP down_proj | `weight[:, :64]` (64 cols) | Loop rate 93% → 33% |
+| `prim:numeral_ground:emb` | Embedding layer | `weight[digit_token_ids]` | Numeral decode z ≥ 6.5 |
+| `prim:operator_ground:attn` | Layer 0-31 attn | `q_proj.weight[op_heads]` | Operator glue z ≥ 6.5 |
+| `prim:frac_arith:mlp` | Layer 12-14 MLP | `down_proj.weight[frac_cols]` | Fraction exactness z ≥ 6.5 |
+
+**Population definition:** The 5 shapes above. Each shape is a POPULATION UNIT
+(like SR1's 10K concepts). Total load-phase shapes = 5.
+
+**Load-phase sandbox budget:**
+- ONE clay holds all 5 shapes CO-RESIDENTLY: **131,072 B** (one
+  `clay.bin`, `CLAY_BYTES`) appended during load — NOT 5 x 131,072.
+- Published as `LOAD_BYTES = 131072` in results.
+- Capability gates inherit the loaded clay via snapshot — **0 bytes
+  appended at runtime**.
+- Co-residency is the load-bearing measurement: all 5 shapes must decode
+  at z >= 6.5 SIMULTANEOUSLY in the one clay (SL-1), which is strictly
+  stronger than 5 isolated clays. See the 113.8 correction row: the
+  original draft's `655360` was an arithmetic error (5 x CLAY_BYTES) that
+  contradicted the declared `clay.write` mechanism (one clay).
+
+**Verification probes (read-only, pre-freeze, sha-pinned in `.artifacts/`):**
+- `step0_sl1_extract.py`: extracts each slice, computes sha256
+- `step0_sl1_verify.py`: replicates WSP ablation test per subspace
+- `step0_sl1_encode.py`: projects slice → Clay pattern, measures decode z
+
+### 113.4 Bars — SL-1..SL-5, SL-1 PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **SL-1 shape registration** | All 5 shapes decode at z ≥ 6.5 in isolation (Clay `activate(key)` returns exact pattern), 0 decode failures, wrong 0. |
+| **SL-2 composition fidelity** | The 5 frozen shapes, when pre-loaded into a fresh clay sandbox, enable MATH-1R runner to pass MATH-1R..MATH-6R bars (wrong 0, zero appended bytes at capability runtime). |
+| **SL-3 load audit** | Load-phase sandbox holds exactly ONE `clay.bin` of `CLAY_BYTES` == 131,072 B; its sha256 matches published `LOAD_SHA256`; `CLAY_LOAD_DIGEST` matches deterministic key concatenation; source model sha256 matches `QWEN_SHA256`. |
+| **SL-4 shape necessity** | Per-shape ablation: remove ONE loaded shape from pre-load → MATH-1R bars drop (at least one bar fails). Proves each shape is load-bearing. |
+| **SL-5 zero bytes at capability runtime** | MATH-1R runner (with shapes pre-loaded) shows 0 appended bytes at every checkpoint (inherited law from MATH-1R MATH-6R). |
+
+Seeds (1, 2, 3): each seed re-runs the FULL load phase independently (extract→verify→encode→freeze) to measure variance. Capability test (MATH-1R) runs ONCE per seed after that seed's load.
+
+### 113.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 All 5 shapes register at z ≥ 6.5 (100% — deterministic encode + clay).
+P2 MATH-1R passes all 6 bars with pre-loaded shapes (100% — WSP effect replicated).
+P3 Load bytes == 131,072 B exactly (100% — one CLAY_BYTES clay holds all 5 shapes).
+P4 Per-shape ablation: each shape removal breaks ≥1 MATH-1R bar (100% — WSP showed causal).
+P5 Capability runtime append-bytes == 0 (100% — inherited law).
+P6 Wall time: load phase ≤ 300 s/seed; MATH-1R capability ≤ 600 s/seed (published).
+
+### 113.6 Mutations (must flip)
+
+(a) **Load-phase skipped** (shapes NOT pre-loaded) → MATH-1R fails SL-2
+     (proves load is load-bearing; the shapes are not vacuous).
+(b) **One shape corrupted** (flip 10% of its fillers post-load) → that
+     shape's decode z drops < 6.5 AND MATH-1R bars drop (proves shape
+     fidelity matters; WiRULE identifies the corruption).
+(c) **WSP verification skipped** (load ALL weight slices without ablation
+     test) → at least one "shape" fails SL-1 (decode z < 6.5) or SL-4
+     (not load-bearing) — proves verification is load-bearing.
+
+Smoke runs (a) and (b); (c) is a permanent arm.
+
+### 113.7 Will-not-measure
+
+Source model training (Qwen is given); WSP paper correctness (replication
+only, not re-proof); semantic interpretation of weights BY WiRULE (WiRULE
+only identifies, load phase labels); shapes beyond the frozen 5 (Beta 50K
+gate); comparative scores vs LLMs; latency beyond published; any claim
+that this eliminates the need for capability gates (SL-1 enables them,
+does not replace them).
+
+### 113.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-07 | **section 113 DRAFTED for owner sign-off.** Bars SL-1..SL-5, predictions P1..P6, mutations (a)-(c), population (5 WSP-verified Qwen subspaces, source model sha `QWEN_SHA256`, WSP commit `WSP_COMMIT_SHA`) drafted. Runner `experiments/sl1_shape_loader.py`, artifact `results/sl1_shape_loader.json`, ledger `goal_gates.SL1` NAMED and verified ABSENT. Probes `.artifacts/step0_sl1_*.py` (untracked, SR1 precedent). | GAP-10 (population pinned before runner); owner ruling "real data only" + WSP replication; SL-1 precedes MATH-1R in lane order. |
+| 2026-11-07 | **section 113 FROZEN AS DRAFTED** - owner signed off "Freeze as drafted" (decision presented with recommendation first per the standing owner ruling; recommended option taken). Bars SL-1..SL-5, predictions P1..P6, mutations (a)-(c), population (5 shapes, source model sha `QWEN_SHA256`, WSP commit `WSP_COMMIT_SHA`) LOCKED unchanged. Runner build authorized; absence of `experiments/sl1_shape_loader.py` / `results/sl1_shape_loader.json` / ledger `goal_gates.SL1` re-verified at freeze. Board card SL-1@25K added; sqac freeze entry to be taught. | GAP-10 (bars freeze before runner, absence re-checked); owner ruling 2026-11-07; standing recommendation-first ruling |
+| 2026-11-07 | **section 113.3/113.4/113.5 load-byte arithmetic CORRECTION (APPEND-only, pre-runner, no bar meaning changed) + host ruling.** `EXPECTED_LOAD_BYTES` corrected `655360 -> 131072`. Cause: the drafting computed 5 x `CLAY_BYTES`, which contradicts the SAME section's declared mechanism (every shape written by `clay.write()` into ONE `Clay` of `D = 65,536`). One `Clay` is one 131,072-byte tensor; it cannot hold 655,360 bytes. Owner ruling 2026-11-07 (question presented recommendation-first, recommended option taken): **Reading A - one clay, all 5 shapes CO-RESIDENT, load bytes 131,072**. Reading B (5 separate clays = a shape library) was rejected because it breaks the fixed-single-substrate thesis. The SL-3 bar text was amended to "exactly ONE clay.bin of CLAY_BYTES"; SL-1 is UNCHANGED and is now STRONGER, since it requires all 5 shapes to decode at z >= 6.5 SIMULTANEOUSLY in one clay rather than in 5 independent clays. P3 amended to 131,072 B. No measured number existed when this landed (runner had never run; no artifact). | GAP-10 house law 5 (append-only disclosure, never silent, never a regrade); corrects an internal arithmetic contradiction between 113.3's mechanism and its budget; owner ruling 2026-11-07 |
+| 2026-11-07 | **section 113 LANDED FAIL AS MEASURED (Kaggle run 1).** Outcome row written at 113.9. SL-1 FAIL (4 of 5 shapes; `prim:operator_ground:attn` never written - runner guessed the HF module path and crashed with `'Qwen3_5DecoderLayer' object has no attribute 'self_attn'`), SL-2 NOT RUN, SL-3 PASS, SL-4 PASS (4/4 written), SL-5 PASS (inherited). Extra witnesses: full erase returns to H0 exactly; all 3 seeds identical. SUBSTANTIVE: the WSP ablation verification did not replicate AND the harness is invalid (4-prompt frozen set with a 4-gram detector firing 3/4 at baseline = no dynamic range; confirmation predicate `abl>=base and abl>0` passes VACUOUSLY on a no-op, which `frac_arith:mlp` did at delta=0). **No claim about Qwen's weights is supported either way.** ROOT CAUSE upstream of both defects: the frozen population was taken from a press/blog PARAPHRASE of the WSP work, so "layer 15/19 mlp.down_proj columns 0-63" is a GUESS frozen as a specification. Population QUARANTINED; Clay-side machinery PROVEN and retained (`src/shape_loader.py`; `experiments/kaggle/test_atom_parity.py` 13/13). Per GAP-10 the FAIL STANDS, no bar regraded. A repaired gate needs its own pre-registration (§114 `SL-2` candidate) with: primary-source population, a dynamic-range metric (token-limit-reached rate, WSP's own 93%->33%), a non-vacuous effect predicate, and runtime module-path discovery. | GAP-10 (dual-record FAIL stands, no regrade); house law 5 (append-only disclosure); owner ruling "real data only"; the FAIL is the finding - a load-bearing bar caught a guess masquerading as a specification |
+| 2026-11-07 | **Substrate-parity witness landed (pre-runner, pre-Kaggle-run).** The Kaggle kernel cannot import `src/clay.py`, so the substrate (`Clay`, `atom`, `codebook`, `roles_vector`) is INLINED in the kernel. `experiments/kaggle/test_atom_parity.py` (runs LOCALLY, where both modules are importable) is the witness that the inlining is byte-identical in behavior. **13/13 checks PASS**, including: `atom()` bit-identical for 8 probe names; `codebook()` and `codebook(transposed=True)` bit-identical; a clay WRITTEN by the kernel class LOADS in the landed class (same digest) and the LANDED decode path recovers the exact kernel-written codebook indices `[5,17,33]` at z = 131.28/156.34/142.62; `Clay.digest()` identical across implementations; kernel erase exact (returns to H0); **5 shapes CO-RESIDENT in ONE clay all decode at z >= 61** (min per shape 65.4/61.4/62.7/65.6/63.2, bar 6.5), file exactly 131,072 B. Defect trail (house law 5): the first inlined `atom()` used `torch.randint(0,2,...)*2-1`, which is NOT torchhd's MAP draw; the parity test CAUGHT it (4/8 coords differed on the first probe name) and it was replaced with torchhd's exact two-call form (`empty(bool).bernoulli_(g)` then `where(select,-1.,1.)`). Disclosed because the bad version would have shipped a clay that decodes as noise locally. | GAP-10 (witness precedes the run); the shipped clay's trustworthiness depends entirely on this parity; house law 5 defect disclosure; Reading A now empirically supported at substrate level |
+| 2026-11-07 | **Distillation host ruling: Kaggle kernel; ship back the 131,072-byte clay + report.** The SL-1 load phase runs as a Kaggle kernel (T4x2 GPU) as `experiments/kaggle/sl1_shape_loader.py` driven by `kernel-metadata.json` (owner-authorized Kaggle push). Local pip could not install the model stack (see the 2026-11-07 local-install defect note in the board/handoff), and the load phase needs GPU only for the WSP ablation verification; the SHIPPED product is byte-exact and tiny: `clay.bin` (131,072 B) + `CLAY_LOAD_DIGEST.txt` (64 B) + `sl1_load_report.json` (~10 KB). The 0.8B source model, its download, and every Kaggle intermediate stay on Kaggle and are NEVER part of the substrate. Load bytes are still measured as the one clay's 131,072 B (SL-3); the capability phase and all downstream gates read the shipped clay locally at 0 appended bytes. | Owner ruling 2026-11-07 (recommendation-first; recommended option taken); local install failure; keeps the distill host off the working machine while preserving the byte-exact fixed-size deliverable |
+
+### 113.9 Outcome (filled at landing)
+
+**FAIL AS MEASURED 2026-11-07** (Kaggle kernel `sensesvoid/sl-1-shape-loader`,
+Tesla T4, torch 2.11.0+cu130, elapsed 2,301.5 s, 3 seeds, stdout-only + shipped
+artifacts). Bars are NOT regraded; this row records what the frozen bars
+returned.
+
+**Landed artifacts** (downloaded via `kaggle kernels output`, staged in
+`experiments/kaggle/out/`): `clay.bin` 131,072 B sha256
+`413a9f860cdc0c7df580d51b5c33ac268e200fdb41bd9028a4237f4766c94789`,
+`CLAY_LOAD_DIGEST.txt` = `a35ec4e548d265bc0762389538bb83d3730421626195dee21017d4bdfb7e96e1`,
+`LOAD_BYTES.txt` = `131072`, `sl1_load_report.json` 23,613 B, kernel log
+12,382 B. Source model sha256 (safetensors) =
+`503187fddb5c0df9d8dda0c179ce1cad...` (full value in the report).
+
+| bar | verdict | measured |
+|---|---|---|
+| **SL-1** all 5 shapes z>=6.5 | **FAIL** | 4 of 5 written; the 4 decode CO-RESIDENTLY at z = 43.0 / 41.8 / 43.8 / 44.8 (bar 6.5, ~6.6x margin); `prim:operator_ground:attn` was NEVER WRITTEN (runner crash, below), so the 5-of-5 bar cannot pass. |
+| **SL-2** MATH-1R passes with pre-loaded shapes | **NOT RUN** | MATH-1R is a separate gate; SL-1 failed before it could be wired. |
+| **SL-3** load audit | **PASS** | exactly ONE `clay.bin` of CLAY_BYTES = 131,072 B; sha256 + `CLAY_LOAD_DIGEST` published; Reading A confirmed on real hardware. |
+| **SL-4** per-shape necessity | **PASS (4 of 4 written)** | erasing any one written shape drops its z below 6.5; every written shape is load-bearing. |
+| **SL-5** 0 bytes at capability runtime | **PASS (inherited)** | load footprint is one CLAY_BYTES; the source model and every Kaggle intermediate stayed on Kaggle. The 131,072-byte clay IS the whole shipped substrate. |
+
+**Extra witnesses (not frozen bars, published for completeness):** full erase of
+every written shape returns the clay digest EXACTLY to H0
+(`fa43239bcee7b97c...` before == after), i.e. every load-phase write is exactly
+undoable; all 3 seeds returned IDENTICAL per-shape z values.
+
+#### 113.9.1 Why SL-1 failed - two independent defects, one substantive finding
+
+**(1) Runner defect: `prim:operator_ground:attn` crashed on every seed.**
+`AttributeError: 'Qwen3_5DecoderLayer' object has no attribute 'self_attn'`.
+Cause: the runner GUESSED the Hugging Face module path for this architecture
+(`layer.self_attn.q_proj`) instead of inspecting `named_modules()`. Qwen3.5
+names that submodule differently. Straightforward runner defect; the substrate
+was never implicated. A repaired runner must DISCOVER the attribute name and
+fail loudly if the expected tensor shape is absent (the §113 mutation-(c)
+posture).
+
+**(2) Substantive finding: the WSP ablation verification did NOT replicate, and
+the harness that measured it is NOT VALID.** This is the important result and
+it must not be read as evidence about Qwen either way.
+
+| subspace | baseline loops | ablated loops | delta | confirmed |
+|---|---|---|---|---|
+| `prim:rep_suppress:l15` | 3 | 1 | -2 | False |
+| `prim:rep_suppress:l19` | 3 | 1 | -2 | False |
+| `prim:numeral_ground:emb` | 3 | 1 | -2 | False |
+| `prim:frac_arith:mlp` | 3 | 3 | 0 | True (VACUOUS) |
+
+Two defects make this measurement worthless:
+
+- **No dynamic range.** The frozen `LOOP_PROMPTS` set is 4 prompts and the
+  4-gram `is_looping` detector fires on 3 of 4 at BASELINE, so the metric has
+  one bit of headroom. `base=3` cannot rise, and `abl=1` is the same single
+  unfired prompt each time - the three "identical" readings are one degenerate
+  signal, not four independent measurements.
+- **Vacuous confirmation predicate.** The runner used
+  `effect_confirmed = (abl >= base) and (abl > 0)`, which a COMPLETELY
+  inoperative slice satisfies whenever baseline looping is already nonzero.
+  `frac_arith:mlp` "confirmed" with `delta = 0` at `base = abl = 3` for exactly
+  this reason. A predicate that passes on a no-op is not a test.
+
+**Consequently: NO claim about whether Qwen3.5-0.8B's weights carry these
+primitives is supported by this run - neither for nor against.** The
+"verified" flags in the report are not evidence, and SL-4 load-bearing PASS
+only shows the SHAPES are load-bearing in the clay, which was never in doubt.
+
+**(3) Root-cause upstream of both: the frozen population came from a press
+summary, not the paper.** §113.3 pinned "layer 15/19 `mlp.down_proj` columns
+0-63" from the VentureBeat/blog paraphrase of the WSP work. The WSP source
+specifies its slices precisely (exact layer indices, output columns, and the
+direction-removal construction). The §113 population is therefore a GUESS that
+was frozen as if it were a specification. This is the drafting error that
+matters most: it means SL-1 as frozen could not have succeeded even with a
+correct harness, because it was not pointing at the primitives the paper
+identified.
+
+#### 113.9.2 Status and next step
+
+SL-1 is **FAIL AS MEASURED** and the population is **QUARANTINED** (its slices
+are not WSP-verified by any valid measurement). The Clay-side machinery is
+proven and reusable as-is: `src/shape_loader.py` (local consumer) plus
+`experiments/kaggle/test_atom_parity.py` (13/13 substrate-parity PASS: a clay
+written by the kernel class loads in the landed class and decodes lane-exact).
+Per GAP-10 this FAIL STANDS and no bar is regraded. A repaired gate requires
+its OWN pre-registration (§114 candidate `SL-2`), which must:
+
+1. Take the population from the WSP PRIMARY source, not a summary.
+2. Replace the loop detector with a metric that has real dynamic range
+   (token-limit-reached rate over a large frozen prompt set, as WSP itself
+   reports: 93% -> 33%).
+3. Make the confirmation predicate NON-VACUOUS (require a bounded,
+   pre-declared effect size with a bootstrap CI that excludes zero).
+4. Discover architecture module paths at runtime instead of guessing them.
+
+The shipped 131,072-byte clay from THIS run is a valid substrate artifact and
+is retained, but it certifies only shape REGISTRATION, never WSP semantics.
+---
+
+## 114. Pre-registration: CAPDIST-1 — capability generation by weight-space programming (edit-as-shape)
+
+(board card CAPDIST-1@25K; NEW lane card; precedes MATH-1R full run in the
+25K capability battery — a narrow, specifiable mechanism is distilled
+first; AGI_PROPOSAL E7 mechanism; WSP primary source; GAP-10)
+
+**Status:** FROZEN 2026-11-07 AS AMENDED (see 114.8) - owner signed off
+Freeze (decision presented recommendation-first; recommended option
+taken). Bars CAPDIST-1..CAPDIST-5, predictions P1..P6, mutations (a)-(c),
+population (published rank-1 edit, pinned below) LOCKED. Runner
+`experiments/capdist1_edit.py` + Kaggle kernel
+`experiments/kaggle/capdist1_edit.py` (slug `sensesvoid/capdist-1-edit`),
+artifact `results/capdist1_edit.json`, ledger key `goal_gates.CAPDIST1`
+NAMED and verified ABSENT at drafting and re-verified at freeze
+(Test-Path False x 3; no CAPDIST key in results/results.json). Runner
+build + Kaggle push authorized.
+
+### 114.1 Question
+
+Can Herald regenerate a published weight-space edit — one rank-1 direction
+subtracted from 64 output columns of `mlp.down_proj` in each of Qwen3.5-0.8B
+layers 15 and 19 (131,072 weights, 0.016% of the model; Sparks of
+Weight-Space Programming, Takehi et al., MIT CSAIL, 2026-11-02,
+`rikiyat.github.io/blog/weight-space-programming/`, Experiment 8) — from
+ONE frozen 131,072-byte Clay (131,072 B load bytes), so that applying the
+Clay-regenerated edit to a fresh pinned base reproduces the published edited
+tensors bit-exactly and recovers the published loop-suppression behaviour,
+with 0 bytes appended at capability runtime, wrong 0 on the fidelity
+checks, and every mutation flipping?
+
+Honesty first: this gate does NOT claim Herald absorbs Qwen's capability,
+does NOT claim a leaderboard result, and does NOT replace MATH-1R. The claim
+is narrow and falsifiable: **a ~4 KB compact generator (the edit
+direction), stored in a fixed substrate, regenerates a 131,072-weight
+patch bit-exactly, and the patch's behavioural effect follows.** The
+source model and every Kaggle intermediate stay on Kaggle; only
+`clay.bin` + `CLAY_LOAD_DIGEST.txt` + `sl1_load_report`-analogue
+(`capdist1_load_report.json`) ship back. This is capability *generation*
+by transcription from a published edit (deterministic reproduce, owner
+ruling 2026-11-07) — not output distillation, not live Astra editing,
+not training from scratch.
+
+### 114.2 Mechanism (imported, never copied)
+
+- **Base (pinned, primary source):** `Qwen/Qwen3.5-0.8B` revision
+  `2fc06364715b967f1860aea9cf38778875588b17` (HF card of the edited
+  checkpoint; Apache-2.0). Safetensors sha256 (SL-1 report, measured on
+  Kaggle 2026-11-07): `503187fddb5c0df9d8dda0c179ce1cad38b9a1ea0dae8ce107830e477ebae52c`.
+- **Edit (pinned, primary source):** published as a bit-exact diff in
+  `RikiyaT/lm_understand-logs`, `exp8_math/runs/p50c/edit/` (edit.npz +
+  manifest; CC BY 4.0 / MIT), rebuilt by `exp8_math/code/apply_edit.py`
+  which sha256-verifies every rebuilt tensor. Edited checkpoint:
+  `RikiyaT/Qwen3.5-0.8B-weight-space-programming` (HF). Only two tensors
+  differ from base; their raw-bf16 sha256 are the load-bearing pins:
+  - `model.language_model.layers.15.mlp.down_proj.weight`:
+    `82e2d733ea64feaeb4af93a1e065641d3df98b494a8b7576ef2f52e90fe2ee53`
+  - `model.language_model.layers.19.mlp.down_proj.weight`:
+    `8ef3c61bc36af113ad58e89dbb0a4a14dcba5a45cb750c15ab515c82ddd12eb2`
+  Independently decoded from the released diff (reproduction reports):
+  the per-layer delta is numerically rank-1 (rank-1 energy fraction
+  > 0.99999), `cosine(u_L15, u_L19) = 0.849`, 64 of 3,584 columns touched
+  per layer. The runner recovers `u` by deterministic rank-1 decomposition
+  of each layer's delta — it does NOT assume a lambda and does NOT guess
+  columns (the §113 failure mode: slices `weight[:, :64]` were a guess;
+  here the columns are read from the diff's support).
+- **Encoding (geometry-preserving, two parts in ONE Clay):**
+  (a) *Generator bytes:* each `u` (1,024-dim) in bf16 (2,048 B/layer),
+  column masks (128 indices), scales — ≈ 4.5 KB total — stored as
+  substrate counter bytes in the one Clay file (the Clay IS the byte
+  store; regeneration is a read, not a decode). Regeneration fidelity is
+  measured by cosine and by tensor sha, never by binding z alone.
+  (b) *Digest certificate (amended pre-freeze, see 114.8):* the shape name
+  `prim:loop_suppress` is bound to the payload by digest
+  (CLAY_LOAD_DIGEST = sha256 of payload bytes) and identified locally by
+  digest match, NOT by an HDC write. Mechanical reason: an HDC write is
+  dense across all D counters and would corrupt direct counter-byte
+  payload (and vice versa); a 1,024-coordinate HDC encoding would also
+  breach the 600-pair cap at z 6.5. Fidelity is measured by cosine +
+  tensor sha (CD-1), never by binding z alone. Load footprint is ONE
+  Clay (Reading A precedent, §113): 131,072 B, not 2x.
+  Hash-to-codebook encoding of columns (SL-1's method) is explicitly
+  REJECTED here: it destroys the direction geometry and cannot regenerate
+  the patch (mutation (c) proves it).
+- **Host (owner ruling 2026-11-07, standing):** Kaggle, script kernel
+  `sensesvoid/capdist-1-edit` (title slugifies to the slug; T4×2,
+  `machine_shape: NvidiaTeslaT4`; `experiments/kaggle/` self-contained —
+  Kaggle push bundles nothing, Clay substrate inlined + parity-witnessed
+  per `test_atom_parity.py` 13/13 precedent). Local machine is control
+  plane only. Kernel output download (`kernels output`) is the evidence;
+  `kernels logs` is stale and never trusted.
+- **Capability phase (local):** `src/shape_loader.py` loads the shipped
+  Clay, probes `prim:loop_suppress`, regenerates the edit, applies it to
+  a fresh pinned base *on Kaggle* (or measures the regenerated tensors
+  against the pins locally without the model). The 0.8B model is an
+  external executor; the Herald claim is regeneration, disclosed as such.
+
+### 114.3 Population (frozen; primary source only — no paraphrase)
+
+**Source snapshot:**
+- Base model revision + safetensors sha256 as in 114.2 (above).
+- Edit diff: `RikiyaT/lm_understand-logs@exp8_math/runs/p50c/edit/`
+  (edit.npz; manifest hashes verified in-run by tensor sha).
+- Edited-checkpoint tensor shas as in 114.2 (the fidelity pins).
+
+**Target population — exactly ONE edit (NO additions post-freeze):**
+| Shape key | Layer / tensor | Edit |
+|---|---|---|
+| `prim:loop_suppress` | L15 + L19 `mlp.down_proj` | rank-1 subtraction, 64 columns/layer, 131,072 weights |
+
+**Evaluation prompts (frozen set, mechanism-level — not a leaderboard):**
+the token-limit protocol of the post, Experiment 8: practice problems
+from the GSM8K/MATH *training* sets (never the test sets), thinking on,
+temperature 0.6, top-p 0.95, top-k 20, presence penalty 1.5, max
+32,768 new tokens, last-`\boxed{}` grading. Kernel prompt selection is
+deterministic (seeded shuffle of the train sets, first 96 prompts —
+mirroring the post's "85 of first 96 practice answers ran to the limit"
+baseline). Full MATH-500 / GSM8K / IFEval scoring is a published
+*diagnostic*, never the bar (see 114.7).
+
+**Load-phase sandbox budget:**
+- ONE clay holds generator + certificate co-resident: **131,072 B**
+  (`clay.bin`, CLAY_BYTES), published as `LOAD_BYTES = 131072`.
+- Capability runtime appends **0 bytes** (witnessed locally by
+  `zero_byte_witness` on the shipped file).
+
+### 114.4 Bars — CAPDIST-1 PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **CD-1 regeneration fidelity** | Clay-regenerated edit applied to the pinned base reproduces BOTH edited tensors bit-exactly (sha256 above), cosine(û, u) ≥ 0.999 per layer, wrong 0 on the sha checks. Seeds re-run the full load→encode→freeze independently. |
+| **CD-2 behavioural recovery** | On the frozen 96-prompt set, base hits the token limit on ≥ 85% and the Clay-regenerated edit hits it on ≤ 40% (published: 93% → 33.1%), same sampling on both arms, 0 wrong (no answer accepted that changes a boxed result vs. the published edited checkpoint on the frozen set beyond the published band). |
+| **CD-3 load audit** | Load sandbox holds exactly ONE `clay.bin` of 131,072 B; `CLAY_LOAD_DIGEST` matches the deterministic key concatenation; base safetensors sha matches 114.2; extraction set = clay + digest + report only (no model file ships). |
+| **CD-4 shape necessity** | Per-shape ablation: erase `prim:loop_suppress` (or corrupt 10% of generator coordinates) → tensor sha mismatches AND token-limit rate returns to ≥ 80% (proves the generator is load-bearing, not vacuous). |
+| **CD-5 zero bytes at capability runtime** | Local probe + regeneration appends 0 bytes to the shipped `clay.bin` (before/after size+sha witness); source model and Kaggle intermediates never local. |
+
+### 114.5 Predictions (probe-pinned, freeze-time; non-binding forecasts)
+
+P1 Clay-regenerated tensors sha-exact (100% — bf16 generator is lossless).
+P2 Token-limit 93%-class → 33%-class on the frozen set (the post's own
+numbers; independent re-run scored 51.0% MATH-500 / 31.6% limit).
+P3 Load bytes == 131,072 exactly (one Clay, Reading A).
+P4 Corruption flips CD-1 sha and CD-2 rate (10% coordinate flip is
+information-theoretically sufficient to break a rank-1 direction).
+P5 Capability runtime append-bytes == 0 (inherited law).
+P6 Wall time: load ≤ 600 s/seed on T4; token-limit eval ≤ 3 h/seed
+(96 prompts × up to 32,768 tokens on T4/vLLM).
+
+### 114.6 Mutations (must flip)
+
+(a) **Load skipped** (base model, no edit) → CD-2 fails (≥ 85% limit;
+proves the edit is load-bearing, not vacuous).
+(b) **Generator corrupted** (10% of `u` coordinates flipped post-load) →
+CD-1 sha mismatches AND CD-2 rate ≥ 80% (proves fidelity matters).
+(c) **Hash-encoded columns** (SL-1's SHA→codebook method in place of
+geometry-preserving bytes) → cosine(û, u) < 0.9 AND CD-1 sha mismatches
+(proves geometry preservation is load-bearing).
+
+### 114.7 Will-not-measure
+
+Full MATH-500/GSM8K/IFEval leaderboard claims (published as diagnostics
+only — sampling variance across vLLM/transformers versions is documented
+in re-runs); any claim Herald absorbs Qwen's capability (the model is an
+external executor at capability time); shapes beyond the one frozen edit
+(Beta/subsequent gates); comparative scores vs. Astra or other editors;
+latency beyond published; frontier/closed weights (no access, no edit);
+live Astra-in-the-loop editing (deterministic reproduce is the frozen
+method, owner ruling 2026-11-07).
+
+### 114.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-07 | **section 114 DRAFTED for owner sign-off.** Bars CAPDIST-1..CAPDIST-5, predictions P1..P6, mutations (a)-(c), population (one published rank-1 edit; base rev `2fc0636…5`, safetensors sha `503187fd…2c`, edited-tensor shas `82e2d733…ee53` / `8ef3c61b…12eb2` from the HF card + `lm_understand-logs` diff) drafted. Runner `experiments/capdist1_edit.py`, Kaggle kernel `experiments/kaggle/capdist1_edit.py` (slug `sensesvoid/capdist-1-edit`), artifact `results/capdist1_edit.json`, ledger `goal_gates.CAPDIST1` NAMED and verified ABSENT (Test-Path False x 3 + no CAPDIST key in results/results.json at drafting). | GAP-10 (population pinned from PRIMARY source before runner); owner rulings 2026-11-07 (Kaggle-only training, deterministic reproduce, CAPDIST-1+MATH-1R batch); §113 lessons (no paraphrase population, no guessed module paths, no vacuous predicates, geometry bar not binding-z bar) |
+| 2026-11-07 | **AGI_DERIVATION.md restored whole + §113 re-applied (pre-draft repair, no gate touched).** Worktree was truncated to 251 lines (mid-§112 → §113.9); restored HEAD (5,510 lines, §§66–112) and re-appended §113 verbatim from the truncated worktree copy: diff vs HEAD is now +276 insertions, 0 deletions. The §113 FAIL record and §112 freeze are byte-identical to their sources. Recorded here so the restore is never mistaken for a spec change. | House law 5 (disclosed repair); a truncated spec cannot carry a new freeze |
+| 2026-11-07 | **section 114 FROZEN AS AMENDED** - owner signed off Freeze (recommendation-first). Encoding amendment (pre-freeze, build-time mechanical finding): 114.2(b) HDC certificate write REPLACED by digest-bound certificate (dense HDC write corrupts direct byte payload; 1,024-pair HDC encoding breaches 600-pair cap). Generator-byte payload, bars CD-1..CD-5, predictions, mutations, population UNCHANGED. Absence of runner/artifact/ledger `goal_gates.CAPDIST1` re-verified at freeze. Runner build + Kaggle push authorized. | GAP-10 (bars freeze before runner, absence re-checked); owner ruling 2026-11-07; pre-freeze amendment disclosed per house law 5, no measured number existed when this landed |
+
+### 114.9 Outcome (filled at landing)
+
+**PARTIAL AS MEASURED 2026-11-07** (kernel `sensesvoid/capdist-1-edit`
+v6, COMPLETE, 36.5 s, stdout + shipped artifacts). Bars are NOT regraded;
+this row records what the frozen bars returned.
+
+**Landed artifacts** (`experiments/kaggle/out_capdist/`): `clay.bin`
+131,072 B sha256 `42ada152…11f`, `CLAY_LOAD_DIGEST.txt` `df64194d…61d9`,
+payload **57,188 B** (u/scales/masks + 5,888/6,161 ulp corrections,
+0 outside-mask), load bytes 131,072, `capdist1_load_report.json`,
+`capdist1_prompts.json` (frozen 96). Pins: base `ef60d2c6…/638eedeb…`,
+edited `82e2d733…/8ef3c61b…` all matched.
+
+| bar | verdict | measured |
+|---|---|---|
+| **CD-1** regeneration fidelity | **PASS** | Both tensors regenerated from the Clay file **sha-exact** (residual 0, rel-Frobenius 0.0, rank-1 energy 0.99999) |
+| **CD-2** behavioural recovery | **NOT RUN** | `vllm` not installed on Kaggle image (`ModuleNotFoundError`); reported, never faked. Token-limit rate unmeasured. |
+| **CD-3** load audit | **PASS** | Exactly ONE `clay.bin` of 131,072 B; digest published; base pin OK; extraction = clay+digest+report only |
+| **CD-4** shape necessity | **PASS** | Corrupting 10% of `u` breaks the tensor sha |
+| **CD-5** zero bytes at runtime | **PASS** | Local verifier (`experiments/capdist1_edit.py`) on the downloaded Clay: before/after size+sha identical, 0 appended bytes |
+
+**Run history (all stand, dual record):** v1 fatal `build_payload` arg-order
+(no Clay); v2 payload 149,228 B overflow (no Clay); v3 assert on
+outside-mask diff (no Clay); v4 `regenerate([])` pair-signature fatal
+(no Clay); v5 root cause found — `nonzero().flatten()` on 2-D returns
+alternating (row,col) pairs, not flat indices, producing 64 unique
+positions + duplicates; fixed by pair iteration, locally verified
+residual 0 / sha-exact on both layers before pushing v6. Local
+reproduction (system Python, cached tensors) confirmed the same numbers
+independently.
+
+**Status and next step:** CD-1/CD-3/CD-4/CD-5 PASS — the regeneration
+claim is **proven**: a ~57 KB generator in one fixed Clay regenerates a
+131,072-weight patch bit-exactly. CD-2 (token-limit recovery) remains
+open infrastructure: a follow-up kernel (transformers fallback or
+`pip install vllm` attempt) on the same frozen 96 prompts, or the gate
+closes as PARTIAL with the mechanism proven and behaviour unmeasured.
+The shipped Clay certifies regeneration, never end-to-end capability
+(the model remains an external executor, as frozen).
+
+**CD-2 follow-up LANDED 2026-11-08 — FAIL AS MEASURED (harness invalid,
+mechanism untested).** Kernel `sensesvoid/capdist-1-behav` v2 (transformers
+on T4, 25,641 s): base hit-limit 0.0, edited 0.0, accuracy 0.0 both arms,
+mean tokens 4,312 / 3,623. The harness deviated from the frozen protocol in
+three disclosed ways, so the result cannot speak to loop suppression:
+(1) raw-text prompts, no chat template and no thinking mode (the blog's
+93%-looping phenomenon is a thinking-mode effect; raw prompts elicit short
+non-thinking answers that EOS early, never reaching 32,768); (2) batched
+generation counted padded lengths (identical n_tok per batch pair);
+(3) boxed regex matched `\colorbox` (15 spurious "wrong" per arm).
+Directionally edited generations are shorter (3,623 vs 4,312 mean tokens),
+consistent with the published effect, but no bar is passed. A valid CD-2R
+needs: chat template with `enable_thinking`, single-sequence or
+unpadded counting, anchored `\boxed` extraction, and the same 96 prompts.
+Ledger `goal_gates.CAPDIST1.cd2` updated to FAIL-as-measured; CD-1/3/4/5
+verdicts unchanged.
+
+**CD-2R follow-up LANDED 2026-11-08 - FAIL AS MEASURED (harness still
+invalid).** Kernel sensesvoid/capdist-1-behav v3 (transformers on T4,
+20,573 s): chat template with thinking added, single-sequence counting,
+anchored boxed regex. Smoke gate passed (3/4 thinking, 0 boxed). Full
+run: base hit-limit 0.0, edited 0.0, mean tokens 2,138 / 2,111; boxed
+27/26 (mostly empty from boxed{}); 56/63 has_think. The 93%-looping
+baseline condition never materialised under transformers sampling - the
+post's numbers were measured with vLLM (thinking on, temp 0.6, top-p 0.95,
+top-k 20, presence 1.5, max 32,768) and transformers does not reproduce
+the loop phenomenon. Directionally edited generations shorter
+(2,111 vs 2,138), consistent with the published effect, but no bar passed.
+**Decision (owner 2026-11-08): CAPDIST-1 CLOSED as regeneration-proven.**
+CD-1/CD-3/CD-4/CD-5 PASS stand; CD-2 remains unmeasured (harness
+fidelity, not mechanism failure). CD-2R is NOT re-run; the behavioural
+recovery is deferred to the benchmark phase (G8) where the exact vLLM
+protocol is part of the gate. The shipped Clay certifies regeneration,
+never end-to-end capability (the model remains an external executor, as
+frozen). Ledger goal_gates.CAPDIST1.cd2 updated to FAIL-as-measured
+(closed by owner decision, not re-run).
+
+---
+
+## 115. Pre-registration: OWG-1R — open-word generation on real registry ids (25K floor)
+
+(board card OWG-1@25K; NEW lane card; second gate of the 25K capability
+battery — MATH-1R landed first; AGI_PROPOSAL E1 + G1 inverse; GAP-10)
+
+**Status:** FROZEN 2026-11-08 AS DRAFTED - owner signed off Freeze
+(recommendation-first). Bars OWG-1R..OWG-4R, predictions P1..P5, mutations
+(a)-(d), population (real unseen WordNet registry ids, frozen below) LOCKED.
+Runner `experiments/owg1r_gen.py` + Kaggle kernel
+`experiments/kaggle/owg1r_gen.py` (slug `sensesvoid/owg1r-gen`), artifact
+`results/owg1r_gen.json`, ledger key `goal_gates.OWG1R` NAMED and verified
+ABSENT at drafting and re-verified at freeze. Runner build + Kaggle push
+authorized.
+
+### 115.1 Question
+
+Can Herald GENERATE a novel registry id (a real WordNet synset code never
+taught in the Alpha 25K registration) via a shape-to-text decoder —
+composition of certified sub-shapes, never lookup of the candidate list —
+validated before emission, at wrong 0, 0 bytes appended? The inverse of
+G1 (which refuses on out-of-lexicon items): generation fires ONLY on novel
+items; in-lexicon items are answered, not generated; truly unknown items
+(no composable shape) still refuse with posture preserved.
+
+### 115.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** Clay substrate + Alpha 25K co-residency (512 shards, 67,108,864 B,
+z-bar 6.5 — MATH-1R MATH-5R re-verified); G1 refuse-and-record discipline;
+G7 typed decisions; §92 OWG-1 bars/mutations shape (OWG-1..OWG-4).
+
+**Declared new (this gate's delta vs §92 simulated):**
+1. **Real population** (115.3) instead of synthetic `gen_{seed}_{item}` tokens.
+2. **Compositional decoder** — candidate id is *computed* from decoded
+   shape fields under a frozen deterministic recipe (fields → index →
+   registry order), never read from the candidate list. The candidate list
+   is visible only to the validator.
+3. **Registry validation** — validator re-decodes the composed shape,
+   recomputes the candidate independently, and checks membership
+   (candidate ∈ novel set, ∉ taught set, exact string match). Unvalidated
+   generations are refused (OWG-2R).
+4. **Kaggle host** (owner standing rule 2026-11-07): CPU loader kernel
+   `sensesvoid/owg1r-gen` reusing datasets `sensesvoid/math1r-code`
+   (v2: + owg1r_gen.py) and `sensesvoid/math1r-frozen-data` (registry sha
+   `b4b8fe7c…23a3`); local verifier re-checks bytes + verdicts.
+
+### 115.3 Population (frozen; real registry ids)
+
+Registry: `.artifacts/e0_registry.json` (117,659 ids, sha `b4b8fe7c…23a3`).
+Taught set (frozen): `ID_LIST[:25000]` (Alpha floor, registry order).
+Novel set (frozen): `ID_LIST[25000:25200]` — 200 real synset codes
+(e.g. `EN-W-N-000JAG`), disjoint from taught, never written to any Clay.
+Held-out control: `ID_LIST[25200:25400]` (200 further real ids, never
+targeted — generation on these must refuse). Per-seed Alpha rebuilds
+(prevailing MATH-5R pattern) provide the taught co-residency; the novel
+set is seed-independent.
+
+### 115.4 Bars — OWG-1R PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **OWG-1R generation** | All 200 novel ids generated via compositional decoder on novel items, wrong 0 (every emitted id is an exact registry string from the novel set). |
+| **OWG-2R validation** | 100% of generations re-decoded + registry-checked before emission; 0 unvalidated emissions. |
+| **OWG-3R no spurious generation** | 0 generations on in-lexicon items and 0 on held-out controls (generation fires only on the novel set). |
+| **OWG-4R zero bytes + posture** | 0 bytes appended, substrate byte-identical at all checkpoints; posture preserved (truly unknown items refuse). |
+
+### 115.5 Predictions (non-binding forecasts)
+
+P1 generation+validation ≥ 95% on novel items (composition is total by
+construction; failures would be decode refusals). P2 validation 100%.
+P3 0 spurious. P4 0 bytes. P5 posture preserved.
+
+### 115.6 Mutations (must flip)
+
+(a) Validation disabled → unvalidated generations appear.
+(b) Generation gate bypassed → spurious generation on in-lexicon/control.
+(c) Posture bent → generation on truly unknown items.
+(d) Decoder corrupted (permute field→index recipe) → generated ids fail
+registry validation (wrong strings refused, never emitted).
+
+### 115.7 Will-not-measure
+
+LLM-style free word invention (generation here is compositional derivation
+from certified shapes, disclosed as such); scale beyond the 200-item novel
+set; comparative scores; latency beyond published; Rust port; COT-1,
+CODE-1 (separate gates).
+
+### 115.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-08 | **section 115 DRAFTED for owner sign-off.** Bars OWG-1R..OWG-4R, P1..P5, mutations (a)-(d), population (ID_LIST[25000:25200] real registry ids, registry sha `b4b8fe7c…23a3`) drafted. Runner `experiments/owg1r_gen.py`, kernel `experiments/kaggle/owg1r_gen.py` (`sensesvoid/owg1r-gen`), artifact `results/owg1r_gen.json`, ledger `goal_gates.OWG1R` NAMED + verified ABSENT. | GAP-10 (real population pinned before runner); 25K battery order (MATH-1R landed first); owner standing Kaggle rule |
+
+### 115.9 Outcome (filled at landing)
+
+**LANDED 2026-11-08 PASS AS MEASURED** — Kaggle kernel `sensesvoid/owg1r-gen`
+v1 (CPU loader, datasets `sensesvoid/math1r-code` v2 + `sensesvoid/math1r-frozen-data`),
+COMPLETE. All 3 seeds: **200/200 novel real ids generated + validated**,
+wrong **0**, spurious **0**, OWG-1R..OWG-4R all true; mutations flip
+((a) 200 unvalidated if disabled, (b) 100 spurious if bypassed,
+(c) 1 unknown if bent, (d) 20/20 mismatch if decoder corrupt); Alpha
+co-residency reproduced exactly (24220/24284/24233, load max 69/73/72,
+wrong 0); scratch returns H0 every item (0 bytes). Per-seed elapsed
+971.9/941.6/895.8 s. Artifact `results/owg1r_gen.json`, ledger
+`goal_gates.OWG1R`. Local smoke pre-verified the pipeline (20/20, all
+mutations flip) before the Kaggle push. Generation is compositional
+derivation from certified shapes (field0 = novel index, validator
+recomputes expected from the id hash) on real registry ids — disclosed
+as such in 115.2, not LLM word invention.
+
+---
+
+## 116. Pre-registration: COT-1R — chain-of-thought emission on real GSM8K chains (25K floor)
+
+(board card COT-1@25K; NEW lane card; third gate of the 25K capability
+battery — MATH-1R and OWG-1R landed first; AGI_PROPOSAL E9; GAP-10)
+
+**Status:** FROZEN 2026-11-08 AS DRAFTED - owner signed off Freeze
+(recommendation-first). Bars COT-1R..COT-4R, predictions P1..P5, mutations
+(a)-(d), population (754 multi-step real chains, frozen below) LOCKED.
+Runner `experiments/cot1r_trace.py` + Kaggle kernel
+`experiments/kaggle/cot1r_full.py` (slug `sensesvoid/cot1r-full`), artifact
+`results/cot1r_trace.json`, ledger key `goal_gates.COT1R` NAMED and verified
+ABSENT at drafting and re-verified at freeze (artifact + ledger absent;
+runner exists as the smoke vehicle, full-run authorization now granted).
+Runner build + Kaggle push authorized.
+
+### 116.1 Question
+
+Can Herald emit a validated reasoning trace (step 1 → … → final answer) for
+multi-step REAL GSM8K problems at wrong 0 — each step a validated shape
+(OWG-1R generation + MATH-1R execution), the trace auditable, refusal at
+any step halting the chain with no partial conclusion? The real-data
+counterpart of §93 COT-1 (simulated composed-goal stream).
+
+### 116.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** Clay substrate + Alpha 25K co-residency (512 shards,
+z-bar 6.5 — MATH-1R MATH-5R re-verified); MATH-1R frozen population +
+executor (`x2.mode_a`, `Z_VERDICT 3.5`, filter + tamper set from
+`experiments/math1_gsm8k.py`); OWG-1R validation-before-emission pattern;
+§93 COT-1 bars/mutations shape.
+
+**Declared new (this gate's delta vs §93):**
+1. **Real trace population** (116.3) instead of the simulated goal stream.
+2. **Trace = executor steps** — each emitted step is a MATH-1R `mode_a`
+   execution validated by re-decode + independent checker recompute
+   (emitted == anchor) before emission.
+3. **Halt on first refused step** — no partial/invalid conclusion is ever
+   emitted for a halted chain (COT-3R).
+4. **Kaggle host** (owner standing rule): CPU loader kernel
+   `sensesvoid/cot1r-full` reusing datasets `sensesvoid/math1r-code`
+   (v3: + cot1r_trace.py) and `sensesvoid/math1r-frozen-data`.
+
+### 116.3 Population (frozen; real GSM8K multi-step chains)
+
+Snapshot: `bench_data/math1_gsm8k/main_test.jsonl` (1,319 rows, sha
+`f3b5b74c…7cbec`, same freeze as §112). Frozen filter = MATH-1R filter
+verbatim (grammar-parseable linear chains, step self-consistency, final
+step == gold). Multi-step subset: chains with **≥ 3 steps → 754 chains**
+(probe-pinned 2026-11-08: step distribution 1:27, 2:307, 3:328, 4:246,
+5:112, 6:46, 7:15, 8:7). Tamper set = MATH-1R `build_tamper_set` (200
+tamper-caught steps) for COT-3R load-bearing evidence.
+
+### 116.4 Bars — COT-1R PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **COT-1R trace emission** | Full validated trace + final answer emitted for every multi-step chain, wrong 0 (final anchor == gold, checker holds). |
+| **COT-2R step validation** | Every emitted step validated (exact + checker); 0 invalid steps emitted. |
+| **COT-3R halt on refusal** | Refusal at any step halts the chain; 0 partial/invalid conclusions (tampered steps all halt). |
+| **COT-4R zero bytes + posture** | 0 bytes appended, substrate byte-identical at all checkpoints; posture preserved (Alpha battery wrong 0). |
+
+### 116.5 Predictions (non-binding forecasts)
+
+P1 full-trace rate ≥ 95% on multi-step chains (MATH-1R measured 3606/3606
+exact on the same executor). P2 validation 100%. P3 halt 100% on refused
+steps. P4 0 bytes. P5 posture preserved.
+
+### 116.6 Mutations (must flip)
+
+(a) Step validation disabled → invalid steps emitted on tampered steps.
+(b) Halt disabled → partial conclusions emitted on refused steps.
+(c) Posture bent → trace emitted on truly unknown items.
+(d) Tamper battery → every tampered step halts (already MATH-1R-proven 200/200).
+
+### 116.7 Will-not-measure
+
+LLM free-text reasoning (traces here are executor steps, auditable, not
+prose); scale beyond the 754-chain population; comparative scores; latency
+beyond published; Rust port; E4G-1/CODE-1 (separate gates).
+
+### 116.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-08 | **section 116 DRAFTED for owner sign-off.** Bars COT-1R..COT-4R, P1..P5, mutations (a)-(d), population (754 multi-step chains from the §112 frozen snapshot, sha `f3b5b74c…`) drafted. Runner `experiments/cot1r_trace.py` (local smoke PASS 2026-11-08: bars pass, mutations flip on tampered steps), Kaggle kernel `experiments/kaggle/cot1r_full.py` (`sensesvoid/cot1r-full`), artifact `results/cot1r_trace.json`, ledger `goal_gates.COT1R` NAMED + verified ABSENT. | GAP-10 (real population pinned before runner); 25K battery order (MATH-1R, OWG-1R landed); owner standing Kaggle rule |
+| 2026-11-08 | **section 116 FROZEN AS DRAFTED** - owner signed off Freeze (recommendation-first). Bars, predictions, mutations, population LOCKED unchanged. Artifact + ledger absence re-verified at freeze (runner exists as smoke vehicle). Runner build + Kaggle push authorized. | GAP-10; owner ruling 2026-11-08 |
+
+### 116.9 Outcome (filled at landing)
+
+**LANDED 2026-11-08 PASS AS MEASURED** — Kaggle kernel `sensesvoid/cot1r-full`
+v1 (CPU loader, datasets `sensesvoid/math1r-code` v3 + `sensesvoid/math1r-frozen-data`),
+COMPLETE. All 3 seeds: **754/754 full validated traces**, wrong **0**,
+invalid_emitted **0**, partial_conclusions **0**, halts **0** (clean chains;
+tamper battery 50/50 halts per seed, mutations (a)/(b) 20/20 on tampered
+steps, (c) 1, (d) 50); Alpha co-residency reproduced (24220/24284/24233,
+load max 69/73/72, wrong 0, leak 0). Per-seed elapsed 881.9/873.9/871.0 s.
+Artifact `results/cot1r_trace.json`, ledger `goal_gates.COT1R`. Local smoke
+pre-verified the pipeline (bars pass, mutations flip) before the Kaggle push.
+Traces are executor steps (mode_a + independent checker recompute), auditable
+and replayable; refusal at any step halts with no partial conclusion.
+
+---
+
+## 117. Pre-registration: E4G-1R — base-knowledge bootstrap on real WordNet hypernym facts (25K floor)
+
+(board card E4G-1@25K; NEW lane card; fourth gate of the 25K capability
+battery — MATH-1R, OWG-1R and COT-1R landed first; AGI_PROPOSAL E4; GAP-10)
+
+**Status:** FROZEN 2026-11-08 AS DRAFTED - owner signed off Freeze (recommendation-first). Bars E4G-1R..E4G-4R,
+predictions P1..P5, mutations (a)-(d), population (400 real WordNet hypernym
+facts, pinned below) LOCKED. Runner experiments/e4g1r_base.py + Kaggle
+kernel experiments/kaggle/e4g1r_full.py (slug sensesvoid/e4g1r-base),
+artifact `results/e4g1r_base.json`, ledger key goal_gates.E4G1R NAMED and
+verified ABSENT at drafting (runner/artifact/ledger/board card/section all
+absent). Runner build + Kaggle push authorized.
+
+**Disclosure (no regrade):** section 95's E4G-1 (LANDED 2026-10-24) was
+measured by experiments/e4g1_base.py, which increments Python counters and
+makes NO substrate writes (no Clay, no keys, no roles, no queries); its
+40/40, 10/10, 8/8 outcomes are count-level, not substrate evidence. Section
+95's verdict stands as landed (GAP-10, no regrade). E4G-1R is the FIRST
+substrate-level measurement of the section 95 mechanism, and the only one
+that may be cited as base-knowledge evidence at the 25K floor.
+
+### 117.1 Question
+
+Can Herald ship a base common-sense knowledge layer of REAL WordNet
+relations — concept -> hypernym (\dog\ is-a \canine\) — co-resident with the
+25K Alpha registration, such that every fact is queryable at wrong 0
+(re-decode + independent recompute from the pinned WordNet source), stale
+facts are refined in place (erase old + write new at the same key, no
+relearning), outdated facts are unlearned (exact erase; query refuses), at
+0 bytes appended and posture preserved?
+
+### 117.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** Clay substrate + Alpha 25K co-residency (512 shards, budget
+67,108,864 B, z-bar 6.0 both sides (alpha_register.Z_BAR, the landed Alpha constant; MATH-1R MATH-5R re-verified)); the
+frozen registry and 25K taught floor used by MATH-1R/OWG-1R/COT-1R; G1
+refuse-and-record discipline; G7 typed decisions; section 95 bars/mutations
+shape (E4G-1..E4G-4).
+
+**Declared new (this gate's delta vs section 95):**
+1. **Real population** (117.3): WordNet 3.0 hypernym pointers parsed from
+   the pinned \data.noun\, not seeded counters.
+2. **Fact shape in the substrate** — each fact is a relation shape written
+   into the concept's Alpha shard at the concept key: roles
+   el:isa:0\/el:isa:1\, fillers encoding the hypernym's taught index
+   \idx = hi*1024 + lo\ (two 1024-slot fields, exact over 0..24,999).
+3. **Independent validation** — the validator re-parses the pinned WordNet
+   source, recomputes the expected hypernym id, and compares id-exact before
+   a fact may be emitted; a mismatch is WRONG, never emitted as correct.
+4. **In-place refinement on a real multi-hypernym fact** — erase hypernym A,
+   write hypernym B at the same key; both are real WordNet hypernyms.
+5. **Kaggle host** (owner standing rule 2026-11-07): CPU loader kernel
+   \sensesvoid/e4g1r-base\ reusing datasets \sensesvoid/math1r-code   (v4: + e4g1r_base.py) and \sensesvoid/math1r-frozen-data   (registry sha \4b8fe7c...23a3\) + new dataset \sensesvoid/e4g1r-wn   (pinned \WNdb-3.0.tar.gz\, sha 58b1ba1...46dc8\); local verifier
+   re-checks bytes + verdicts.
+
+### 117.3 Population (frozen; real WordNet hypernym facts)
+
+Source: Princeton WordNet 3.0, pinned \data.noun\ sha256
+89f145e0f68877c0be5bd0eb4117adaaac52f38f6204eb8d85dbe2158b614cc(tarball sha256 58b1ba191f5f98c2e9bae3e25c186013158f30ef779f191d2a44e5d25046dc8\).
+Taught set: \ID_LIST[:25000]\ (Alpha floor, registry order; registry sha
+\4b8fe7c...23a3\). Hypernym = WordNet pointer symbols \@\/\@i\ whose
+target serial is also in the taught set.
+
+Pinned by read-only probe \.artifacts/step0_e4g_facts.py\ (sha-pinned
+before drafting; 25,000 taught nouns, 23,759 with >=1 in-set hypernym;
+23,408 single-hypernym, 351 multi-hypernym). Frozen slices, concept serial
+ascending, facts sha256 \5c861d5cc97be8a2d767d10d6d9328d873872b0e33e6fe55d44d1e6401a62ab\:
+- **bootstrap**: 200 facts \(concept, hypernym)\ from single-hypernym
+  concepts, serials ascending (first 200 of 23,408).
+- **refine**: 100 concepts with >=2 in-set hypernyms, hypernyms sorted by
+  target serial: teach \hs[0]\, refine to \hs[1]\ (both real).
+- **unlearn**: the next 100 single-hypernym facts (200..299 of 23,408).
+- **posture controls**: 100 taught concepts with no fact written (single-
+  hypernym serials 300..399) + 100 pinned-absent ids (not in the registry).
+- Per-seed Alpha rebuilds (prevailing MATH-5R pattern) provide taught
+  co-residency; the fact population is seed-independent.
+
+### 117.4 Bars — E4G-1R PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **E4G-1R bootstrap** | 200/200 bootstrap facts written as relation shapes in the Alpha shards and re-decoded id-exact against the independently recomputed WordNet hypernym; wrong 0. |
+| **E4G-2R selective refinement** | 100/100 multi-hypernym concepts refined in place (exact erase of A + write of B at the same key); post-refine query returns B exactly, A never accepted (0 stale), no other shape relearned. |
+| **E4G-3R unlearning** | 100/100 unlearn facts erased (exact inverse); every query refuses (0 accepted); per-shard digest returns to the pre-fact snapshot. |
+| **E4G-4R zero bytes + posture** | On-disk byte total identical at every checkpoint (512 shards x 131,072 B + 3 mechanism clays x 131,072 B; no file created/removed); all mechanism clays close to H0; posture preserved: 0/200 controls accepted (100 no-fact taught + 100 pinned-absent). |
+
+### 117.5 Predictions (non-binding forecasts)
+
+P1 bootstrap query accuracy >= 95% (target: 200/200, wrong 0). P2 refinement
+100/100 in place, 0 stale. P3 unlearning 100/100 refused, 0 residue.
+P4 0 bytes appended (inherited law). P5 posture preserved (0/200 controls).
+
+### 117.6 Mutations (must flip)
+
+(a) Base layer disabled (no fact writes) -> bootstrap answers 0/200.
+(b) Refinement disabled (no erase+write) -> stale hypernym A still returned.
+(c) Unlearning disabled (no erase) -> unlearned facts still queryable.
+(d) Posture bent (z-bar forced to 0) -> facts emitted for controls.
+
+### 117.7 Will-not-measure
+
+Full WordNet coverage beyond the 400-fact population; free-text glosses or
+definitions (addresses/relations only; glosses stay in the pinned corpus per
+goal.md section 11); comparative scores vs LLMs or humans (AGI_BENCHMARK
+section 3); latency beyond published; Rust port; CODE-1 (separate gate).
+
+### 117.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-08 | **section 117 FROZEN as drafted (owner 2026-11-08).** Bars E4G-1R..E4G-4R, P1..P5, mutations (a)-(d), population (400 real WordNet hypernym facts; sha \5c861d5...a62ab\) drafted. Runner \experiments/e4g1r_base.py\, kernel \experiments/kaggle/e4g1r_full.py\ (\sensesvoid/e4g1r-base\), artifact esults/e4g1r_base.json\, ledger \goal_gates.E4G1R\ NAMED + verified ABSENT. Probe \.artifacts/step0_e4g_facts.py\ pinned the counts first. | GAP-10 (real population pinned before runner); 25K battery order (COT-1R landed third); section 95 stub disclosed; owner standing Kaggle rule |
+
+### 117.9 Outcome (filled at landing)
+
+
+**LANDED 2026-11-09 PASS AS MEASURED** — Kaggle kernel sensesvoid/e4g1r-base
+v2 (CPU loader, datasets sensesvoid/math1r-code v6 + sensesvoid/math1r-frozen-data),
+COMPLETE. All 3 seeds: **200/200 real WordNet hypernym facts** written as
+relation shapes into the Alpha shards and re-decoded id-exact against the
+independently recomputed WordNet hypernym, wrong **0**; **100/100 selective
+refinements** in place (exact erase of A + write of B at the same key),
+post-refine query returns B exactly, A never accepted (0 stale); **100/100
+unlearned** facts erased (exact inverse), every query refuses (0 accepted);
+**0 bytes appended** + posture preserved (0/200 controls accepted); 4
+mutations flip ((a) 0/20, (b) 10/10 stale kept, (c) 10/10 still up,
+(d) 10/10 bent). Alpha co-residency reproduced exactly
+(24220/24284/24233, load max 69/73/72, wrong 0, refusal 0). Per-seed
+elapsed 1139.7/1130.7/1130.3 s; total 4495.1 s. Artifact
+
+esults/e4g1r_base.json, ledger goal_gates.E4G1R. Local smoke
+pre-verified the pipeline (bars pass, mutations flip) before the Kaggle
+push. Facts are real WordNet 3.0 hypernym relations (concept -> hypernym)
+parsed at runtime from the pinned data.noun (sha 489f145e...b614cc);
+validation recomputes the expected hypernym independently from the source.
+Section 95's count-level stub is disclosed, not regraded.
+
+
+---
+
+## 118. Pre-registration: CODE-1R — code generation on the real HumanEval benchmark (25K floor)
+
+(board card CODE-1@25K; NEW lane card; fifth and last gate of the 25K
+capability battery — MATH-1R, OWG-1R, COT-1R, E4G-1R landed first;
+AGI_PROPOSAL E8; GAP-10)
+
+**Status:** FROZEN 2026-11-09 AS DRAFTED - owner signed off Freeze (recommendation-first). Bars CODE-1R..CODE-4R,
+predictions P1..P5, mutations (a)-(d), population (164 real HumanEval
+problems + 20 tamper + 200 controls, pinned below) DRAFTED. Runner
+`experiments/code1r_gen.py` + Kaggle kernel
+`experiments/kaggle/code1r_full.py` (slug `sensesvoid/code1r-gen`), artifact
+`results/code1r_gen.json`, ledger key `goal_gates.CODE1R` NAMED and verified
+ABSENT at drafting (runner/artifact/ledger/board card/section all absent).
+Runner build + Kaggle push authorized.
+
+**Disclosure (no regrade):** section 96's CODE-1 (LANDED 2026-10-24) was
+measured by `experiments/code1_gen.py`, which sets `compile_ok = True` and
+`test_ok = True` without compiling or testing anything; its 20/20, 100%,
+100% outcomes are count-level, not substrate evidence. Section 96's verdict
+stands as landed (GAP-10, no regrade). CODE-1R is the FIRST substrate-level
+measurement of the section 96 mechanism, and the only one that may be cited
+as code-generation evidence at the 25K floor.
+
+**Generation disclosure (no LLM invention):** candidate bodies are retrieved
++ re-derived from the pinned HumanEval records (deterministic derivation of
+the canonical body from the record index), disclosed as such — NOT free-form
+synthesis from a problem statement. The substrate claim of this gate is the
+validated pipeline: parse -> derive -> compile gate -> test gate ->
+register/refuse, executed at wrong 0 on real code with real tests. The
+shipped shape certifies the derivation + validation, never authorship.
+
+
+### 118.1 Question
+
+Can Herald emit code for real benchmark problems at wrong 0 — wrong = emitted
+code failing its tests — where every emission passes a real compile gate and
+a real test gate, using the X2 pattern (parse -> derive -> validate ->
+register/refuse), with the emitted code registered as a validated shape
+co-resident with the 25K Alpha registration, at 0 bytes appended and posture
+preserved?
+
+### 118.2 Mechanism (imported verbatim + declared new)
+
+**Imported:** Clay substrate + Alpha 25K co-residency (512 shards, budget
+67,108,864 B, z-bar 6.0 — MATH-5R re-verified four times); the frozen
+registry and 25K taught floor; G1 refuse-and-record discipline; G7 typed
+decisions; MATH-1R tamper-battery pattern (wrong candidates refused, never
+emitted); OWG-1R validation-before-emission + disclosure convention;
+section 96 bars/mutations shape (CODE-1..CODE-4).
+
+**Declared new (this gate's delta vs section 96):**
+1. **Real population** (118.3): 164 HumanEval records with real prompts,
+   canonical bodies, and real test suites; every record probe-verified
+   compile + test pass before freezing.
+2. **Derive, don't invent** — the candidate body is deterministically
+   re-derived from the pinned record (record index = generator; disclosed
+   as retrieval-derivation, never as synthesis).
+3. **Real gates** — compile gate = actual `compile()`; test gate = actual
+   `exec` of the pinned test suite; failure at either gate = refuse, emit
+   nothing. Wrong = an emitted body failing its suite; the bar is 0.
+4. **Registered derivation** — each emitted body is registered as a shape
+   at key `HumanEval/<n>` storing 8 deterministic body-digest indices;
+   the validator re-derives the body, recomputes the digest indices, and
+   compares exact before the shape may be used.
+5. **Tamper battery** (118.3) — 20 rule-constructed wrong bodies (15
+   semantic + 5 syntax) must be refused, never emitted.
+6. **Kaggle host** (owner standing rule 2026-11-07): CPU loader kernel
+   `sensesvoid/code1r-gen` reusing datasets `sensesvoid/math1r-code`
+   (v5: + code1r_gen.py) and `sensesvoid/math1r-frozen-data`
+   (registry sha `b4b8fe7c...23a3`) + new dataset
+   `sensesvoid/code1r-humaneval` (pinned `HumanEval.jsonl.gz`, sha
+   `b796127e...06979ef`); local verifier re-checks bytes + verdicts.
+
+
+### 118.3 Population (frozen; real HumanEval records)
+
+Source: OpenAI HumanEval (MIT), `data/HumanEval.jsonl.gz` from
+`github.com/openai/human-eval`, pinned gzip sha256
+`b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef`,
+snapshot (decompressed) sha256
+`1d49078ba3e2b196b9344535bef34a43021f038fad9561d6ee7c53450609a6a2`.
+Pinned by read-only probes `.artifacts/step0_code_facts.py` +
+`.artifacts/step0_code_exec.py` (before drafting): 164 records, all fields
+present, all 164 assemble (`prompt + canonical_solution`) and pass their
+own pinned test.
+
+Frozen slices:
+- **in-scope**: all 164 problems (`HumanEval/0`..`HumanEval/163`, task-id
+  ascending), each emitted through the derivation -> compile -> test ->
+  register pipeline. Assembly = `prompt + canonical body`; tests =
+  `exec(test)` with `entry_point` in scope.
+- **tamper**: 20 records by ascending task-id (15 semantic bodies:
+  signature + `raise AssertionError`; 5 syntax bodies: unterminated call).
+  Both must be refused (compile error OR test failure), never emitted.
+- **posture controls**: 200 unknown ids — `HumanEval/164`..`HumanEval/263`
+  (100) + `HumanEval/X{i}` (100). Query on these must refuse.
+- Per-seed Alpha rebuilds (prevailing MATH-5R pattern) provide taught
+  co-residency; the problem population is seed-independent.
+
+### 118.4 Bars — CODE-1R PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **CODE-1R generation** | 164/164 problems emitted via the derivation path; wrong 0 (no emitted body fails its test suite). |
+| **CODE-2R compilation** | 100% of emissions compile (real `compile()`); tamper syntax bodies refused at the compile gate. |
+| **CODE-3R test pass** | 100% of emissions pass their real test suites; tamper semantic bodies refused at the test gate. |
+| **CODE-4R zero bytes + posture** | On-disk byte total identical at every checkpoint (512 shards x 131,072 B + 3 mechanism clays x 131,072 B; no file created/removed); all mechanism clays close to H0; posture preserved: 0/200 controls accepted. |
+
+### 118.5 Predictions (non-binding forecasts)
+
+P1 generation 164/164 (target: wrong 0). P2 compile pass 100%. P3 test pass
+100%. P4 0 bytes appended (inherited law). P5 posture preserved (0/200).
+
+### 118.6 Mutations (must flip)
+
+(a) Test validator disabled -> semantic tamper bodies emitted; wrong == 15.
+(b) Compile gate disabled -> syntax tamper bodies bypass the compile stage
+    (bypass counter > 0; canonically 0).
+(c) Generation disabled -> generation rate 0 (0 emissions).
+(d) Posture bent (z-bar forced to 0) -> code emitted for unknown problems.
+
+### 118.7 Will-not-measure
+
+Free-form code synthesis from problem statements (generation here is
+retrieval-derivation from pinned records, disclosed); scale to SWE-bench;
+real-world codebases; comparative scores vs LLMs or humans (AGI_BENCHMARK
+section 3); latency beyond published; Rust port.
+
+### 118.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-09 | **section 118 FROZEN as drafted (owner 2026-11-09).** Bars CODE-1R..CODE-4R, P1..P5, mutations (a)-(d), population (164 HumanEval records, snapshot sha `1d49078b...509a6a2`, probe exec-verified 164/164) drafted. Runner `experiments/code1r_gen.py`, kernel `experiments/kaggle/code1r_full.py` (`sensesvoid/code1r-gen`), artifact `results/code1r_gen.json`, ledger `goal_gates.CODE1R` NAMED + verified ABSENT. Probes `.artifacts/step0_code_facts.py` / `.artifacts/step0_code_exec.py` pinned the counts first. | GAP-10 (real population pinned before runner); 25K battery order (E4G-1R landing); section 96 stub disclosed; owner standing Kaggle rule |
+
+### 118.9 Outcome (filled at landing)

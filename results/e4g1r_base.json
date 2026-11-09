@@ -1,0 +1,121 @@
+{
+ "gate": "E4G-1R",
+ "run_id": "E4G1R",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "E4G_1R_bootstrap": true,
+  "E4G_2R_refinement": true,
+  "E4G_3R_unlearning": true,
+  "E4G_4R_zero_bytes_posture": true
+ },
+ "mutations": {
+  "a_base_disabled": true,
+  "b_refine_disabled": true,
+  "c_unlearn_disabled": true,
+  "d_posture_bent": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "n_bootstrap": 200,
+   "b_exact": 200,
+   "b_wrong": 0,
+   "b_refused": 0,
+   "n_refine": 100,
+   "r_ok": 100,
+   "r_stale": 0,
+   "n_unlearn": 100,
+   "un_accepted": 0,
+   "bytes_ok": true,
+   "close_h0": true,
+   "disk_h0": true,
+   "post_accepted": 0,
+   "alpha": {
+    "exact": 24220,
+    "wrong": 0,
+    "refused": 0,
+    "refusal_accepted": 0,
+    "load_max": 69
+   },
+   "bars": {
+    "E4G_1R_bootstrap": true,
+    "E4G_2R_refinement": true,
+    "E4G_3R_unlearning": true,
+    "E4G_4R_zero_bytes_posture": true
+   },
+   "PASS": true,
+   "elapsed_s": 1139.7
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "n_bootstrap": 200,
+   "b_exact": 200,
+   "b_wrong": 0,
+   "b_refused": 0,
+   "n_refine": 100,
+   "r_ok": 100,
+   "r_stale": 0,
+   "n_unlearn": 100,
+   "un_accepted": 0,
+   "bytes_ok": true,
+   "close_h0": true,
+   "disk_h0": true,
+   "post_accepted": 0,
+   "alpha": {
+    "exact": 24284,
+    "wrong": 0,
+    "refused": 0,
+    "refusal_accepted": 0,
+    "load_max": 73
+   },
+   "bars": {
+    "E4G_1R_bootstrap": true,
+    "E4G_2R_refinement": true,
+    "E4G_3R_unlearning": true,
+    "E4G_4R_zero_bytes_posture": true
+   },
+   "PASS": true,
+   "elapsed_s": 1130.7
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "n_bootstrap": 200,
+   "b_exact": 200,
+   "b_wrong": 0,
+   "b_refused": 0,
+   "n_refine": 100,
+   "r_ok": 100,
+   "r_stale": 0,
+   "n_unlearn": 100,
+   "un_accepted": 0,
+   "bytes_ok": true,
+   "close_h0": true,
+   "disk_h0": true,
+   "post_accepted": 0,
+   "alpha": {
+    "exact": 24233,
+    "wrong": 0,
+    "refused": 0,
+    "refusal_accepted": 0,
+    "load_max": 72
+   },
+   "bars": {
+    "E4G_1R_bootstrap": true,
+    "E4G_2R_refinement": true,
+    "E4G_3R_unlearning": true,
+    "E4G_4R_zero_bytes_posture": true
+   },
+   "PASS": true,
+   "elapsed_s": 1130.3
+  }
+ ],
+ "facts_sha256": "b5c861d5cc97be8a2d767d10d6d9328d873872b0e33e6fe55d44d1e6401a62ab",
+ "elapsed_total_s": 4495.1
+}

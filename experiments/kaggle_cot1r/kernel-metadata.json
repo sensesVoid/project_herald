@@ -1,0 +1,17 @@
+{
+  "id": "sensesvoid/cot1r-full",
+  "title": "Cot1r Full",
+  "code_file": "cot1r_full.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "sensesvoid/math1r-code",
+    "sensesvoid/math1r-frozen-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

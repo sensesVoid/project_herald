@@ -247,4 +247,26 @@ do not hand-edit the "Memory snapshot" section; edit files under
   board cards added, stale probe deleted, ledger fields refreshed,
   §111.5 correction APPENDED (append-only, nothing regraded); the lines
   above are the pre-batch state, kept for history.
+
+## capability-distillation (2026-11-07)
+
+## Facts
+- WSP (Astra edits Qwen3.5-0.8B, rank-1 loop fix, MATH-500 7.9%->48.1%)
+  reframed as edit-as-shape generation, not output distillation: encode
+  the edit (~8 KB u+masks+lambda) geometry-preservingly into ONE Clay;
+  Kaggle host, extract clay+digest+report only. Full-model absorption
+  infeasible (0.8B >> 131 KB); frontier weights closed.
+- Shard = sizing, not learning: 0-byte claim = at any published capacity,
+  learn/forget appends 0 bytes; capacity grows only between gates
+  (S0 8->16, ALPHA1 256->512 precedents). Flat 1 GB = dictionary, not
+  70B capability; recipes (M3) are the superlinear path.
+- Probe done: `.artifacts/probe_z_vs_load.py` — load 75 exact-all at 6.5,
+  load 98 still 2-3 refused/shard at 6.5, so balanced 256 would fail;
+  512 was intrinsic. Board card CAPDIST-1 added.
+- Owner 2026-11-07: NEXT = CAPDIST-1 + MATH-1R, deterministic reproduce,
+  ALL dataset training on Kaggle (extract clay/edit/report only). Agent
+  does the pipeline. AGI_DERIVATION.md restored whole (+276/0, §113
+  re-applied); §114 CAPDIST-1 DRAFTED, awaiting freeze sign-off (GAP-10).
+  AGI_DERIVATION.md restored whole 2026-11-07 (HEAD + §113, +276/0);
+  §114 drafted on the restored file.
 <!-- JANITOR-END memory -->

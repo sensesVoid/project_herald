@@ -244,3 +244,52 @@ results/          results.json (ledger) + per-gate artifacts
   without a ruling.
 - setuptools 78.1.0 → 84.0.0 upgrade (audit clean otherwise).
 - Any bar change, scope widening, or benchmark-score claim.
+
+---
+
+## 6. Session updates
+
+- **2026-11-08 — CAPDIST-1 CLOSED (regeneration-proven).** CD-1/CD-3/CD-4/CD-5
+  PASS stand (payload 57,188 B in one 131,072 B Clay, residual 0, 0 bytes
+  runtime, ablation flips). CD-2/CD-2R FAIL as measured on invalid harnesses
+  (93%-loop baseline never materialised under transformers; vLLM absent);
+  closed by owner, no re-run, behavioural recovery deferred to G8. Ledger
+  \goal_gates.CAPDIST1\ verdict CLOSED; §114.9 amendment appended;
+  board card closed.
+- **2026-11-08 — 25K battery so far:** MATH-1R PASS, OWG-1R PASS, COT-1R PASS
+  (all 3 seeds, wrong 0, Alpha reproduced 24220/24284/24233).
+- **2026-11-08 — E4G-1R pre-reg DRAFTED (§117) for owner freeze.** Real
+  WordNet hypernym facts (400: 200 bootstrap / 100 refine / 100 unlearn),
+  population pinned by probe (23,759 in-set hypernym facts; 23,408 single /
+  351 multi; facts sha \5c861d5...a62ab\). §95 E4G-1 disclosed as
+  count-level (stub, no substrate writes); no regrade. Board card
+  E4G-1@25K opened. Runner build awaits freeze.
+
+- **2026-11-08 — §117 FROZEN as drafted (owner); runner RESUME POINT.**
+  Runner `experiments/e4g1r_base.py` (compiles; fact-query via
+  `rel:isa:0/1` roles + taught-index encoding; z-bar 6.0 = ar.Z_BAR).
+  Loader kernel `experiments/kaggle/e4g1r_full.py` + push dir
+  `experiments/kaggle_e4g1r/` (metadata: id sensesvoid/e4g1r-base,
+  datasets math1r-code + math1r-frozen-data + e4g1r-wn).
+  Local smoke STARTED (background shell sh_1bba4f3ad001riCXloMvK5rpGO,
+  out file showed "seed 1" in progress; check
+  results/e4g1r_base_smoke.json at resume).
+  sensesvoid/e4g1r-wn does NOT exist yet (403) — create when smoke passes:
+  data.noun sha 489f145e...b614cc; then math1r-code v4 + push kernel.
+  NEXT SESSION: (1) check smoke result; (2) if PASS, create wn dataset,
+  bump code dataset, push sensesvoid/e4g1r-base; (3) on COMPLETE verify
+  artifact + land §117.9/board/ledger. If smoke FAIL, fix harness defect
+  first (never the bars).
+
+- **2026-11-09 — E4G-1R LANDED PASS (Kaggle).** Kernel `sensesvoid/e4g1r-base`
+  v2 COMPLETE: all 3 seeds, 200/200 real WordNet hypernym facts wrong 0,
+  100/100 refine in place 0 stale, 100/100 unlearn refused, 0 bytes +
+  posture, 4 mutations flip; Alpha reproduced (24220/24284/24233). Artifact
+  `results/e4g1r_base.json`, ledger `goal_gates.E4G1R`. §95 disclosed as
+  count-level stub, not regraded. Board card + §117.9 landed.
+- **25K battery: 4/5 PASS (MATH-1R, OWG-1R, COT-1R, E4G-1R).** CODE-1R
+  (§118 FROZEN 2026-11-09) runner smoke PASS; code dataset v8; kernel
+  `sensesvoid/code1r-gen` v2 RUNNING (download fallback for HumanEval
+  snapshot). NEXT SESSION: poll `sensesvoid/code1r-gen` to COMPLETE, download
+  output, verify `code1r_gen.json`, land §118.9/board/ledger. If FAIL, fix
+  harness defect first (never the bars). Then Beta 50K.

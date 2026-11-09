@@ -1,0 +1,18 @@
+{
+  "id": "sensesvoid/code1r-gen",
+  "title": "Code1r Gen",
+  "code_file": "code1r_full.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "sensesvoid/math1r-code",
+    "sensesvoid/math1r-frozen-data",
+    "sensesvoid/code1r-he"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
