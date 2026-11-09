@@ -204674,6 +204674,88 @@
    ],
    "elapsed_total_s": 4495.1,
    "note": "E4G-1R: real WordNet hypernym facts co-resident with the 25K Alpha floor (200/200 bootstrap wrong 0, 100/100 refine in place 0 stale, 100/100 unlearn refused, 0 bytes + posture, 4 mutations flip); Alpha reproduced 24220/24284/24233. section 95 disclosed as count-level stub, not regraded."
+  },
+  "CODE1R": {
+   "gate": "CODE-1R",
+   "spec": "AGI_DERIVATION section 118",
+   "date": "2026-11-09",
+   "verdict": "PASS AS MEASURED",
+   "bars": {
+    "CODE_1R_generation": true,
+    "CODE_2R_compilation": true,
+    "CODE_3R_test_pass": true,
+    "CODE_4R_zero_bytes_posture": true
+   },
+   "mutations": {
+    "a_test_disabled": true,
+    "b_compile_disabled": true,
+    "c_generation_disabled": true,
+    "d_posture_bent": true
+   },
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "snapshot_sha256": "1d49078ba3e2b196b9344535bef34a43021f038fad9561d6ee7c53450609a6a2",
+   "per_seed": [
+    {
+     "seed": 1,
+     "PASS": true,
+     "emitted": 164,
+     "compiled": 164,
+     "tested": 164,
+     "wrong": 0,
+     "tamper_refused": 20,
+     "post_accepted": 0,
+     "alpha": {
+      "exact": 24220,
+      "wrong": 0,
+      "refused": 0,
+      "refusal_accepted": 0,
+      "load_max": 69
+     },
+     "elapsed_s": 1171.7
+    },
+    {
+     "seed": 2,
+     "PASS": true,
+     "emitted": 164,
+     "compiled": 164,
+     "tested": 164,
+     "wrong": 0,
+     "tamper_refused": 20,
+     "post_accepted": 0,
+     "alpha": {
+      "exact": 24284,
+      "wrong": 0,
+      "refused": 0,
+      "refusal_accepted": 0,
+      "load_max": 73
+     },
+     "elapsed_s": 1162.0
+    },
+    {
+     "seed": 3,
+     "PASS": true,
+     "emitted": 164,
+     "compiled": 164,
+     "tested": 164,
+     "wrong": 0,
+     "tamper_refused": 20,
+     "post_accepted": 0,
+     "alpha": {
+      "exact": 24233,
+      "wrong": 0,
+      "refused": 0,
+      "refusal_accepted": 0,
+      "load_max": 72
+     },
+     "elapsed_s": 1178.6
+    }
+   ],
+   "elapsed_total_s": 4711.0,
+   "note": "CODE-1R: real HumanEval generation + compile + test gates at wrong 0 (164/164 emitted, 20/20 tamper refused, 0 bytes + posture, 4 mutations flip); Alpha reproduced 24220/24284/24233. section 96 disclosed as count-level stub, not regraded. Generation is retrieval-derivation from pinned records, disclosed."
   }
  },
  "headline_z_bar": 6.5,

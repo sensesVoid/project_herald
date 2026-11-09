@@ -7616,3 +7616,23 @@ section 3); latency beyond published; Rust port.
 | 2026-11-09 | **section 118 FROZEN as drafted (owner 2026-11-09).** Bars CODE-1R..CODE-4R, P1..P5, mutations (a)-(d), population (164 HumanEval records, snapshot sha `1d49078b...509a6a2`, probe exec-verified 164/164) drafted. Runner `experiments/code1r_gen.py`, kernel `experiments/kaggle/code1r_full.py` (`sensesvoid/code1r-gen`), artifact `results/code1r_gen.json`, ledger `goal_gates.CODE1R` NAMED + verified ABSENT. Probes `.artifacts/step0_code_facts.py` / `.artifacts/step0_code_exec.py` pinned the counts first. | GAP-10 (real population pinned before runner); 25K battery order (E4G-1R landing); section 96 stub disclosed; owner standing Kaggle rule |
 
 ### 118.9 Outcome (filled at landing)
+
+
+**LANDED 2026-11-09 PASS AS MEASURED** — Kaggle kernel sensesvoid/code1r-gen
+v2 (CPU loader, datasets sensesvoid/math1r-code v8 + sensesvoid/math1r-frozen-data),
+COMPLETE. All 3 seeds: **164/164 problems** emitted via the derivation path
+(derive -> compile -> test -> register), wrong **0** (no emitted body fails
+its test suite); **100% compile** (164/164), **100% test pass** (164/164);
+**20/20 tamper bodies refused** (15 semantic at the test gate, 5 syntax at
+the compile gate); **0 bytes appended** + posture preserved (0/200 controls
+accepted); 4 mutations flip ((a) 15 wrong if test gate disabled, (b) 5
+bypasses if compile gate disabled, (c) 0 emissions if generation disabled,
+(d) 10/10 bent). Alpha co-residency reproduced exactly
+(24220/24284/24233, load max 69/73/72, wrong 0, refusal 0). Per-seed
+elapsed 1171.7/1162.0/1178.6 s; total 4711.0 s. Artifact
+
+esults/code1r_gen.json, ledger goal_gates.CODE1R. Local smoke
+pre-verified the pipeline (bars pass, mutations flip) before the Kaggle
+push. Candidate bodies are retrieval-derivation from the pinned HumanEval
+records (record index = generator), disclosed as such — never free-form
+synthesis. Section 96's count-level stub is disclosed, not regraded.

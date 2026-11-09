@@ -293,3 +293,25 @@ results/          results.json (ledger) + per-gate artifacts
   snapshot). NEXT SESSION: poll `sensesvoid/code1r-gen` to COMPLETE, download
   output, verify `code1r_gen.json`, land §118.9/board/ledger. If FAIL, fix
   harness defect first (never the bars). Then Beta 50K.
+
+- **2026-11-09 — Owner process decision (Beta 50K and beyond):** single
+  consolidated registration run per SR floor (not split); shard count
+  increases as knowledge increases (probe first, then decide 512 vs 1024);
+  smoke test the pipeline before every full run (local smoke = minutes,
+  never half-a-full-run); capability bars at 50K are a consolidated
+  "all bars at 50K" gate, not 5 separate gates. Mirrored in
+  .agent_context/memory/ladderization.md.
+
+- **2026-11-09 — CODE-1R LANDED PASS (Kaggle).** Kernel `sensesvoid/code1r-gen`
+  v2 COMPLETE: all 3 seeds, 164/164 emitted wrong 0, 100% compile, 100%
+  test pass, 20/20 tamper refused, 0 bytes + posture, 4 mutations flip;
+  Alpha reproduced (24220/24284/24233). Artifact `results/code1r_gen.json`,
+  ledger `goal_gates.CODE1R`. Board card + §118.9 landed.
+- **25K CAPABILITY BATTERY COMPLETE: 5/5 PASS** (MATH-1R, OWG-1R, COT-1R,
+  E4G-1R, CODE-1R). All wrong 0, Alpha reproduced on every gate. §95/§96
+  disclosed as count-level stubs, not regraded. CAPDIST-1 closed as
+  regeneration-proven.
+- **NEXT: Beta 50K.** Owner process decision 2026-11-09: single consolidated
+  run, probe shard count first (512 vs 1024), smoke before full run,
+  consolidated capability bars at 50K (not 5 separate gates). Then G8
+  (frozen on owner inputs: ARC-AGI subset + HLE token/license), then Rust.
