@@ -1,0 +1,17 @@
+{
+  "id": "sensesvoid/beta50k-cap",
+  "title": "Beta50k Cap",
+  "code_file": "beta50k_cap_full.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "sensesvoid/math1r-code",
+    "sensesvoid/math1r-frozen-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

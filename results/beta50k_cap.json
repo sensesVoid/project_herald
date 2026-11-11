@@ -1,0 +1,119 @@
+{
+ "gate": "BETA50K-CAP",
+ "run_id": "BETA50K_CAP",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "bars": {
+  "B50K-1 MATH": true,
+  "B50K-2 OWG": true,
+  "B50K-3 COT": true,
+  "B50K-4 E4G": true,
+  "B50K-5 CODE": true,
+  "B50K-6 zero bytes + posture": true
+ },
+ "mutations": {
+  "a_registration_disabled": true,
+  "b_checker_disabled": true,
+  "c_generation_disabled": true,
+  "d_posture_bent": true
+ },
+ "per_seed": [
+  {
+   "seed": 1,
+   "smoke": false,
+   "bars": {
+    "B50K-1 MATH": true,
+    "B50K-2 OWG": true,
+    "B50K-3 COT": true,
+    "B50K-4 E4G": true,
+    "B50K-5 CODE": true,
+    "B50K-6 zero bytes + posture": true
+   },
+   "PASS": true,
+   "e4g_wrong": 0,
+   "e4g_r_ok": 100,
+   "e4g_r_stale": 0,
+   "e4g_un_accepted": 0,
+   "code_wrong": 0,
+   "code_emitted": 164,
+   "owg_novel": 200,
+   "owg_controls": 200,
+   "post_accepted": 0,
+   "close_h0": true,
+   "alpha": {
+    "exact": 47694,
+    "wrong": 0,
+    "refused": 0,
+    "refusal_accepted": 0,
+    "load_max": 74
+   },
+   "elapsed_s": 2486.5
+  },
+  {
+   "seed": 2,
+   "smoke": false,
+   "bars": {
+    "B50K-1 MATH": true,
+    "B50K-2 OWG": true,
+    "B50K-3 COT": true,
+    "B50K-4 E4G": true,
+    "B50K-5 CODE": true,
+    "B50K-6 zero bytes + posture": true
+   },
+   "PASS": true,
+   "e4g_wrong": 0,
+   "e4g_r_ok": 100,
+   "e4g_r_stale": 0,
+   "e4g_un_accepted": 0,
+   "code_wrong": 0,
+   "code_emitted": 164,
+   "owg_novel": 200,
+   "owg_controls": 200,
+   "post_accepted": 0,
+   "close_h0": true,
+   "alpha": {
+    "exact": 47723,
+    "wrong": 0,
+    "refused": 0,
+    "refusal_accepted": 0,
+    "load_max": 69
+   },
+   "elapsed_s": 2447.8
+  },
+  {
+   "seed": 3,
+   "smoke": false,
+   "bars": {
+    "B50K-1 MATH": true,
+    "B50K-2 OWG": true,
+    "B50K-3 COT": true,
+    "B50K-4 E4G": true,
+    "B50K-5 CODE": true,
+    "B50K-6 zero bytes + posture": true
+   },
+   "PASS": true,
+   "e4g_wrong": 0,
+   "e4g_r_ok": 100,
+   "e4g_r_stale": 0,
+   "e4g_un_accepted": 0,
+   "code_wrong": 0,
+   "code_emitted": 164,
+   "owg_novel": 200,
+   "owg_controls": 200,
+   "post_accepted": 0,
+   "close_h0": true,
+   "alpha": {
+    "exact": 47709,
+    "wrong": 0,
+    "refused": 0,
+    "refusal_accepted": 0,
+    "load_max": 72
+   },
+   "elapsed_s": 2464.5
+  }
+ ],
+ "elapsed_total_s": 7400.3
+}

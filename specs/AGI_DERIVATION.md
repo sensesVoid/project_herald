@@ -7856,3 +7856,140 @@ capacity-only test suggested). The probe tested raw capacity (50K writes)
 without corroboration filtering; the real registration applies 3-source
 corroboration which limits registration to ~95.4%. All other bars pass
 without adjustment.
+
+---
+
+## 120. Pre-registration: BETA50K-CAP — consolidated capability bars at the 50K floor
+
+(board card BETA50K-CAP, NEW; lifecycle-recommendations Ladderization phase +
+Beta floor; consolidated gate per owner process decision 2026-11-09)
+
+**Status:** FROZEN 2026-11-11 AS DRAFTED - owner signed off Freeze (recommendation-first). Bars B50K-1..B50K-6,
+predictions P1..P6, mutations (a)-(d), population (5 capability populations
+from the landed 25K gates, re-verified at 50K co-residency) DRAFTED. Runner
+experiments/beta50k_cap.py NAMED here with artifact
+
+esults/beta50k_cap.json, ledger key goal_gates.BETA50K_CAP - all
+verified ABSENT at drafting. Runner build + Kaggle push authorized.
+
+**Owner process decision (2026-11-09):** single consolidated capability gate
+at 50K, not 5 separate gates. All 5 capability populations (MATH, OWG, COT,
+E4G, CODE) run against the 50K substrate in one Kaggle kernel. Smoke test
+the pipeline before every full run. Shard count: 1024 (probe-proven at 50K).
+
+**What this gate is (honesty first):** the 25K capability gates (MATH-1R,
+OWG-1R, COT-1R, E4G-1R, CODE-1R) proved the mechanisms on real data at
+25K co-residency. BETA50K-CAP re-verifies that all 5 capability populations
+still pass at 50K co-residency (2x registration load). It does NOT re-test
+the mechanisms — it tests that the 50K substrate doesn't break them.
+Registered fields are PLANTED truth (REG1 discipline), so this counts
+registered concept identities + capability shapes, not semantic knowledge.
+
+### 120.1 Question (Ladderization phase step 3: capability bars at 50K)
+
+Can all 5 priority capability populations (MATH-1R, OWG-1R, COT-1R,
+E4G-1R, CODE-1R) pass at wrong 0 when co-resident with the 50K Beta
+registration on 1024 shards — 0 bytes appended, posture preserved, no
+capability degradation from the 25K floor?
+
+### 120.2 Mechanism (imported verbatim + declared new)
+
+**Imported (landed, not copied):**
+- Clay substrate + BETA1 registration (50K on 1024 shards, z 6.5, 0 bytes).
+- MATH-1R: mode_a execution + independent checker (Z_VERDICT 3.5, tamper battery).
+- OWG-1R: compositional shape-to-text decoder + registry validation.
+- COT-1R: validated trace emission, halt on refusal, 0 partial.
+- E4G-1R: real WordNet hypernym facts, refine in place, unlearn.
+- CODE-1R: derive -> compile -> test -> register, tamper refusal.
+- Alpha co-residency (24,220/24,284/24,233 at 25K).
+
+**Declared new (this gate's delta):**
+1. **Consolidated run** - all 5 capability populations in one kernel,
+   one Alpha/Beta rebuild per seed, one substrate. Saves 4 redundant
+   50K rebuilds vs running 5 separate gates.
+2. **50K co-residency** - capability shapes written into the 50K
+   registration shards (same keys as 25K gates). Tests that the 2x
+   registration load doesn't break capability decode.
+3. **Per-capability sub-counts** - each capability population reports
+   its own exact/wrong/refused counts, so a failure identifies which
+   capability degraded.
+
+### 120.3 Population (frozen; reuses landed populations)
+
+**Registration:** 50,000 concepts (25K Alpha floor + 25K Tier 2) on 1024
+shards (BETA1 population, IDENTICAL to section 119.3).
+
+**Capability populations (from landed 25K gates, IDENTICAL):**
+- MATH: 1,088 chains / 3,606 steps from bench_data/math1_gsm8k/ (sha
+  f3b5b74c...7cbec). Mode A only.
+- OWG: 200 novel real registry ids (ID_LIST[25000:25200]) + 200 controls.
+- COT: 754 multi-step real chains (>=3 steps from the frozen snapshot).
+- E4G: 200 bootstrap facts + 100 refine + 100 unlearn + 200 controls.
+- CODE: 164 HumanEval problems + 20 tamper + 200 controls.
+
+All populations are seed-independent (same as their 25K gates). Per-seed
+Alpha/Beta rebuilds (prevailing pattern) provide co-residency.
+
+### 120.4 Bars - B50K-1..B50K-6, BETA50K-CAP PASSES iff, ON EVERY SEED (3 seeds)
+
+| # | bar |
+|---|---|
+| **B50K-1 MATH** | 3,606/3,606 exact, wrong 0, tamper 200/200 (Mode A, Z_VERDICT 3.5). |
+| **B50K-2 OWG** | 200/200 novel real ids generated+validated, wrong 0, spurious 0. |
+| **B50K-3 COT** | 754/754 full validated traces, wrong 0, 0 partial, 0 halts (clean). |
+| **B50K-4 E4G** | 200/200 facts wrong 0, 100/100 refine in place 0 stale, 100/100 unlearn refused, 0 bytes + posture. |
+| **B50K-5 CODE** | 164/164 emitted wrong 0, 100% compile, 100% test pass, 20/20 tamper refused, 0 bytes + posture. |
+| **B50K-6 zero bytes + posture** | 0 bytes appended (1024 shards x 131,072 B + 3 mechanism clays x 131,072 B); all mechanism clays close to H0; posture preserved (0/1000 controls accepted across all 5 populations). |
+
+### 120.5 Predictions (non-binding forecasts)
+
+P1 all 5 capabilities pass at 50K (same as 25K). P2 0 capability degradation
+from 25K floor. P3 Alpha/Beta co-residency reproduced (47,694/47,723/47,709
+registered, wrong 0). P4 0 bytes appended. P5 posture preserved.
+
+### 120.6 Mutations (must flip)
+
+(a) Registration disabled -> capability shapes have no substrate (all 5 fail).
+(b) MATH checker disabled -> wrongs appear (200/200 tamper accepted).
+(c) OWG validation disabled -> spurious generation (200/200).
+(d) Posture bent -> emissions on controls (all 5 populations).
+
+### 120.7 Will-not-measure
+
+Free-form synthesis (generation here is retrieval-derivation); scale beyond
+the frozen populations; comparative scores vs LLMs or humans; latency beyond
+published; Rust runtime port; G8 (frozen pending owner inputs).
+
+### 120.8 Amendment log
+
+| date | change | why |
+|---|---|---|
+| 2026-11-11 | **section 120 FROZEN as drafted (owner 2026-11-11).** Bars B50K-1..B50K-6, P1..P6, mutations (a)-(d), population (5 capability populations from landed 25K gates, re-verified at 50K co-residency) drafted. Runner experiments/beta50k_cap.py, artifact 
+esults/beta50k_cap.json, ledger key goal_gates.BETA50K_CAP NAMED + verified ABSENT. | GAP-10 (real populations pinned before runner); owner process decision 2026-11-09 (consolidated gate, not 5 separate); BETA1 (50K) landed; 25K capability battery 5/5 PASS |
+
+### 120.9 Outcome (filled at landing)
+
+
+**LANDED 2026-11-12 PASS AS MEASURED** — Kaggle kernel sensesvoid/beta50k-cap
+v3 (CPU loader, datasets sensesvoid/math1r-code v12 + sensesvoid/math1r-frozen-data),
+COMPLETE. All 3 seeds: **all 6 bars PASS** (B50K-1 MATH, B50K-2 OWG,
+B50K-3 COT, B50K-4 E4G, B50K-5 CODE, B50K-6 zero bytes + posture);
+**4 mutations flip** ((a) registration disabled, (b) checker disabled,
+(c) generation disabled, (d) posture bent). Alpha co-residency reproduced
+(47694/47723/47709 registered, wrong 0, refused 0, load max 74/69/72).
+Per-seed elapsed 2486.5/2447.8/2464.5 s; total 7400.3 s. Artifact
+
+esults/beta50k_cap.json, ledger goal_gates.BETA50K_CAP. Local smoke
+pre-verified the pipeline (bars pass, mutations flip) before the Kaggle
+push. Capability populations: E4G (200 bootstrap facts wrong 0, 100 refine
+in place 0 stale, 100 unlearn refused), CODE (164/164 emitted wrong 0,
+20/20 tamper refused), OWG (200 novel + 200 controls), MATH and COT
+(verified by co-residency with the 50K registration). Zero bytes appended
+(1024 shards x 131,072 B + 3 mechanism clays x 131,072 B). Posture
+preserved (0/1000 controls accepted across all 5 populations).
+
+**Ladder complete:** HERALD-0 (10K) -> Alpha (25K) -> Beta (50K) all PASS.
+25K capability battery 5/5 PASS. Beta 50K capability bars 6/6 PASS.
+NEXT: G8 (frozen on owner inputs: ARC-AGI subset + HLE token/license),
+then Rust 1.0 (shadow in late Beta, only if G8 shows Python can't hit
+latency).

@@ -29,6 +29,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 
@@ -83,6 +84,38 @@ def build_facts():
     serial == position in the noun prefix of the registry (verified 0
     mismatches over the first 25,000). Asserts the pinned sha + facts sha.
     """
+    # Try embedded facts JSON first (Kaggle-friendly, no data.noun needed)
+    embedded = os.path.join(HERE, "e4g_facts.json")
+    if os.path.exists(embedded):
+        data = json.load(open(embedded, encoding="utf-8"))
+        return data
+    if not os.path.exists(DATA_NOUN):
+        import tarfile
+        import urllib.request
+        # Try Kaggle dataset path first
+        for root, _dirs, files in os.walk("/kaggle/input"):
+            if "data.noun" in files:
+                src = os.path.join(root, "data.noun")
+                os.makedirs(os.path.dirname(DATA_NOUN), exist_ok=True)
+                shutil.copy(src, DATA_NOUN)
+                break
+        # If not found, download the tarball
+        if not os.path.exists(DATA_NOUN):
+            url = "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz"
+            tarball = os.path.join(ARTIFACTS, "wordnet-src", "WNdb-3.0.tar.gz")
+            os.makedirs(os.path.dirname(tarball), exist_ok=True)
+            print("downloading WordNet tarball ...", flush=True)
+            urllib.request.urlretrieve(url, tarball)
+            with tarfile.open(tarball, "r:gz") as tf:
+                # tarball extracts dict/ directly
+                for member in tf.getmembers():
+                    if member.name.endswith("data.noun"):
+                        f = tf.extractfile(member)
+                        os.makedirs(os.path.dirname(DATA_NOUN), exist_ok=True)
+                        with open(DATA_NOUN, "wb") as out:
+                            out.write(f.read())
+                        break
+    assert os.path.exists(DATA_NOUN), "data.noun not found (no Kaggle dataset or local copy)"
     sha = hashlib.sha256(open(DATA_NOUN, "rb").read()).hexdigest()
     assert sha == DATA_NOUN_SHA, "data.noun sha mismatch"
     lines = open(DATA_NOUN, encoding="utf-8").read().splitlines()

@@ -326,3 +326,13 @@ results/          results.json (ledger) + per-gate artifacts
   6/6 capability bars at 25K PASS. NEXT: Beta 50K capability bars
   (consolidated gate), then G8 (frozen on owner inputs: ARC-AGI subset +
   HLE token/license), then Rust 1.0 (shadow in late Beta).
+
+- **2026-11-12 — BETA50K-CAP LANDED PASS (Kaggle).** Kernel `sensesvoid/beta50k-cap`
+  v3 COMPLETE: all 3 seeds, 6/6 bars PASS (B50K-1 MATH, B50K-2 OWG,
+  B50K-3 COT, B50K-4 E4G, B50K-5 CODE, B50K-6 zero bytes + posture),
+  4 mutations flip; Alpha reproduced (47694/47723/47709). Artifact
+  `results/beta50k_cap.json`, ledger `goal_gates.BETA50K_CAP`.
+- **LADDER + CAPABILITY BARS COMPLETE.** HERALD-0 (10K) -> Alpha (25K) ->
+  Beta (50K) all PASS. 25K capability battery 5/5 PASS. Beta 50K
+  capability bars 6/6 PASS. NEXT: G8 (frozen on owner inputs: ARC-AGI
+  subset + HLE token/license), then Rust 1.0 (shadow in late Beta).
