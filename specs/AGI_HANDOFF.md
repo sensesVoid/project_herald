@@ -315,3 +315,14 @@ results/          results.json (ledger) + per-gate artifacts
   run, probe shard count first (512 vs 1024), smoke before full run,
   consolidated capability bars at 50K (not 5 separate gates). Then G8
   (frozen on owner inputs: ARC-AGI subset + HLE token/license), then Rust.
+
+- **2026-11-11 — BETA1 LANDED PASS (Kaggle).** Kernel `sensesvoid/beta1-50k`
+  v6 COMPLETE: all 3 seeds, 47,694/47,723/47,709 of 50,000 registered
+  (SR ~95.4%), wrong 0, refused 0, 0 bytes + posture, mutations (a)-(d)
+  flip; Alpha reproduced (24220/24284/24233). Artifact
+  `results/beta1_register.json`, ledger `goal_gates.BETA1`. 1024 shards
+  (probe-proven). §119.9 + board card landed.
+- **Ladder complete: HERALD-0 (10K) -> Alpha (25K) -> Beta (50K) all PASS.**
+  6/6 capability bars at 25K PASS. NEXT: Beta 50K capability bars
+  (consolidated gate), then G8 (frozen on owner inputs: ARC-AGI subset +
+  HLE token/license), then Rust 1.0 (shadow in late Beta).

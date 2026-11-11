@@ -1,0 +1,48 @@
+"""BETA1 full run -- Kaggle loader kernel (CPU).
+
+Bars FROZEN in specs/AGI_DERIVATION.md section 119 (2026-11-09).
+Same loader pattern as MATH-1R/OWG-1R/COT-1R/E4G-1R/CODE-1R.
+  code: sensesvoid/math1r-code (v9: + beta1_register.py)
+  data: sensesvoid/math1r-frozen-data (registry sha b4b8fe7c...23a3)
+Outputs to /kaggle/working: beta1_register.json, results.json (BETA1 row), beta1_run.log
+Estimated wall: ~90-120 min (3 seeds x 50K registration on 1024 shards).
+"""
+from __future__ import annotations
+import os, shutil, subprocess, sys, time, traceback
+OUT = "/kaggle/working"; REPO = os.path.join(OUT, "repo")
+def log(m): print(f"[BETA1] {m}", flush=True)
+def find(name):
+    hits = []
+    for root, _dirs, files in os.walk("/kaggle/input"):
+        if name in files: hits.append(os.path.join(root, name))
+    return hits
+def main():
+    t0 = time.time(); os.makedirs(REPO, exist_ok=True)
+    log(f"inputs: {os.listdir('/kaggle/input') if os.path.exists('/kaggle/input') else 'MISSING'}")
+    clay_hits = find("clay.py"); paths_hits = find("paths.py")
+    exp_hits = {n: find(n) for n in ["beta1_register.py", "alpha_register.py",
+                                     "m3_shape_bytes.py", "c3_context.py"]}
+    reg_hits = find("e0_registry.json")
+    assert clay_hits and paths_hits and reg_hits and all(exp_hits.values()), "dataset file missing"
+    os.makedirs(os.path.join(REPO, "src"), exist_ok=True)
+    os.makedirs(os.path.join(REPO, "experiments"), exist_ok=True)
+    shutil.copy(clay_hits[0], os.path.join(REPO, "src", "clay.py"))
+    shutil.copy(paths_hits[0], os.path.join(REPO, "src", "paths.py"))
+    for n, hits in exp_hits.items(): shutil.copy(hits[0], os.path.join(REPO, "experiments", n))
+    os.makedirs(os.path.join(REPO, ".artifacts"), exist_ok=True)
+    shutil.copy(reg_hits[0], os.path.join(REPO, ".artifacts", "e0_registry.json"))
+    os.makedirs(os.path.join(REPO, "results"), exist_ok=True)
+    open(os.path.join(REPO, "results", "results.json"), "w").write("{}")
+    log("tree assembled; launching full runner ...")
+    logf = open(os.path.join(OUT, "beta1_run.log"), "w")
+    proc = subprocess.run([sys.executable, os.path.join(REPO, "experiments", "beta1_register.py")],
+                          cwd=REPO, stdout=logf, stderr=subprocess.STDOUT)
+    logf.close()
+    log(f"runner exit={proc.returncode} elapsed={time.time()-t0:.1f}s")
+    for rel in ["results/beta1_register.json", "results/results.json"]:
+        src = os.path.join(REPO, rel)
+        if os.path.exists(src): shutil.copy(src, os.path.join(OUT, os.path.basename(rel))); log(f"copied {rel}")
+    log(f"done elapsed={time.time()-t0:.1f}s")
+if __name__ == "__main__":
+    try: main()
+    except Exception: traceback.print_exc(); raise
